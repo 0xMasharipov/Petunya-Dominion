@@ -1,0 +1,3 @@
+import { Anchor, Compass, Crown, Tree, Moon, Sun } from '@phosphor-icons/react';
+import type { FlagConfig } from '../game/data';
+export default function Flag({flag,small=false}:{flag:FlagConfig;small?:boolean}) {const Symbol=({anchor:Anchor,compass:Compass,crown:Crown,tree:Tree,moon:Moon,sun:Sun} as const)[flag.symbol as 'compass']??Compass;return <div className={`nation-flag pattern-${flag.pattern} ${small?'flag-small':''}`} style={{'--flag-primary':flag.primary,'--flag-secondary':flag.secondary} as React.CSSProperties}><span className="flag-pattern"/><span className="flag-emblem"><Symbol weight="fill"/></span></div>;}
