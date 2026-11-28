@@ -1,72 +1,130 @@
+![Petunya — Isles & Empires: a founding ship approaching an island harbor](docs/images/petunya-banner.png)
+
 # Petunya — Isles & Empires
 
-A playable, original island strategy game inspired by the economic progression of Anno and the settlement building of 0 A.D. Built with React, TypeScript, Tailwind CSS 4, Three.js, and Vite.
+A private industrial strategy campaign built with React, TypeScript, Three.js, Vite, an authoritative Fastify/WebSocket server, and PostgreSQL.
 
-## Run
+This checkout implements the multiplayer foundation and a playable development client from the [approved plan](docs/approved-plan.md). It is **not the completed release** described by that plan. The exact implemented behavior, remaining systems, and acceptance limits are tracked in [implementation status](docs/IMPLEMENTATION-STATUS.md).
+
+## Run locally
+
+Install Git and Node.js 24 LTS (which includes npm). A modern browser with WebGL is required. You do not need Docker, PostgreSQL or any API keys for local play. This repository is private, so authenticate with a GitHub account that has access before cloning.
 
 ```sh
-npm install
+git clone https://github.com/0xMasharipov/Petunya_Wars.git
+cd Petunya_Wars
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`. Use `npm run build` for a production build and `npm run preview` to serve it. The `dist/` folder can be hosted on a static web host. Fonts and art are bundled; the game does not depend on external font or image servers.
+Open **http://localhost:5173** and leave the terminal running. Press Ctrl+C in that terminal to stop both services. The development launcher runs Vite on port 5173 and Fastify on port 3001; both ports must be free. Vite proxies `/api` and `/ws` to the server. If you already have this checkout, start with `npm ci` in the directory containing this README.
 
-## Play
+### Your first campaign
 
-Start with a self-sufficient coastal village. Build or upgrade homesteads to attract settlers. Maintain food, happiness, and available workers as you expand. Advance through four ages, research eight technologies, and complete eight chapter objectives. Your final goal is the Grand Monument, after which the town continues in sandbox mode.
+1. Select **Create campaign**. Choose your map, faction, starting age and starting supplies.
+2. Download the recovery code and keep it; it restores your seat if you lose the browser cookie.
+3. For solo play, leave the other three seats assigned to AI. Select **Ready**, then **Begin campaign**. For human opponents, invite them before starting; every human must be connected and ready.
+4. Each nation starts with one ship carrying its supplies. Select **Found port here**, or move the ship to a different coast on a large island and choose a site.
+5. Wait for the port to finish. Build a civic center, general store and bazaar at least 28 tiles from it, with homes between the harbor and civic district. Homes need services within 40 tiles.
+6. Provide food, build a warehouse and connect producers to it with roads. Inspect homes for satisfaction and tax income. Add occupied homes to support a larger army, and use Diplomacy to negotiate alliances or declare war.
 
-- **24 building types:** town hall, homes, lumber camps, quarries, farms, fisheries, windmills, bakeries, warehouses, markets, weavers, blacksmiths, schools, taverns, chapels, harbors, shipyards, barracks, towers, walls, paths, trees, gardens, and the Grand Monument.
-- **Seven resources:** gold, timber, stone, food, tools, cloth, and knowledge. Production uses workers; advanced production also consumes inputs. Roads improve adjacent production. Warehouses expand storage.
-- **A changing economy:** population eats food; food and taxes affect happiness and immigration. Summers and autumns improve farm yields. Winter halves farm production, encouraging food reserves, fishing, and bakeries.
-- **Trade and exploration:** buy and sell five goods at the harbor. Dispatch exploration, trading, and military voyages. Research navigation for faster expeditions. Shipyards add fleet capacity and double voyage rewards.
-- **Defense:** recruit soldiers and build watchtowers and walls. Raiders arrive every 15 game minutes with a 90-second warning. Defense strength determines the battle outcome. Defeats take supplies but leave the town recoverable.
-- **Personalization:** ten color variants for buildings and walls, ten tree forms and palettes, six flag presets, and a flag editor with custom colors, patterns, emblems, and nation names. Flags appear on the town hall.
-- **Animation:** swaying flags, working windmills, sailing ships, walking settlers, construction scaffolds and growth, animated ocean, and an approaching raider ship.
-- **Progress:** browser autosaves every 20 seconds, manual saving, JSON export/import, and a confirmed new-island reset. Game speed supports pause, 1×, 2×, and 4×.
-- **Presentation:** responsive full-screen interface, keyboard navigation and dialog focus management, self-hosted fonts, and optional synthesized ambient music.
+The in-game campaign guide explains production, research, trade and expansion. Change English/Turkish in Settings.
 
-This release is a **single-player browser game**. It has no multiplayer server, cloud save synchronization, manual troop movement, pathfinding warfare, or playable colonies on discovered islands. Battles and voyages resolve through simulation. The campaign is designed for extended play, but the fun and balance of a five-to-six-hour human session have not been established by automated testing. A six-hour simulated unattended session is tested for economy stability.
+### Play with friends locally
+
+On one computer, use separate browser profiles or different browsers for each player so their seat cookies stay separate. Generate each seat's invitation from the host's lobby and open it in that player's browser.
+
+On the same Wi-Fi or LAN, run the game on one computer. Find that computer's local IP address and have **everyone, including the host**, open the same address, for example `http://192.168.1.50:5173`. Create the campaign from that address so invitation links use it too. Vite already listens on all network interfaces. Allow inbound TCP port 5173 through the host computer's firewall if needed. Keep the host terminal running; other players do not need to install the game. Internet play uses the separate [deployment setup](docs/OPERATIONS.md).
+
+### Saving, resuming and troubleshooting
+
+Local campaigns save automatically on the server in `.data/`; keep that directory to preserve your worlds. The browser cookie identifies your seat. Restart `npm run dev` and choose **Resume campaign**, or use **Recover a seat** with your downloaded code. Closing a browser pauses a campaign; connected humans can vote to continue with defensive AI. Older content versions stay stored but require their matching game version.
+
+If installation fails, check `node --version` and use Node 24, then rerun `npm ci`. If a port is occupied, stop the other process before launching the game. If the menu says the game server is unavailable, check the terminal for a server error; `http://localhost:3001/api/health` should return JSON with `ok: true`. For a blank or slow world, enable browser hardware acceleration or lower graphics quality in Settings.
+
+Leave `DATABASE_URL` unset to use local files. Set it only when deliberately connecting PostgreSQL. Production mode requires PostgreSQL; do not enable `NODE_ENV=production` for the file-backed development setup. No `.env` file is needed for the quick start.
+
+### Run a local compiled build
+
+After installing dependencies, you can serve the compiled client and server together:
+
+```sh
+npm run build
+node dist/server/index.js
+```
+
+Open **http://localhost:3001**. With `NODE_ENV` and `DATABASE_URL` unset, this also uses local file saves. This command runs on your computer; public HTTPS hosting is covered in the deployment guide.
+
+Create a campaign, choose a map, faction, starting age and supply preset, and download your recovery code. All four nations start with the same selected age and supplies aboard exactly one founding ship. In the lobby the host can copy invitations for the three remaining seats. Unclaimed seats use AI. All human seats must be connected and ready before the host starts.
+
+Closing a browser pauses the campaign and preserves its seat. Remaining connected humans can unanimously continue with defensive AI. When every human disconnects the campaign suspends. Reconnect with the existing cookie or use the recovery-code screen, then agree to resume. A seat has one controlling connection.
 
 ## Controls
 
-| Input | Action |
-| --- | --- |
-| Click a construction card, then land | Build |
-| Click an existing building | Inspect, upgrade, pause production, or demolish |
-| Drag | Pan the camera |
-| Scroll, +, − | Zoom |
-| B | Choose a homestead |
-| R | Rotate the view |
-| H | Center the island |
-| Space | Pause / resume |
-| Escape | Close a dialog or cancel construction |
+- Left click: select a building or company. Choose a construction card, then click owned land to build.
+- Drag: pan. Scroll: zoom. H: center the capital. R: rotate a planned footprint.
+- Right click: issue the selected order to selected units. Shift queues orders. Shift-drag selects companies.
+- Ctrl + 1–9: store a control group. 1–9: recall it. Escape closes panels or cancels placement.
+- Space proposes a shared pause or resume. It does not pause other players independently.
+- Load an engineer company onto a transport barge near the coast to carry its founding supplies. Unload onto unclaimed land and order an outpost. Cargo can be loaded/unloaded at the selected settlement through unit inspection.
 
-Coastal buildings need a shoreline tile. Other buildings need solid ground; mountains and occupied tiles cannot be built on. Demolition refunds half of the original materials. The town hall cannot be demolished.
+Begin by founding a port near your ship on a large island. Once it is complete, build the civic center, general store and bazaar at least 28 tiles from the harbor, leaving room for homes between them. Homes support population and army capacity; food, services and class goods determine satisfaction and tax income. Both maps have two large islands (each supports four founding claims) and two smaller islands with copper and oil. Alliances, peace agreements and declarations of war are available in Diplomacy. See the [ship-first rules](docs/SHIP-FIRST-RULES.md).
 
-## Verification
+National gold and research are separate from settlement goods. Inventory shows available, reserved, inbound, outbound, and bonded quantities. Production needs a road connection to a warehouse, labor, inputs, and storage; local freight travels between producer buffers and warehouses. A starting harbor includes a small coastal building district for its piers, fisheries, and shipyard.
+
+Barter contracts reserve both parties' goods, money, and receiving capacity. The sender assigns a caravan for land delivery or a merchant ship for cross-island delivery. Money exchanges at the destination; purchased return goods remain physical cargo. A lender's default claim is capped at unpaid debt and must also be collected by a carrier. Player-loan extensions are requested in Finance and take effect only when the lender accepts the current requested term.
+
+The multiplayer interface supports English and Turkish without leaving the campaign. A campaign guide is available from the main menu and Settings; Construction and Inventory open a production-chain reference with links to your producers and their operating reasons. Settings include language, interface scale, graphics quality, tax policy, national identity, saving, shared speed votes, and return to menu. Desktop provides full map controls. On touch screens, use the minimap to move the camera, choose a building and tap land to place it; placement controls provide rotation and cancellation.
+
+Multiplayer saves from earlier content versions are retained and labeled in the resume list. Start a new campaign for the ship-first rules.
+
+## Legacy saves
+
+Open `http://localhost:5173/?legacy=1` for the original single-player practice game. Its `petunya-save-v1` local storage key and save/export/import behavior are preserved. Legacy saves never enter multiplayer inventories.
+
+## Checks
 
 ```sh
 npm test
+npm run content:check
 npm run build
+npm ci --dry-run --ignore-scripts
 ```
 
-Fourteen simulation tests cover placement, costs, construction, workers and food, research, trade, expeditions, progression, recruitment, raids, upgrades, quest rewards, save validation, and a six-hour unattended session.
+`npm test` runs simulation, view-delta/privacy, API/worker persistence, real-WebSocket, and legacy regression tests. The socket test explicitly skips if the execution environment prohibits local binding. `content:check` validates catalog counts, translations, references, map starts, resources, harbors, and the asset manifest. `build` type-checks server/shared code and the client, bundles the client into `apps/web/dist`, and bundles the server/worker into `dist/server`.
 
-With the dev server running, browser integration tests are available with:
+With the development server running, run browser acceptance separately:
 
 ```sh
-node --test tests/browser.test.mjs
+npm run test:browser
 ```
 
-Install a Playwright Chromium browser or provide `PETUNYA_CHROMIUM=/path/to/chromium` as needed. `PETUNYA_TEST_URL` can point to another local or deployed instance. Browser tests cover rendering without JavaScript errors, trade, research, flag customization, actual map construction, expeditions, keyboard controls, and a 390px mobile viewport. Screenshots are saved in `artifacts/`.
+Set `PETUNYA_TEST_URL` and optionally `PETUNYA_CHROMIUM` for a different local endpoint or installed Chromium. The four-browser test covers independent seats, invitations, readiness, shared state, hidden data, construction, disconnect voting, Turkish, mobile width, and recovery. Browser tests require an environment that permits Chromium and local sockets.
 
-## Source map
+For accelerated simulation profiling:
 
-- `src/game/data.ts`: building balance, costs, palettes, flags, research, and objectives.
-- `src/game/engine.ts`: deterministic simulation and actions, independent of React and rendering.
-- `src/game/world.ts`: procedural low-poly geometry, Three.js renderer, picking, camera controls, animations, and generated construction thumbnails.
-- `src/App.tsx`: game interface, dialogs, saving, keyboard input, and optional ambient music.
-- `src/styles.css`: Tailwind import and the nautical interface theme.
-- `public/assets/compass-coin.png`: generated gold resource icon. Provenance and generation prompt are recorded in `ASSETS.md`.
+```sh
+SOAK_HOURS=6 npm run soak
+SOAK_HOURS=12 npm run soak
+```
 
-There are no account credentials or paid runtime API dependencies in the game. Saves belong to each browser and origin. Export before switching browsers, devices, or hosting origins.
+Reports go to `artifacts/soak-<hours>h.json`. Stability and CPU measurements do not establish human campaign balance, renderer performance, or network acceptance.
+
+## Private deployment
+
+See [deployment and recovery](docs/OPERATIONS.md). Docker Compose runs Caddy, the game server, and a private PostgreSQL service under one HTTPS origin. Static hosting alone cannot run this multiplayer game. The old `.openai/hosting.json` registration is retained separately and has not been used to deploy this server.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `apps/web` | Multiplayer menus, map renderer, English/Turkish UI, preserved legacy practice |
+| `apps/server` | Fastify HTTP, authenticated binary WebSockets, campaign workers, persistence |
+| `packages/content` | 32 goods, 75 buildings, 32 discoveries, 20 units, factions and authored maps |
+| `packages/protocol` | Strict Zod command schemas, MessagePack codec and results |
+| `packages/simulation` | State, ownership, production, freight, research, transport, combat, agreements, loans, AI and visibility |
+| `tools` | Development launcher, builds, validation, tests and soak profiling |
+| `deployment` | Container build, Caddy, encrypted backup and isolated restore verification |
+| `docs` | Approved plan, implementation status, art provenance and operations |
+
+Original generated menu artwork, two map illustrations and all 32 transparent resource icons are integrated; their exact prompts and hashes are recorded in [the asset manifest](docs/assets.json). Critical 3D art still uses prototype models; full asset production remains an open release gate.

@@ -1,0 +1,745 @@
+{
+  "styleReference": "harbor-style-v1",
+  "assets": [
+    {
+      "id": "harbor-style-v1",
+      "path": "apps/web/public/assets/campaign/harbor-style-v1.png",
+      "type": "menu-panorama-style-reference",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: original Petunya Isles & Empires game main-menu panorama and master visual style reference, landscape 2560 by 1440. Detailed stylized low-poly industrial-era island harbor, with pale plaster houses and green tiled roofs, red brick sawtooth-roof factories, exposed crane machinery, a tall white civic clocktower, sail-powered merchant ships, an early steam freighter, timber wharves and warm brass accents. Two broad islands separated by a wide navigable blue-green strait, quiet distant mountains, foreground coastal town on the lower left and right, open atmospheric water through the middle. Raised three-quarter strategy-game view, lovingly painted low-poly materials, warm upper-left morning light, sea haze, readable roof silhouettes. Original architecture with no imitation of proprietary game assets. Rich dark maritime blues, muted forest greens, warm pale stone, restrained gold sunlight. Leave the center third calm and dark enough for live menu text overlays. No text, no lettering, no numbers, no frame, no watermark.",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "requestedDimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "a843503dc413772a98bd2fdc1f2cba91e606f4631f470f60994994135e45d922",
+      "revision": 1,
+      "provenance": "Original generated output; no external game assets used.",
+      "releaseApproved": false,
+      "notes": "Used as the menu background with responsive CSS cropping. The tool returned 1672 × 941. Final required resolution and a separate narrow crop remain open."
+    },
+    {
+      "id": "verdant-strait-v1",
+      "path": "apps/web/public/assets/campaign/verdant-strait-v1.png",
+      "type": "map-selection-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya Isles & Empires map-selection illustration, landscape 1536 x 1024. Detailed stylized painted low-poly industrial-era strategy game art, warm upper-left morning lighting, dark maritime blue-green sea, muted forest-green fields, pale stone, red-brick workshops and restrained brass accents matching an original industrial island harbor style. High raised three-quarter aerial view with the whole two-island geography clearly readable. Exactly two major islands, no extra islets, no border, no text, no lettering, no numbers, no UI, no watermark. Painted physical landscape, not a map diagram or screenshot. Buildings are small functional harbor towns with distinctive roof silhouettes, timber piers, cranes and a few merchant sailing ships. Verdant Strait: exactly two elongated fertile islands to the west and east of a broad navigable north-south central channel. The islands run mostly north-south, with rolling agricultural plains, dark forest belts, curved sandy coastlines and subdued hills. Four modest harbor settlements, two on each island, one toward each northern and southern end. Wide teal water through the center; wheat fields, green-roof cottages, orchards and small windmills give a gentle agricultural character. Keep enough ocean margin around the entire two-island pair for a landscape crop.",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "requestedDimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "c31df7ff0adee79df91de1408cbb08b523fcec131c577122ee1eb1c288fa33c1",
+      "revision": 1,
+      "provenance": "Original generated output; no external game assets used.",
+      "releaseApproved": false,
+      "notes": "Original map-selection illustration; the client also shows its exact native terrain preview. Hardware/browser art acceptance remains open."
+    },
+    {
+      "id": "iron-crescent-v1",
+      "path": "apps/web/public/assets/campaign/iron-crescent-v1.png",
+      "type": "map-selection-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya Isles & Empires map-selection illustration, landscape 1536 x 1024. Detailed stylized painted low-poly industrial-era strategy game art, warm upper-left morning lighting, dark maritime blue-green sea, muted forest-green fields, pale stone, red-brick workshops and restrained brass accents matching an original industrial island harbor style. High raised three-quarter aerial view with the whole two-island geography clearly readable. Exactly two major islands, no extra islets, no border, no text, no lettering, no numbers, no UI, no watermark. Painted physical landscape, not a map diagram or screenshot. Buildings are small functional harbor towns with distinctive roof silhouettes, timber piers, cranes and a few merchant sailing ships. Iron Crescent: exactly two broad industrial crescent-shaped islands, one across the north and one across the south of a broad central east-west sea lane. Their concave shores face one another toward the central sea. Four small working harbor towns at the west and east ends of each island. Rocky inland ridges with mountain passes, red-brick ironworks, coal seams, forested valleys, terraced rocky shores, timber cranes and a few early steam freighters give a defensible industrial character. Keep enough ocean margin around the entire two-island pair for a landscape crop.",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "requestedDimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "decfbd945bc9aa73edd4e85afa16e4f64ed1c2d4760bf626383f106bf09bca27",
+      "revision": 1,
+      "provenance": "Original generated output; no external game assets used.",
+      "releaseApproved": false,
+      "notes": "Original map-selection illustration; the client also shows its exact native terrain preview. Hardware/browser art acceptance remains open."
+    },
+    {
+      "id": "clay-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/clay.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: two terracotta clay lumps with a small wooden scoop. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/clay.png",
+      "sha256": "6f89bf0ffbc051cc25dfd01431cfb1fc484607bb6edee2ba9375dd7797e4f5cc",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "stone-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/stone.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: three rugged pale gray building stones. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/stone.png",
+      "sha256": "b90ac1bd6100c34ca902aa93f0cea291e8d8d7be1e73234973e0700124faaa19",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "planks-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/planks.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a neat stack of five sawn wooden planks. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/planks.png",
+      "sha256": "6a93caf7bebdae16510f3a082453d070ac81d4483daf32f27b3db0e532d2c66d",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "logs-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/logs.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a bundle of three freshly cut timber logs, visible growth rings and bark. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/logs.png",
+      "sha256": "38c39ee7984a5c19dd1a7e50958c4a160f5d2cad93252e4b1a35c879c7ceff42",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "iron_ore-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/iron_ore.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: three rough rusty iron ore rocks. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/iron_ore.png",
+      "sha256": "c9b97131b59d31b74fd5c54cf66d0d6c51758c5202b53ab0df857528238986e5",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "bricks-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/bricks.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a small orderly stack of red clay bricks. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/bricks.png",
+      "sha256": "91a3c17ed4af33d900245e64a656f3c0d83c1bded8a1f3796aa6ef8c22ff855d",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "iron-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/iron.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: two dark iron ingots. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/iron.png",
+      "sha256": "4d29a2cb5119d9917e2a9f92b7750e097a61cae94c8eb3b0b879242ca6bc2a36",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "coal-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/coal.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a small heap of angular black coal chunks with cool highlights. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/coal.png",
+      "sha256": "b36a945af5c4d57817ed1dae5bff7e38fe4f4fdce119926da1d9ad6856f19d12",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "steel-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/steel.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: three bright blue-gray steel ingots. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/steel.png",
+      "sha256": "c845c1e1ffe75ea4067887800e3ff604b79503ae60661d1763915e359fb72c25",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "copper_ore-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/copper_ore.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: three reddish rocks with vivid green copper mineral veins. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/copper_ore.png",
+      "sha256": "e2c085ae5dda98bff0b70087827f7551f955b13094ea8c2fb6ea3e6f2ebd5101",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "copper-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/copper.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: three warm red-copper metal ingots. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/copper.png",
+      "sha256": "1ba31ab5781934312326024dba8d339b9539a5a5768dc175a9e91a6d4becbbb3",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "sand-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/sand.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a small pale-gold sand pile in a shallow wooden tray. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/sand.png",
+      "sha256": "e64ecab09003347152c91a44469c7d4e5cb2dd380908adf775a9de104511b142",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "bread-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/bread.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: two rustic brown loaves of bread, one sliced end. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/bread.png",
+      "sha256": "01943e7c683e5d60c4d00fa14910b482bb3f5e25523b83cfda1a610aa68a4ce5",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "fish-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/fish.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: two clearly recognizable silver-blue fish. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/fish.png",
+      "sha256": "9ab5f5a5b6ecd08f37ecb17b847179a704d4a8f5c2062076b8ef75d001977f43",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "grain-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/grain.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a tied golden wheat sheaf with a few grain kernels. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/grain.png",
+      "sha256": "937f73d7efd3021844839b9552243249fc195ee8eddc372fb53af74ea6e99cee",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "meat-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/meat.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: one fresh red butcher cut of beef on a small wooden board. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/meat.png",
+      "sha256": "61b26179422b644f76b92b743e5ad8e35236d0b93e880b5bcc7503842cdfb683",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "flour-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/flour.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a small cream cloth flour sack, open mouth, visible white flour. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/flour.png",
+      "sha256": "73d681fb10e519d5b4b9aa62f8f7b72c192dee50ebf2c3e49618e64003aa998d",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "wool-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/wool.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: two soft cream balls of wool and a small tuft of fleece. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/wool.png",
+      "sha256": "ec41ac78adacc4dae083579f5bea072c1bf584d912dc39650b487176f342b23f",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "hops-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/hops.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a small cluster of green hop cones with leaves. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/hops.png",
+      "sha256": "77c8953184d89e60747f557f6cf2b3c1dc89524268459ce5809db47259ac8f86",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "herbs-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/herbs.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a tied bundle of green medicinal herbs. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/herbs.png",
+      "sha256": "a26d1d2e0f875570ec48346035e58f68da27004f89c533bc0fa7f7f3a65815c2",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "cloth-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/cloth.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: two folded bolts of cream and muted blue woven cloth. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/cloth.png",
+      "sha256": "4a3b6fc69288152ceabd5baab3bb28f3a9d6903353c3ae9ceb792c67285357f3",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "glass-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/glass.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: three stacked translucent pale cyan glass panes. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/glass.png",
+      "sha256": "9901539e08fee5af9d9becaebf94e67dda127c2db4041cdef441606d31b4b72e",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "garments-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/garments.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a folded forest-green work shirt with a tan collar. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/garments.png",
+      "sha256": "23c697c84fb056e09606cbc27c69870a8084ab0db1590f8273c53013accbb542",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "paper-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/paper.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a curled stack of cream paper sheets. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/paper.png",
+      "sha256": "0b926fb59e02dca510ffde2871abd11777fd3be9f7cad964a6546dc17e1513e8",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "beer-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/beer.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: one amber beer bottle and a small wooden tankard with light foam. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/beer.png",
+      "sha256": "704e3fb0e86e6612405d12e750722212d3b0e5e18bc66b2327cc0885a06121c4",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "newspapers-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/newspapers.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a folded gray newspaper with abstract line marks, absolutely no legible letters or words. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/newspapers.png",
+      "sha256": "b80c206f00db140055dc19c2e3fc96ef1ddadcb9c5c62943f874db1ac13c92d2",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "weapons-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/weapons.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: one original nineteenth-century rifle and a powder cartridge, isolated game inventory icon. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/weapons.png",
+      "sha256": "600cb56cb9c78ce3dfe4c5f0e624b1ee7b7579a43f13651cd28bcc6afebdccac",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "medicine-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/medicine.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: one small teal glass apothecary vial, cork stopper, simple white cross symbol, no lettering. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/medicine.png",
+      "sha256": "70d56baf351a6c963faec42d481616f073d35df171b5b7ec9ecfa3e50140ed4c",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "tools-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/tools.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a crossed steel hammer and a dark iron wrench with wooden handles. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/tools.png",
+      "sha256": "95b1ebc89f0e9e4498bb0d62efc87dbefc4efbb2157acedd5a476e12f1b92200",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "machinery-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/machinery.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a compact industrial brass gear assembly with steel axle. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/machinery.png",
+      "sha256": "5a4aedc7757762f070a3b50ca3a34d0c59cb575ed818243f4c5752b815c2dbf3",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "crude_oil-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/crude_oil.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a dark iron oil drum with a small black oil droplet symbol, no letters. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/crude_oil.png",
+      "sha256": "eae2e45400a1e1cf12f4319ff8ccb848ee012ea835245869730d6ba92411c551",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "fuel-icon-v1",
+      "path": "apps/web/public/assets/campaign/goods/fuel.png",
+      "type": "transparent-commodity-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one original Petunya industrial strategy-game commodity icon, square 512 x 512. Subject: a red-brown industrial fuel canister with a brass spout and small amber drop symbol. A single centered, clearly recognizable inventory object with a compact strong silhouette and generous transparent padding on every side. Stylized hand-painted low-poly materials, warm upper-left lighting, restrained forest-green, warm wood, iron and brass palette as appropriate to this material. Readable at 32 to 48 pixels. Genuinely transparent background. No floor, no cast shadow outside the object, no scenery, no frame, no badge, no border, no letters, no watermark. This is one individual commodity asset, not a sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "requestedDimensions": [
+        512,
+        512
+      ],
+      "sourcePath": "artifacts/icon-originals/fuel.png",
+      "sha256": "d1f78e5d5dc133f666659db8f1162705f39a9d4768c1fcdd17b5a0c5ef1ba577",
+      "revision": 1,
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "releaseApproved": false,
+      "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    }
+  ],
+  "pending": [
+    "four faction banners",
+    "four capital paintings",
+    "eight portraits",
+    "32 technology illustrations",
+    "four loading screens",
+    "75 production-model cards and LOD/material validation"
+  ]
+}

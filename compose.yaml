@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: petunya
+      POSTGRES_USER: petunya
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U petunya -d petunya']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    mem_limit: 1g
+  game:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile
+    environment:
+      DATABASE_URL: postgres://petunya:${DB_PASSWORD:?Set DB_PASSWORD in .env}@db:5432/petunya
+      PUBLIC_ORIGIN: https://${DOMAIN:?Set DOMAIN in .env}
+      MAX_ACTIVE_CAMPAIGNS: 1
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [database, proxy]
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    stop_grace_period: 30s
+    restart: unless-stopped
+    mem_limit: 2g
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [proxy]
+    depends_on:
+      game: {condition: service_healthy}
+    restart: unless-stopped
+    mem_limit: 256m
+networks:
+  database: {internal: true}
+  proxy: {}
+volumes:
+  postgres: {}
+  caddy_data: {}
+  caddy_config: {}

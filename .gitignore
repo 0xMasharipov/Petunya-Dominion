@@ -5,3 +5,7 @@ test-results/
 .playwright/
 artifacts/
 *.tsbuildinfo
+
+.data/
+.env
+backups/

@@ -1,0 +1,13 @@
+{
+  "id": "petunya-readme-banner-v1",
+  "path": "docs/images/petunya-banner.png",
+  "type": "github-readme-cover-illustration",
+  "tool": "built-in image_gen.imagegen",
+  "dimensions": [
+    2172,
+    724
+  ],
+  "sha256": "363c83be671af352bb3a248fc05330b01ea9a948045a642e664efb82f773fb55",
+  "provenance": "Original generated cover illustration; not a gameplay screenshot.",
+  "prompt": "Use case: stylized-concept. Asset type: wide GitHub README banner for the original strategy game Petunya — Isles & Empires. Create an elegant illustrated game cover in a 3:1 landscape composition, approximately 1536 x 512. A single small wooden founding ship sailing into a sunlit island harbor; beyond it, a spacious green island with a port, a residential quarter and a civic center, general store and bazaar further inland; a second large island in the distant sea and two small resource islets. Restrained painterly low-poly strategy-game art, warm brass and dark forest-green accents, blue-green water, morning light, crisp silhouettes. Place a beautifully legible centered cream serif title in the upper third, exact text \"PETUNYA\" and a smaller subtitle \"ISLES & EMPIRES\". Keep the title high contrast with uncluttered dark green sky behind it, architecture and ship in the lower two-thirds. No interface, no screenshots, no other text, no badges or watermarks. This is cover illustration, not evidence of gameplay graphics."
+}

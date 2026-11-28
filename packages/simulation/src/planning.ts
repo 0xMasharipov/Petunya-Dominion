@@ -1,0 +1,46 @@
+import {BUILDINGS,SCALE} from '../../content/src/index.ts';
+import {allocated,isCoast,isLand,islandAt,settlementAnchor,type MapId,type Point} from '../../content/src/maps.ts';
+import type {BuildingState,SettlementState} from './types.ts';
+export const CAPITAL_RADIUS=96;
+export const PORT_DISTRICT_DISTANCE=28;
+export function buildingTransform(building:{kind:string;x:number;y:number;orientation:number}) {
+ const size=BUILDINGS[building.kind].size,width=size[building.orientation?1:0],depth=size[building.orientation?0:1];
+ return {centerX:building.x+width/2,centerZ:building.y+depth/2,width,depth,scaleX:size[0]/2,scaleZ:size[1]/2,rotationY:building.orientation?Math.PI/2:0};
+}
+export function districtError(buildings:BuildingState[],settlementId:string,kind:string,point:Point) {
+ const port=buildings.find(b=>b.settlementId===settlementId&&b.kind==='trading_harbor');
+ if(!port&&kind==='trading_harbor')return null;
+ if(!port||port.health<=0)return 'error.port_required';
+ if(port.construction)return 'error.port_building';
+ if(['town_hall','general_store','marketplace'].includes(kind)){
+  if(Math.hypot(point.x-port.x,point.y-port.y)<PORT_DISTRICT_DISTANCE)return 'error.district';
+  if(buildings.some(b=>b.settlementId===settlementId&&['town_hall','general_store','marketplace'].includes(b.kind)&&Math.hypot(point.x-b.x,point.y-b.y)<12))return 'error.civic_spacing';
+ }
+ if(kind==='town_hall'&&buildings.some(b=>b.settlementId===settlementId&&b.kind===kind))return 'error.civic_exists';
+ return null;
+}
+export function foundingSiteError(map:MapId,ship:Point,point:Point,settlements:SettlementState[],orientation=0) {
+ const island=islandAt(map,point.x,point.y);
+ if(island<0||island>=2)return 'error.starting_island';
+ if(Math.hypot(ship.x-point.x,ship.y-point.y)>32)return 'error.range';
+ if(!isCoast(map,point.x,point.y,12))return 'error.coast';
+ const [w,h]=orientation?[4,6]:[6,4];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!isLand(map,point.x+x,point.y+y))return 'error.terrain';
+ const center=settlementAnchor(map,point);if(Math.hypot(center.x-point.x,center.y-point.y)<PORT_DISTRICT_DISTANCE)return 'error.terrain';
+ if(settlements.some(t=>Math.hypot(t.x-center.x,t.y-center.y)<t.claimRadius+CAPITAL_RADIUS+12))return 'error.territory';
+ return null;
+}
+export function armyCommandCapacity(buildings:BuildingState[],nationId:string) {
+ return Math.min(240,Math.floor(buildings.filter(b=>b.nationId===nationId&&b.kind==='residence'&&!b.construction&&b.enabled&&b.health>0).reduce((sum,b)=>sum+b.residents,0)/10));
+}
+export function previewPlacementError(view:{nation:{id:string;age:number;gold:number;faction:string};settlements:SettlementState[];buildings:BuildingState[]},settlementId:string,kind:string,point:Point,orientation:number,map:MapId) {
+ const definition=BUILDINGS[kind],settlement=view.settlements.find(t=>t.id===settlementId);if(!definition||!settlement)return 'error.owner';
+ if(definition.age>view.nation.age)return 'error.age';
+ if(definition.faction&&definition.faction!==view.nation.faction)return 'error.faction';
+ const [w,h]=orientation?[definition.size[1],definition.size[0]]:definition.size;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!isLand(map,point.x+x,point.y+y))return 'error.terrain';
+ const inClaim=Math.hypot(point.x+w/2-settlement.x,point.y+h/2-settlement.y)<=settlement.claimRadius||view.buildings.some(b=>b.nationId===view.nation.id&&b.kind==='frontier_outpost'&&!b.construction&&b.health>0&&Math.hypot(point.x+w/2-b.x,point.y+h/2-b.y)<=32);const portDistrict=definition.coastal&&view.buildings.some(b=>b.settlementId===settlementId&&b.kind==='trading_harbor'&&Math.hypot(point.x-b.x,point.y-b.y)<=20);if(!inClaim&&!portDistrict)return 'error.territory';
+ if(view.buildings.some(b=>{const d=BUILDINGS[b.kind].size,bw=d[b.orientation?1:0],bh=d[b.orientation?0:1];return point.x<b.x+bw&&point.x+w>b.x&&point.y<b.y+bh&&point.y+h>b.y}))return 'error.occupied';
+ if(definition.coastal&&!isCoast(map,point.x,point.y,12))return 'error.coast';
+ if(definition.recipe?.allocation&&!allocated(map,definition.recipe.allocation,point))return 'error.deposit';if(view.nation.gold<(definition.cost.gold??0)*SCALE)return 'error.gold';for(const [good,quantity]of Object.entries(definition.cost)){if(good!=='gold'&&(settlement.inventory.available[good as keyof typeof settlement.inventory.available]??0)<quantity*SCALE)return 'error.stock'}return districtError(view.buildings,settlementId,kind,point);
+}

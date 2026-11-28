@@ -2,7 +2,7 @@
 
 ## Generated coin image
 
-File: `public/assets/compass-coin.png`
+File: `apps/web/public/assets/compass-coin.png`
 
 Created using the built-in image generation tool, with a transparent background. The delivered PNG is included in this repository and used for gold throughout the interface.
 
@@ -12,10 +12,16 @@ Exact prompt:
 
 ## Procedural assets
 
-All buildings, trees, mountains, ships, citizens, roads, walls, gardens, and flags are created from editable native geometry in `src/game/world.ts`. Construction menu images are rendered from those same models on startup. They are functional game objects, not pre-rendered background illustrations.
+Legacy practice buildings, trees, mountains, ships, citizens, roads, walls, gardens, and flags are created from editable native geometry in `apps/web/src/game/world.ts`. Construction menu images are rendered from those same models on startup. The multiplayer world uses `apps/web/src/campaign/world.ts`. These are functional game objects, not pre-rendered background illustrations.
 
-The ten variants in `src/game/data.ts` are Terracotta, Sea glass, Harbor blue, Golden ochre, Heather, Olive grove, Wild rose, Slate, Limestone, and Pine. Tree variants change both foliage colors and crown forms. Walls use the selected palette and alternating orientation. Most buildings use the selected color on their roofs or awnings.
+The ten legacy practice variants in `apps/web/src/game/data.ts` are Terracotta, Sea glass, Harbor blue, Golden ochre, Heather, Olive grove, Wild rose, Slate, Limestone, and Pine. Tree variants change both foliage colors and crown forms. Walls use the selected palette and alternating orientation. Most buildings use the selected color on their roofs or awnings.
 
 Flags are procedural CanvasTexture assets, with an equivalent CSS and Phosphor preview in the editor. Six presets are included: The Petunya Isles, The Golden Fleet, Crimson Crown, Verdant Republic, The Silver Coast, and Sunward Company. Players can change both colors, nation name, pattern, and emblem.
 
 Interface symbols use the Phosphor icon family. Fonts are self-hosted Manrope and Cinzel. Ambient music is synthesized locally with Web Audio and is disabled until the player enables it.
+
+## Campaign artwork and README banner
+
+The menu panorama, map illustrations and 32 commodity icons are documented with exact prompts, dimensions and hashes in [docs/assets.json](docs/assets.json).
+
+The README banner is original cover illustration generated with the built-in image-generation tool, saved at `docs/images/petunya-banner.png`. It is promotional art rather than a gameplay screenshot. Its exact prompt, original output dimensions and SHA-256 are recorded in [the banner provenance](docs/images/petunya-banner.provenance.json).

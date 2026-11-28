@@ -1,0 +1,108 @@
+# Implementation status
+
+Updated 2026-11-28. Source of requirements: [approved plan](approved-plan.md), updated by the [ship-first rules](SHIP-FIRST-RULES.md).
+
+This checkout is a multiplayer development build. The approved complete-release scope is not yet achieved. Catalog counts, automated unit tests and unattended simulation stability are not substitutes for complete systems, finished assets, four-browser acceptance or human campaign balance.
+
+## Current implementation
+
+| Area | Implemented | Remaining release work |
+| --- | --- | --- |
+| Runtime | npm workspaces; Fastify HTTP; authenticated binary WebSockets; one worker per loaded campaign; strict Zod commands | Mature-campaign worker scheduling, load testing, draining and idle-room eviction |
+| Authority | Seat ownership, command sequences, remembered duplicate results, resource reservations, filtered player views | Broader adversarial and cross-campaign acceptance matrix |
+| Persistence | PostgreSQL transactional snapshots/journal/financial ledger; fsynced local development checkpoints; accepted commands acknowledged after persistence | Real PostgreSQL crash tests and production backup/restore rehearsal; optimize full-checkpoint writes |
+| Campaigns | Four seats, invitations, readiness, AI-filled seats, cookies, recovery codes, one controlling connection per seat, saved-campaign selection, equal starting-age/supply presets, compatibility labels for old saves | Player faction selection within the lobby and randomized selection order |
+| Disconnects | Pause on departure; unanimous defensive-AI continuation; all-offline suspension; pause when a defensive-AI seat returns | Four-browser reload, latency and loss acceptance |
+| World | Two selectable 1,024 × 768 maps, two large islands and two small resource islands each; four legal founding claims per major island, shuffled starting locations, resource allocations, navigable starting harbors | Detailed authored terrain, mountains/passes, fairness across all permutations, political/fog overlays |
+| Buildings | 75 catalog entries; footprints, ownership, orientation, construction reservations, cancellation, upgrades, demolition, repairs | Distinct complete behavior for every civic/logistics/military structure and all exclusive effects |
+| Economy | 32 goods; fixed-point inventories; recipe cycles, seasons, workforce, food/classes, per-home satisfaction, class- and satisfaction-scaled taxes, upgraded housing capacity, population-based army capacity, electricity | Per-class labor allocation; pollution, sickness/fire/unrest; forecast weather; all research modifiers; complete service districts |
+| Logistics | Producer buffers, timed local cart jobs, road connections, separate available/reserved/inbound/outbound/collateral accounts | True road-distance freight capacity/congestion; assigned freight trains; berths and harbor queues; configurable repeating routes; warehouse buy/sell thresholds |
+| Shipping | One founding ship per nation, port construction and cargo transfer, recruitable caravans, physical merchant ships, contract cargo, return barter, engineer transport and overseas outposts | robust transport planning and rerouting; clear coastal landing/embarkation UI |
+| Research | 32 discoveries, prerequisites, one active project plus three queued, age progression | Every discovery must have a documented, applied effect; several currently only advance progression |
+| Trade | Offers, revisions/counteroffers, acceptance, reservations, recurring installments, assigned carriers, atomic destination exchange, cancellation/loss and war blocking | Carrier responsibility negotiation, tariffs/fees, diplomatic concessions, complete breach/deadline behavior, contract timeline and route economics |
+| NPC trade | Limited stock and buy/sell spread, imports/exports | Rotating purchase objectives, bounded scarcity pricing, prestige restricted to objectives |
+| Finance | Three bank products/quotes, player loans, bonded collateral, simple interest, early repayment, installments, grace/default, lender-approved restructuring, physical default claim collection | Broader payment/default/restart matrix; detailed schedule/valuation comparison UI |
+| Diplomacy | Independent passage/vision/trade permissions, alliances, nonaggression, ceasefire, embargo, war, basic occupation/liberation | Notice periods and bonds, concessions, negotiated surrender/withdrawal, reparations/tribute agreements, consistent enforcement of all treaty obligations |
+| Warfare | 20 shared/faction unit definitions including recruitable civilian caravans; movement, queued orders, basic counters, morale/supply, towers/batteries, capital occupation | Full stance/rally model; sustained escort/garrison/repair behavior; directional naval combat; obstacle-aware hierarchical navigation; occupation recovery acceptance |
+| AI | Three profiles, validated commands, food, construction/roads, research, promotion, selected contracts/treaties and military responses; conservative takeover honors reserved shipments | Reliable complete progression on both maps; feasible borrowing, transport-aware deal evaluation, deliberate expansion, ceasefire/surrender strategy, victory campaign tests |
+| Victory | Prosperity, timed dominion, six-hour prestige result, continue-world action; finished results survive disconnects | Human verification of both paths and pacing; detailed result comparison |
+| Network | Per-socket player-view baseline; incremental entity additions/changes/removals; periodic full refresh; separate movement packets; automatic client resynchronization | Measure late-game bandwidth, 200-ms RTT, packet loss/congestion and recovery |
+| Client | Three.js world; HUD, construction, inspections, goods, population, research, trade, diplomacy, finance, armies, notifications, settings, minimap, results | Accessible focus restoration, full overlays and route controls, rich flag editor, audio/accessibility/control settings, complete notifications and descriptions |
+| Reference | English/Turkish campaign guide and dependency trees for commodity production; links to owned producers and operating reasons | Interactive tutorial and broader encyclopedia, net production history and bottleneck map overlay |
+| Renderer | Batched terrain, instanced trees, prototype building meshes, eight visual soldiers per company, interpolated movement, disposal | Unique industrial models, shared material budgets, three LODs, instanced building/soldier parts, chunk batches, pooled effects and hardware profiling |
+| Art | Original generated harbor panorama/style reference, two 1536 × 1024 map-selection illustrations, 32 transparent commodity icons, and recorded prompts/provenance | All outstanding deliverables in [assets.json](assets.json); current panorama is below final requested resolution |
+| Languages | English/Turkish client messages, content names, guide and commodity chains; runtime switching | Automated key completeness and full text-expansion/financial-layout acceptance; remaining gameplay descriptions |
+| Legacy | Original single-player game and its save key retained at `?legacy=1` | Browser save-import/export regression acceptance |
+| Operations | Docker Compose/Caddy/PostgreSQL configuration, unprivileged game container, encrypted backup and isolated restore-verification scripts | Clean container build, actual TLS deployment, scheduled backups, tested disaster recovery |
+
+## Ship-first update
+
+Every nation now starts with one loaded ship and must found its own port. Starting age and supply presets apply equally to all four nations. Civic district spacing, per-home satisfaction and taxes, upgrade capacity, population-based army limits, four physical islands, recruitable caravans and alliance/war protection are implemented. The renderer uses shared oriented footprints, valid-placement colors, waterline ship placement and construction clearing for trees. The onboarding guide and English/Turkish text explain the new opening. All 32 commodity icons are generated and integrated. Old multiplayer saves are kept but cannot be loaded with the new content version. See [the rules](SHIP-FIRST-RULES.md).
+
+A fresh two-hour unattended run on each map held inventory, cargo, producer-buffer and gold invariants. Verdant Strait reached ages 4/2/1/1; Iron Crescent reached 2/4/1/1. Tick p95 was 1.21 ms / 1.14 ms and sampled peak heap 74.01 MB / 66.07 MB. These are simulation-only measurements. Some AI nations stall at early ages; complete progression and campaign balance remain open.
+
+## Continuation fixes
+
+- Economic packets now send changed entities instead of repeating the whole visible city. A new controlling socket receives a complete view; periodic complete views refresh its baseline. Patches are computed after seat visibility filtering. Enemies leaving vision are removed, and their hidden movement is not included.
+- Finished campaigns retain their result when players disconnect or reconnect. A player returning from defensive AI pauses the running campaign for shared resumption.
+- A carrier with existing cargo or embarked companies cannot be reassigned to a contract that would overwrite its load.
+- Engineers retain existing founding supplies on re-embarkation. National stock cannot be loaded into engineers from a remote shore. Company embarkation requires a transport barge.
+- Recruited ships use the same water-clearance placement as initial ships.
+- Defensive takeover can dispatch already accepted contracts and defend against visible invaders without starting new wars or loans. AI exports surplus when warehouse room is scarce (including after its trade-prestige cap), pauses producers above reserve targets, resumes them below reserve floors, and scales grain production with population. Ordinary AI food planning scales fisheries with population rather than stopping at six, includes the flour/bread supply chain, and searches the wider settlement when its preferred housing district is full.
+- Local road traversal uses a coordinate index, repeated placement scans use a spatial index, and harbor searches cache their results. Command transactions clone the targeted building separately instead of cloning all unchanged building records; successful/rejected commands leave the input state unchanged. Vision uses conservative source bounds before exact circular visibility tests, with equivalence checked against brute-force visibility including shared vision.
+- Shutdown stops control requests after closure, disconnects saved seats, and clears pending worker requests on exit.
+- The finance panel supports borrower extension requests and lender acceptance of the exact current term. Stale acceptances are rejected without changing loan or collateral balances. Quoted debt and collateral requirements use integer percentages, avoiding a one-thousandth gold floating-point rounding error.
+- The campaign guide and production-chain reference are reachable from menus/settings and construction/inventory respectively.
+
+## Verification
+
+Run from the repository root:
+
+```sh
+npm test
+npm run content:check
+npm run build
+npm ci --dry-run --ignore-scripts
+```
+
+The final ship-first suite contains **74 tests: 73 passed, zero failed, and one real-socket test skipped because local binding was denied**. It includes all starting presets, all four founding claims on either major island, citizen income and capacity, alliances, cargo transfer, generated icons and preservation of incompatible saves. Content validation, the production build, `git diff --check` and lockfile dry-run validation passed. Earlier runs completed real WebSocket seats without skips; that does not replace the skipped check in this final run.
+
+The normal suite includes simulation, protocol-delta, worker/API persistence, real-WebSocket and preserved legacy regressions. The WebSocket test reports an explicit skip only when local socket binding returns `EPERM` or `EACCES`; other failures remain test failures. This environment has allowed a full socket run and also denied binding in separate runs. Report the actual pass/skip counts of a given run.
+
+The delta regression reconstructs the complete authorized view across ticks and removals, rejects a mismatched baseline/seat, and checks that the sampled encoded patches use less than one quarter of equivalent full snapshots. This is a small automated scenario, not the late-game network acceptance measurement.
+
+Browser acceptance is separate:
+
+```sh
+npm run dev
+npm run test:browser
+```
+
+The test covers four browser seats, invitations/readiness, construction, private state, disconnection voting, Turkish management, narrow width and recovery. Chromium startup is blocked in this execution environment (`setsockopt: Operation not permitted` / `SIGTRAP`). No new multiplayer screenshots or visual acceptance results are claimed. Earlier PNGs in `artifacts/` show the legacy prototype.
+
+Simulation profiling:
+
+```sh
+SOAK_HOURS=6 npm run soak
+SOAK_HOURS=12 npm run soak
+```
+
+Reports are written under `artifacts/`, which Git ignores. Long runs write hourly progress files. Set `SOAK_SAVE_STATE=1` to retain final simulation states for AI diagnosis. Profiling also checks producer buffers and carried goods for nonnegative fixed-point integer values. Each run simulates both maps with four AI seats and no human inputs. Inspect final populations/ages as well as invariant and CPU results. A healthy heap or inventory does not establish a balanced, finishable human campaign. The original half-hour report predates this continuation's indexing/cache improvements. The one-hour reports predate the housing-search fix; a separate continuation of that state reached Age 3 for all four nations and populations of 1,024–1,090 by 1.5 simulated hours. Those findings validate the reported growth fix, not complete AI campaign acceptance.
+
+The following six-hour baseline uses the prior developed-settlement rules, not the ship-first opening. It completed 432,000 ticks on each map and exposed warehouse saturation and AI food collapse. Tick p95 was 6.45 ms / 6.41 ms and sampled peak heap was 125.45 MB / 131.88 MB; these are baseline simulation-only measurements, not renderer, network, worker RSS or final-guard acceptance. Its numeric invariants held, but that run **did not pass campaign-balance acceptance**. It predates the final stock-management guard and integer-debt fix. The separate post-fix recovery check loaded its failed Verdant Strait state and simulated another hour: all four nations recovered from populations of 54/54/0/0 to 1,682/1,774/1,800/1,777 and reached Age 4. See `artifacts/ai-stock-recovery.json`. A fresh six-hour and twelve-hour run with the final guard remains a release gate.
+
+A 1,000-tick comparison of the service-lookup optimization produced identical complete state to the prior lookup method in a mature city (`artifacts/economy-equivalence.json`).
+
+The checked client build before commodity icons was approximately 12 MB on disk before HTTP compression, including fonts and both practice/multiplayer assets. This is not a cold-cache download measurement.
+
+## Next release gates
+
+1. Complete and validate the missing simulation behavior above, starting with research effects, class labor, route logistics and long-campaign AI progression.
+2. Expand financial/combat acceptance, including PostgreSQL interruption during settlement, blocked/in-transit deadlines, return-cargo losses and liberation. Basic recurring installments, partial overdue payments and stale restructuring acceptance now have regressions.
+3. Finish renderer/assets and UI accessibility; then pass browser and hardware performance acceptance on the production build.
+4. Exercise real PostgreSQL transactions, container deployment, TLS, encrypted backups and isolated recovery.
+5. Run the approved two full group campaigns per map with rotated seats/factions; revise balance against observed results.
+
+No multiplayer deployment or production database changes have been performed. The generated map illustrations are integrated beside exact terrain previews; their paths, prompts, dimensions and hashes are in [the asset manifest](assets.json).
+
+The retained Sites registration and old deployment archives belong to the earlier single-player prototype.

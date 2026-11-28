@@ -1,0 +1,161 @@
+{
+  "version": "petunya-0.3.0",
+  "rulesVersion": 2,
+  "maps": [
+    {
+      "id": "verdant_strait",
+      "version": 2
+    },
+    {
+      "id": "iron_crescent",
+      "version": 2
+    }
+  ],
+  "goods": 32,
+  "buildings": 75,
+  "technologies": 32,
+  "units": 20,
+  "hash": "68b83897152d7702f129571f0798444ef31511613d51b41338b92db2c5db8854",
+  "assets": [
+    {
+      "path": "/assets/campaign/harbor-style-v1.png",
+      "provenance": "Original generated output; no external game assets used."
+    },
+    {
+      "path": "/assets/campaign/verdant-strait-v1.png",
+      "provenance": "Original generated output; no external game assets used."
+    },
+    {
+      "path": "/assets/campaign/iron-crescent-v1.png",
+      "provenance": "Original generated output; no external game assets used."
+    },
+    {
+      "path": "/assets/campaign/goods/clay.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/stone.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/planks.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/logs.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/iron_ore.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/bricks.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/iron.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/coal.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/steel.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/copper_ore.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/copper.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/sand.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/bread.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/fish.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/grain.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/meat.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/flour.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/wool.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/hops.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/herbs.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/cloth.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/glass.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/garments.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/paper.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/beer.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/newspapers.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/weapons.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/medicine.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/tools.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/machinery.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/crude_oil.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/campaign/goods/fuel.png",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    }
+  ]
+}
