@@ -103,6 +103,6 @@ The checked client build before commodity icons was approximately 12 MB on disk 
 4. Exercise real PostgreSQL transactions, container deployment, TLS, encrypted backups and isolated recovery.
 5. Run the approved two full group campaigns per map with rotated seats/factions; revise balance against observed results.
 
-No multiplayer deployment or production database changes have been performed. The generated map illustrations are integrated beside exact terrain previews; their paths, prompts, dimensions and hashes are in [the asset manifest](assets.json).
+No multiplayer deployment or production database changes have been performed. The generated map illustrations are integrated beside exact terrain previews; their paths, prompts, dimensions and hashes are in [the asset manifest](assets.json). The 18 audio assets are integrated and documented in [the audio guide](AUDIO.md). The Vercel browser build passes, but project creation in the newly selected account returned HTTP 403 (`You don't have permission to create the project`); public deployment remains pending suitable account access.
 
 The retained Sites registration and old deployment archives belong to the earlier single-player prototype.

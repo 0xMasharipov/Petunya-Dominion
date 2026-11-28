@@ -118,16 +118,17 @@ Reports go to `artifacts/soak-<hours>h.json`. Stability and CPU measurements do 
 
 ### Vercel
 
-The root [vercel.json](vercel.json) builds the browser client from this workspace. Deploy Petunya as a separate project named `petunya-wars` in UBPoint's `utaab-team` workspace; keep the UBPoint project and domain assigned to UBPoint.
+The root [vercel.json](vercel.json) builds the browser client from this workspace. Deploy Petunya as a separate project named `petunya-wars`. Sign in with the intended deployment account and choose its workspace when linking. The current requested target is the account associated with Petunya's new Vercel key; the earlier UBPoint project stays separate.
 
 ```sh
 npx vercel login
-npx vercel project inspect ubpoint --scope utaab-team
-npx vercel link --scope utaab-team --project petunya-wars
-npx vercel --prod --scope utaab-team
+npx vercel link --project petunya-wars
+npx vercel --prod
 ```
 
 The current Vercel configuration publishes the browser client. Solo practice at `/?legacy=1` works without a server. The multiplayer menu requires the authoritative backend and database; publishing this client alone does not enable shared campaigns. Vercel now supports WebSockets, but the current per-process campaign workers also need shared state and coordination across function instances before a complete Vercel backend deployment is supported. See [Vercel WebSocket persistence requirements](https://vercel.com/docs/functions/websockets#manage-persistent-state). The Render configuration below runs the existing server architecture.
+
+Current publication status: the browser/audio build is checked and pushed to GitHub, but Vercel rejected project creation with HTTP 403 (`You don't have permission to create the project`). No live Vercel URL has been verified. Deployment requires a Vercel account access token with permission to create projects and deploy in the selected workspace.
 
 ### Render
 
