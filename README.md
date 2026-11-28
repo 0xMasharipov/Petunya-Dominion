@@ -4,6 +4,8 @@
 
 A private industrial strategy campaign built with React, TypeScript, Three.js, Vite, an authoritative Fastify/WebSocket server, and PostgreSQL.
 
+[Play solo practice online](https://petunya-wars.vercel.app/?legacy=1), or open the [campaign menu](https://petunya-wars.vercel.app). Enable the speaker button to hear the generated soundtrack and effects. This Vercel deployment serves the browser client; online multiplayer campaigns still need the separate authoritative server and database.
+
 This checkout implements the multiplayer foundation and a playable development client from the [approved plan](docs/approved-plan.md). It is **not the completed release** described by that plan. The exact implemented behavior, remaining systems, and acceptance limits are tracked in [implementation status](docs/IMPLEMENTATION-STATUS.md).
 
 ## Run locally
@@ -128,7 +130,7 @@ npx vercel --prod
 
 The current Vercel configuration publishes the browser client. Solo practice at `/?legacy=1` works without a server. The multiplayer menu requires the authoritative backend and database; publishing this client alone does not enable shared campaigns. Vercel now supports WebSockets, but the current per-process campaign workers also need shared state and coordination across function instances before a complete Vercel backend deployment is supported. See [Vercel WebSocket persistence requirements](https://vercel.com/docs/functions/websockets#manage-persistent-state). The Render configuration below runs the existing server architecture.
 
-Current publication status: the browser/audio build is checked and pushed to GitHub, but Vercel rejected project creation with HTTP 403 (`You don't have permission to create the project`). No live Vercel URL has been verified. Deployment requires a Vercel account access token with permission to create projects and deploy in the selected workspace.
+The public browser/audio deployment is live at **https://petunya-wars.vercel.app**, under project `petunya-wars` in workspace `0xtabdel0xs-projects`. The page and all 18 audio assets have been fetched without authentication; every audio download matches its committed hash. Browser listening acceptance and a live multiplayer backend remain pending. Zod is pinned to 4.6.7, and the production dependency audit reports zero vulnerabilities.
 
 ### Render
 

@@ -2,6 +2,14 @@
 
 The game server is authoritative. The browser and the retained Sites registration are not multiplayer hosting.
 
+## Vercel browser client
+
+The browser/audio client is live at https://petunya-wars.vercel.app, with solo practice at https://petunya-wars.vercel.app/?legacy=1. Project `petunya-wars` (`prj_LincS2BIP0TReEkrKLjEtvRE1EtQ`) belongs to workspace `0xtabdel0xs-projects`. This is the newly selected deployment account; UBPoint remains separate.
+
+The root `vercel.json` builds `@petunya/web` and publishes `apps/web/dist`. The deployment contains packaged MP3s, not generation credentials. `.vercelignore` excludes all environment files and authoring originals. Local `.vercel/project.json` is ignored and contains the project link only. Use an authorized account access token or CLI login for this workspace when deploying updates. Git-triggered deployments are disabled; publish explicitly between sessions.
+
+The production page and all 18 MP3s were fetched without authentication, and every MP3 hash matched its source manifest. A real clean install/build completed on Vercel. Browser visual/listening acceptance remains pending. This publication does not run the authoritative campaign workers or PostgreSQL database; multiplayer still needs compatible backend hosting and coordination. The existing Render Blueprint remains a deployment option for that architecture.
+
 ## Render hosting
 
 The root [render.yaml](../render.yaml) defines one Docker web service and one managed PostgreSQL 17 database in Frankfurt. It serves the client, API and WebSocket endpoint together. The configuration selects paid compute (1 CPU / 2 GB web service and a 256 MB database with 5 GB storage); Render's confirmation screen supplies the current recurring price. No cloud resources are created by committing this file.
@@ -67,4 +75,4 @@ For actual disaster recovery, stop the game, restore the selected backup into a 
 
 Fastify injection, real worker threads, durable file persistence, command validation, view deltas, type checks and production builds have been exercised. The continuation also completed a four-seat real-WebSocket test; socket binding was denied in other execution contexts, which the test records as an explicit skip. Chromium startup remains blocked, so four-browser rendering/layout and 200-ms network acceptance remain unverified.
 
-No public multiplayer deployment, real PostgreSQL container, TLS endpoint or backup/restore run has been verified. Docker Compose is unavailable here, and the Docker daemon socket denies access. The initial session could not resolve npm registry DNS and reconstructed the lockfile from cached package manifests. `npm ci --dry-run --ignore-scripts` passes; a network-backed clean installation and container build remain required. See [implementation status](IMPLEMENTATION-STATUS.md) for the remaining release gates.
+No public multiplayer backend, real PostgreSQL container, self-hosted TLS endpoint or backup/restore run has been verified. Docker Compose is unavailable here, and the Docker daemon socket denies access. A clean network-backed install and browser build have now completed on Vercel; a clean Docker container build remains required. `npm ci --dry-run --ignore-scripts` passes. See [implementation status](IMPLEMENTATION-STATUS.md) for the remaining release gates.
