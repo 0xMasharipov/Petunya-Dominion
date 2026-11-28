@@ -110,7 +110,17 @@ SOAK_HOURS=12 npm run soak
 
 Reports go to `artifacts/soak-<hours>h.json`. Stability and CPU measurements do not establish human campaign balance, renderer performance, or network acceptance.
 
-## Private deployment
+## Play over the internet
+
+The repository includes a [Render Blueprint](render.yaml) for a public HTTPS game server and a private PostgreSQL database. It uses paid compute; review the current charges before approving creation in Render. The configuration is prepared, but no live deployment URL has been verified yet.
+
+[Deploy Petunya to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2F0xMasharipov%2FPetunya_Wars)
+
+Authorize Render's GitHub integration for this private repository, open the deployment link, and review the two resources. Render builds the existing Docker image, supplies the database connection and public origin, and gives the game an HTTPS URL. Once the service is live, open that URL, create a campaign and share seat invitations with friends. Players only need a browser. The initial setup runs one active four-player campaign.
+
+Automatic deploys are disabled to avoid interrupting a game when code is pushed. Deploy updates manually between sessions. Keep one server instance; this version does not coordinate campaign workers across multiple replicas. See [Render operations](docs/OPERATIONS.md#render-hosting) for setup and verification.
+
+## Self-hosted deployment
 
 See [deployment and recovery](docs/OPERATIONS.md). Docker Compose runs Caddy, the game server, and a private PostgreSQL service under one HTTPS origin. Static hosting alone cannot run this multiplayer game. The old `.openai/hosting.json` registration is retained separately and has not been used to deploy this server.
 

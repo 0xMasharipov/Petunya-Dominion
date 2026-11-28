@@ -2,6 +2,26 @@
 
 The game server is authoritative. The browser and the retained Sites registration are not multiplayer hosting.
 
+## Render hosting
+
+The root [render.yaml](../render.yaml) defines one Docker web service and one managed PostgreSQL 17 database in Frankfurt. It serves the client, API and WebSocket endpoint together. The configuration selects paid compute (1 CPU / 2 GB web service and a 256 MB database with 5 GB storage); Render's confirmation screen supplies the current recurring price. No cloud resources are created by committing this file.
+
+1. Connect Render to your GitHub account and grant its GitHub integration access to `0xMasharipov/Petunya_Wars`, which is private.
+2. Open [Deploy Petunya](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2F0xMasharipov%2FPetunya_Wars), choose the intended workspace and review the service/database plans before approving creation.
+3. The Blueprint uses `deployment/Dockerfile`, connects `DATABASE_URL` through the database's private connection string, and sets `PUBLIC_ORIGIN` from the service's actual `RENDER_EXTERNAL_URL`. No database password belongs in Git or the browser. Database public access is disabled.
+4. Wait for the database and web service to be healthy. Open the exact HTTPS URL Render returns. Check `/api/health`, create a campaign, download its recovery code and invite friends from the lobby. Confirm the invitations use that same HTTPS origin and the browser connects to `/ws` using `wss`.
+5. Before treating the deployment as verified, join four independent browser sessions, found ports, disconnect/reconnect a seat, and verify campaign recovery after a controlled service restart. Run the browser suite against the deployment only when it is not hosting a real game: `PETUNYA_TEST_URL=https://<actual-host> npm run test:browser`.
+
+Keep exactly one web instance. A worker is the sole authoritative writer for a campaign; adding replicas or enabling autoscaling can create competing workers. The initial limit is one active campaign with four seats. The service uses paid compute so an idle-sleeping free instance does not interrupt play. This is an initial hosting configuration, not a demonstrated mature-campaign capacity guarantee.
+
+Automatic deploys are disabled. Schedule updates between sessions and request a manual deployment in Render. The 60-second termination window allows the server to checkpoint and disconnect seats; players then reconnect and agree to resume. Keep the managed database when updating or replacing the web service. Configure managed backups in Render and rehearse a restore; the Docker Compose backup commands below apply to self-hosted databases.
+
+If you later add a custom domain, set `PUBLIC_ORIGIN` to that exact HTTPS origin and use it consistently for invitations and browser access. A mismatch causes origin checks to reject commands or WebSocket upgrades.
+
+Hosting contract references: [Blueprint fields](https://render.com/docs/blueprint-spec), [private GitHub access for deployment](https://render.com/docs/deploy-to-render), and [WebSocket hosting](https://render.com/docs/websocket).
+
+Current status: the Blueprint is prepared; account connection, cloud resource creation and live endpoint verification are still pending. The unavailable retained Sites project is not a substitute for this server deployment.
+
 ## Start
 
 1. Use a Linux host with Docker Compose v2, a DNS name pointing to it, and ports 80/443 available. The default capacity is one connected campaign; increase it only after load testing.

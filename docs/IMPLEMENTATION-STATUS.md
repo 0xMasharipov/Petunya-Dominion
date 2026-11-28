@@ -33,7 +33,7 @@ This checkout is a multiplayer development build. The approved complete-release 
 | Art | Original generated harbor panorama/style reference, two 1536 × 1024 map-selection illustrations, 32 transparent commodity icons, and recorded prompts/provenance | All outstanding deliverables in [assets.json](assets.json); current panorama is below final requested resolution |
 | Languages | English/Turkish client messages, content names, guide and commodity chains; runtime switching | Automated key completeness and full text-expansion/financial-layout acceptance; remaining gameplay descriptions |
 | Legacy | Original single-player game and its save key retained at `?legacy=1` | Browser save-import/export regression acceptance |
-| Operations | Docker Compose/Caddy/PostgreSQL configuration, unprivileged game container, encrypted backup and isolated restore-verification scripts | Clean container build, actual TLS deployment, scheduled backups, tested disaster recovery |
+| Operations | Docker Compose/Caddy/PostgreSQL configuration, Render Blueprint with private managed database, unprivileged game container, encrypted backup and isolated restore-verification scripts | Hosting account connection, clean container build, actual TLS deployment, scheduled backups, tested disaster recovery |
 
 ## Ship-first update
 
