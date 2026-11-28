@@ -10,3 +10,4 @@ artifacts/
 .env
 backups/
 .vercel/
+.env*

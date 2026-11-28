@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-28",
+  "url": "https://petunya-wars.vercel.app",
+  "publicApi": {
+    "passed": true,
+    "players": 4,
+    "checks": [
+      "JSON health and actual storage read",
+      "same-origin mutation protection",
+      "one-use invitations",
+      "private seat views",
+      "shared ticking",
+      "four founded ports",
+      "foreign ownership rejection",
+      "idempotent duplicate save",
+      "seat takeover",
+      "recovery",
+      "resume list and campaign selection",
+      "disconnect pause",
+      "unanimous resume"
+    ]
+  },
+  "limits": [
+    "Public checks use HTTP requests; browser rendering and audio listening acceptance remain pending.",
+    "Vercel state updates poll every 1.5 seconds; mature-world capacity and free quota longevity are unverified."
+  ],
+  "localChecks": {
+    "tests": 88,
+    "passed": 88,
+    "failed": 0,
+    "skipped": 0,
+    "contentValidation": true,
+    "build": true,
+    "typecheck": true,
+    "lockfileDryRun": true
+  }
+}

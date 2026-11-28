@@ -2,9 +2,9 @@
 
 # Petunya — Isles & Empires
 
-A private industrial strategy campaign built with React, TypeScript, Three.js, Vite, an authoritative Fastify/WebSocket server, and PostgreSQL.
+A private industrial strategy campaign built with React, TypeScript, Three.js, Vite, an authoritative simulation, and durable campaign storage. Local/self-hosted play uses Fastify/WebSockets and files or PostgreSQL; Vercel uses HTTP polling and Redis.
 
-[Play solo practice online](https://petunya-wars.vercel.app/?legacy=1), or open the [campaign menu](https://petunya-wars.vercel.app). Enable the speaker button to hear the generated soundtrack and effects. This Vercel deployment serves the browser client; online multiplayer campaigns still need the separate authoritative server and database.
+[Play Petunya online](https://petunya-wars.vercel.app). Create a campaign and invite up to three friends from its lobby, or leave those nations to AI. Enable the speaker button to hear the generated soundtrack and effects. [Solo practice](https://petunya-wars.vercel.app/?legacy=1) is also available.
 
 This checkout implements the multiplayer foundation and a playable development client from the [approved plan](docs/approved-plan.md). It is **not the completed release** described by that plan. The exact implemented behavior, remaining systems, and acceptance limits are tracked in [implementation status](docs/IMPLEMENTATION-STATUS.md).
 
@@ -97,7 +97,7 @@ npm run build
 npm ci --dry-run --ignore-scripts
 ```
 
-`npm test` runs simulation, view-delta/privacy, API/worker persistence, real-WebSocket, and legacy regression tests. The socket test explicitly skips if the execution environment prohibits local binding. `content:check` validates catalog counts, translations, references, map starts, resources, harbors, and the asset manifest. `build` type-checks server/shared code and the client, bundles the client into `apps/web/dist`, and bundles the server/worker into `dist/server`.
+`npm test` runs simulation, view-delta/privacy, API/worker persistence, serverless concurrency and recovery, HTTP transport/error handling, real-WebSocket, audio and legacy regression tests. The socket test explicitly skips if the execution environment prohibits local binding. `content:check` validates catalog counts, translations, references, map starts, resources, harbors, and the asset manifest. `build` type-checks server/shared code and the client, bundles the client into `apps/web/dist`, and bundles the server/worker into `dist/server`.
 
 With the development server running, run browser acceptance separately:
 
@@ -128,10 +128,11 @@ npx vercel link --project petunya-wars
 npx vercel --prod
 ```
 
-The current Vercel configuration publishes the browser client. Solo practice at `/?legacy=1` works without a server. The multiplayer menu requires the authoritative backend and database; publishing this client alone does not enable shared campaigns. Vercel now supports WebSockets, but the current per-process campaign workers also need shared state and coordination across function instances before a complete Vercel backend deployment is supported. See [Vercel WebSocket persistence requirements](https://vercel.com/docs/functions/websockets#manage-persistent-state). The Render configuration below runs the existing server architecture.
+The Vercel deployment includes the browser client and an authoritative campaign API backed by a private Upstash Redis database. The integration supplies server-only `KV_REST_API_URL` and `KV_REST_API_TOKEN` variables. Connect **Upstash for Redis** to the project for production/preview before deploying; choose the free plan, disable eviction and automatic paid upgrades, and keep the database when updating code. No generation keys are required to play.
 
-The public browser/audio deployment is live at **https://petunya-wars.vercel.app**, under project `petunya-wars` in workspace `0xtabdel0xs-projects`. The page and all 18 audio assets have been fetched without authentication; every audio download matches its committed hash. Browser listening acceptance and a live multiplayer backend remain pending. Zod is pinned to 4.6.7, and the production dependency audit reports zero vulnerabilities.
+The client receives `transport: http` from the API and polls every 1.5 seconds; commands return immediately after their shared state is committed. Redis compare-and-swap transactions coordinate concurrent function instances. Saves, finances, identities and idempotent results survive deployments. A missed 15-second heartbeat pauses a campaign; when everyone leaves, simulation time stops. Local play keeps the WebSocket transport.
 
+See [Vercel operations](docs/OPERATIONS.md#vercel-campaign-hosting) for provisioning, verification and free-plan limits.
 ### Render
 
 The repository includes a [Render Blueprint](render.yaml) for a public HTTPS game server and a private PostgreSQL database. It uses paid compute; review the current charges before approving creation in Render. The configuration is prepared, but no live deployment URL has been verified yet.
@@ -151,7 +152,8 @@ See [deployment and recovery](docs/OPERATIONS.md). Docker Compose runs Caddy, th
 | Path | Purpose |
 | --- | --- |
 | `apps/web` | Multiplayer menus, map renderer, English/Turkish UI, preserved legacy practice |
-| `apps/server` | Fastify HTTP, authenticated binary WebSockets, campaign workers, persistence |
+| `apps/server` | Local Fastify/WebSocket workers, Vercel HTTP authority, atomic Redis and PostgreSQL/file persistence |
+| `api` | Vercel function entry point for campaign requests |
 | `packages/content` | 32 goods, 75 buildings, 32 discoveries, 20 units, factions and authored maps |
 | `packages/protocol` | Strict Zod command schemas, MessagePack codec and results |
 | `packages/simulation` | State, ownership, production, freight, research, transport, combat, agreements, loans, AI and visibility |

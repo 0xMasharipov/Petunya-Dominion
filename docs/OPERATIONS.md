@@ -2,13 +2,32 @@
 
 The game server is authoritative. The browser and the retained Sites registration are not multiplayer hosting.
 
-## Vercel browser client
+## Vercel campaign hosting
 
-The browser/audio client is live at https://petunya-wars.vercel.app, with solo practice at https://petunya-wars.vercel.app/?legacy=1. Project `petunya-wars` (`prj_LincS2BIP0TReEkrKLjEtvRE1EtQ`) belongs to workspace `0xtabdel0xs-projects`. This is the newly selected deployment account; UBPoint remains separate.
+Play at https://petunya-wars.vercel.app. Project `petunya-wars` (`prj_LincS2BIP0TReEkrKLjEtvRE1EtQ`) belongs to workspace `0xtabdel0xs-projects`; UBPoint remains separate. Vercel serves the frontend and `/api/*` through `api/game.ts`. The root TypeScript configuration rewrites `.ts` imports when Vercel emits the function's JavaScript.
 
-The root `vercel.json` builds `@petunya/web` and publishes `apps/web/dist`. The deployment contains packaged MP3s, not generation credentials. `.vercelignore` excludes all environment files and authoring originals. Local `.vercel/project.json` is ignored and contains the project link only. Use an authorized account access token or CLI login for this workspace when deploying updates. Git-triggered deployments are disabled; publish explicitly between sessions.
+The private Upstash resource `petunya-campaigns` is linked to production and preview. It uses the **free** plan, `iad1`, no eviction, and no automatic paid upgrade. To reproduce the setup after accepting the provider's marketplace terms:
 
-The production page and all 18 MP3s were fetched without authentication, and every MP3 hash matched its source manifest. A real clean install/build completed on Vercel. Browser visual/listening acceptance remains pending. This publication does not run the authoritative campaign workers or PostgreSQL database; multiplayer still needs compatible backend hosting and coordination. The existing Render Blueprint remains a deployment option for that architecture.
+```sh
+npx vercel integration add upstash/upstash-kv --plan free --name petunya-campaigns --metadata primaryRegion=iad1 --metadata autoUpgrade=false --metadata eviction=false --environment production --environment preview
+npx vercel --prod
+```
+
+The integration supplies `KV_REST_API_URL` and `KV_REST_API_TOKEN` to functions. Never prefix these with `VITE_`, commit them, or put them in browser code. Local `.vercel/project.json` contains only the ignored project link. `.vercelignore` excludes environment files and authoring originals. Use an account authorized for this workspace. Git-triggered deployment is disabled; publish updates between sessions.
+
+The browser uses HTTP polling every 1.5 seconds on Vercel, with immediate command responses. This is suitable for the strategy game's opening, but does not meet a 200-ms multiplayer latency target. Local and Docker hosting retain binary WebSockets. Both transports use the same simulation, command validation, privacy views, shared votes, content version and idempotent command IDs.
+
+Each Redis hash contains a compressed complete campaign document and revision. A Lua compare-and-swap commits state, finances, command results, hashed identities and connection leases atomically; concurrent writers retry from the new revision. Responses are sent only after commit. Campaign keys have no expiry. Disconnects pause/suspend the game; expired 15-second leases limit catch-up and prevent offline growth. Returning players agree to resume. Keep downloaded seat recovery codes; recovery rotates that seat's session credentials.
+
+Check `https://petunya-wars.vercel.app/api/health`: it must return JSON with `ok: true`, the matching content version and `transport: http`. This endpoint actually reads storage. To exercise public HTTP multiplayer, explicitly run the following against a deployment with no live acceptance game:
+
+```sh
+PETUNYA_TEST_URL=https://petunya-wars.vercel.app node --import tsx tools/smoke-online.ts
+```
+
+It creates a private four-seat campaign, checks invitations, ownership, port founding, saving, takeover, recovery and disconnect/resume, then disconnects all test seats. It prints no session or recovery secrets. It leaves its acceptance campaign saved. Browser rendering/listening needs separate browser acceptance.
+
+Free provider quotas limit total active play time. Watch Redis commands, bandwidth/storage and Vercel usage in their dashboards. Hitting a quota can make the API unavailable; automatic paid upgrades are disabled. New campaign creation is limited to five per IP per hour and 24 browser memberships. This is an initial hosted game, with mature-world capacity and multi-campaign load testing still pending. Code deployment preserves Redis state, but does not replace an independent backup: configure provider backups/export before relying on irreplaceable worlds. PostgreSQL backup commands below apply only to the Docker deployment.
 
 ## Render hosting
 
@@ -75,4 +94,4 @@ For actual disaster recovery, stop the game, restore the selected backup into a 
 
 Fastify injection, real worker threads, durable file persistence, command validation, view deltas, type checks and production builds have been exercised. The continuation also completed a four-seat real-WebSocket test; socket binding was denied in other execution contexts, which the test records as an explicit skip. Chromium startup remains blocked, so four-browser rendering/layout and 200-ms network acceptance remain unverified.
 
-No public multiplayer backend, real PostgreSQL container, self-hosted TLS endpoint or backup/restore run has been verified. Docker Compose is unavailable here, and the Docker daemon socket denies access. A clean network-backed install and browser build have now completed on Vercel; a clean Docker container build remains required. `npm ci --dry-run --ignore-scripts` passes. See [implementation status](IMPLEMENTATION-STATUS.md) for the remaining release gates.
+The public Vercel backend uses Redis; a real PostgreSQL container, self-hosted TLS endpoint and backup/restore run have not been verified. Docker Compose is unavailable here, and the Docker daemon socket denies access. A clean network-backed install and browser build have now completed on Vercel; a clean Docker container build remains required. `npm ci --dry-run --ignore-scripts` passes. See [implementation status](IMPLEMENTATION-STATUS.md) for the remaining release gates.

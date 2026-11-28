@@ -5,3 +5,6 @@ import '../apps/server/test/server.test.ts';
 import '../apps/server/test/socket.test.ts';
 import '../apps/web/src/game/engine.test.ts';
 import '../apps/web/src/audio/audio.test.ts';
+import '../apps/server/test/serverless.test.ts';
+import '../apps/web/src/campaign/api.test.ts';
+import '../apps/web/src/campaign/HttpCampaignSocket.test.ts';
