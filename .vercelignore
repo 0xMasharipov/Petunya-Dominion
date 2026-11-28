@@ -1,0 +1,13 @@
+.git
+.data
+.env
+.env.*
+node_modules
+**/node_modules
+dist
+**/dist
+artifacts
+backups
+test-results
+.playwright
+*.tsbuildinfo

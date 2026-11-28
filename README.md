@@ -112,6 +112,21 @@ Reports go to `artifacts/soak-<hours>h.json`. Stability and CPU measurements do 
 
 ## Play over the internet
 
+### Vercel
+
+The root [vercel.json](vercel.json) builds the browser client from this workspace. Deploy Petunya as a separate project named `petunya-wars` in UBPoint's `utaab-team` workspace; keep the UBPoint project and domain assigned to UBPoint.
+
+```sh
+npx vercel login
+npx vercel project inspect ubpoint --scope utaab-team
+npx vercel link --scope utaab-team --project petunya-wars
+npx vercel --prod --scope utaab-team
+```
+
+The current Vercel configuration publishes the browser client. Solo practice at `/?legacy=1` works without a server. The multiplayer menu requires the authoritative backend and database; publishing this client alone does not enable shared campaigns. Vercel now supports WebSockets, but the current per-process campaign workers also need shared state and coordination across function instances before a complete Vercel backend deployment is supported. See [Vercel WebSocket persistence requirements](https://vercel.com/docs/functions/websockets#manage-persistent-state). The Render configuration below runs the existing server architecture.
+
+### Render
+
 The repository includes a [Render Blueprint](render.yaml) for a public HTTPS game server and a private PostgreSQL database. It uses paid compute; review the current charges before approving creation in Render. The configuration is prepared, but no live deployment URL has been verified yet.
 
 [Deploy Petunya to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2F0xMasharipov%2FPetunya_Wars)
