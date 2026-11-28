@@ -25,7 +25,9 @@ Check `https://petunya-wars.vercel.app/api/health`: it must return JSON with `ok
 PETUNYA_TEST_URL=https://petunya-wars.vercel.app node --import tsx tools/smoke-online.ts
 ```
 
-It creates a private four-seat campaign, checks invitations, ownership, port founding, saving, takeover, recovery and disconnect/resume, then disconnects all test seats. It prints no session or recovery secrets. It leaves its acceptance campaign saved. Browser rendering/listening needs separate browser acceptance.
+The public four-seat check passed on November 28, 2026. A saved port and settlement also survived a subsequent deployment with the same simulation tick (302); the returning seat was paused for shared resumption. See [verification results](online-verification.json).
+
+The smoke tool creates a private four-seat campaign, checks invitations, ownership, port founding, saving, takeover, recovery and disconnect/resume, then disconnects all test seats. It prints no session or recovery secrets. It leaves its acceptance campaign saved. Browser rendering/listening needs separate browser acceptance.
 
 Free provider quotas limit total active play time. Watch Redis commands, bandwidth/storage and Vercel usage in their dashboards. Hitting a quota can make the API unavailable; automatic paid upgrades are disabled. New campaign creation is limited to five per IP per hour and 24 browser memberships. This is an initial hosted game, with mature-world capacity and multi-campaign load testing still pending. Code deployment preserves Redis state, but does not replace an independent backup: configure provider backups/export before relying on irreplaceable worlds. PostgreSQL backup commands below apply only to the Docker deployment.
 

@@ -33,5 +33,19 @@
     "build": true,
     "typecheck": true,
     "lockfileDryRun": true
+  },
+  "deployment": {
+    "id": "dpl_7Q5zrm1uAndCbYdmmKAzjA2LCyLw",
+    "sourceCommit": "0f1d778",
+    "ready": true,
+    "healthStatus": 200,
+    "publicHtmlMatchesBuild": true
+  },
+  "persistenceAcrossDeployment": {
+    "passed": true,
+    "tickBefore": 302,
+    "tickAfter": 302,
+    "portAndSettlementPreserved": true,
+    "returnedStatus": "paused"
   }
 }
