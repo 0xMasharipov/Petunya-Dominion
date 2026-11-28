@@ -156,6 +156,78 @@
     {
       "path": "/assets/campaign/goods/fuel.png",
       "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
+    },
+    {
+      "path": "/assets/audio/harbor_ambience.mp3",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/village_ambience.mp3",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/troop_march.mp3",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/troop_ready.mp3",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/troop_attack.mp3",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/cannon.mp3",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/ship_bell.mp3",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/build.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/coins.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/research.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/diplomacy.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/error.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/select.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/victory.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/ship_move.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/menu_music.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/settlement_music.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/battle_music.mp3",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
     }
   ]
 }

@@ -18,7 +18,11 @@ The ten legacy practice variants in `apps/web/src/game/data.ts` are Terracotta, 
 
 Flags are procedural CanvasTexture assets, with an equivalent CSS and Phosphor preview in the editor. Six presets are included: The Petunya Isles, The Golden Fleet, Crimson Crown, Verdant Republic, The Silver Coast, and Sunward Company. Players can change both colors, nation name, pattern, and emblem.
 
-Interface symbols use the Phosphor icon family. Fonts are self-hosted Manrope and Cinzel. Ambient music is synthesized locally with Web Audio and is disabled until the player enables it.
+Interface symbols use the Phosphor icon family. Fonts are self-hosted Manrope and Cinzel. Both game modes use the shared generated soundtrack and effects described below; audio is disabled until the player enables it.
+
+## Soundtrack and effects
+
+Eighteen original audio assets cover harbor and village ambience, troop movement and combat, action notifications, and three music cues. ElevenLabs supplied seven effects directly; Pollinations supplied eight effects using ElevenLabs SFX v3 and three music tracks using Stable Audio Medium. The files are in `apps/web/public/assets/audio/`. Exact prompts, models, durations and hashes are recorded in [the audio manifest](docs/audio-assets.json), with controls, costs and reproduction instructions in [the audio guide](docs/AUDIO.md). The browser loads packaged audio and never calls a generation API.
 
 ## Campaign artwork and README banner
 

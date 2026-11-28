@@ -78,6 +78,10 @@ The multiplayer interface supports English and Turkish without leaving the campa
 
 Multiplayer saves from earlier content versions are retained and labeled in the resume list. Start a new campaign for the ship-first rules.
 
+## Sound and music
+
+Enable sound with the speaker button. The main menu and Settings provide master, music, ambience and effects volumes. Harbor and village ambience, troop movement and battle sounds, action effects, and three music cues are shared by campaign and solo practice. Hidden tabs are silent; preferences stay in your browser. All 18 assets are shipped with the game, so playback makes no paid API calls. See [the audio guide](docs/AUDIO.md) for the ElevenLabs/Pollinations prompts, recorded generation costs and verification limits.
+
 ## Legacy saves
 
 Open `http://localhost:5173/?legacy=1` for the original single-player practice game. Its `petunya-save-v1` local storage key and save/export/import behavior are preserved. Legacy saves never enter multiplayer inventories.

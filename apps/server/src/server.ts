@@ -71,7 +71,7 @@ export async function createGameServer(repo?:Repository) {
    if(path.startsWith('/api/'))return send(res,404,{key:'error.route'});
    const root=resolve(process.env.WEB_ROOT??'apps/web/dist'),file=resolve(root,'.'+decodeURIComponent(path));if(!file.startsWith(root+sep)&&file!==root)return send(res,403,{key:'error.route'});
    const target=path==='/'?resolve(root,'index.html'):file;let output:string;try{output=(await stat(target)).isFile()?target:resolve(root,'index.html')}catch{output=resolve(root,'index.html')}
-   const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2','.svg':'image/svg+xml','.json':'application/json'};
+   const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.mp3':'audio/mpeg','.woff2':'font/woff2','.svg':'image/svg+xml','.json':'application/json'};
    res.writeHead(200,{'content-type':mime[extname(output)]??'application/octet-stream','x-content-type-options':'nosniff','referrer-policy':'no-referrer'});res.end(await readFile(output));
   }catch(e){const error=e as Error&{status?:number};send(res,error.status??400,{key:error.message.startsWith('error.')?error.message:'error.server'})}
  }

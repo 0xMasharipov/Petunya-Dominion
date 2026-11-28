@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {randomUUID} from 'node:crypto';
 import {createGameServer} from '../src/server.ts';
 import {FileRepository} from '../src/storage.ts';
@@ -10,6 +11,10 @@ import {CONTENT_VERSION} from '../../../packages/content/src/index.ts';
 import type {PlayerView} from '../../../packages/simulation/src/types.ts';
 const cookieHeader=(value:string|string[]) => (Array.isArray(value)?value:[value]).map(v=>v.split(';')[0]).join('; ');
 const headers={origin:'http://localhost:80'};
+test('the game server serves packaged audio with its browser media type',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'petunya-audio-http-')),oldRoot=process.env.WEB_ROOT;process.env.WEB_ROOT=fileURLToPath(new URL('../../web/public/',import.meta.url));
+ const app=await createGameServer(new FileRepository(dir));try{const response=await app.inject({method:'GET',url:'/assets/audio/select.mp3'});assert.equal(response.statusCode,200);assert.equal(response.headers['content-type'],'audio/mpeg');assert.ok(response.rawPayload.length>1000);}finally{await app.close();if(oldRoot===undefined)delete process.env.WEB_ROOT;else process.env.WEB_ROOT=oldRoot;await rm(dir,{recursive:true,force:true});}
+});
 test('private membership, one-use invitations, recovery, four worker seats, durable accepted commands and restart',async()=>{
  const directory=await mkdtemp(join(tmpdir(),'petunya-integration-'));process.env.DATA_DIR=directory;const app=await createGameServer();
  try{

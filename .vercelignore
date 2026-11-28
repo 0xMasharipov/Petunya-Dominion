@@ -2,6 +2,8 @@
 .data
 .env
 .env.*
+env.local
+*.local
 node_modules
 **/node_modules
 dist
