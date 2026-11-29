@@ -8,3 +8,12 @@ import '../apps/web/src/audio/audio.test.ts';
 import '../apps/server/test/serverless.test.ts';
 import '../apps/web/src/campaign/api.test.ts';
 import '../apps/web/src/campaign/HttpCampaignSocket.test.ts';
+import '../tests/settlement.test.ts';
+import '../tests/heraldry.test.ts';
+import '../tests/terrain.test.ts';
+
+import '../tests/village-scale.test.ts';
+
+import '../tests/dominion.test.ts';
+
+import '../tests/world-upgrade.test.ts';

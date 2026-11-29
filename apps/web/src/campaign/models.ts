@@ -1,0 +1,44 @@
+import {releaseModel} from './resources.ts';
+import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {defaultHeraldry} from '../../../../packages/content/src/heraldry.ts';
+import {animatedFlag} from './heraldry';
+import {BUILDINGS} from '../../../../packages/content/src/index.ts';
+import {buildingModel} from '../game/world';
+import type {BuildingKind} from '../game/data';
+const path='/assets/campaign/models/';
+const imported:Record<string,string>={residence:'home_A',town_hall:'castle',marketplace:'market',general_store:'market',warehouse:'home_B',lumber_camp:'lumbermill',sawmill:'watermill',stone_quarry:'mine',clay_pit:'mine',coal_mine:'mine',iron_mine:'mine',copper_mine:'mine',flour_mill:'windmill',tavern:'tavern',barracks:'barracks',well:'well',school:'home_B',university:'castle',hospital:'church',chapel:'church',watchtower:'castle',bank:'home_B',parliament:'castle'};
+const fallbacks:Record<string,BuildingKind>={residence:'house',warehouse:'warehouse',marketplace:'market',general_store:'market',lumber_camp:'lumber',sawmill:'lumber',flour_mill:'windmill',barracks:'barracks',garden:'garden',plaza:'garden',frontier_outpost:'tower',coastal_battery:'tower',stone_wall:'wall',gatehouse:'wall',shipyard:'shipyard'};
+const material=(color:string)=>new THREE.MeshStandardMaterial({color,roughness:.88});
+function box(g:THREE.Group,w:number,h:number,d:number,x:number,y:number,z:number,m:THREE.Material){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);return mesh}
+function pole(g:THREE.Group,r:number,h:number,x:number,y:number,z:number,m:THREE.Material){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,8),m);mesh.position.set(x,y,z);mesh.castShadow=true;g.add(mesh);return mesh}
+export function nationFlag(color:string,height=3){return animatedFlag(defaultHeraldry(color),height)}
+export {merchantShip} from './ships.ts';
+
+function harbor(){const g=new THREE.Group(),wood=material('#94714b'),dark=material('#61482f'),plaster=material('#dec89c'),roof=material('#aa6245');
+ for(let z=-1.8;z<=1.8;z+=.22)box(g,3,.1,.19,0,.3,z,wood);
+ for(const x of [-1.25,1.25])for(const z of [-1.5,0,1.5])pole(g,.09,.9,x,.05,z,dark);
+ box(g,1.65,1.15,1.5,0,.95,-.8,plaster);const r=new THREE.Mesh(new THREE.ConeGeometry(1.6,.85,4),roof);r.rotation.y=Math.PI/4;r.position.set(0,1.9,-.8);r.scale.z=.8;g.add(r);
+ pole(g,.08,2,1,1.3,.6,dark);box(g,1.1,.1,.12,.65,2.2,.6,dark);box(g,.5,.5,.5,-.8,.6,.9,wood);return g;
+}
+export class ModelLibrary {
+ private loader=new GLTFLoader();private loaded=new Map<string,THREE.Group>();private pending=new Map<string,Promise<THREE.Group>>();disposed=false;
+ async load(name:string){
+  if(this.loaded.has(name))return this.loaded.get(name)!;
+  let job=this.pending.get(name);if(!job){job=this.loader.loadAsync(path+name+'.gltf').then(({scene})=>{scene.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;o.userData.sharedResource=true}});if(!this.disposed)this.loaded.set(name,scene);else releaseModel(scene,true);return scene});this.pending.set(name,job);job.catch(()=>this.pending.delete(name))}return job;
+ }
+ async animal(kind:'sheep'|'cow'){
+  const key='animal_'+kind;let template=this.loaded.get(key);
+  if(!template){let job=this.pending.get(key);if(!job){job=import('three/addons/loaders/FBXLoader.js').then(({FBXLoader})=>new FBXLoader().loadAsync(path+key+'.fbx')).then(model=>{model.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=o.receiveShadow=true;o.userData.sharedResource=true}});if(this.disposed){releaseModel(model,true);return model}this.loaded.set(key,model);return model});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job;}
+  if(this.disposed)return null;
+  const model=cloneSkinned(template) as THREE.Group,mixer=new THREE.AnimationMixer(model),idle=template.animations.find(a=>/Idle/.test(a.name))??template.animations[0];if(idle)mixer.clipAction(idle).play();
+  return {model:this.normalize(model,kind==='sheep'?.5:.68,kind==='sheep'?.65:.9),mixer};
+ }
+ async building(kind:string,variant:number){const name=kind==='residence'?(variant%2?'home_A':'home_B'):imported[kind];if(!name)return null;const template=await this.load('building_'+name+'_green');if(this.disposed)return null;return template.clone(true)}
+ fallback(kind:string){if(kind==='trading_harbor')return harbor();const model=buildingModel(fallbacks[kind]??(BUILDINGS[kind].recipe?.crop?'farm':BUILDINGS[kind].category==='production'?'smithy':'townhall'),9,1),copies=new Map<THREE.Material,THREE.Material>();const owned=(m:THREE.Material)=>{let copy=copies.get(m);if(!copy){copy=m.clone();copies.set(m,copy)}return copy};model.traverse(o=>{if(o instanceof THREE.Mesh)o.material=Array.isArray(o.material)?o.material.map(owned):owned(o.material)});return model}
+ normalize(model:THREE.Group,width:number,depth:number){const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());model.position.set(-center.x,-bounds.min.y,-center.z);const wrapper=new THREE.Group();wrapper.add(model);const scale=Math.min(width*.94/Math.max(.01,size.x),depth*.94/Math.max(.01,size.z));wrapper.scale.setScalar(scale);return wrapper}
+ templates(){return [...this.loaded.values()]}
+ dispose(){this.disposed=true;for(const scene of this.loaded.values())releaseModel(scene,true);this.loaded.clear();this.pending.clear()}
+}
+export {releaseModel} from './resources.ts';

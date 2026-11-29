@@ -100,6 +100,7 @@ export class GameAudio {
       const buffer=await this.buffer(id);if(!this.available()||!this.preferences.effects||epoch!==this.epoch)return;
       if(this.effects.size>=MAX_EFFECT_VOICES){const first=this.effects.values().next().value!;this.effects.delete(first);this.release(first,.02);}
       const voice=this.voice(buffer,'effects',false);this.effects.add(voice);
+      voice.gain.gain.value=id==='select'?.42:id==='error'?.55:id==='research'?.72:.85;if(voice.source.playbackRate)voice.source.playbackRate.value=1+(this.effects.size%3-1)*.025;
       voice.source.onended=()=>{this.effects.delete(voice);voice.source.disconnect();voice.gain.disconnect();};voice.source.start();
       if(id==='troop_ready'){
         if(this.duckTimer)clearTimeout(this.duckTimer);this.buses.music?.gain.setTargetAtTime(this.preferences.music*.55,this.context!.currentTime,.05);

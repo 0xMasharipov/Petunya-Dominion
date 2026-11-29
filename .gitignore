@@ -11,3 +11,6 @@ artifacts/
 backups/
 .vercel/
 .env*
+
+# Source model downloads are optional; baked runtime models and licenses are tracked.
+/models/

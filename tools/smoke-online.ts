@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {CONTENT_VERSION} from '../packages/content/src/index.ts';
 import {harborPoint} from '../packages/content/src/maps.ts';
+import {FLAG_PRESETS} from '../packages/content/src/heraldry.ts';
 import type {Payload} from '../packages/protocol/src/index.ts';
 
 // Explicit opt-in: creates a private four-player acceptance campaign on this deployment.
@@ -19,8 +20,8 @@ async function live(player:Player,connect=false){return (await request('live',{c
 async function command(player:Player,payload:Payload,expected=true){const cmd={id:randomUUID(),sequence:++player.sequence,contentVersion:CONTENT_VERSION,payload};const r=(await request('command',{clientId:player.clientId,command:cmd},player)).data;assert.equal(r.result.accepted,expected,r.result.key);return {r,cmd}}
 try{
  assert.equal((await request('health')).data.ok,true);assert.equal((await request('session')).data,null);
- await request('campaigns',{name:'Blocked',map:'verdant_strait',faction:'verdant'},undefined,403,'https://foreign.invalid');
- const created=await request('campaigns',{name:'Online acceptance '+new Date().toISOString(),map:'verdant_strait',faction:'verdant',seed:42,startingAge:2,startingResources:'abundant'},undefined,201);
+ await request('campaigns',{name:'Blocked',map:'crown_seas',faction:'verdant'},undefined,403,'https://foreign.invalid');
+ const created=await request('campaigns',{name:'Online acceptance '+new Date().toISOString(),map:'crown_seas',faction:'verdant',seed:42,startingAge:2,startingResources:'abundant'},undefined,201);
  const campaignId=created.data.campaignId;assert.equal(created.data.transport,'http');
  players.push({cookie:created.cookie,clientId:randomUUID(),sequence:0,recovery:created.data.recoveryCode,active:true});
  for(let i=2;i<=4;i++){
@@ -31,8 +32,12 @@ try{
  for(const p of players){const r=await live(p,true);assert.equal(r.view.nation.age,2);assert.equal(r.view.units.length,1);assert.equal(r.view.settlements.length,0);assert.equal(r.view.identities,undefined)}
  heartbeat=setInterval(()=>{for(const p of players.filter(p=>p.active))void live(p).catch(e=>{heartbeatFailure=e})},2000);
  for(const p of players)await command(p,{type:'ready',ready:true});
- await command(players[0],{type:'start'});await new Promise(resolve=>setTimeout(resolve,2000));
- for(const p of players){const {view}=await live(p);assert.ok(view.tick>0);const ship=view.units.find((u:any)=>u.nationId===view.nation.id);await command(p,{type:'found_port',shipId:ship.id,...harborPoint('verdant_strait',ship),orientation:0})}
+ await command(players[0],{type:'start'});
+ const flag={...FLAG_PRESETS.find(p=>p.id==='imperial')!.flag,tertiary:'#43828c',emblemRotation:25,mirrored:true};
+ await command(players[0],{type:'rename',name:'Eagle Acceptance',color:flag.primary,heraldry:flag});
+ assert.deepEqual((await live(players[1])).view.publicNations.find((n:any)=>n.id==='nation-1').heraldry,flag);
+ await new Promise(resolve=>setTimeout(resolve,2000));
+ for(const p of players){const {view}=await live(p);assert.ok(view.tick>0);const ship=view.units.find((u:any)=>u.nationId===view.nation.id);await command(p,{type:'found_port',shipId:ship.id,...harborPoint('crown_seas',ship),orientation:0})}
  const founded=await live(players[0]);assert.equal(founded.view.settlements.length,1);assert.equal(founded.view.buildings.length,1);
  await command(players[1],{type:'demolish',buildingId:founded.view.buildings[0].id},false);
  const {cmd}=await command(players[0],{type:'save'});const repeated=(await request('command',{clientId:players[0].clientId,command:cmd},players[0])).data;assert.equal(repeated.result.accepted,true);
@@ -43,7 +48,14 @@ try{
  players[3].active=false;await request('disconnect',{clientId:players[3].clientId},players[3]);assert.equal((await live(players[0])).view.status,'paused');
  await live(players[3],true);players[3].active=true;for(const p of players)await command(p,{type:'pause_vote',pause:false});assert.equal((await live(players[0])).view.status,'running');
  assert.equal(heartbeatFailure,undefined);
- console.log(JSON.stringify({ok:true,url:base,campaignId,players:4,checks:['JSON health','origin protection','one-use invitations','private views','shared ticking','four founded ports','ownership','idempotency','save','seat takeover','recovery','resume list','disconnect pause','unanimous resume']}));
+ assert.deepEqual((await live(players[0])).view.nation.heraldry,flag);
+ const soloCreated=await request('campaigns',{name:'Solo five-nation acceptance '+new Date().toISOString(),map:'five_sails',faction:'verdant',seed:42,startingAge:1,startingResources:'abundant',mode:'solo'},undefined,201);
+ const solo:Player={cookie:soloCreated.cookie,clientId:randomUUID(),sequence:0,active:true};players.push(solo);
+ let soloView=(await live(solo,true)).view;assert.equal(soloView.seats.length,5);assert.equal(soloView.seats.filter((s:any)=>s.human).length,1);assert.equal(soloView.config.mode,'solo');
+ await request('invitations',{seatId:'seat-2'},solo,409);
+ await command(solo,{type:'ready',ready:true});await command(solo,{type:'start'});soloView=(await live(solo)).view;assert.equal(soloView.status,'running');
+
+ console.log(JSON.stringify({ok:true,url:base,campaignId,players:4,soloNations:5,checks:['JSON health','origin protection','one-use invitations','private views','shared ticking','four founded ports','ownership','idempotency','save','seat takeover','recovery','resume list','disconnect pause','unanimous resume','extended heraldry persistence and public views','five-nation solo bots','solo invitation rejection']}));
 }finally{
  clearInterval(heartbeat);for(const p of players)p.active=false;
  await Promise.allSettled(players.map(p=>request('disconnect',{clientId:p.clientId},p)));

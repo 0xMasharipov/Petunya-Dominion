@@ -5,14 +5,14 @@ import {MAPS,deposits,isLand,harborPoint,isCoast} from '../packages/content/src/
 import type {ContentManifest} from '../packages/simulation/src/types.ts';
 import {AUDIO_ASSETS} from '../apps/web/src/audio/catalog.ts';
 const errors:string[]=[];
-for(const [name,count,expected]of [['goods',GOODS.length,32],['buildings',Object.keys(BUILDINGS).length,75],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
+for(const [name,count,expected]of [['goods',GOODS.length,32],['buildings',Object.keys(BUILDINGS).length,83],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
 for(const b of Object.values(BUILDINGS)){
  if(!b.name.en||!b.name.tr)errors.push(`${b.id}: missing localization`);
  for(const good of Object.keys({...b.recipe?.input,...b.recipe?.output}))if(!GOODS.includes(good as typeof GOODS[number]))errors.push(`${b.id}: unknown ${good}`);
  if(b.faction&&!FACTIONS.some(f=>f.id===b.faction))errors.push(`${b.id}: unknown faction`);
 }
 for(const tech of TECHNOLOGIES)if(tech.prerequisite&&!TECHNOLOGIES.some(t=>t.id===tech.prerequisite&&t.age<tech.age))errors.push(`${tech.id}: invalid prerequisite`);
-for(const map of Object.values(MAPS)){if(map.spawns.length!==4)errors.push(`${map.id}: four seats required`);for(const p of map.spawns){const h=harborPoint(map.id,p);if(!isLand(map.id,p.x,p.y)||!isCoast(map.id,h.x,h.y,12))errors.push(`${map.id}: invalid spawn`)}for(const d of deposits(map.id))if(!isLand(map.id,d.x,d.y))errors.push(`${map.id}: inaccessible ${d.kind}`)}
+for(const map of Object.values(MAPS)){if(map.spawns.length!==map.players)errors.push(`${map.id}: incorrect seat count`);for(const p of map.spawns){const h=harborPoint(map.id,p);if(!isLand(map.id,p.x,p.y)||!isCoast(map.id,h.x,h.y,12))errors.push(`${map.id}: invalid spawn`)}for(const d of deposits(map.id))if(!isLand(map.id,d.x,d.y))errors.push(`${map.id}: inaccessible ${d.kind}`)}
 const image=await readFile('apps/web/public/assets/campaign/harbor-style-v1.png');const width=image.readUInt32BE(16),height=image.readUInt32BE(20);
 if(width<1000||height<700)errors.push('Menu panorama is too small for the style reference');
 const art=JSON.parse(await readFile('docs/assets.json','utf8')) as {assets:{id:string;path:string;provenance:string;sha256:string;dimensions:number[]}[]};
@@ -32,7 +32,33 @@ for(const asset of audio.assets){try{
  const bytes=await readFile(asset.path);if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256)errors.push(`${asset.id}: audio hash mismatch`);
  if(bytes.length<1000||!Number.isFinite(asset.durationSeconds)||asset.durationSeconds<=.1||asset.durationSeconds>90||!asset.provenance)errors.push(`${asset.id}: invalid audio metadata`);
 }catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
+const dominion=JSON.parse(await readFile('apps/web/public/assets/dominion/manifest.json','utf8')) as {id:string;path:string;format:string;canvas:number[];sha256:string;source:string}[];
+for(const asset of dominion){try{
+ if(!asset.path.startsWith('/assets/dominion/')||asset.path.includes('..'))throw new Error('invalid Dominion asset path');
+ const bytes=await readFile('apps/web/public'+asset.path);
+ if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256)errors.push(`${asset.id}: Dominion asset hash mismatch`);
+ if(asset.format==='png'&&(bytes.readUInt32BE(16)!==asset.canvas[0]||bytes.readUInt32BE(20)!==asset.canvas[1]))errors.push(`${asset.id}: incorrect Dominion dimensions`);
+ if(asset.format==='webp'&&(bytes.subarray(0,4).toString()!=='RIFF'||bytes.subarray(8,12).toString()!=='WEBP'))errors.push(`${asset.id}: invalid WebP`);
+ if(!asset.source)errors.push(`${asset.id}: missing Dominion provenance`);
+}catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
+const nature=JSON.parse(await readFile('apps/web/src/campaign/assets/nature-meshes.json','utf8')) as {license:string;assets:Record<string,{source:string;sha256:string;parts:{positions:number[]}[]}>};
+if(nature.license!=='CC0')errors.push('Nature source license is missing');
+for(const [kind,asset]of Object.entries(nature.assets)){try{
+ if(asset.source.includes('..'))throw new Error('invalid nature source');
+ if(!/^[a-f0-9]{64}$/.test(asset.sha256))errors.push(`${kind}: invalid nature source fingerprint`);
+ // Authoring downloads are optional. The baked runtime geometry ships in Git.
+ try{const bytes=await readFile('models/'+asset.source);if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256)errors.push(`${kind}: nature source hash mismatch`)}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
+ if(!asset.parts.length||asset.parts.some(p=>p.positions.length%9!==0||!p.positions.every(Number.isFinite)))errors.push(`${kind}: invalid baked geometry`);
+}catch(error){errors.push(`${kind}: ${String(error)}`)}}
 const manifest:ContentManifest={version:CONTENT_VERSION,rulesVersion:RULES_VERSION,maps:Object.values(MAPS).map(m=>({id:m.id,version:m.version})),goods:GOODS.length,buildings:Object.keys(BUILDINGS).length,technologies:TECHNOLOGIES.length,units:Object.keys(UNITS).length,hash:createHash('sha256').update(JSON.stringify({BUILDINGS,GOODS,TECHNOLOGIES,UNITS,MAPS})).digest('hex'),assets:[{path:'/assets/campaign/harbor-style-v1.png',provenance:'Original built-in imagegen output; see docs/assets.json'}]};
 manifest.assets=[...art.assets,...audio.assets].map(asset=>({path:asset.path.slice('apps/web/public'.length),provenance:asset.provenance}));
+manifest.assets.push(...dominion.map(asset=>({path:asset.path,provenance:asset.source})));
+const heraldry=JSON.parse(await readFile('apps/web/public/assets/heraldry/manifest.json','utf8')) as {id:string;path:string;canvas:number[];alpha:boolean;sha256:string;source:string}[];
+for(const asset of heraldry){try{
+ if(!/^\/assets\/heraldry\/[a-z-]+\.png$/.test(asset.path))throw new Error('invalid heraldry path');
+ const bytes=await readFile('apps/web/public'+asset.path);
+ if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256||bytes.subarray(1,4).toString()!=='PNG'||bytes.readUInt32BE(16)!==512||bytes.readUInt32BE(20)!==512||bytes[25]!==6||!asset.source)throw new Error('invalid heraldry asset');
+}catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
+manifest.assets.push(...heraldry.map(asset=>({path:asset.path,provenance:asset.source})));
 await writeFile('packages/content/manifest.json',JSON.stringify(manifest,null,2)+'\n');await writeFile('apps/web/public/content-manifest.json',JSON.stringify(manifest,null,2)+'\n');
 console.log(JSON.stringify({valid:errors.length===0,errors,hash:manifest.hash,panorama:{width,height,bytes:(await stat('apps/web/public/assets/campaign/harbor-style-v1.png')).size}},null,2));if(errors.length)process.exitCode=1;

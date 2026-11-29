@@ -1,0 +1,400 @@
+[
+  {
+    "id": "wordmark",
+    "path": "/assets/dominion/wordmark.png",
+    "canvas": [
+      1200,
+      295
+    ],
+    "format": "png",
+    "runtime": [
+      1200,
+      295
+    ],
+    "usage": "wordmark",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/logo_and_seal/Petunya Dominion Gold Emblem(1).png",
+    "sha256": "e1911eb4a765f986a46af7d8bbbb217c465cbb01977e0d91055baabb907a14af"
+  },
+  {
+    "id": "seal",
+    "path": "/assets/dominion/seal.png",
+    "canvas": [
+      945,
+      500
+    ],
+    "format": "png",
+    "runtime": [
+      945,
+      500
+    ],
+    "usage": "seal",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/logo_and_seal/petunya_dominion_seal.png",
+    "sha256": "e1f506ae5750aea415c34028306575cf90c593505f7a329f7cd1b8a564be28a4"
+  },
+  {
+    "id": "heraldic",
+    "path": "/assets/dominion/heraldic.png",
+    "canvas": [
+      946,
+      500
+    ],
+    "format": "png",
+    "runtime": [
+      946,
+      500
+    ],
+    "usage": "heraldic",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/logo_and_seal/Petunya Dominion Heraldic Emblem.png",
+    "sha256": "02218e6445eece610e6186c11b2d76f612d950fc5522c57435ac83da47dd3f12"
+  },
+  {
+    "id": "button-primary",
+    "path": "/assets/dominion/button-primary.png",
+    "canvas": [
+      782,
+      247
+    ],
+    "format": "png",
+    "runtime": [
+      782,
+      247
+    ],
+    "usage": "button-primary",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": [
+      40,
+      95,
+      40,
+      95
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "40d8559601fc6c1eb92294ee4d8eecc21df1b0d9cdb67ec6698fc3ae4bb5b58e"
+  },
+  {
+    "id": "button-secondary",
+    "path": "/assets/dominion/button-secondary.png",
+    "canvas": [
+      565,
+      126
+    ],
+    "format": "png",
+    "runtime": [
+      565,
+      126
+    ],
+    "usage": "button-secondary",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": [
+      40,
+      95,
+      40,
+      95
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "241041f9ec05ab4cb459cf9a39619f63b013e9b191dd3a4796265be8b83f9bac"
+  },
+  {
+    "id": "button-hover",
+    "path": "/assets/dominion/button-hover.png",
+    "canvas": [
+      565,
+      134
+    ],
+    "format": "png",
+    "runtime": [
+      565,
+      134
+    ],
+    "usage": "button-hover",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": [
+      40,
+      95,
+      40,
+      95
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "b2e2deab00c1b0e4530064a29842f3e78294f9e5a904bae8f826828881e656b7"
+  },
+  {
+    "id": "button-disabled",
+    "path": "/assets/dominion/button-disabled.png",
+    "canvas": [
+      782,
+      191
+    ],
+    "format": "png",
+    "runtime": [
+      782,
+      191
+    ],
+    "usage": "button-disabled",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": [
+      40,
+      95,
+      40,
+      95
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "07643598ef7a5f5a191d5cb1f97b6d4383486371ef89fe0dd32e70754fb046c7"
+  },
+  {
+    "id": "button-frame",
+    "path": "/assets/dominion/button-frame.png",
+    "canvas": [
+      565,
+      126
+    ],
+    "format": "png",
+    "runtime": [
+      565,
+      126
+    ],
+    "usage": "button-frame",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": [
+      40,
+      95,
+      40,
+      95
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "fa6152d5f1b5df5906e591331865acc03ce8536e228b7297ae1e3989c2f2eaef"
+  },
+  {
+    "id": "navy-surface",
+    "path": "/assets/dominion/navy-surface.png",
+    "canvas": [
+      310,
+      45
+    ],
+    "format": "png",
+    "runtime": [
+      310,
+      45
+    ],
+    "usage": "navy-surface",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "50651cee272d2544ba6d8855cff904eea5679f7f23bc49c792f6e4fd9e2a2ee0"
+  },
+  {
+    "id": "divider",
+    "path": "/assets/dominion/divider.png",
+    "canvas": [
+      734,
+      101
+    ],
+    "format": "png",
+    "runtime": [
+      734,
+      101
+    ],
+    "usage": "divider",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-2.png",
+    "sha256": "55d9705b7aa732e171cd066f7b82510cf937359adb46a8300b2940fa974b174f"
+  },
+  {
+    "id": "panel-frame",
+    "path": "/assets/dominion/panel-frame.png",
+    "canvas": [
+      258,
+      285
+    ],
+    "format": "png",
+    "runtime": [
+      258,
+      285
+    ],
+    "usage": "panel-frame",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": [
+      60,
+      46,
+      46,
+      46
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-2.png",
+    "sha256": "763cde42b94adf3aec997e757491f133a221bbc9ea9a3ee30b776635a1a782c6"
+  },
+  {
+    "id": "harbor-1280",
+    "path": "/assets/dominion/harbor-1280.webp",
+    "canvas": [
+      1279,
+      720
+    ],
+    "format": "webp",
+    "runtime": [
+      1279,
+      720
+    ],
+    "usage": "Cinematic menu environment",
+    "sha256": "1d44bdb3b866f5122ae0edeaa200ee059167df143af762e41823dac35e52406f",
+    "alpha": false,
+    "anchor": "center",
+    "version": 1,
+    "source": "Built-in imagegen; clean environment derived from new_assets/new_menu_look_reference/Petunya 1801_ Harbor of Progress.png"
+  },
+  {
+    "id": "harbor-1920",
+    "path": "/assets/dominion/harbor-1920.webp",
+    "canvas": [
+      1672,
+      941
+    ],
+    "format": "webp",
+    "runtime": [
+      1672,
+      941
+    ],
+    "usage": "Cinematic menu environment",
+    "sha256": "7e43c23ecf64ad066697fe450de694e5f696f6cbfab57132bfc0283b3d05249c",
+    "alpha": false,
+    "anchor": "center",
+    "version": 1,
+    "source": "Built-in imagegen; clean environment derived from new_assets/new_menu_look_reference/Petunya 1801_ Harbor of Progress.png"
+  }
+]

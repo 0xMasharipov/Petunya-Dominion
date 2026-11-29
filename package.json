@@ -18,8 +18,15 @@
     "typecheck": "tsc --noEmit -p tsconfig.server.json",
     "test": "node --import tsx tools/test.ts",
     "test:browser": "node --import tsx --test tests/multiplayer.test.mjs",
+    "test:settlement-browser": "node --import tsx --test tests/settlement-visuals.test.mjs",
     "content:check": "node --import tsx tools/validate-content.ts",
-    "soak": "node --import tsx tools/soak.ts"
+    "soak": "node --import tsx tools/soak.ts",
+    "deploy:vercel": "node tools/deploy-vercel.mjs",
+    "test:dominion-browser": "node --import tsx --test tests/dominion-browser.test.mjs",
+    "assets:modular": "node tools/prepare-modular-models.mjs",
+    "test:world-browser": "node --import tsx --test tests/world-visuals.test.mjs",
+    "assets:nature": "node tools/prepare-nature-models.mjs",
+    "test:flag-browser": "node --import tsx --test tests/flag-studio.test.mjs"
   },
   "dependencies": {
     "fastify": "^5.6.2",

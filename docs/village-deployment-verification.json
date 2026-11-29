@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-28T09:09:37.933Z",
+  "productionUrl": "https://petunya-wars.vercel.app",
+  "published": true,
+  "state": "READY",
+  "architectureRevision": "hearth-art-r4",
+  "personScale": 0.19,
+  "validation": {
+    "unitTests": {
+      "passed": 109,
+      "failed": 0
+    },
+    "productionBuild": "passed locally and on Vercel",
+    "contentValidation": "passed",
+    "chromium": {
+      "webgl": true,
+      "desktop": true,
+      "mobile": true,
+      "panels": [
+        "Construction",
+        "Diplomacy",
+        "Research",
+        "Trade",
+        "Finance",
+        "Army"
+      ],
+      "errors": [],
+      "missing": [],
+      "decodedImages": 230,
+      "constructionCards": 74
+    },
+    "settlementBrowser": "passed: alerts, inspector, construction, recovery and Turkish language switching",
+    "productionEntry": "/assets/index-Dy3n6_ob.js",
+    "productionAssets": [
+      "/assets/campaign/construction/cottage-v2.png",
+      "/assets/campaign/construction/townhouse-v2.png",
+      "/assets/campaign/construction/town-hall-v2.png",
+      "/assets/campaign/construction/palace-v2.png",
+      "/assets/campaign/construction/market-v2.png",
+      "/assets/campaign/construction/warehouse-v2.png",
+      "/assets/campaign/construction/harbor-v2.png",
+      "/assets/campaign/construction/farm-v2.png",
+      "/assets/campaign/construction/lumber-v2.png",
+      "/assets/campaign/construction/quarry-v2.png",
+      "/assets/campaign/construction/windmill-v2.png",
+      "/assets/campaign/construction/bakery-v2.png",
+      "/assets/campaign/construction/barracks-v2.png",
+      "/assets/campaign/construction/watchtower-v2.png",
+      "/assets/campaign/construction/school-v2.png",
+      "/assets/campaign/construction/hospital-v2.png",
+      "/assets/campaign/navigation/build-v2.png",
+      "/assets/campaign/navigation/needs-v2.png",
+      "/assets/campaign/navigation/research-v2.png",
+      "/assets/campaign/navigation/trade-v2.png",
+      "/assets/campaign/navigation/diplomacy-v2.png",
+      "/assets/campaign/navigation/finance-v2.png",
+      "/assets/campaign/navigation/army-v2.png",
+      "/assets/campaign/navigation/events-v2.png"
+    ],
+    "health": {
+      "ok": true,
+      "contentVersion": "petunya-0.3.0",
+      "transport": "http"
+    }
+  },
+  "screenshots": [
+    "artifacts/hearth-update/settlement-desktop.png",
+    "artifacts/hearth-update/construction-desktop.png",
+    "artifacts/hearth-update/construction-mobile.png",
+    "artifacts/hearth-update/diplomacy-desktop.png",
+    "artifacts/hearth-update/diplomacy-mobile.png"
+  ]
+}

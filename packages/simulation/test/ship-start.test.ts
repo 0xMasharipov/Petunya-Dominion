@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {BUILDINGS,CONTENT_VERSION,GOODS,SCALE,UNITS} from '../../content/src/index.ts';
 import {startingLoadout} from '../../content/src/starts.ts';
-import {MAPS,harborPoint,isLand,islandAt,resourceIslands,seaPoint,type MapId} from '../../content/src/maps.ts';
+import {MAPS,MAP_WIDTH,MAP_HEIGHT,harborPoint,isLand,islandAt,resourceIslands,seaPoint,type MapId} from '../../content/src/maps.ts';
 import {createCampaign,makeBuilding} from '../src/state.ts';
 import {advanceTick,economy} from '../src/systems.ts';
 import {applyCommand} from '../src/commands.ts';
@@ -20,7 +20,7 @@ function completedPort() {let s=found();const port=Object.values(s.buildings)[0]
 test('every starting age and supply preset begins with exactly one equally loaded ship per nation',()=>{
  for(const map of Object.keys(MAPS) as MapId[])for(const age of [1,2,3,4])for(const supply of ['lean','standard','abundant'] as const){
   const s=createCampaign('starts','Starts',map,99,'azure','normal',age,supply),expected=startingLoadout(age,supply);
-  assert.equal(Object.keys(s.units).length,4);assert.equal(Object.keys(s.buildings).length,0);assert.equal(Object.keys(s.settlements).length,0);
+  assert.equal(Object.keys(s.units).length,MAPS[map].players);assert.equal(Object.keys(s.buildings).length,0);assert.equal(Object.keys(s.settlements).length,0);
   assert.equal(s.config.startingAge,age);assert.equal(s.config.startingResources,supply);
   for(const nation of Object.values(s.nations)){
    const ships=Object.values(s.units).filter(u=>u.nationId===nation.id);assert.equal(ships.length,1);assert.equal(ships[0].kind,'merchant_schooner');assert.equal(ships[0].founder,true);
@@ -84,13 +84,14 @@ test('an accepted alliance ends an existing war and prevents a new war until the
  s=command(s,'seat-1',{type:'treaty_end',treatyId:id}).state;assert.equal(command(s,'seat-1',{type:'war',targetNationId:'nation-2'}).result.accepted,true);
 });
 
-test('resource islands have distinct copper and oil deposits and major islands remain substantially larger',()=>{
- for(const map of Object.keys(MAPS) as MapId[]){const counts=[0,0,0,0];for(let y=0;y<768;y+=2)for(let x=0;x<1024;x+=2){const island=islandAt(map,x,y);if(island>=0)counts[island]++}assert.ok(counts[0]>counts[2]*12&&counts[1]>counts[3]*12);assert.deepEqual(resourceIslands(map).map(p=>p.resource),['copper','oil']);}
+test('resource islands have distinct copper and oil deposits and homelands remain substantially larger',()=>{
+ for(const map of Object.keys(MAPS) as MapId[]){const count=new Map<number,number>();for(let y=0;y<MAP_HEIGHT;y+=4)for(let x=0;x<MAP_WIDTH;x+=4){const island=islandAt(map,x,y);if(island>=0)count.set(island,(count.get(island)??0)+1)}const special=resourceIslands(map);assert.deepEqual(special.map(p=>p.resource),['copper','oil']);
+  const largestResource=Math.max(...special.map(p=>count.get(p.id)??0));for(const [id,area]of count)if(!special.some(p=>p.id===id))assert.ok(area>largestResource*(MAPS[map].retired?12:5),map+': homeland '+id);
+ }
 });
-
 test('each major island supports all four players with separate legal founding claims',()=>{
  const sites={verdant_strait:[[[240,60],[280,704],[64,392],[452,352]],[[744,60],[784,704],[568,392],[956,352]]],iron_crescent:[[[68,192],[952,220],[512,64],[292,280]],[[68,544],[952,572],[504,704],[728,492]]]};
- for(const map of Object.keys(sites) as MapId[])for(const [island,ports]of sites[map].entries()){
+ for(const map of Object.keys(sites) as (keyof typeof sites)[])for(const [island,ports]of sites[map].entries()){
   let s=voyage(map);
   for(const [index,[x,y]]of ports.entries()){
    const seatId=`seat-${index+1}`,nationId=s.seats[seatId].nationId,ship=Object.values(s.units).find(u=>u.nationId===nationId)!;

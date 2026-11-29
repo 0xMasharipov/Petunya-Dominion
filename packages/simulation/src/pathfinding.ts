@@ -6,7 +6,7 @@ export function pathfind(map:MapId,from:Point,to:Point,ship:boolean,blocked=new 
  const m=mask(map,ship),sx=Math.floor(from.x/STEP),sy=Math.floor(from.y/STEP),tx=Math.floor(to.x/STEP),ty=Math.floor(to.y/STEP),start=sy*W+sx,goal=ty*W+tx;
  if(!m[start]||!m[goal])return null;if(start===goal)return [to];
  const queue=[start],prev=new Int32Array(W*H).fill(-1);prev[start]=start;
- for(let at=0;at<queue.length&&at<13000;at++) {const cur=queue[at];if(cur===goal)break;const x=cur%W,y=Math.floor(cur/W);
+ for(let at=0;at<queue.length&&at<W*H;at++) {const cur=queue[at];if(cur===goal)break;const x=cur%W,y=Math.floor(cur/W);
  const dirs=[[1,0],[-1,0],[0,1],[0,-1]].sort((a,b)=>Math.abs(x+a[0]-tx)+Math.abs(y+a[1]-ty)-Math.abs(x+b[0]-tx)-Math.abs(y+b[1]-ty));
  for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy,n=ny*W+nx;if(nx<0||ny<0||nx>=W||ny>=H||!m[n]||blocked.has(n)||prev[n]!==-1)continue;prev[n]=cur;queue.push(n)}}
  if(prev[goal]===-1)return null;const out:Point[]=[];for(let n=goal;n!==start;n=prev[n])out.push({x:n%W*STEP+4,y:Math.floor(n/W)*STEP+4});out.reverse();out.push(to);return out;

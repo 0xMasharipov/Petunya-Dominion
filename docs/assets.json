@@ -19,7 +19,7 @@
       "revision": 1,
       "provenance": "Original generated output; no external game assets used.",
       "releaseApproved": false,
-      "notes": "Used as the menu background with responsive CSS cropping. The tool returned 1672 × 941. Final required resolution and a separate narrow crop remain open."
+      "notes": "Used as the menu background with responsive CSS cropping. The tool returned 1672 \u00d7 941. Final required resolution and a separate narrow crop remain open."
     },
     {
       "id": "verdant-strait-v1",
@@ -78,7 +78,7 @@
       "sourcePath": "artifacts/icon-originals/clay.png",
       "sha256": "6f89bf0ffbc051cc25dfd01431cfb1fc484607bb6edee2ba9375dd7797e4f5cc",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -99,7 +99,7 @@
       "sourcePath": "artifacts/icon-originals/stone.png",
       "sha256": "b90ac1bd6100c34ca902aa93f0cea291e8d8d7be1e73234973e0700124faaa19",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -120,7 +120,7 @@
       "sourcePath": "artifacts/icon-originals/planks.png",
       "sha256": "6a93caf7bebdae16510f3a082453d070ac81d4483daf32f27b3db0e532d2c66d",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -141,7 +141,7 @@
       "sourcePath": "artifacts/icon-originals/logs.png",
       "sha256": "38c39ee7984a5c19dd1a7e50958c4a160f5d2cad93252e4b1a35c879c7ceff42",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -162,7 +162,7 @@
       "sourcePath": "artifacts/icon-originals/iron_ore.png",
       "sha256": "c9b97131b59d31b74fd5c54cf66d0d6c51758c5202b53ab0df857528238986e5",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -183,7 +183,7 @@
       "sourcePath": "artifacts/icon-originals/bricks.png",
       "sha256": "91a3c17ed4af33d900245e64a656f3c0d83c1bded8a1f3796aa6ef8c22ff855d",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -204,7 +204,7 @@
       "sourcePath": "artifacts/icon-originals/iron.png",
       "sha256": "4d29a2cb5119d9917e2a9f92b7750e097a61cae94c8eb3b0b879242ca6bc2a36",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -225,7 +225,7 @@
       "sourcePath": "artifacts/icon-originals/coal.png",
       "sha256": "b36a945af5c4d57817ed1dae5bff7e38fe4f4fdce119926da1d9ad6856f19d12",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -246,7 +246,7 @@
       "sourcePath": "artifacts/icon-originals/steel.png",
       "sha256": "c845c1e1ffe75ea4067887800e3ff604b79503ae60661d1763915e359fb72c25",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -267,7 +267,7 @@
       "sourcePath": "artifacts/icon-originals/copper_ore.png",
       "sha256": "e2c085ae5dda98bff0b70087827f7551f955b13094ea8c2fb6ea3e6f2ebd5101",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -288,7 +288,7 @@
       "sourcePath": "artifacts/icon-originals/copper.png",
       "sha256": "1ba31ab5781934312326024dba8d339b9539a5a5768dc175a9e91a6d4becbbb3",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -309,7 +309,7 @@
       "sourcePath": "artifacts/icon-originals/sand.png",
       "sha256": "e64ecab09003347152c91a44469c7d4e5cb2dd380908adf775a9de104511b142",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -330,7 +330,7 @@
       "sourcePath": "artifacts/icon-originals/bread.png",
       "sha256": "01943e7c683e5d60c4d00fa14910b482bb3f5e25523b83cfda1a610aa68a4ce5",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -351,7 +351,7 @@
       "sourcePath": "artifacts/icon-originals/fish.png",
       "sha256": "9ab5f5a5b6ecd08f37ecb17b847179a704d4a8f5c2062076b8ef75d001977f43",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -372,7 +372,7 @@
       "sourcePath": "artifacts/icon-originals/grain.png",
       "sha256": "937f73d7efd3021844839b9552243249fc195ee8eddc372fb53af74ea6e99cee",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -393,7 +393,7 @@
       "sourcePath": "artifacts/icon-originals/meat.png",
       "sha256": "61b26179422b644f76b92b743e5ad8e35236d0b93e880b5bcc7503842cdfb683",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -414,7 +414,7 @@
       "sourcePath": "artifacts/icon-originals/flour.png",
       "sha256": "73d681fb10e519d5b4b9aa62f8f7b72c192dee50ebf2c3e49618e64003aa998d",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -435,7 +435,7 @@
       "sourcePath": "artifacts/icon-originals/wool.png",
       "sha256": "ec41ac78adacc4dae083579f5bea072c1bf584d912dc39650b487176f342b23f",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -456,7 +456,7 @@
       "sourcePath": "artifacts/icon-originals/hops.png",
       "sha256": "77c8953184d89e60747f557f6cf2b3c1dc89524268459ce5809db47259ac8f86",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -477,7 +477,7 @@
       "sourcePath": "artifacts/icon-originals/herbs.png",
       "sha256": "a26d1d2e0f875570ec48346035e58f68da27004f89c533bc0fa7f7f3a65815c2",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -498,7 +498,7 @@
       "sourcePath": "artifacts/icon-originals/cloth.png",
       "sha256": "4a3b6fc69288152ceabd5baab3bb28f3a9d6903353c3ae9ceb792c67285357f3",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -519,7 +519,7 @@
       "sourcePath": "artifacts/icon-originals/glass.png",
       "sha256": "9901539e08fee5af9d9becaebf94e67dda127c2db4041cdef441606d31b4b72e",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -540,7 +540,7 @@
       "sourcePath": "artifacts/icon-originals/garments.png",
       "sha256": "23c697c84fb056e09606cbc27c69870a8084ab0db1590f8273c53013accbb542",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -561,7 +561,7 @@
       "sourcePath": "artifacts/icon-originals/paper.png",
       "sha256": "0b926fb59e02dca510ffde2871abd11777fd3be9f7cad964a6546dc17e1513e8",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -582,7 +582,7 @@
       "sourcePath": "artifacts/icon-originals/beer.png",
       "sha256": "704e3fb0e86e6612405d12e750722212d3b0e5e18bc66b2327cc0885a06121c4",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -603,7 +603,7 @@
       "sourcePath": "artifacts/icon-originals/newspapers.png",
       "sha256": "b80c206f00db140055dc19c2e3fc96ef1ddadcb9c5c62943f874db1ac13c92d2",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -624,7 +624,7 @@
       "sourcePath": "artifacts/icon-originals/weapons.png",
       "sha256": "600cb56cb9c78ce3dfe4c5f0e624b1ee7b7579a43f13651cd28bcc6afebdccac",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -645,7 +645,7 @@
       "sourcePath": "artifacts/icon-originals/medicine.png",
       "sha256": "70d56baf351a6c963faec42d481616f073d35df171b5b7ec9ecfa3e50140ed4c",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -666,7 +666,7 @@
       "sourcePath": "artifacts/icon-originals/tools.png",
       "sha256": "95b1ebc89f0e9e4498bb0d62efc87dbefc4efbb2157acedd5a476e12f1b92200",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -687,7 +687,7 @@
       "sourcePath": "artifacts/icon-originals/machinery.png",
       "sha256": "5a4aedc7757762f070a3b50ca3a34d0c59cb575ed818243f4c5752b815c2dbf3",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -708,7 +708,7 @@
       "sourcePath": "artifacts/icon-originals/crude_oil.png",
       "sha256": "eae2e45400a1e1cf12f4319ff8ccb848ee012ea835245869730d6ba92411c551",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
     },
@@ -729,9 +729,530 @@
       "sourcePath": "artifacts/icon-originals/fuel.png",
       "sha256": "d1f78e5d5dc133f666659db8f1162705f39a9d4768c1fcdd17b5a0c5ef1ba577",
       "revision": 1,
-      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display.",
+      "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24\u201348px interface display.",
       "releaseApproved": false,
       "notes": "Original alpha retained. Full-size generated source preserved under artifacts/icon-originals."
+    },
+    {
+      "id": "petunya-icon-v2",
+      "path": "apps/web/public/assets/campaign/petunya-icon-v2.png",
+      "type": "application-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: final square application icon for Petunya: Isles & Empires, an inviting maritime island-building strategy game. Create one original high quality polished painterly low-poly 3D emblem centered in a square 1024x1024 composition: a small ivory stone coastal palace with warm terracotta roofs, a very tall central mast flying a long emerald-green and golden banner, two tiny pink petunya blossoms framing the foreground, one elegant cream-sailed wooden ship and a curved turquoise ocean wave beneath the palace, all composed into a single bold shield-like silhouette. Background: deep dark teal with a subtle warm sunset halo, completely opaque. Warm sunlight, tangible brass edging, charming premium strategy-game craftsmanship, strong contrast, chunky simplified forms readable as a tiny favicon. Keep all emblem elements inside a generous 12 percent safe margin; avoid detail noise. No text, no letters, no numbers, no watermark, no border frame. This is a new standalone app icon, not a screenshot.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "0d90c83ef5abf3eb8ed66abf05cf7071e00abded5e614b7fdf3e67568fa2a44f",
+      "revision": 2,
+      "provenance": "Original generated output. Smaller menu/favicon/apple variants are Lanczos resizes of the generated icon.",
+      "releaseApproved": false
+    },
+    {
+      "id": "petunya-mark-v2",
+      "path": "apps/web/public/assets/campaign/petunya-mark-v2.png",
+      "type": "application-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: final square application icon for Petunya: Isles & Empires, an inviting maritime island-building strategy game. Create one original high quality polished painterly low-poly 3D emblem centered in a square 1024x1024 composition: a small ivory stone coastal palace with warm terracotta roofs, a very tall central mast flying a long emerald-green and golden banner, two tiny pink petunya blossoms framing the foreground, one elegant cream-sailed wooden ship and a curved turquoise ocean wave beneath the palace, all composed into a single bold shield-like silhouette. Background: deep dark teal with a subtle warm sunset halo, completely opaque. Warm sunlight, tangible brass edging, charming premium strategy-game craftsmanship, strong contrast, chunky simplified forms readable as a tiny favicon. Keep all emblem elements inside a generous 12 percent safe margin; avoid detail noise. No text, no letters, no numbers, no watermark, no border frame. This is a new standalone app icon, not a screenshot.",
+      "dimensions": [
+        256,
+        256
+      ],
+      "sha256": "b297908f5750c20cda3cd62a9a9c4cd4760ae0d624c4e9b8e92ebce593ce7367",
+      "revision": 2,
+      "provenance": "Original generated output. Smaller menu/favicon/apple variants are Lanczos resizes of the generated icon.",
+      "releaseApproved": false
+    },
+    {
+      "id": "petunya-favicon-v2",
+      "path": "apps/web/public/assets/campaign/petunya-favicon-v2.png",
+      "type": "application-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: final square application icon for Petunya: Isles & Empires, an inviting maritime island-building strategy game. Create one original high quality polished painterly low-poly 3D emblem centered in a square 1024x1024 composition: a small ivory stone coastal palace with warm terracotta roofs, a very tall central mast flying a long emerald-green and golden banner, two tiny pink petunya blossoms framing the foreground, one elegant cream-sailed wooden ship and a curved turquoise ocean wave beneath the palace, all composed into a single bold shield-like silhouette. Background: deep dark teal with a subtle warm sunset halo, completely opaque. Warm sunlight, tangible brass edging, charming premium strategy-game craftsmanship, strong contrast, chunky simplified forms readable as a tiny favicon. Keep all emblem elements inside a generous 12 percent safe margin; avoid detail noise. No text, no letters, no numbers, no watermark, no border frame. This is a new standalone app icon, not a screenshot.",
+      "dimensions": [
+        64,
+        64
+      ],
+      "sha256": "0422ed243fdee6dc300cfde4ba7de3e4960fec4cc641edcfd3efa5a20833f406",
+      "revision": 2,
+      "provenance": "Original generated output. Smaller menu/favicon/apple variants are Lanczos resizes of the generated icon.",
+      "releaseApproved": false
+    },
+    {
+      "id": "petunya-apple-v2",
+      "path": "apps/web/public/assets/campaign/petunya-apple-v2.png",
+      "type": "application-icon",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: final square application icon for Petunya: Isles & Empires, an inviting maritime island-building strategy game. Create one original high quality polished painterly low-poly 3D emblem centered in a square 1024x1024 composition: a small ivory stone coastal palace with warm terracotta roofs, a very tall central mast flying a long emerald-green and golden banner, two tiny pink petunya blossoms framing the foreground, one elegant cream-sailed wooden ship and a curved turquoise ocean wave beneath the palace, all composed into a single bold shield-like silhouette. Background: deep dark teal with a subtle warm sunset halo, completely opaque. Warm sunlight, tangible brass edging, charming premium strategy-game craftsmanship, strong contrast, chunky simplified forms readable as a tiny favicon. Keep all emblem elements inside a generous 12 percent safe margin; avoid detail noise. No text, no letters, no numbers, no watermark, no border frame. This is a new standalone app icon, not a screenshot.",
+      "dimensions": [
+        180,
+        180
+      ],
+      "sha256": "587d18fac09f2090485627f94fa938e8448a80d9681f740a85d25533b681e367",
+      "revision": 2,
+      "provenance": "Original generated output. Smaller menu/favicon/apple variants are Lanczos resizes of the generated icon.",
+      "releaseApproved": false
+    },
+    {
+      "id": "verdant_strait-terrain-v1",
+      "path": "apps/web/public/assets/campaign/verdant-strait-terrain-v1.png",
+      "type": "terrain-map-preview",
+      "tool": "Native deterministic terrain renderer",
+      "source": "tools/render-terrain.mjs",
+      "terrainRevision": "terrain-2026-11-28-r1",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "sha256": "6d1aacc38d56506f5fe79028bab42cf59aa5feae767ccdffb5b047d7c4ce193e",
+      "revision": 1,
+      "provenance": "Original native raster preview rendered from the same authoritative land mask, elevation sampler and biome palette as the game. No external image or generative artwork used."
+    },
+    {
+      "id": "iron_crescent-terrain-v1",
+      "path": "apps/web/public/assets/campaign/iron-crescent-terrain-v1.png",
+      "type": "terrain-map-preview",
+      "tool": "Native deterministic terrain renderer",
+      "source": "tools/render-terrain.mjs",
+      "terrainRevision": "terrain-2026-11-28-r1",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "sha256": "df6ef95d16a48702c41daca917873d1d765fc9011d89ac5663aff74fc6a1088e",
+      "revision": 1,
+      "provenance": "Original native raster preview rendered from the same authoritative land mask, elevation sampler and biome palette as the game. No external image or generative artwork used."
+    },
+    {
+      "id": "emerald_reach-terrain-v1",
+      "path": "apps/web/public/assets/campaign/emerald-reach-terrain-v1.png",
+      "type": "terrain-map-preview",
+      "tool": "Native deterministic terrain renderer",
+      "source": "tools/render-terrain.mjs",
+      "terrainRevision": "terrain-2026-11-28-r1",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "sha256": "28a761ffe025213ebb9f1f2bbb32cc399a3169156ca41d4b93b961a62df3e9de",
+      "revision": 1,
+      "provenance": "Original native raster preview rendered from the same authoritative land mask, elevation sampler and biome palette as the game. No external image or generative artwork used."
+    },
+    {
+      "id": "construction-atlas-v1",
+      "path": "apps/web/public/assets/campaign/construction-atlas-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "5ba96812cccf100cf1874af3dfd3298acd8afe3b857aa76da60d6125b5413626",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Original generated sprite atlas, retained without changes.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "cottage-v1",
+      "path": "apps/web/public/assets/campaign/construction/cottage-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "848149a3bbdc4eb102d74a93145c60070c010aeb6faeb6cb9b47663aa4b680a4",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "townhouse-v1",
+      "path": "apps/web/public/assets/campaign/construction/townhouse-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "68310ba9e7a54808b9e69ecd82206965398cd14b73d146be510e619c8325ab01",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "town-hall-v1",
+      "path": "apps/web/public/assets/campaign/construction/town-hall-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "d00b2ea903450be74bfd2a2ec07d1d6664be63ccd1682adc02c981d09ddaea4b",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "palace-v1",
+      "path": "apps/web/public/assets/campaign/construction/palace-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "f6280679335ab750881583e66af8b89c00a347b670f6422f4e6116e6a0196c6f",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "market-v1",
+      "path": "apps/web/public/assets/campaign/construction/market-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "628b95848ca70066e9468de24d196ca2163874dc2649c797dd6cb528e866f6e5",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "warehouse-v1",
+      "path": "apps/web/public/assets/campaign/construction/warehouse-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "7dd9071b7f563cbb1860482ecebfba863dbfd6c84a3ec7933578877e56fe8153",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "harbor-v1",
+      "path": "apps/web/public/assets/campaign/construction/harbor-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "68494dcf60b1a381a0ca33fe3a4439a8387c60455f970f69a194a02281dd5e19",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "farm-v1",
+      "path": "apps/web/public/assets/campaign/construction/farm-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "cfb92ec443dbde7631d68874fd0462568cec50739ef4a9aaaaa12441df090bee",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "lumber-v1",
+      "path": "apps/web/public/assets/campaign/construction/lumber-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "37b9b6afc5c7dc7ff654eaf97e54dce9d74e43c4284eba9501433a5fa07e6e54",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "quarry-v1",
+      "path": "apps/web/public/assets/campaign/construction/quarry-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "fe7bcd0828bee828d3daa1c8a43608603dc73566bef1d9ffa9304fe8c136b086",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "windmill-v1",
+      "path": "apps/web/public/assets/campaign/construction/windmill-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "bd2d83c36aa62218a6439a846f43c04bade42f57635046c59709ba0814618ede",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "bakery-v1",
+      "path": "apps/web/public/assets/campaign/construction/bakery-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "9aab001c4a23a9b61d2ab4d63b05a30898e11c74d4cef7f72af7df00f1f6b65f",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "barracks-v1",
+      "path": "apps/web/public/assets/campaign/construction/barracks-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "953329f96740ff9e9ba9688068f1040262a9eb5bd969355574e3d28662b77eaf",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "watchtower-v1",
+      "path": "apps/web/public/assets/campaign/construction/watchtower-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "6c30d5730d8c15e3d91cc62c388ae4b0151c98ad85c2d73423e2c0659347c137",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "school-v1",
+      "path": "apps/web/public/assets/campaign/construction/school-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "64655f3f5d04ab5ed1316ad2ca91afff26ded69de4c94415b7a9cfe596653fac",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "hospital-v1",
+      "path": "apps/web/public/assets/campaign/construction/hospital-v1.png",
+      "type": "construction-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready game construction-catalog sprite atlas for Petunya, a warm maritime island city-building strategy game. EXACTLY 4 columns and 4 rows, sixteen equal square cells in a perfectly regular 4x4 grid, square 2048x2048 overall composition. Each cell has a centered complete isometric architectural miniature, same camera and scale language, generous 14 percent empty padding to avoid cropping. Uniform deep muted petrol teal background #17343b in ALL cells, no visible grid lines, no text, no labels, no numbers, no frames, no watermark. Polished storybook low-poly 3D illustration, cream plaster and sandstone, green and terracotta tiled pitched roofs with visible roof courses, timber framing, flower boxes, warm amber-lit small windows, brass details, warm late afternoon light, grounded little stone foundation, readable small silhouettes. Buildings only, no people. Exact cell subjects in row-major order: row 1: small one-story timber cottage with steep green roof; two-story half-timber townhouse with gable dormer; ivory civic center with clocktower and long emerald flag; royal seaside palace with wings and terracotta roofs. Row 2: lively roofed market hall with striped green canvas awnings and produce crates; timber warehouse with broad cargo doors and stacked barrels; coastal harbor office on a small wooden pier with bollards; farmstead with a tiny golden wheat plot and barn. Row 3: lumber workshop with stacked logs and waterwheel; rugged stone quarry and small mine entrance with handcart; flour windmill with four clear wooden sails; cozy brick bakery with chimney and baskets of bread. Row 4: barracks with small green standards and drill-yard gate; watchtower with crenellated stone upper room; village school with open-book sign and bell cupola; peaceful hospital with herb garden, pale walls and welcoming amber windows. Keep every cell completely separate and every miniature fully within its cell. This is a single intentional sprite atlas, not a collage of screenshots.",
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "2d74eaf0dc52b8f122bbf7800c8c8daf0e05c1149b74185dd0441ca1626d5d00",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Family illustration, not an exact model render."
+    },
+    {
+      "id": "navigation-atlas-v1",
+      "path": "apps/web/public/assets/campaign/navigation-atlas-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "e24a0ab422e019b8185f34f487cce8b181284996edcc60f1382153c7ca75f01e",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Original generated sprite atlas, retained without changes.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
+    },
+    {
+      "id": "build-v1",
+      "path": "apps/web/public/assets/campaign/navigation/build-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "6390b21062a4cf4b7f2850cbb2a0f04fcca1423ed161b28daa1104eb1a1b4e6d",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
+    },
+    {
+      "id": "needs-v1",
+      "path": "apps/web/public/assets/campaign/navigation/needs-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "e697fb2b5ba44c134e321f2edc5b7f2a32a664f7c735c5bf882dc1f170a0f908",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
+    },
+    {
+      "id": "research-v1",
+      "path": "apps/web/public/assets/campaign/navigation/research-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "793747176ddccf53415f899b085b0f28355e7a4b7eb2e05149a216a3484b3b2a",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
+    },
+    {
+      "id": "trade-v1",
+      "path": "apps/web/public/assets/campaign/navigation/trade-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "3b20513cd7fd9d62775f88ef0f1b201298c13310b3b4263f729d85b3b598f947",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
+    },
+    {
+      "id": "diplomacy-v1",
+      "path": "apps/web/public/assets/campaign/navigation/diplomacy-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "e21784a5196f1251869ba65dfd7d4cc66a19213b61f5865633ded0ba4ef1693a",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
+    },
+    {
+      "id": "finance-v1",
+      "path": "apps/web/public/assets/campaign/navigation/finance-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "0d367096f9b4e27fc6f87936a6256ad461eeeb4f1eec5d6b6b2262d2a7f6a660",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
+    },
+    {
+      "id": "army-v1",
+      "path": "apps/web/public/assets/campaign/navigation/army-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "30a6189ef9d52cf705775f33f71692a01b76d263a419c54d7e934f15b9c6dd83",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
+    },
+    {
+      "id": "events-v1",
+      "path": "apps/web/public/assets/campaign/navigation/events-v1.png",
+      "type": "navigation-illustration",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: logo-brand. Asset type: one production-ready navigation-icon sprite atlas for the Petunya maritime strategy game. EXACTLY 4 columns and 2 rows in a perfectly aligned regular grid, eight equal square icon cells; wide 2048x1024 composition. Truly transparent background everywhere outside the eight icons. No tile backgrounds, no frames, no grid lines, no labels, no text, no letters, no numbers, no watermark. Each icon is an original polished sculpted game object with substantial chunky silhouette and thick readable forms at 40 pixels; warm antique brass, ivory parchment, carved dark wood, restrained emerald green and tiny wax-red accents. Consistent warm upper-left lighting, soft contact shadow only around the individual object, subtle painterly low-poly finish, generous 18 percent padding in every cell. Exact subjects in row-major order: top row: Construction, a small ivory cottage with green roof and wooden mallet; Population, three friendly simplified little citizen busts in cream and green; Research, an open illuminated book with a brass magnifying glass; Trade, an elegant little cream-sailed wooden merchant boat with a small crate. Bottom row: Diplomacy, two ivory-gloved hands clasped in a handshake above a rolled parchment treaty and a red wax seal; Finance, a leather ledger with a small stack of gold coins; Army, an emerald shield with brass rim and two crossed historical swords; Notifications, a handsome brass harbor bell with a small ivory parchment note. Every icon fully inside its own cell, clearly separated and comparable in visual weight. This is one intentional game UI sprite sheet.",
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "2f7678dfd6d4df85419bfad862e07678e9056b160c61d74817516f30d232dacf",
+      "revision": 1,
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved.",
+      "releaseApproved": false,
+      "notes": "Original navigation symbol with transparent background."
     }
   ],
   "pending": [

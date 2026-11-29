@@ -1,0 +1,50 @@
+[
+  {
+    "id": "imperial-eagle",
+    "path": "/assets/heraldry/imperial-eagle.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "alpha": true,
+    "sha256": "8f03c5347da586c0dca5df609b032960f6a48963164aa3a651ee803a1f21c296",
+    "source": "Built-in imagegen; preserved original in docs/art-source/heraldry/imperial-eagle.png",
+    "usage": "National flag charge; metallic original or embroidery tint"
+  },
+  {
+    "id": "rampant-lion",
+    "path": "/assets/heraldry/rampant-lion.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "alpha": true,
+    "sha256": "ea210ce4e9878463a379a41e7ad31a655033530ebc418210f76cda1f2db8a047",
+    "source": "Built-in imagegen; preserved original in docs/art-source/heraldry/rampant-lion.png",
+    "usage": "National flag charge; metallic original or embroidery tint"
+  },
+  {
+    "id": "white-stag",
+    "path": "/assets/heraldry/white-stag.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "alpha": true,
+    "sha256": "a839545097e88319db199ad2af12fe80520518c3bd471a39ccb34e991941b756",
+    "source": "Built-in imagegen; preserved original in docs/art-source/heraldry/white-stag.png",
+    "usage": "National flag charge; metallic original or embroidery tint"
+  },
+  {
+    "id": "royal-caravel",
+    "path": "/assets/heraldry/royal-caravel.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "alpha": true,
+    "sha256": "b749bd12c03f00cfd58efef791c072a1544a481c687676fe5342df8b7c3c3d68",
+    "source": "Built-in imagegen; preserved original in docs/art-source/heraldry/royal-caravel.png",
+    "usage": "National flag charge; metallic original or embroidery tint"
+  }
+]

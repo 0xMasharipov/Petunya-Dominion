@@ -13,3 +13,6 @@ backups
 test-results
 .playwright
 *.tsbuildinfo
+models
+new_assets
+docs/art-source

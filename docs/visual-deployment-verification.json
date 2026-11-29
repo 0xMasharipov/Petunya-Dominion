@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-28T07:39:39.044045+00:00",
+  "project": "petunya-wars",
+  "published": true,
+  "implementation": "deployed to production",
+  "validation": {
+    "tests": {
+      "passed": 99,
+      "failed": 0,
+      "skipped": 1,
+      "reason": "Local WebSocket binding was denied by the environment"
+    },
+    "productionBuild": "passed",
+    "contentValidation": "passed",
+    "firefoxMenu": "passed desktop/mobile, campaign controls and Turkish switching",
+    "firefoxFlagEditor": "passed pattern/emblem/shape interactions and mobile width",
+    "geometryPreviews": "five captured using native models and SVG renderer",
+    "webglAcceptance": "not available in this environment",
+    "audio": "18 assets remastered, decoded and measured; human listening unverified"
+  },
+  "deployment": {
+    "state": "READY",
+    "method": "Vercel CLI with existing project API credential supplied through the environment",
+    "remoteBuild": "passed",
+    "rootPage": "HTTP 200 and current build bundle confirmed",
+    "apiHealth": {
+      "ok": true,
+      "contentVersion": "petunya-0.3.0",
+      "transport": "http"
+    },
+    "contentManifest": "77 buildings; deployed content hash matches local",
+    "generatedIcon": "deployed favicon SHA-256 matches local"
+  },
+  "screenshots": [
+    "artifacts/polish-menu-desktop-firefox.png",
+    "artifacts/polish-menu-mobile-firefox.png",
+    "artifacts/polish-flag-editor-firefox.png",
+    "artifacts/polish-civic-firefox.png",
+    "artifacts/polish-construction-firefox.png",
+    "artifacts/polish-ships-firefox.png",
+    "artifacts/polish-upgrades-firefox.png"
+  ],
+  "productionUrl": "https://petunya-wars.vercel.app",
+  "deploymentUrl": "https://petunya-wars-jntxbcimt-0xtabdel0xs-projects.vercel.app",
+  "deploymentId": "dpl_4Ub2LLsB2hXRwdVp6nwKpkxdZ5S7"
+}

@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "generatedAt": "2026-11-28",
   "assets": [
     {
@@ -13,15 +13,16 @@
       "path": "apps/web/public/assets/audio/harbor_ambience.mp3",
       "url": "/assets/audio/harbor_ambience.mp3",
       "durationSeconds": 11.4,
-      "peakDb": -15.9,
-      "meanDb": -30.3,
+      "peakDb": -14.3,
+      "meanDb": -28.4,
       "bytes": 114723,
-      "sha256": "458798c0223d22f848c5a689953a9c6b2343273d826b718ec8d69015d46502c2",
+      "sha256": "506a45bbf7de11f341ee8e184b76881e0bf12f3f62dae09968929c7bdd8b8c2a",
       "originalSha256": "38e8b7b911e122c01cd901fb0127977b2ffffab0057034ad9e685fed3484213a",
       "originalPath": "artifacts/audio-generation/harbor_ambience.raw",
       "billedCredits": 132,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "village_ambience",
@@ -34,15 +35,16 @@
       "path": "apps/web/public/assets/audio/village_ambience.mp3",
       "url": "/assets/audio/village_ambience.mp3",
       "durationSeconds": 11.4,
-      "peakDb": -7.6,
-      "meanDb": -30.1,
+      "peakDb": -7.4,
+      "meanDb": -29,
       "bytes": 114723,
-      "sha256": "4945a7c0139c4c66e5ee6e048150df06467f230660e827032d8315ac8bde7b59",
+      "sha256": "69d8fe80596a862f677e6a7da09ad043b4a52feab9c29c0279fa6d1141e34268",
       "originalSha256": "eb6ae7ddf5ae2973f135e450c494e52f7e3d13683a24133c5bb739d0b9b6418d",
       "originalPath": "artifacts/audio-generation/village_ambience.raw",
       "billedCredits": 132,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "troop_march",
@@ -55,15 +57,16 @@
       "path": "apps/web/public/assets/audio/troop_march.mp3",
       "url": "/assets/audio/troop_march.mp3",
       "durationSeconds": 6,
-      "peakDb": -2.3,
-      "meanDb": -23.3,
+      "peakDb": -5.3,
+      "meanDb": -23.4,
       "bytes": 60649,
-      "sha256": "bae8f34282cdc2f1b31103ca44b85c08e59ad4d8086080cf360844202d548e48",
+      "sha256": "6eaee0a5ef135d42f644a7399ac5834ad4dd6bb140e4122d341dccd5639af0a2",
       "originalSha256": "b2471080d9db40f3456c9e15d6580d062c955c235ae3316b2ee6c3fa0d705b28",
       "originalPath": "artifacts/audio-generation/troop_march.raw",
       "billedCredits": 66,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "troop_ready",
@@ -76,15 +79,16 @@
       "path": "apps/web/public/assets/audio/troop_ready.mp3",
       "url": "/assets/audio/troop_ready.mp3",
       "durationSeconds": 2,
-      "peakDb": -3.4,
-      "meanDb": -24.9,
+      "peakDb": -5.5,
+      "meanDb": -25.3,
       "bytes": 20682,
-      "sha256": "d1a50a61f6313436b611a7e76bec5f6115cf8b9f22899891abd15701678ce8b3",
+      "sha256": "ea4286f1ecc6477a24202a10533f71aa01d45c853caa9933f5c60993f04af61f",
       "originalSha256": "c48d2e4f516954f4bac73d60c4ae40abdbcf73c53661a615ba6d322a5d620204",
       "originalPath": "artifacts/audio-generation/troop_ready.raw",
       "billedCredits": 22,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "troop_attack",
@@ -97,15 +101,16 @@
       "path": "apps/web/public/assets/audio/troop_attack.mp3",
       "url": "/assets/audio/troop_attack.mp3",
       "durationSeconds": 3,
-      "peakDb": -2,
-      "meanDb": -26.8,
+      "peakDb": -4.6,
+      "meanDb": -27.3,
       "bytes": 30608,
-      "sha256": "5e0c3d3338669e5df522802892570252d2e1841802fd6c35b32281e7db80a6b1",
+      "sha256": "70debb94a4a4de94462c261ace85af4fc54abada89a19d55994b0f58203f7794",
       "originalSha256": "06939b44f62fc8f43e68667461e7553a1cc2df1ae8dc4580594f358dd8bbd218",
       "originalPath": "artifacts/audio-generation/troop_attack.raw",
       "billedCredits": 33,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "cannon",
@@ -118,15 +123,16 @@
       "path": "apps/web/public/assets/audio/cannon.mp3",
       "url": "/assets/audio/cannon.mp3",
       "durationSeconds": 3,
-      "peakDb": -2.5,
-      "meanDb": -24.4,
+      "peakDb": -5.3,
+      "meanDb": -23.8,
       "bytes": 30608,
-      "sha256": "7bea7bf35b4065606c22dbb6912893c3cd470d180541d8ccb66716032f486b34",
+      "sha256": "9a510673f21e6893f8f8743fd3001642eab12148a77e3b3687932dc9dd4570f0",
       "originalSha256": "0cf052d897a5e19c34ae0e6b8bb1555e8bddb3fa019318a62d154787150ff402",
       "originalPath": "artifacts/audio-generation/cannon.raw",
       "billedCredits": 33,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "ship_bell",
@@ -139,15 +145,16 @@
       "path": "apps/web/public/assets/audio/ship_bell.mp3",
       "url": "/assets/audio/ship_bell.mp3",
       "durationSeconds": 2,
-      "peakDb": -7.7,
-      "meanDb": -31,
+      "peakDb": -10.2,
+      "meanDb": -30.3,
       "bytes": 20682,
-      "sha256": "bbc4ce3bdd6372c53c5c97fadf36715fa3d93a4cf9e2d3d87fcd54e96b8ef3db",
+      "sha256": "3e977e950b2b38885b0e66260ec70add3b80738bbec2e371f10063cb5ea0b63e",
       "originalSha256": "679d5e45d4c6499ef560d6ca92d28e3a8e8dda8d940a8d2c27281726b5c63f7a",
       "originalPath": "artifacts/audio-generation/ship_bell.raw",
       "billedCredits": 22,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "build",
@@ -160,15 +167,16 @@
       "path": "apps/web/public/assets/audio/build.mp3",
       "url": "/assets/audio/build.mp3",
       "durationSeconds": 2,
-      "peakDb": -3.2,
-      "meanDb": -24.3,
+      "peakDb": -6.2,
+      "meanDb": -27.1,
       "bytes": 20682,
-      "sha256": "ef4f46337687ff4b77167a7a0dd336402175e4359dd707b73d7fd3e87547e407",
+      "sha256": "c5762cfd86d1b12997cbb66705e2dce4c7213b6f150ce719165728897a28226f",
       "originalSha256": "89f56fa278c7df08a9419d31619c2753a93121610db10c11259856938f3d09dc",
       "originalPath": "artifacts/audio-generation/build.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "coins",
@@ -181,15 +189,16 @@
       "path": "apps/web/public/assets/audio/coins.mp3",
       "url": "/assets/audio/coins.mp3",
       "durationSeconds": 1,
-      "peakDb": -4.1,
-      "meanDb": -24.8,
+      "peakDb": -6,
+      "meanDb": -27.6,
       "bytes": 10755,
-      "sha256": "d26285a8903f3048fab687555015b7a7eb9eeec20edf45bd64ae9beba23098f4",
+      "sha256": "8ef2a45ddbc5b332f2ec471515547e1503505917138b0041ae162fb180cc04f6",
       "originalSha256": "64bff7a974b22fdf538c19bdf4a011f8ec3b981cdd84b13d14c34e36e7633704",
       "originalPath": "artifacts/audio-generation/coins.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "research",
@@ -201,16 +210,21 @@
       "prompt": "A paper page turns followed by three soft ascending celesta notes, a modest warm discovery notification for a historical strategy game. Short and delicate, no vocals, no loud fanfare.",
       "path": "apps/web/public/assets/audio/research.mp3",
       "url": "/assets/audio/research.mp3",
-      "durationSeconds": 2,
-      "peakDb": -8.1,
-      "meanDb": -22.4,
-      "bytes": 20682,
-      "sha256": "457bc44b982c11d2ea971a5e85e5ebd24a46a22f8ed9ff2f5e44fc375b11d821",
+      "durationSeconds": 0.9,
+      "peakDb": -5.5,
+      "meanDb": -25.2,
+      "bytes": 9710,
+      "sha256": "98d5d85a88ef37d0f6d4f168e5092110f2606fe1a384dfde6aae2b220a9f74ec",
       "originalSha256": "a233c920b32b344b618f1a55d2eb5f2759389bfcbf0c2f1538be491943d6d1a2",
       "originalPath": "artifacts/audio-generation/research.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2,
+      "remasterSource": {
+        "id": "ship_move",
+        "sha256": "9c2c20a4df2a51d347f67617c9efea20c4046b5b0bce18347e5d3ad11cef87dc"
+      }
     },
     {
       "id": "diplomacy",
@@ -222,16 +236,21 @@
       "prompt": "A wax seal pressed onto parchment and a restrained warm two-note brass chord, treaty agreement notification in a historical strategy game. Very short, calm and dignified, no voice, no drums.",
       "path": "apps/web/public/assets/audio/diplomacy.mp3",
       "url": "/assets/audio/diplomacy.mp3",
-      "durationSeconds": 2,
-      "peakDb": -6.4,
-      "meanDb": -25.2,
-      "bytes": 20682,
-      "sha256": "0d7aaa7aa5b310aa60f05b892313b5bfc8fa5e1f73e9dd792c5624bebb3405af",
+      "durationSeconds": 0.8,
+      "peakDb": -7.4,
+      "meanDb": -27.6,
+      "bytes": 8665,
+      "sha256": "bb116604b65153484eda558c1d5dafcbc687aef9459e0008ebfd5697b75ccbe1",
       "originalSha256": "758d5191392e481869d933fbe6bf8bc978ca5444c7b2e0ca89352cc7eb943c11",
       "originalPath": "artifacts/audio-generation/diplomacy.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2,
+      "remasterSource": {
+        "id": "coins",
+        "sha256": "d26285a8903f3048fab687555015b7a7eb9eeec20edf45bd64ae9beba23098f4"
+      }
     },
     {
       "id": "error",
@@ -243,16 +262,17 @@
       "prompt": "One very soft low wooden double knock for an unavailable game action. Discreet tactile interface feedback, no alarming buzzer, no music, no speech, extremely short.",
       "path": "apps/web/public/assets/audio/error.mp3",
       "url": "/assets/audio/error.mp3",
-      "durationSeconds": 0.6,
-      "peakDb": -9.6,
-      "meanDb": -27.1,
-      "bytes": 6576,
-      "sha256": "34f804bfa6c5a9fc72c9af5394a72426350fb019d15fea6e96ff965577e32b25",
+      "durationSeconds": 0.42,
+      "peakDb": -9.5,
+      "meanDb": -26.1,
+      "bytes": 5008,
+      "sha256": "2444995039281bf09d916892b2d7ab966c44730c57182e55515d4d1e1e3641b1",
       "originalSha256": "4f6415b54a8a2c30e250b7461ac4a18f0c20b97395b22e2babeadf5fa6d6b27f",
       "originalPath": "artifacts/audio-generation/error.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "select",
@@ -264,16 +284,21 @@
       "prompt": "One gentle dry wooden tick, compact tactile strategy-game menu selection sound, soft rounded attack, no reverb, no speech, no music.",
       "path": "apps/web/public/assets/audio/select.mp3",
       "url": "/assets/audio/select.mp3",
-      "durationSeconds": 0.48,
-      "peakDb": -3.4,
-      "meanDb": -32.7,
-      "bytes": 5531,
-      "sha256": "5c02687d1d12eee5eb88b7f24b3267c0eaab68243a0311763bb9a2b88bac320d",
+      "durationSeconds": 0.22,
+      "peakDb": -5.3,
+      "meanDb": -17.4,
+      "bytes": 2919,
+      "sha256": "1bd5df875a100fd1c9f8cce780497abede2ac3c3ed0cbe35d7025e266c48fe22",
       "originalSha256": "3987e5e3b99b8c6e19717a2a2293b9671c25012002ac14432b127347e900e844",
       "originalPath": "artifacts/audio-generation/select.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2,
+      "remasterSource": {
+        "id": "build",
+        "sha256": "ef4f46337687ff4b77167a7a0dd336402175e4359dd707b73d7fd3e87547e407"
+      }
     },
     {
       "id": "victory",
@@ -286,15 +311,16 @@
       "path": "apps/web/public/assets/audio/victory.mp3",
       "url": "/assets/audio/victory.mp3",
       "durationSeconds": 4,
-      "peakDb": -6.3,
-      "meanDb": -23.5,
+      "peakDb": -8.4,
+      "meanDb": -24.1,
       "bytes": 40796,
-      "sha256": "609cf1981595c7f77bb6a4db917a05d4c735710fced49de99fc84dfa3e471747",
+      "sha256": "01a6299c3ffdd3f5cbfb7b2a031c84d7c2bc8f6d315297f3d4d28a938083c427",
       "originalSha256": "a0c06bc61e7c08249507619aa15f5a241d523199fd1ed89057e43c6e8553a347",
       "originalPath": "artifacts/audio-generation/victory.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "ship_move",
@@ -307,15 +333,16 @@
       "path": "apps/web/public/assets/audio/ship_move.mp3",
       "url": "/assets/audio/ship_move.mp3",
       "durationSeconds": 2,
-      "peakDb": -2.5,
-      "meanDb": -25.2,
+      "peakDb": -5.5,
+      "meanDb": -27.7,
       "bytes": 20682,
-      "sha256": "9c2c20a4df2a51d347f67617c9efea20c4046b5b0bce18347e5d3ad11cef87dc",
+      "sha256": "eea2b79a21ef4b33e8a7b21a09ba92ebe6abe21ed473e5fd7790c970e08cab90",
       "originalSha256": "77cb3b12e4cd15a52f512ec0aaece5954661a955305c28f7d9ba86cbaa07658c",
       "originalPath": "artifacts/audio-generation/ship_move.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "menu_music",
@@ -329,14 +356,15 @@
       "url": "/assets/audio/menu_music.mp3",
       "durationSeconds": 63.4,
       "peakDb": -9.1,
-      "meanDb": -26.1,
+      "meanDb": -27.3,
       "bytes": 1015684,
-      "sha256": "5885d66961d8d6362cd742b432269f7cdc4eae149bb0dcdca29c680d940bcd97",
+      "sha256": "82996e4fc69dc48cf9a2c3bb36e323b4f03cd17e8c95c23d0bcdea57eb1195fb",
       "originalSha256": "39dcaa97e6cdf573de760416ba92e98e83c20f35877cc5197afa5b8258b01953",
       "originalPath": "artifacts/audio-generation/menu_music.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "settlement_music",
@@ -349,15 +377,16 @@
       "path": "apps/web/public/assets/audio/settlement_music.mp3",
       "url": "/assets/audio/settlement_music.mp3",
       "durationSeconds": 79.4,
-      "peakDb": -4.9,
-      "meanDb": -25.6,
+      "peakDb": -6.8,
+      "meanDb": -27.4,
       "bytes": 1271475,
-      "sha256": "c486a3b192d0c5e2352f9c48ac626320d4de4a481f468328be3ce96eb824951a",
+      "sha256": "0cb2a4cb0b9c8c506a7228164d7056bf00a6548f912a1c01df6ed50dba453e7b",
       "originalSha256": "c6cd3c288134cdbb82c93d23ae5f855417702233c6733231bf4f446df75ca34c",
       "originalPath": "artifacts/audio-generation/settlement_music.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     },
     {
       "id": "battle_music",
@@ -371,15 +400,16 @@
       "url": "/assets/audio/battle_music.mp3",
       "durationSeconds": 47.4,
       "peakDb": -9.2,
-      "meanDb": -27.3,
+      "meanDb": -27.2,
       "bytes": 759475,
-      "sha256": "b5802acc1f85f9d3628f9e35164ff492c91f02721cb73efb431a4827d564c3b7",
+      "sha256": "8ffc8255d2c28069e10fa666ca1d294bb26545a0edb534bf63b15239ef32d435",
       "originalSha256": "575eaad2bbaa3defa7bdef6c2bd07270928fa577f6dda3f86c216f518a841915",
       "originalPath": "artifacts/audio-generation/battle_music.raw",
       "billedCredits": null,
-      "processing": "44.1kHz MP3; normalized loudness and controlled peak; ambience/music have a 0.6s circular crossfade, effects have short edge fades.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+      "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
+      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "processingRevision": 2
     }
   ],
-  "verification": "Files decoded and measured with FFmpeg; browser listening acceptance remains pending."
+  "verification": "All remastered files decoded with FFmpeg and measured with FFprobe. Browser listening acceptance remains pending."
 }

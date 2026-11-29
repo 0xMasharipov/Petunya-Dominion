@@ -1,4 +1,4 @@
-import {BUILDINGS,CAPACITY,GOODS,SCALE,TECHNOLOGIES,UNITS,type Good,type Goods} from '../../content/src/index.ts';
+import {isFreightHub,storageBonus,providesService,BUILDINGS,CAPACITY,GOODS,SCALE,TECHNOLOGIES,UNITS,type Good,type Goods} from '../../content/src/index.ts';
 import {isLand} from '../../content/src/maps.ts';
 import {applyCommand} from './commands.ts';
 import {cancelContract,repay,updateContracts,updateLoans} from './commerce.ts';
@@ -16,7 +16,7 @@ function distance(a:{x:number;y:number},b:{x:number;y:number}) {return Math.hypo
 function working(b:BuildingState) {return !b.construction&&b.enabled&&b.health>0}
 function roadNetwork(s:CampaignState,t:SettlementState) {
  const roads=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&['dirt_road','paved_road','railway','bridge'].includes(b.kind)&&working(b));
- const warehouses=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&['warehouse','freight_depot','trading_harbor'].includes(b.kind)&&working(b));
+ const warehouses=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&isFreightHub(b.kind)&&working(b));
  const atPoint=new Map(roads.map(r=>[`${r.x},${r.y}`,r]));
  const queue=roads.filter(r=>warehouses.some(w=>touching(r,w,3))),connected=new Set(queue.map(r=>r.id));
  for(let at=0;at<queue.length;at++){const r=queue[at];for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const next=atPoint.get(`${r.x+dx},${r.y+dy}`);if(next&&!connected.has(next.id)){connected.add(next.id);queue.push(next)}}}
@@ -30,7 +30,7 @@ export function economy(s:CampaignState) {
   const n=s.nations[t.nationId],i=t.inventory,buildings=Object.values(s.buildings).filter(b=>b.settlementId===t.id),roads=roadNetwork(s,t);
   const workingByKind=new Map<string,BuildingState[]>();
   for(const building of buildings)if(working(building)){const list=workingByKind.get(building.kind);if(list)list.push(building);else workingByKind.set(building.kind,[building])}
-  i.capacity=(4000+buildings.filter(b=>['warehouse','freight_depot'].includes(b.kind)&&working(b)).reduce((sum,b)=>sum+1000*b.level,0))*SCALE;
+  i.capacity=(4000+buildings.filter(b=>storageBonus(b.kind)>0&&working(b)).reduce((sum,b)=>sum+storageBonus(b.kind)*b.level,0))*SCALE;
   // Preserve protected cargo and collateral if a warehouse is damaged or demolished.
   i.capacity=Math.max(i.capacity,total(i.available)+total(i.reserved)+total(i.inbound)+total(i.collateral));
   let workers=buildings.filter(b=>b.kind==='residence'&&working(b)).reduce((sum,b)=>sum+b.residents,0),handling=40*SCALE;
@@ -42,6 +42,7 @@ export function economy(s:CampaignState) {
    const needs=Math.ceil(d.workers*(1+(b.level-1)*.2));
    if(needs>workers){b.operating='workers';continue}workers-=needs;
    const upkeep=d.upkeep*SCALE/60;if(n.gold<upkeep){b.operating='funds';continue}n.gold-=Math.floor(upkeep);
+   if(d.researchRate)n.research+=Math.round(d.researchRate*SCALE);
    if(d.id==='school'||d.id==='university')n.research+=Math.round((d.id==='university'?.5:.12)*SCALE);
    if(!d.recipe||d.id==='power_station'){b.operating='working';continue}
    const r=d.recipe;
@@ -49,7 +50,7 @@ export function economy(s:CampaignState) {
    if(handling<=0){b.operating='congestion';continue}
    // Buffer transfers reserve a cart job. Distance and road surface determine its travel time.
    const cycleInput=fixed(r.input),nearest=roads.filter(road=>touching(road,b)).sort((a,c)=>distance(a,b)-distance(c,b))[0];
-   const warehouse=buildings.filter(w=>['warehouse','freight_depot'].includes(w.kind)&&working(w)).sort((a,c)=>distance(a,b)-distance(c,b))[0];
+   const warehouse=buildings.filter(w=>isFreightHub(w.kind)&&working(w)).sort((a,c)=>distance(a,b)-distance(c,b))[0];
    const travel=Math.max(1,Math.ceil((warehouse?distance(warehouse,b):8)/(nearest?.kind==='railway'?16:nearest?.kind==='paved_road'?10:8)));
    if(!b.freightJob&&total(b.outputBuffer)>0&&space(i)>=total(b.outputBuffer)&&handling>=total(b.outputBuffer)){
     const cargo={...b.outputBuffer};b.outputBuffer={};add(i.inbound,cargo);handling-=total(cargo);b.freightJob={goods:cargo,direction:'output',remaining:travel,total:travel};
@@ -78,7 +79,7 @@ export function economy(s:CampaignState) {
   let satisfied=0;
   for(const home of homes){
    const services=['town_hall','well','marketplace','general_store',...(home.residenceClass>=1?['police_station']:[]),...(home.residenceClass>=2?['school','hospital']:[]),...(home.residenceClass>=3?['university']:[])];
-   const covered=services.filter(kind=>(workingByKind.get(kind)??[]).some(b=>distance(b,home)<40)).length;
+   const covered=services.filter(service=>buildings.some(b=>working(b)&&providesService(b.kind,service)&&distance(b,home)<40)).length;
    const requiredGoods=home.residenceClass===0?[]:home.residenceClass===1?['garments']:home.residenceClass===2?['garments','beer']:['garments','medicine','newspapers'];
    let supplied=0;
    for(const good of requiredGoods){const g=good as Good,q=Math.ceil(home.residents*SCALE/3600);if(i.available[g]>=q){i.available[g]-=q;supplied++}}
@@ -147,8 +148,9 @@ function victory(s:CampaignState) {
  if(s.winner)s.status='finished';
 }
 function ai(s:CampaignState):CampaignState {
+ const interval=s.config.difficulty==='easy'?80:s.config.difficulty==='hard'?20:40;
  for(const seat of Object.values(s.seats)) {
-  if(seat.human&&!seat.defensiveAI||s.tick%40!==Number(seat.id.split('-')[1])*5%40)continue;
+  if(seat.human&&!seat.defensiveAI||s.tick%interval!==Number(seat.id.split('-')[1])*5%interval)continue;
   const payload=planAI(s,seat);if(!payload)continue;
   const id=`ai-${seat.id}-${s.tick}`,result=applyCommand(s,seat.id,{id,sequence:seat.sequence+1,contentVersion:s.config.contentVersion,payload});s=result.state;if(!result.result.accepted&&payload.type==='trade_accept')(s.seats[seat.id].aiCooldowns??={})[payload.proposalId]=s.time+300;delete s.results[seat.id+':'+id];
  }

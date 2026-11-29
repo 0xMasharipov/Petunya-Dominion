@@ -1,5 +1,5 @@
 import {BUILDINGS,SCALE} from '../../content/src/index.ts';
-import {allocated,isCoast,isLand,islandAt,settlementAnchor,type MapId,type Point} from '../../content/src/maps.ts';
+import {allocated,isCoast,isLand,islandAt,resourceIslands,settlementAnchor,type MapId,type Point} from '../../content/src/maps.ts';
 import type {BuildingState,SettlementState} from './types.ts';
 export const CAPITAL_RADIUS=96;
 export const PORT_DISTRICT_DISTANCE=28;
@@ -21,7 +21,7 @@ export function districtError(buildings:BuildingState[],settlementId:string,kind
 }
 export function foundingSiteError(map:MapId,ship:Point,point:Point,settlements:SettlementState[],orientation=0) {
  const island=islandAt(map,point.x,point.y);
- if(island<0||island>=2)return 'error.starting_island';
+ if(island<0||resourceIslands(map).some(p=>p.id===island))return 'error.starting_island';
  if(Math.hypot(ship.x-point.x,ship.y-point.y)>32)return 'error.range';
  if(!isCoast(map,point.x,point.y,12))return 'error.coast';
  const [w,h]=orientation?[4,6]:[6,4];

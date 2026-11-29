@@ -1,0 +1,366 @@
+{
+  "generator": "built-in image_gen.imagegen",
+  "derivation": "Regular atlas cell extraction and resizing with ImageMagick; generated alpha preserved.",
+  "assets": [
+    {
+      "path": "apps/web/public/assets/campaign/construction/cottage-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "2fa0a0ea2cbf5b06d89cb40bedee39a256d1b8205066dc2ded281fc3cc759068"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/townhouse-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        314,
+        0,
+        313,
+        314
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "2aeb3d370c2c14ba8184bd3cca99b5ed2af65210e8068aa468a21773dd087fd5"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/town-hall-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        627,
+        0,
+        314,
+        314
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "4fc6873ee2054928c0a4ce2029966cd50965b872415d7f8ea25ec2c0bb577796"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/palace-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        941,
+        0,
+        313,
+        314
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "157e1e842a11f3337c3e593383ed979f71d65f7b5ee461d98d45ce81d84db739"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/market-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        0,
+        314,
+        314,
+        313
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "d2aee05dec06b3d2c8933d7087e030f9b80695acf6a5f03bbbd475106562d003"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/warehouse-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        314,
+        314,
+        313,
+        313
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "b7db4e9824f8dfe66d47c3a6b7a377870ffe12ecf0e9ca5a26f4f04fee868ac4"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/harbor-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        627,
+        314,
+        314,
+        313
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "c56ec4e242080f784b3d14d59c49ea80f7e337f3bc24c044cf08c612c583d9a4"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/farm-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        941,
+        314,
+        313,
+        313
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "d821adcb173f8ba37aeadd148cede2faa51aa2fdfee0bcc07fbb02264053ccd2"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/lumber-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        0,
+        627,
+        314,
+        314
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "6bba34155cb18dc3362d96bdc9b6e3e3e88302ceeae7ff159a1fa47ff4d4d2f1"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/quarry-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        314,
+        627,
+        313,
+        314
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "852f05956711a9298c53afa92288e279f7a286cb6f7cb77b80d28ece2957cc5e"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/windmill-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        627,
+        627,
+        314,
+        314
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "6c989e653edcba6b93e203041eac02ff05f9cb8282c6cf22e4ee7393f81fa6c6"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/bakery-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        941,
+        627,
+        313,
+        314
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "d4ab2ed66ab4c77faffbdffea197554c08a54c350ec1b4cdf86a073d572e200d"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/barracks-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        0,
+        941,
+        314,
+        313
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "8ebbaf152a8afaca1ab30edc63a83d6063afffcdb506a3162d6559c8d8d4d14d"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/watchtower-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        314,
+        941,
+        313,
+        313
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "0b016a3bb386fdc83f38f81352e9efd397824d9e59153b74edc28cd1a5b7d270"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/school-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        627,
+        941,
+        314,
+        313
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "89b7885ae865477e0a75e7bfa26fb7eb2997810646014a5388f3ee059c9fb580"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/construction/hospital-v2.png",
+      "source": "docs/art-source/hearth-construction-atlas-v2.png",
+      "crop": [
+        941,
+        941,
+        313,
+        313
+      ],
+      "dimensions": [
+        288,
+        288
+      ],
+      "sha256": "0b54c7daff5dae0f588a807d7a8a2f53a4c810e6a559bb0c535bbad8ac7dc316"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/navigation/build-v2.png",
+      "source": "docs/art-source/hearth-navigation-atlas-v2.png",
+      "crop": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "a12a3145e3fe81a1900970854cb50a5ebfea2c710d85e96d10a7e273da340996"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/navigation/needs-v2.png",
+      "source": "docs/art-source/hearth-navigation-atlas-v2.png",
+      "crop": [
+        444,
+        0,
+        443,
+        444
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "12de71eff468a544f5764d3db99c8ea9d76489f69872fc2d2e6c777a0c4e9138"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/navigation/research-v2.png",
+      "source": "docs/art-source/hearth-navigation-atlas-v2.png",
+      "crop": [
+        887,
+        0,
+        444,
+        444
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "1c948f0411d41bcaddb40d33a113b3f6aec877ab414f5f9e3090582e115c5e55"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/navigation/trade-v2.png",
+      "source": "docs/art-source/hearth-navigation-atlas-v2.png",
+      "crop": [
+        1331,
+        0,
+        443,
+        444
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "f32be45071e24287fb79f89801280bd7a9952b44a4fcb79f3ab9a58796104e7e"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/navigation/diplomacy-v2.png",
+      "source": "docs/art-source/hearth-navigation-atlas-v2.png",
+      "crop": [
+        0,
+        444,
+        444,
+        443
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "1453abdcc86630ebf552668d4f4723c976551913047816167994953a50a8209a"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/navigation/finance-v2.png",
+      "source": "docs/art-source/hearth-navigation-atlas-v2.png",
+      "crop": [
+        444,
+        444,
+        443,
+        443
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "82b31972f95ab7681d5cfc81b16e657e951df28186d94791a3246f6fd4dbffdf"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/navigation/army-v2.png",
+      "source": "docs/art-source/hearth-navigation-atlas-v2.png",
+      "crop": [
+        887,
+        444,
+        444,
+        443
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "ecfac97d0db8686944bf23cb29ba16ca990042ae6f370797673362985b6a1b64"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/navigation/events-v2.png",
+      "source": "docs/art-source/hearth-navigation-atlas-v2.png",
+      "crop": [
+        1331,
+        444,
+        443,
+        443
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "9e9a53402bbc50adda8d0874e5667885a72e764630c32beb4384853cd9ace9c2"
+    }
+  ]
+}

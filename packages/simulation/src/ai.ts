@@ -1,3 +1,4 @@
+import {PROMOTION_COST} from '../../content/src/upgrades.ts';
 import {AGE_REQUIREMENTS,BUILDINGS,CAPACITY,GOODS,PRICES,SCALE,TECHNOLOGIES,type Good,type Goods} from '../../content/src/index.ts';
 import {isLand,islandAt,harborPoint,seaPoint,type Point} from '../../content/src/maps.ts';
 import type {Payload} from '../../protocol/src/index.ts';
@@ -56,7 +57,7 @@ export function planAI(s:CampaignState,seat:Seat):Payload|null {
  for(const kind of essentials){const desired=kind==='grain_farm'?Math.max(1,Math.ceil(population/350)):['tailor','weaving_workshop','sheep_farm','brewery','hop_farm'].includes(kind)?Math.max(1,Math.ceil(population/450)):1;if(count(kind)<desired){const producer=build(kind);if(producer)return producer}}
  const homes=own.filter(b=>b.kind==='residence');const targetPopulation=[160,500,1200,2000][n.age-1],homeTarget=Math.ceil(targetPopulation/(CAPACITY[n.age-1]*.75));
  if(homes.length<homeTarget){const residence=build('residence',{x:t.x,y:t.y});if(residence)return residence;const elsewhere=build('residence');if(elsewhere)return elsewhere}
- if(n.age>=2&&n.happiness>=70){const home=homes.find((b,index)=>index%4!==0&&!b.construction&&b.residenceClass<n.age-1);if(home){const cost={garments:10,tools:5};if(holds(t.inventory.available,fixed(cost)))return {type:'promote',buildingId:home.id};const materials=buy(cost);if(materials)return materials}}
+ if(n.age>=2&&n.happiness>=70){const home=homes.find((b,index)=>index%4!==0&&!b.construction&&b.residenceClass<n.age-1);if(home){const cost=PROMOTION_COST;if(holds(t.inventory.available,fixed(cost)))return {type:'promote',buildingId:home.id};const materials=buy(cost);if(materials)return materials}}
  if(n.age>=3&&count('frontier_outpost')<2){const direction=count('frontier_outpost')===0?-1:1,fort=build('frontier_outpost',{x:t.x+direction*36,y:t.y});if(fort)return fort}
  if(n.age>=4){const fair=own.find(b=>b.kind==='world_fair');if(!fair){const project=build('world_fair');if(project)return project}else if(!fair.construction&&fair.level<3&&n.gold>=(BUILDINGS.world_fair.cost.gold??0)*SCALE&&holds(t.inventory.available,fixed(BUILDINGS.world_fair.cost)))return {type:'upgrade',buildingId:fair.id}}
  if(s.tick%1200<40){const good=GOODS.find(g=>t.inventory.available[g]>180*SCALE&&s.npcStocks[g]<350*SCALE);if(good)return {type:'npc_trade',settlementId:t.id,good,amount:30,buy:false}}

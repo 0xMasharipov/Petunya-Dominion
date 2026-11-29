@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-28T07:59:59.978Z",
+  "productionUrl": "https://petunya-wars.vercel.app",
+  "deploymentUrl": "https://petunya-wars-on4dui1g9-0xtabdel0xs-projects.vercel.app",
+  "deploymentId": "dpl_4dtEW6taGYq5YSNP5Z7VLVoDEnGx",
+  "state": "READY",
+  "terrainRevision": "terrain-2026-11-28-r1",
+  "published": true,
+  "maps": [
+    {
+      "id": "verdant_strait",
+      "version": 2
+    },
+    {
+      "id": "emerald_reach",
+      "version": 1
+    },
+    {
+      "id": "iron_crescent",
+      "version": 2
+    }
+  ],
+  "contentHash": "9ccf1e370025db2869ce06d4a225742d1e64b96dc4ce1b3554f7d8143e13b6dd",
+  "validation": {
+    "unitTests": {
+      "passed": 104,
+      "failed": 0,
+      "skipped": 1
+    },
+    "productionBuild": "passed locally and on Vercel",
+    "contentValidation": "passed",
+    "firefoxUi": "all three native map images decoded; Emerald Reach selection, four shaded minimaps, campaign controls and mobile width passed",
+    "apiHealth": {
+      "ok": true,
+      "contentVersion": "petunya-0.3.0",
+      "transport": "http"
+    },
+    "rootPage": "HTTP 200; current entry bundle verified",
+    "terrainBundle": {
+      "file": "App-rx1jLSQt.js",
+      "sha256": "68a6084eb475d0e6ff0614af054f45cc0189aa1ce236a5eedd3f02e2e9b18d62",
+      "matchesLocal": true
+    },
+    "nativeEmeraldPreview": {
+      "sha256": "28a761ffe025213ebb9f1f2bbb32cc399a3169156ca41d4b93b961a62df3e9de",
+      "matchesLocal": true
+    },
+    "existingMaps": "published coastline tile hashes retained",
+    "newMap": "four starting ports, four claims per homeland and resource sea routes verified",
+    "webglAcceptance": "unavailable in this environment; geometry and picking tested without a GPU"
+  }
+}

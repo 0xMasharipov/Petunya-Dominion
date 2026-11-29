@@ -1,0 +1,13 @@
+/** Shared, illustrative construction families; names and resource requirements remain authoritative. */
+export const CONSTRUCTION_FAMILIES=['cottage','townhouse','town-hall','palace','market','warehouse','harbor','farm','lumber','quarry','windmill','bakery','barracks','watchtower','school','hospital'] as const;
+export const NAVIGATION_ICONS=['build','needs','research','trade','diplomacy','finance','army','events'] as const;
+export type NavigationIcon=typeof NAVIGATION_ICONS[number];
+export type ConstructionFamily=typeof CONSTRUCTION_FAMILIES[number];
+const families:Record<string,ConstructionFamily>={lighthouse:'watchtower',granary:'warehouse',carpentry_workshop:'lumber',charcoal_kiln:'bakery',observatory:'school',public_bathhouse:'hospital',town_hall:'town-hall',palace:'palace',marketplace:'market',general_store:'market',warehouse:'warehouse',freight_depot:'warehouse',customs_house:'harbor',trading_harbor:'harbor',shipyard:'harbor',repair_dock:'harbor',fishing_hut:'harbor',pier:'harbor',lumber_camp:'lumber',sawmill:'lumber',flour_mill:'windmill',bakery:'bakery',fire_station:'school',police_station:'barracks',barracks:'barracks',watchtower:'watchtower',frontier_outpost:'watchtower',coastal_battery:'watchtower',gatehouse:'watchtower',stone_wall:'watchtower',school:'school',university:'school',hospital:'hospital',apothecary:'hospital',bank:'town-hall',parliament:'palace',tavern:'market',chapel:'school',garden:'farm',plaza:'town-hall',well:'farm',flagpole:'town-hall'};
+export function constructionFamily(kind:string,level=1):ConstructionFamily{
+ if(kind==='residence')return level>1?'townhouse':'cottage';if(families[kind])return families[kind];
+ if(/mine|quarry|pit/.test(kind))return 'quarry';if(/farm|ranch|plantation|orchard|fish|pasture/.test(kind))return 'farm';
+ if(/road|bridge|rail|depot|store/.test(kind))return 'warehouse';return 'lumber';
+}
+export const constructionImage=(kind:string,level=1)=>`/assets/campaign/construction/${constructionFamily(kind,level)}-v2.png`;
+export const navigationImage=(kind:NavigationIcon)=>`/assets/campaign/navigation/${kind}-v2.png`;

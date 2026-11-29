@@ -73,7 +73,7 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
     const parsed=createCampaignSchema.safeParse(body);if(!parsed.success)fail('error.command');
     if(Object.keys(cookies).filter(k=>k.startsWith('petunya_campaign_')).length>=24||!await store.allowCreation(hash(req.ip??'unknown')))fail('error.rate',429);
     const p=parsed.data,id=randomUUID(),sessionToken=token(id),recovery=token(id);
-    const doc:CampaignDocument={state:createCampaign(id,p.name,p.map,p.seed,p.faction,p.difficulty,p.startingAge,p.startingResources),identities:{[hash(sessionToken)]:{seatId:'seat-1',kind:'session'},[hash(recovery)]:{seatId:'seat-1',kind:'recovery'}},presence:{},clock:now};
+    const doc:CampaignDocument={state:createCampaign(id,p.name,p.map,p.seed,p.faction,p.difficulty,p.startingAge,p.startingResources,p.mode),identities:{[hash(sessionToken)]:{seatId:'seat-1',kind:'session'},[hash(recovery)]:{seatId:'seat-1',kind:'recovery'}},presence:{},clock:now};
     if(!await store.write(id,doc,0))fail('error.storage',503);
     return ok({...session(id,'seat-1'),recoveryCode:recovery},201,membershipCookies(sessionToken,id));
    }
@@ -113,7 +113,7 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
    compatible(a.doc);
    if(path==='/api/invitations'&&method==='POST'){
     if(a.member.seatId!=='seat-1')fail('error.owner',403);const seatId=body.seatId;
-    if(typeof seatId!=='string'||!['seat-2','seat-3','seat-4'].includes(seatId))fail('error.lobby',409);
+    if(typeof seatId!=='string'||seatId==='seat-1'||!Object.hasOwn(a.doc.state.seats,seatId)||a.doc.state.config.mode==='solo')fail('error.lobby',409);
     const value=token(a.id);
     await update(a.id,doc=>{
      if(doc.state.status!=='lobby'||doc.state.seats[seatId].human)fail('error.lobby',409);

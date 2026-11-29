@@ -49,3 +49,17 @@ test('campaign presets persist and incompatible saves remain listed without bein
   assert.equal(app.rooms.size,0);assert.deepEqual((await repo.load(campaignId))!.snapshot,saved.snapshot);
  }finally{await app.close();await rm(directory,{recursive:true,force:true})}
 });
+
+test('five-player worker campaigns invite all four other seats and solo campaigns reject invitations',async()=>{
+ const directory=await mkdtemp(join(tmpdir(),'dominion-five-')),previous=process.env.DATA_DIR;process.env.DATA_DIR=directory;const app=await createGameServer();
+ try{
+  const created=await app.inject({method:'POST',url:'/api/campaigns',headers,payload:{name:'Five kingdoms',map:'five_sails',faction:'azure',mode:'multiplayer'}});assert.equal(created.statusCode,201);const cookie=cookieHeader(created.headers['set-cookie']);
+  for(const seatId of ['seat-2','seat-3','seat-4','seat-5']){
+   const invitation=await app.inject({method:'POST',url:'/api/invitations',headers:{...headers,cookie},payload:{seatId},remoteAddress:seatId});assert.equal(invitation.statusCode,201,seatId);
+   const token=new URL(invitation.json().url).searchParams.get('invite'),joined=await app.inject({method:'POST',url:'/api/join',headers,payload:{token},remoteAddress:seatId});assert.equal(joined.statusCode,200);assert.equal(joined.json().seatId,seatId);
+  }
+  for(const seatId of ['seat-6','__proto__','constructor']){const invalid=await app.inject({method:'POST',url:'/api/invitations',headers:{...headers,cookie},payload:{seatId}});assert.equal(invalid.statusCode,409);}
+  const solo=await app.inject({method:'POST',url:'/api/campaigns',headers,payload:{name:'Solo kingdoms',map:'crown_seas',faction:'verdant',mode:'solo'}});assert.equal(solo.statusCode,201);
+  const response=await app.inject({method:'POST',url:'/api/invitations',headers:{...headers,cookie:cookieHeader(solo.headers['set-cookie'])},payload:{seatId:'seat-2'}});assert.equal(response.statusCode,409);
+ }finally{await app.close();await rm(directory,{recursive:true,force:true});if(previous===undefined)delete process.env.DATA_DIR;else process.env.DATA_DIR=previous}
+});

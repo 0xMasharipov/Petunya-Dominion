@@ -1,3 +1,4 @@
+import {PROMOTION_COST,REPAIR_COST} from '../../content/src/upgrades.ts';
 import {AGE_REQUIREMENTS,BUILDINGS,CONTENT_VERSION,SCALE,TECHNOLOGIES,UNITS,type Good} from '../../content/src/index.ts';
 import {allocated,isCoast,isLand,seaPoint,settlementAnchor,MAP_HEIGHT,MAP_WIDTH} from '../../content/src/maps.ts';
 import {commandSchema,type Command,type CommandResult,type Payload} from '../../protocol/src/index.ts';
@@ -7,6 +8,7 @@ import {armyCommandCapacity,CAPITAL_RADIUS,districtError,foundingSiteError} from
 import {event,makeBuilding,uid} from './state.ts';
 import {canTravel} from './navigation.ts';
 import {SpatialIndex} from './spatial.ts';
+import {connectedStroke,isRoad} from './roads.ts';
 import {dimensions,permission,visible} from './visibility.ts';
 import type {CampaignState,CompanyState} from './types.ts';
 const controls=new Set(['ready','start','pause_vote','speed_vote','ai_vote','save','rename','continue']);
@@ -41,6 +43,25 @@ function execute(s:CampaignState,seatId:string,p:Payload) {
  const seat=s.seats[seatId],n=s.nations[seat.nationId],own=(id:string)=>{const b=s.buildings[id];requireRule(b&&b.nationId===n.id&&!s.settlements[b.settlementId].occupiedBy,'error.owner');return b};
  requireRule(controls.has(p.type)||s.status==='running','error.paused');
  switch(p.type) {
+ case 'road_stroke': {
+  requireRule(connectedStroke(p.tiles),'error.road_stroke');
+  const settlement=s.settlements[p.settlementId];requireRule(settlement?.nationId===n.id&&!settlement.occupiedBy,'error.owner');
+  for(const point of p.tiles){
+   const old=Object.values(s.buildings).find(b=>b.x===point.x&&b.y===point.y&&isRoad(b.kind));
+   if(old){
+    requireRule(old.nationId===n.id&&old.settlementId===settlement.id,'error.owner');
+    if(old.kind===p.kind||p.kind==='dirt_road')continue;
+    requireRule(old.kind==='dirt_road'&&!old.construction,'error.construction');
+    delete s.buildings[old.id];
+   }
+   // New road tiles invalidate the placement spatial index within this same atomic stroke.
+   placementIndexes.delete(s);
+   const issue=placementError(s,n.id,p.settlementId,p.kind,point.x,point.y,0);requireRule(!issue,issue??'error.terrain');
+   const road=makeBuilding(s,p.settlementId,p.kind,point.x,point.y,false);
+   reserve(settlement.inventory,road.construction!.cost);n.gold-=road.construction!.gold;s.buildings[road.id]=road;
+  }
+  break;
+ }
  case 'found_port': {
   const ship=s.units[p.shipId];requireRule(ship?.nationId===n.id&&ship.founder&&!ship.contractId,'error.founding_ship');
   requireRule(!Object.values(s.settlements).some(t=>t.nationId===n.id),'error.port_exists');
@@ -57,8 +78,8 @@ function execute(s:CampaignState,seatId:string,p:Payload) {
  case 'demolish': {const b=own(p.buildingId);requireRule(b.kind!=='town_hall'&&!b.construction&&!b.freightJob,'error.construction');const i=s.settlements[b.settlementId].inventory,refund=fixed(BUILDINGS[b.kind].cost);for(const g of Object.keys(refund) as Good[])refund[g]=Math.floor((refund[g]??0)/2);requireRule(space(i)>=total(refund)+total(b.inputBuffer)+total(b.outputBuffer),'error.capacity');add(i.available,refund);add(i.available,b.inputBuffer);add(i.available,b.outputBuffer);delete s.buildings[b.id];break}
  case 'upgrade': {const b=own(p.buildingId),d=BUILDINGS[b.kind],i=s.settlements[b.settlementId].inventory;requireRule(!b.construction&&b.level<3&&n.age>=Math.max(d.age,b.level),'error.age');const cost=fixed(d.cost),gold=(d.cost.gold??0)*SCALE;requireRule(n.gold>=gold&&holds(i.available,cost),'error.stock');reserve(i,cost);n.gold-=gold;b.level++;b.construction={remaining:d.seconds,total:d.seconds,cost,gold};break}
  case 'toggle': {const b=own(p.buildingId);b.enabled=!b.enabled;break}
- case 'repair': {const b=own(p.buildingId);requireRule(n.gold>=100*SCALE,'error.gold');n.gold-=100*SCALE;b.health=100;break}
- case 'promote': {const b=own(p.buildingId);requireRule(b.kind==='residence'&&b.residenceClass<3&&n.age>b.residenceClass+1,'error.age');requireRule(n.happiness>=70,'error.needs');const i=s.settlements[b.settlementId].inventory,cost=fixed({garments:10,tools:5});requireRule(holds(i.available,cost),'error.stock');add(i.available,cost,-1);b.residenceClass++;break}
+ case 'repair': {const b=own(p.buildingId);requireRule(n.gold>=REPAIR_COST.gold*SCALE,'error.gold');n.gold-=REPAIR_COST.gold*SCALE;b.health=100;break}
+ case 'promote': {const b=own(p.buildingId);requireRule(b.kind==='residence'&&b.residenceClass<3&&n.age>b.residenceClass+1,'error.age');requireRule(n.happiness>=70,'error.needs');const i=s.settlements[b.settlementId].inventory,cost=fixed(PROMOTION_COST);requireRule(holds(i.available,cost),'error.stock');add(i.available,cost,-1);b.residenceClass++;break}
  case 'research': {const t=TECHNOLOGIES.find(t=>t.id===p.technology);requireRule(t&&t.age<=n.age,'error.age');requireRule(!n.discoveries.includes(t.id)&&n.researching?.id!==t.id&&!n.researchQueue.includes(t.id),'error.researched');requireRule(!t.prerequisite||n.discoveries.includes(t.prerequisite),'error.prerequisite');requireRule(n.research>=t.cost*SCALE&&n.researchQueue.length<3,'error.research');n.research-=t.cost*SCALE;if(n.researching)n.researchQueue.push(t.id);else n.researching={id:t.id,remaining:t.seconds};break}
  case 'advance_age': {const r=AGE_REQUIREMENTS[n.age];requireRule(r&&n.age<4,'error.age');requireRule(n.population.reduce((a,b)=>a+b,0)>=r.population&&n.discoveries.filter(id=>TECHNOLOGIES.find(t=>t.id===id)?.age===n.age).length>=r.discoveries,'error.prerequisite');const settlement=Object.values(s.settlements).find(t=>t.nationId===n.id&&t.capital)!,cost=fixed(r.cost);requireRule(n.gold>=r.cost.gold*SCALE&&holds(settlement.inventory.available,cost),'error.stock');n.gold-=r.cost.gold*SCALE;add(settlement.inventory.available,cost,-1);n.age++;event(s,'event.age',[n.id],{age:n.age});break}
  case 'tax':n.tax=p.policy;break;
@@ -94,7 +115,7 @@ requireRule(p.order==='outpost'||['load','unload'].includes(p.order)||isLand(s.c
  case 'speed_vote': {s.speedVotes[seatId]=p.speed;if(Object.values(s.seats).filter(v=>v.human&&v.connected).every(v=>s.speedVotes[v.id]===p.speed)){s.speed=p.speed;s.speedVotes={}}break}
  case 'ai_vote': {requireRule(s.pauseReason==='disconnect'&&Object.values(s.seats).some(v=>v.human&&!v.connected),'error.disconnected');if(!s.aiVotes.includes(seatId))s.aiVotes.push(seatId);if(Object.values(s.seats).filter(v=>v.human&&v.connected).every(v=>s.aiVotes.includes(v.id))){for(const v of Object.values(s.seats))if(v.human&&!v.connected)v.defensiveAI=true;s.status='running';s.pauseReason='';s.aiVotes=[]}break}
  case 'save':event(s,'event.saved',[n.id]);break;
- case 'rename':n.name=p.name;n.color=p.color;break;
+ case 'rename':n.name=p.name;n.color=p.color;if(p.heraldry){n.heraldry={...p.heraldry,primary:p.color}}else if(n.heraldry)n.heraldry={...n.heraldry,primary:p.color};break;
  case 'continue':requireRule(s.status==='finished','error.result');s.continued=true;s.status='running';break;
  }
 }

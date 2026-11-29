@@ -1,12 +1,17 @@
 import {z} from 'zod';
 import {CONTENT_VERSION, GOODS} from '../../content/src/index.ts';
+import {MAP_IDS,MAP_WIDTH,MAP_HEIGHT} from '../../content/src/maps.ts';
+import {FLAG_PATTERNS,FLAG_EMBLEMS,FLAG_SHAPES,FLAG_BORDERS,FLAG_PLACEMENTS,FLAG_BADGES,FLAG_FINISHES} from '../../content/src/heraldry.ts';
+const color=z.string().regex(/^#[0-9a-fA-F]{6}$/);
+export const heraldrySchema=z.object({primary:color,secondary:color,accent:color,pattern:z.enum(FLAG_PATTERNS),emblem:z.enum(FLAG_EMBLEMS),shape:z.enum(FLAG_SHAPES),tertiary:color.optional(),border:z.enum(FLAG_BORDERS).optional(),placement:z.enum(FLAG_PLACEMENTS).optional(),badge:z.enum(FLAG_BADGES).optional(),finish:z.enum(FLAG_FINISHES).optional(),emblemScale:z.number().int().min(30).max(150).optional(),emblemRotation:z.number().int().min(-180).max(180).optional(),mirrored:z.boolean().optional()}).strict();
 const id=z.string().min(1).max(100);
 const amount=z.number().int().positive().max(1_000_000);
 const goods=z.partialRecord(z.enum(GOODS),z.number().int().nonnegative().max(1_000_000)).refine(g=>Object.keys(g).length<=32);
-const point={x:z.number().int().min(0).max(1023),y:z.number().int().min(0).max(767)};
+const point={x:z.number().int().min(0).max(MAP_WIDTH-1),y:z.number().int().min(0).max(MAP_HEIGHT-1)};
 const term=z.union([z.literal(900),z.literal(1800),z.literal(3600)]);
 export const treatyKinds=['trade','civilian_passage','military_passage','port_access','alliance','shared_vision','non_aggression','ceasefire','embargo'] as const;
 export const payloadSchema=z.discriminatedUnion('type',[
+ z.object({type:z.literal('road_stroke'),settlementId:id,kind:z.enum(['dirt_road','paved_road']),tiles:z.array(z.object(point).strict()).min(1).max(192)}).strict(),
  z.object({type:z.literal('found_port'),shipId:id,...point,orientation:z.union([z.literal(0),z.literal(1)]).default(0)}).strict(),
  z.object({type:z.literal('build'),settlementId:id,kind:id,...point,orientation:z.union([z.literal(0),z.literal(1)]).default(0)}).strict(),
  ...(['upgrade','cancel','demolish','toggle','promote','repair'] as const).map(type=>z.object({type:z.literal(type),buildingId:id}).strict()),
@@ -42,11 +47,11 @@ export const payloadSchema=z.discriminatedUnion('type',[
  z.object({type:z.literal('ai_vote')}).strict(),
  z.object({type:z.literal('save')}).strict(),
  z.object({type:z.literal('continue')}).strict(),
- z.object({type:z.literal('rename'),name:z.string().trim().min(1).max(32),color:z.string().regex(/^#[0-9a-fA-F]{6}$/)}).strict(),
+ z.object({type:z.literal('rename'),name:z.string().trim().min(1).max(32),color:color,heraldry:heraldrySchema.optional()}).strict(),
 ]);
 export const commandSchema=z.object({id:z.string().min(8).max(80),sequence:z.number().int().positive().max(Number.MAX_SAFE_INTEGER),contentVersion:z.string().max(40),payload:payloadSchema}).strict();
 export type Command=z.infer<typeof commandSchema>;
 export type Payload=z.infer<typeof payloadSchema>;
 export interface CommandResult {id:string;accepted:boolean;tick:number;key:string;params?:Record<string,string|number>}
-export const createCampaignSchema=z.object({name:z.string().trim().min(1).max(48),map:z.enum(['verdant_strait','iron_crescent']),faction:z.enum(['verdant','ironridge','azure','aurelian']),seed:z.number().int().min(1).max(2147483647).default(42),difficulty:z.enum(['easy','normal','hard']).default('normal'),startingAge:z.number().int().min(1).max(4).default(1),startingResources:z.enum(['lean','standard','abundant']).default('standard')}).strict();
+export const createCampaignSchema=z.object({name:z.string().trim().min(1).max(48),map:z.enum(MAP_IDS),faction:z.enum(['verdant','ironridge','azure','aurelian']),seed:z.number().int().min(1).max(2147483647).default(42),difficulty:z.enum(['easy','normal','hard']).default('normal'),startingAge:z.number().int().min(1).max(4).default(1),startingResources:z.enum(['lean','standard','abundant']).default('standard'),mode:z.enum(['solo','multiplayer']).default('multiplayer')}).strict();
 export const protocolHello={type:'hello',contentVersion:CONTENT_VERSION};

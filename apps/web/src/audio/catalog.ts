@@ -30,7 +30,7 @@ export function audioPreferences(value:unknown):AudioPreferences {
   return {enabled:data.enabled===true,master:volume('master'),music:volume('music'),ambience:volume('ambience'),effects:volume('effects')};
 }
 export function commandSound(payload:{type:string;order?:string}):AudioId|null {
-  if(['build','upgrade','demolish','repair'].includes(payload.type))return 'build';
+  if(['build','road_stroke','upgrade','demolish','repair'].includes(payload.type))return 'build';
   if(payload.type==='found_port'||payload.type==='outpost')return 'ship_bell';
   if(['npc_trade','trade_accept','repay','bank_accept'].includes(payload.type))return 'coins';
   if(['treaty_accept','treaty_offer'].includes(payload.type))return 'diplomacy';

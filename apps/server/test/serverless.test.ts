@@ -90,3 +90,17 @@ test('frequent commands retain sub-tick time and stale request timestamps cannot
  advance(-400);await request('live',{clientId},host);const after=(await store.read<CampaignDocument>(id))!.value;
  assert.equal(after.clock,before.clock);assert.equal(after.state.tick,20);assert.ok(after.presence['seat-1'].seenAt>=before.presence['seat-1'].seenAt);
 });
+
+test('five-player serverless lobbies start with all five humans and solo mode survives recovery',async()=>{
+ const {request,cookies}=setup(),created=await request('campaigns',{name:'Five kingdoms',map:'emperors_cross',faction:'aurelian',mode:'multiplayer'});assert.equal(created.status,201);const host=cookies(created),players=[host];
+ for(let seat=2;seat<=5;seat++){
+  const invitation=await request('invitations',{seatId:'seat-'+seat},host);assert.equal(invitation.status,201);const token=new URL((invitation.data as any).url).searchParams.get('invite'),joined=await request('join',{token});assert.equal(joined.status,200);players.push(cookies(joined));
+ }
+ for(const seatId of ['seat-6','__proto__','constructor'])assert.equal((await request('invitations',{seatId},host)).status,409);
+ const clients=players.map(()=>randomUUID());for(const [i,cookie]of players.entries()){const live=await request('live',{clientId:clients[i],connect:true},cookie);assert.equal((live.data as any).view.seats.length,5);assert.equal((live.data as any).view.seats.filter((s:any)=>s.human).length,5);
+  const ready=await request('command',{clientId:clients[i],command:{id:randomUUID(),sequence:1,contentVersion:CONTENT_VERSION,payload:{type:'ready',ready:true}}},cookie);assert.equal((ready.data as any).result.accepted,true);
+ }
+ const started=await request('command',{clientId:clients[0],command:{id:randomUUID(),sequence:2,contentVersion:CONTENT_VERSION,payload:{type:'start'}}},host);assert.equal((started.data as any).result.accepted,true);assert.equal((started.data as any).view.status,'running');
+ const solo=await request('campaigns',{name:'Solo kingdoms',map:'stormbound',faction:'verdant',mode:'solo'});assert.equal(solo.status,201);assert.equal((await request('invitations',{seatId:'seat-2'},cookies(solo))).status,409);
+ const recovered=await request('recover',{code:(solo.data as any).recoveryCode}),live=await request('live',{clientId:randomUUID(),connect:true},cookies(recovered));assert.equal((live.data as any).view.config.mode,'solo');assert.equal((live.data as any).view.seats.filter((s:any)=>!s.human).length,4);
+});

@@ -1,5 +1,5 @@
 {
-  "version": "petunya-0.3.0",
+  "version": "petunya-0.4.0",
   "rulesVersion": 2,
   "maps": [
     {
@@ -7,15 +7,47 @@
       "version": 2
     },
     {
+      "id": "emerald_reach",
+      "version": 1
+    },
+    {
       "id": "iron_crescent",
       "version": 2
+    },
+    {
+      "id": "crown_seas",
+      "version": 1
+    },
+    {
+      "id": "twin_empires",
+      "version": 1
+    },
+    {
+      "id": "shattered_coast",
+      "version": 1
+    },
+    {
+      "id": "five_sails",
+      "version": 1
+    },
+    {
+      "id": "emperors_cross",
+      "version": 1
+    },
+    {
+      "id": "sunward_keys",
+      "version": 1
+    },
+    {
+      "id": "stormbound",
+      "version": 1
     }
   ],
   "goods": 32,
-  "buildings": 75,
+  "buildings": 83,
   "technologies": 32,
   "units": 20,
-  "hash": "68b83897152d7702f129571f0798444ef31511613d51b41338b92db2c5db8854",
+  "hash": "365d4d4a9ab4a56e2a9c4e915de7bb5aaef10dc8a85496471550cdb8e5e15fb5",
   "assets": [
     {
       "path": "/assets/campaign/harbor-style-v1.png",
@@ -158,6 +190,138 @@
       "provenance": "Original generated commodity artwork; mechanically exported to 128px PNG for 24–48px interface display."
     },
     {
+      "path": "/assets/campaign/petunya-icon-v2.png",
+      "provenance": "Original generated output. Smaller menu/favicon/apple variants are Lanczos resizes of the generated icon."
+    },
+    {
+      "path": "/assets/campaign/petunya-mark-v2.png",
+      "provenance": "Original generated output. Smaller menu/favicon/apple variants are Lanczos resizes of the generated icon."
+    },
+    {
+      "path": "/assets/campaign/petunya-favicon-v2.png",
+      "provenance": "Original generated output. Smaller menu/favicon/apple variants are Lanczos resizes of the generated icon."
+    },
+    {
+      "path": "/assets/campaign/petunya-apple-v2.png",
+      "provenance": "Original generated output. Smaller menu/favicon/apple variants are Lanczos resizes of the generated icon."
+    },
+    {
+      "path": "/assets/campaign/verdant-strait-terrain-v1.png",
+      "provenance": "Original native raster preview rendered from the same authoritative land mask, elevation sampler and biome palette as the game. No external image or generative artwork used."
+    },
+    {
+      "path": "/assets/campaign/iron-crescent-terrain-v1.png",
+      "provenance": "Original native raster preview rendered from the same authoritative land mask, elevation sampler and biome palette as the game. No external image or generative artwork used."
+    },
+    {
+      "path": "/assets/campaign/emerald-reach-terrain-v1.png",
+      "provenance": "Original native raster preview rendered from the same authoritative land mask, elevation sampler and biome palette as the game. No external image or generative artwork used."
+    },
+    {
+      "path": "/assets/campaign/construction-atlas-v1.png",
+      "provenance": "Original generated Petunya artwork; Original generated sprite atlas, retained without changes."
+    },
+    {
+      "path": "/assets/campaign/construction/cottage-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/townhouse-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/town-hall-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/palace-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/market-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/warehouse-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/harbor-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/farm-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/lumber-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/quarry-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/windmill-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/bakery-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/barracks-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/watchtower-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/school-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/construction/hospital-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from construction-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/navigation-atlas-v1.png",
+      "provenance": "Original generated Petunya artwork; Original generated sprite atlas, retained without changes."
+    },
+    {
+      "path": "/assets/campaign/navigation/build-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/navigation/needs-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/navigation/research-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/navigation/trade-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/navigation/diplomacy-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/navigation/finance-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/navigation/army-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved."
+    },
+    {
+      "path": "/assets/campaign/navigation/events-v1.png",
+      "provenance": "Original generated Petunya artwork; Equal-grid crop and Lanczos resize from navigation-atlas-v1.png; generated alpha preserved."
+    },
+    {
       "path": "/assets/audio/harbor_ambience.mp3",
       "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used."
     },
@@ -228,6 +392,74 @@
     {
       "path": "/assets/audio/battle_music.mp3",
       "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/dominion/wordmark.png",
+      "provenance": "new_assets/logo_and_seal/Petunya Dominion Gold Emblem(1).png"
+    },
+    {
+      "path": "/assets/dominion/seal.png",
+      "provenance": "new_assets/logo_and_seal/petunya_dominion_seal.png"
+    },
+    {
+      "path": "/assets/dominion/heraldic.png",
+      "provenance": "new_assets/logo_and_seal/Petunya Dominion Heraldic Emblem.png"
+    },
+    {
+      "path": "/assets/dominion/button-primary.png",
+      "provenance": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png"
+    },
+    {
+      "path": "/assets/dominion/button-secondary.png",
+      "provenance": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png"
+    },
+    {
+      "path": "/assets/dominion/button-hover.png",
+      "provenance": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png"
+    },
+    {
+      "path": "/assets/dominion/button-disabled.png",
+      "provenance": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png"
+    },
+    {
+      "path": "/assets/dominion/button-frame.png",
+      "provenance": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png"
+    },
+    {
+      "path": "/assets/dominion/navy-surface.png",
+      "provenance": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png"
+    },
+    {
+      "path": "/assets/dominion/divider.png",
+      "provenance": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-2.png"
+    },
+    {
+      "path": "/assets/dominion/panel-frame.png",
+      "provenance": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-2.png"
+    },
+    {
+      "path": "/assets/dominion/harbor-1280.webp",
+      "provenance": "Built-in imagegen; clean environment derived from new_assets/new_menu_look_reference/Petunya 1801_ Harbor of Progress.png"
+    },
+    {
+      "path": "/assets/dominion/harbor-1920.webp",
+      "provenance": "Built-in imagegen; clean environment derived from new_assets/new_menu_look_reference/Petunya 1801_ Harbor of Progress.png"
+    },
+    {
+      "path": "/assets/heraldry/imperial-eagle.png",
+      "provenance": "Built-in imagegen; preserved original in docs/art-source/heraldry/imperial-eagle.png"
+    },
+    {
+      "path": "/assets/heraldry/rampant-lion.png",
+      "provenance": "Built-in imagegen; preserved original in docs/art-source/heraldry/rampant-lion.png"
+    },
+    {
+      "path": "/assets/heraldry/white-stag.png",
+      "provenance": "Built-in imagegen; preserved original in docs/art-source/heraldry/white-stag.png"
+    },
+    {
+      "path": "/assets/heraldry/royal-caravel.png",
+      "provenance": "Built-in imagegen; preserved original in docs/art-source/heraldry/royal-caravel.png"
     }
   ]
 }
