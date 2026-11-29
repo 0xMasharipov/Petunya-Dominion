@@ -1,0 +1,190 @@
+.. image:: docs/images/petunya-dominion-banner.png
+   :alt: Petunya Dominion — build your nation, command the seas
+   :target: https://petunya-wars.vercel.app
+
+
+Petunya Dominion
+================
+
+
+An island strategy game about founding ports, building cities, moving goods and commanding fleets. Play solo against bots or share an authoritative campaign with friends, in English or Turkish.
+
+`Play online → <https://petunya-wars.vercel.app>`_ · `Production verification <docs/heraldry-deployment-verification.json>`_ · `Asset licenses <docs/licenses>`_
+
+Build a nation of your own
+--------------------------
+
+
+- **Seven large maps:** three for four nations and four for five nations, each spanning 1536 × 1152 tiles. Unclaimed nations are run by bots; solo campaigns use the same game systems and saves.
+- **A growing economy:** 32 goods, 83 buildings, 32 discoveries, physical freight, production chains, trade, finance and diplomacy. Upgrade panels show the resources and requirements before you commit.
+- **Distinct settlements and armies:** modular homes, civic buildings and industry; eleven military appearances, eight ship classes, animated seas and cloud-like fog of war.
+- **A personal national flag:** 22 patterns, 20 emblems, eight shapes, four colours, five border treatments and twelve curated presets. Adjust emblem position, size, angle, backing and finish, or mirror it. Four new illustrated charges—eagle, lion, stag and caravel—join the vector symbols.
+- **Take your design with you:** export a transparent PNG or a reusable JSON design; import it into another campaign. Saved flags fly on ships, civic squares and army standards.
+- **Persistent multiplayer:** invitations, recovery codes, shared pause votes and server-side validation. Local play uses WebSockets; the hosted Vercel game uses an authoritative HTTP API and Redis saves.
+
+This is a playable game in development. Full four-browser acceptance, hardware profiling and human campaign balance remain release work. Older maps remain available to their existing saves and are retired from new campaign selection.
+
+Run locally
+-----------
+
+
+Use Node.js 24 LTS and a modern browser with WebGL. Local play needs no API keys, Docker or database setup.
+
+.. code-block:: sh
+
+   git clone https://github.com/0xMasharipov/Petunya_Wars.git
+   cd Petunya_Wars
+   npm ci
+   npm run dev
+
+
+Open **http://localhost:5173**. Leave the terminal running; Ctrl+C stops the client and server. Vite uses port 5173 and proxies requests to Fastify on port 3001. Both ports must be free.
+
+Your first campaign
+~~~~~~~~~~~~~~~~~~~
+
+
+1. Choose **Create campaign**, select solo or multiplayer, then choose a map, faction, starting age and supplies.
+2. Download the recovery code. It restores your seat if you lose the browser cookie.
+3. In multiplayer, invite your friends before starting; unused seats remain bots. Human players must be connected and ready. Solo starts with your opponents assigned to bots.
+4. Your founding ship carries the starting supplies. Move to a large island's coast and choose **Found port here**.
+5. After the port finishes, build your civic center, general store and bazaar at least 28 tiles from the harbor. Leave room for homes between the port and civic district; homes need services within 40 tiles.
+6. Provide food and a warehouse, then connect production with roads. Inspect homes for satisfaction, taxes and army capacity. Expand through research, diplomacy, trade or war.
+
+Open **Settings → Flag studio** to name your nation and design its flag. Presets are a starting point; edits stay in the preview until you select **Save national flag**. PNG exports are artwork; JSON exports are editable designs, without campaign data or recovery credentials.
+
+The campaign guide explains production, research, trade and expansion. Settings also include language, graphics quality, interface scale, tax policy, audio and saving.
+
+Invite friends
+~~~~~~~~~~~~~~
+
+
+Online, share invitations from your campaign lobby. On one computer, use separate browser profiles so each player has their own seat cookie.
+
+On a LAN, run the game on one computer and have everyone—including the host—open its local address, such as ``http://192.168.1.50:5173``. Create the campaign from that address so invitations use it. Vite listens on all network interfaces; allow inbound port 5173 if your firewall requires it. Only the host needs to install the game.
+
+Saves and recovery
+~~~~~~~~~~~~~~~~~~
+
+
+Local campaigns save automatically in ``.data/``; keep that directory to preserve them. Restart the server and choose **Continue**, or recover a seat with its downloaded code. The browser cookie identifies your player. Closing a browser pauses a multiplayer campaign; connected humans can agree to continue with defensive AI. When all humans leave, simulation time stops. One connection controls each seat.
+
+Saves from older content versions stay stored and are labeled in the resume list; they need their matching game version. The original practice client remains at ``/?legacy=1``, with its separate ``petunya-save-v1`` browser save.
+
+For installation issues, check ``node --version``, use Node 24 and rerun ``npm ci``. If the server is unavailable, inspect the terminal and ``http://localhost:3001/api/health``. For a blank or slow world, enable hardware acceleration or lower graphics quality. Leave ``DATABASE_URL`` and ``NODE_ENV`` unset for file-backed local development.
+
+Run a compiled build
+~~~~~~~~~~~~~~~~~~~~
+
+
+.. code-block:: sh
+
+   npm run build
+   node dist/server/index.js
+
+
+Open **http://localhost:3001**. This serves the compiled client and server together, using local files unless PostgreSQL is configured.
+
+Controls
+--------
+
+
+.. list-table::
+   :header-rows: 1
+
+   * - Action
+     - Control
+   * - Select a building or company
+     - Left click
+   * - Pan / zoom
+     - Drag / scroll
+   * - Rotate camera
+     - Q / E, compass buttons, or middle-drag
+   * - Reset camera / center capital
+     - Compass reset / H
+   * - Place a building / rotate footprint
+     - Choose a construction card, click land / R
+   * - Order selected units / queue orders
+     - Right click / Shift + right click
+   * - Select companies
+     - Shift-drag
+   * - Store / recall control group
+     - Ctrl + 1–9 / 1–9
+   * - Cancel placement or close a panel
+     - Escape
+   * - Propose shared pause or resume
+     - Space
+
+
+On touch screens, move with the minimap, select a building and tap land to place it. Placement controls provide rotation and cancellation.
+
+Development and checks
+----------------------
+
+
+.. code-block:: sh
+
+   npm test
+   npm run content:check
+   npm run build
+
+
+Core checks cover simulation, privacy, strict commands, heraldry persistence, maps, solo bots, economy, transports, storage, recovery, audio and legacy behavior. A socket test explicitly skips when the execution environment prohibits local binding. Content validation checks catalogs, translations, map starts, resource access and runtime asset fingerprints.
+
+After building, browser checks exercise the compiled client:
+
+.. code-block:: sh
+
+   npm run test:flag-browser
+   npm run test:dominion-browser
+   npm run test:world-browser
+
+
+These use an installed Chromium (``PETUNYA_CHROMIUM`` overrides ``/usr/bin/chromium``) and controlled campaign fixtures. ``npm run test:browser`` separately requires a running development server and exercises four independent browsers. Passing fixture checks does not establish full multiplayer browser acceptance or performance on every GPU. Accelerated simulation profiling is available through ``SOAK_HOURS=6 npm run soak``; reports are written to ignored ``artifacts/``.
+
+Hosting
+-------
+
+
+**`Production game <https://petunya-wars.vercel.app>`_** is hosted on Vercel. `vercel.json <vercel.json>`_ builds the browser workspace and routes campaign requests to ``api/game.ts``. The private Upstash Redis integration supplies server-only ``KV_REST_API_URL`` and ``KV_REST_API_TOKEN``; its database must be retained across deployments. No generation keys are needed to play.
+
+The hosted client polls every 1.5 seconds and receives committed command results immediately. Redis compare-and-swap transactions coordinate function instances and retain saves, identities, finances and idempotent results. Missed heartbeats pause the campaign. Local play keeps WebSockets.
+
+.. code-block:: sh
+
+   # With the existing project linked and an authenticated deployment account:
+   npm run deploy:vercel
+
+
+The deploy helper keeps credentials in the child environment and redacts them from output. Keep local secrets in ignored environment files. Raw model downloads and art masters are excluded from Vercel uploads; the compiled runtime assets are included. Git-triggered production deploys are disabled; publish explicitly after validation.
+
+For self-hosting, Docker Compose supplies Caddy, the game server and PostgreSQL. The optional `Render Blueprint <render.yaml>`_ uses paid compute and has not been verified as a live deployment. Static hosting alone cannot run the multiplayer authority.
+
+Project layout and artwork
+--------------------------
+
+
+.. list-table::
+   :header-rows: 1
+
+   * - Path
+     - Purpose
+   * - ``apps/web``
+     - React client, Three.js world, flag studio and preserved practice client
+   * - ``apps/server``, ``api``
+     - Local WebSocket server, Vercel HTTP authority and durable persistence
+   * - ``packages/content``
+     - Goods, buildings, discoveries, units, factions, heraldry and maps
+   * - ``packages/protocol``
+     - Strict Zod schemas, MessagePack and command results
+   * - ``packages/simulation``
+     - Economy, freight, transport, combat, diplomacy, AI and visibility
+   * - ``tools``, ``tests``
+     - Builds, asset preparation, validation and regression checks
+   * - ``docs``
+     - Runtime asset metadata, source artwork, licenses and verification
+
+
+Runtime meshes derived from **Free 3D Modular Game Assets for Prototyping** by Rgsdev and **Ultimate Nature Pack** by Quaternius ship with their `CC0 license texts <docs/licenses>`_. Optional raw downloads belong in ignored ``models/``; running the game or its checks does not require them. Rebuilding those meshes uses ``npm run assets:modular`` and ``npm run assets:nature`` after restoring the source packs.
+
+Generated flag masters are preserved in `docs/art-source/heraldry <docs/art-source/heraldry>`_. ``python3 tools/prepare-heraldry-art.py`` (Pillow required) prepares the transparent charges and composes this banner using the approved Dominion wordmark. The `heraldry manifest <apps/web/public/assets/heraldry/manifest.json>`_ records runtime hashes and provenance. A `1280 × 640 social preview <docs/images/github-social-preview.png>`_ is also provided for repository settings. Asset and audio metadata are recorded in `docs/assets.json <docs/assets.json>`_ and `docs/audio-assets.json <docs/audio-assets.json>`_.

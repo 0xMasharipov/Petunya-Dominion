@@ -9,7 +9,6 @@
       "model": "eleven_text_to_sound_v3",
       "seconds": 12,
       "loop": true,
-      "prompt": "A seamless, quiet coastal harbor ambience for a historical island strategy game: gentle waves against wooden piers, soft sea breeze, a few distant gulls, subtle rope and timber creaks. Calm and spacious, no speech, no music, no dramatic swells, consistent low intensity.",
       "path": "apps/web/public/assets/audio/harbor_ambience.mp3",
       "url": "/assets/audio/harbor_ambience.mp3",
       "durationSeconds": 11.4,
@@ -21,7 +20,7 @@
       "originalPath": "artifacts/audio-generation/harbor_ambience.raw",
       "billedCredits": 132,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via elevenlabs. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -31,7 +30,6 @@
       "model": "eleven_text_to_sound_v3",
       "seconds": 12,
       "loop": true,
-      "prompt": "A seamless peaceful village market ambience in a small preindustrial island town: soft indistinct crowd murmur in the distance, light footsteps on stone, an occasional wooden cart, tiny birds. No intelligible words, no music, no loud calls, consistent gentle background texture.",
       "path": "apps/web/public/assets/audio/village_ambience.mp3",
       "url": "/assets/audio/village_ambience.mp3",
       "durationSeconds": 11.4,
@@ -43,7 +41,7 @@
       "originalPath": "artifacts/audio-generation/village_ambience.raw",
       "billedCredits": 132,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via elevenlabs. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -53,7 +51,6 @@
       "model": "eleven_text_to_sound_v3",
       "seconds": 6,
       "loop": true,
-      "prompt": "Six seconds of a small historical infantry squad marching steadily on packed earth, leather boots, restrained equipment and cloth rustles. Seamless even rhythm. No music, no drums, no speech, no explosions. Clean close field recording for a strategy game.",
       "path": "apps/web/public/assets/audio/troop_march.mp3",
       "url": "/assets/audio/troop_march.mp3",
       "durationSeconds": 6,
@@ -65,7 +62,7 @@
       "originalPath": "artifacts/audio-generation/troop_march.raw",
       "billedCredits": 66,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via elevenlabs. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -75,7 +72,6 @@
       "model": "eleven_text_to_sound_v3",
       "seconds": 2,
       "loop": false,
-      "prompt": "One short nonverbal soldier acknowledgement: a subdued determined male huh, a leather strap and light armor movement. Historical strategy game unit selection. No intelligible words, no music, no reverberant shouting. Compact and friendly.",
       "path": "apps/web/public/assets/audio/troop_ready.mp3",
       "url": "/assets/audio/troop_ready.mp3",
       "durationSeconds": 2,
@@ -87,7 +83,7 @@
       "originalPath": "artifacts/audio-generation/troop_ready.raw",
       "billedCredits": 22,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via elevenlabs. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -97,7 +93,6 @@
       "model": "eleven_text_to_sound_v3",
       "seconds": 3,
       "loop": false,
-      "prompt": "A brief small-scale historical skirmish: two restrained sword and shield clashes, boots on dirt and a distant nonverbal effort grunt. No screaming, no gore, no music, no modern weapons. Clean rounded transients, strategy game combat effect.",
       "path": "apps/web/public/assets/audio/troop_attack.mp3",
       "url": "/assets/audio/troop_attack.mp3",
       "durationSeconds": 3,
@@ -109,7 +104,7 @@
       "originalPath": "artifacts/audio-generation/troop_attack.raw",
       "billedCredits": 33,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via elevenlabs. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -119,7 +114,6 @@
       "model": "eleven_text_to_sound_v3",
       "seconds": 3,
       "loop": false,
-      "prompt": "One distant historical naval cannon report over open water, rounded low boom, short natural outdoor echo and a faint wooden deck rattle. No modern gunfire, no music, no clipping, controlled dynamic range suitable for a quiet strategy game.",
       "path": "apps/web/public/assets/audio/cannon.mp3",
       "url": "/assets/audio/cannon.mp3",
       "durationSeconds": 3,
@@ -131,7 +125,7 @@
       "originalPath": "artifacts/audio-generation/cannon.raw",
       "billedCredits": 33,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via elevenlabs. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -141,7 +135,6 @@
       "model": "eleven_text_to_sound_v3",
       "seconds": 2,
       "loop": false,
-      "prompt": "One warm small brass harbor bell struck twice gently, with a short natural decay and faint timber creak. Historical strategy game new port notification. Clear, soft, no music, no speech, no harsh high frequencies.",
       "path": "apps/web/public/assets/audio/ship_bell.mp3",
       "url": "/assets/audio/ship_bell.mp3",
       "durationSeconds": 2,
@@ -153,7 +146,7 @@
       "originalPath": "artifacts/audio-generation/ship_bell.raw",
       "billedCredits": 22,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via elevenlabs. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via elevenlabs. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -163,7 +156,6 @@
       "model": "elevenlabs/eleven-text-to-sound-v3",
       "seconds": 2,
       "loop": false,
-      "prompt": "A compact construction confirmation sound: two gentle wooden mallet taps and a short wooden beam settling into place. Warm tactile historical strategy game sound effect. No music, no speech, no long tail.",
       "path": "apps/web/public/assets/audio/build.mp3",
       "url": "/assets/audio/build.mp3",
       "durationSeconds": 2,
@@ -175,7 +167,7 @@
       "originalPath": "artifacts/audio-generation/build.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -185,7 +177,6 @@
       "model": "elevenlabs/eleven-text-to-sound-v3",
       "seconds": 1,
       "loop": false,
-      "prompt": "A tiny soft handful of gold coins clinking into a leather pouch, short and satisfying, historical strategy game trade confirmation. No music, no voice, no casino jingle, no sharp ringing.",
       "path": "apps/web/public/assets/audio/coins.mp3",
       "url": "/assets/audio/coins.mp3",
       "durationSeconds": 1,
@@ -197,7 +188,7 @@
       "originalPath": "artifacts/audio-generation/coins.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -207,7 +198,6 @@
       "model": "elevenlabs/eleven-text-to-sound-v3",
       "seconds": 2,
       "loop": false,
-      "prompt": "A paper page turns followed by three soft ascending celesta notes, a modest warm discovery notification for a historical strategy game. Short and delicate, no vocals, no loud fanfare.",
       "path": "apps/web/public/assets/audio/research.mp3",
       "url": "/assets/audio/research.mp3",
       "durationSeconds": 0.9,
@@ -219,7 +209,7 @@
       "originalPath": "artifacts/audio-generation/research.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2,
       "remasterSource": {
         "id": "ship_move",
@@ -233,7 +223,6 @@
       "model": "elevenlabs/eleven-text-to-sound-v3",
       "seconds": 2,
       "loop": false,
-      "prompt": "A wax seal pressed onto parchment and a restrained warm two-note brass chord, treaty agreement notification in a historical strategy game. Very short, calm and dignified, no voice, no drums.",
       "path": "apps/web/public/assets/audio/diplomacy.mp3",
       "url": "/assets/audio/diplomacy.mp3",
       "durationSeconds": 0.8,
@@ -245,7 +234,7 @@
       "originalPath": "artifacts/audio-generation/diplomacy.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2,
       "remasterSource": {
         "id": "coins",
@@ -259,7 +248,6 @@
       "model": "elevenlabs/eleven-text-to-sound-v3",
       "seconds": 0.6,
       "loop": false,
-      "prompt": "One very soft low wooden double knock for an unavailable game action. Discreet tactile interface feedback, no alarming buzzer, no music, no speech, extremely short.",
       "path": "apps/web/public/assets/audio/error.mp3",
       "url": "/assets/audio/error.mp3",
       "durationSeconds": 0.42,
@@ -271,7 +259,7 @@
       "originalPath": "artifacts/audio-generation/error.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -281,7 +269,6 @@
       "model": "elevenlabs/eleven-text-to-sound-v3",
       "seconds": 0.5,
       "loop": false,
-      "prompt": "One gentle dry wooden tick, compact tactile strategy-game menu selection sound, soft rounded attack, no reverb, no speech, no music.",
       "path": "apps/web/public/assets/audio/select.mp3",
       "url": "/assets/audio/select.mp3",
       "durationSeconds": 0.22,
@@ -293,7 +280,7 @@
       "originalPath": "artifacts/audio-generation/select.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2,
       "remasterSource": {
         "id": "build",
@@ -307,7 +294,6 @@
       "model": "elevenlabs/eleven-text-to-sound-v3",
       "seconds": 4,
       "loop": false,
-      "prompt": "An original four-second restrained orchestral victory stinger, warm French horn and strings resolving hopefully, small historical island strategy game. No vocals, no recognizable existing melody, no explosive percussion, quiet polished mix.",
       "path": "apps/web/public/assets/audio/victory.mp3",
       "url": "/assets/audio/victory.mp3",
       "durationSeconds": 4,
@@ -319,7 +305,7 @@
       "originalPath": "artifacts/audio-generation/victory.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -329,7 +315,6 @@
       "model": "elevenlabs/eleven-text-to-sound-v3",
       "seconds": 2,
       "loop": false,
-      "prompt": "A short wooden sailing boat movement acknowledgement: sail cloth unfurls gently, one rope tension creak and a soft water swish. No speech, no music, no crashing waves. Compact strategy-game effect.",
       "path": "apps/web/public/assets/audio/ship_move.mp3",
       "url": "/assets/audio/ship_move.mp3",
       "durationSeconds": 2,
@@ -341,7 +326,7 @@
       "originalPath": "artifacts/audio-generation/ship_move.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -351,7 +336,6 @@
       "model": "stability-ai/stable-audio-3-medium",
       "seconds": 64,
       "loop": true,
-      "prompt": "Original instrumental historical island strategy game title music, 64 seconds, calm maritime exploration, lyrical solo flute, softly plucked lute, warm strings and sparse hand percussion, 80 BPM, gentle hopeful harmony, no vocals, no choir, no modern drums, no existing melodies. Consistent quiet background dynamics with a smooth repeating arrangement and no dramatic finale.",
       "path": "apps/web/public/assets/audio/menu_music.mp3",
       "url": "/assets/audio/menu_music.mp3",
       "durationSeconds": 63.4,
@@ -363,7 +347,7 @@
       "originalPath": "artifacts/audio-generation/menu_music.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -373,7 +357,6 @@
       "model": "stability-ai/stable-audio-3-medium",
       "seconds": 80,
       "loop": true,
-      "prompt": "Original instrumental village-building strategy game background music, 80 seconds, a peaceful productive island settlement in morning sunlight. Gentle oboe and acoustic guitar over warm string pads, 76 BPM, spacious arrangement, subtle rhythmic movement, soft mix. No vocals or choir, no modern synthesizers, no existing songs. Even volume, loop-friendly flowing harmony, no big introduction or finale.",
       "path": "apps/web/public/assets/audio/settlement_music.mp3",
       "url": "/assets/audio/settlement_music.mp3",
       "durationSeconds": 79.4,
@@ -385,7 +368,7 @@
       "originalPath": "artifacts/audio-generation/settlement_music.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     },
     {
@@ -395,7 +378,6 @@
       "model": "stability-ai/stable-audio-3-medium",
       "seconds": 48,
       "loop": true,
-      "prompt": "Original instrumental historical strategy game tension music, 48 seconds. Restrained low strings, muted French horns and soft frame drum, 92 BPM, strategic determination rather than frantic action. Clear space for gameplay sound effects, controlled quiet dynamics. No vocals, no choir, no recognizable melodies, no explosive percussion. Steady loop-friendly arrangement, no dramatic ending.",
       "path": "apps/web/public/assets/audio/battle_music.mp3",
       "url": "/assets/audio/battle_music.mp3",
       "durationSeconds": 47.4,
@@ -407,7 +389,7 @@
       "originalPath": "artifacts/audio-generation/battle_music.raw",
       "billedCredits": null,
       "processing": "Offline acoustic remaster: softened high frequencies, warm music EQ, controlled dynamics and peaks. Interface cues use short organic wood, sailcloth and coin stems, without electronic chimes.",
-      "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used.",
+      "provenance": "Original audio generated via pollinations. No external soundtrack or cloned voice used.",
       "processingRevision": 2
     }
   ],

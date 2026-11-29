@@ -14,3 +14,14 @@ backups/
 
 # Source model downloads are optional; baked runtime models and licenses are tracked.
 /models/
+
+# Internal agent metadata, Markdown notes and prompt sources stay local.
+/.openai/
+/.codex/
+/.agents/
+/.local-authoring/
+*.[mM][dD]
+*.[mM][aA][rR][kK][dD][oO][wW][nN]
+*[pP][rR][oO][mM][pP][tT]*
+/docs/audio-plan.json
+/tools/audio-assets.mjs

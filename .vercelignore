@@ -16,3 +16,15 @@ test-results
 models
 new_assets
 docs/art-source
+.openai
+.codex
+.agents
+.local-authoring
+*.[mM][dD]
+**/*.[mM][dD]
+*.[mM][aA][rR][kK][dD][oO][wW][nN]
+**/*.[mM][aA][rR][kK][dD][oO][wW][nN]
+*[pP][rR][oO][mM][pP][tT]*
+**/*[pP][rR][oO][mM][pP][tT]*
+docs/audio-plan.json
+tools/audio-assets.mjs

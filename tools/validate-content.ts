@@ -5,6 +5,13 @@ import {MAPS,deposits,isLand,harborPoint,isCoast} from '../packages/content/src/
 import type {ContentManifest} from '../packages/simulation/src/types.ts';
 import {AUDIO_ASSETS} from '../apps/web/src/audio/catalog.ts';
 const errors:string[]=[];
+function checkPublicMetadata(value:unknown,label:string){
+ if(Array.isArray(value)){for(const child of value)checkPublicMetadata(child,label);return}
+ if(value&&typeof value==='object')for(const [key,child]of Object.entries(value)){
+  if(/prompt/i.test(key))errors.push(`${label}: generation prompts must remain in local authoring files`);
+  else checkPublicMetadata(child,label);
+ }
+}
 for(const [name,count,expected]of [['goods',GOODS.length,32],['buildings',Object.keys(BUILDINGS).length,83],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
 for(const b of Object.values(BUILDINGS)){
  if(!b.name.en||!b.name.tr)errors.push(`${b.id}: missing localization`);
@@ -16,6 +23,7 @@ for(const map of Object.values(MAPS)){if(map.spawns.length!==map.players)errors.
 const image=await readFile('apps/web/public/assets/campaign/harbor-style-v1.png');const width=image.readUInt32BE(16),height=image.readUInt32BE(20);
 if(width<1000||height<700)errors.push('Menu panorama is too small for the style reference');
 const art=JSON.parse(await readFile('docs/assets.json','utf8')) as {assets:{id:string;path:string;provenance:string;sha256:string;dimensions:number[]}[]};
+checkPublicMetadata(art,'Art metadata');
 for(const asset of art.assets){
  try{
   if(!asset.path.startsWith('apps/web/public/')||asset.path.includes('..'))throw new Error('invalid public path');
@@ -26,6 +34,7 @@ for(const asset of art.assets){
  }catch(error){errors.push(`${asset.id}: ${String(error)}`)}
 }
 const audio=JSON.parse(await readFile('docs/audio-assets.json','utf8')) as {assets:{id:string;path:string;provenance:string;sha256:string;durationSeconds:number}[]};
+checkPublicMetadata(audio,'Audio metadata');
 if(JSON.stringify(audio.assets.map(a=>a.id).sort())!==JSON.stringify(Object.keys(AUDIO_ASSETS).sort()))errors.push('Audio catalog and provenance manifest do not match');
 for(const asset of audio.assets){try{
  if(!/^apps\/web\/public\/assets\/audio\/[a-z_]+\.mp3$/.test(asset.path))throw new Error('invalid audio path');
