@@ -19,8 +19,8 @@ import {makeBuilding} from '../packages/simulation/src/state.ts';
 import {economy} from '../packages/simulation/src/systems.ts';
 import {visionSources,visible,playerView} from '../packages/simulation/src/visibility.ts';
 const flag=defaultHeraldry('#537858');
-test('all 83 building kinds have deliberate designs and source-mesh structures fit all levels',()=>{
- assert.equal(Object.keys(BUILDINGS).length,83);assert.deepEqual(Object.keys(BUILDING_DESIGNS).sort(),Object.keys(BUILDINGS).sort());const signatures=new Set<string>();
+test('all 85 building kinds have deliberate designs and source-mesh structures fit all levels',()=>{
+ assert.equal(Object.keys(BUILDINGS).length,85);assert.deepEqual(Object.keys(BUILDING_DESIGNS).sort(),Object.keys(BUILDINGS).sort());const signatures=new Set<string>();
  for(const d of Object.values(BUILDINGS))for(const level of [1,2,3]){
   const model=modularBuilding(d.id,level,0,flag);if(['dirt_road','paved_road','flagpole'].includes(d.id)){assert.equal(model,null);continue}assert.ok(model,d.id);assert.match(model.userData.source,/Rgsdev/);assert.ok(model.userData.pieces.length>0);
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());assert.ok(size.x<=d.size[0]*.98,d.id+' width');assert.ok(size.z<=d.size[1]*.98,d.id+' depth');assert.ok(size.y>0&&Number.isFinite(size.y),d.id);
@@ -42,7 +42,7 @@ test('observatories generate research, bathhouses satisfy water service and beac
  const bath=makeBuilding(state,t.id,'public_bathhouse',t.x-6,t.y+1),observatory=makeBuilding(state,t.id,'observatory',t.x-15,t.y-8),beacon=makeBuilding(state,t.id,'lighthouse',t.x+50,t.y);for(const b of [bath,observatory,beacon])state.buildings[b.id]=b;
  const before=n.research;economy(state);assert.equal(n.research-before,300);for(const b of Object.values(state.buildings).filter(b=>b.nationId===n.id&&b.kind==='residence'))assert.equal(b.satisfaction,100);
  const sources=visionSources(state,n.id);assert.ok(sources.some(p=>p.x===beacon.x&&p.r===120));assert.ok(visible(state,n.id,{x:beacon.x+100,y:beacon.y}));assert.ok(!visible(state,n.id,{x:beacon.x+121,y:beacon.y}));
- beacon.enabled=false;state.tick++;assert.ok(!visible(state,n.id,{x:beacon.x+100,y:beacon.y}));assert.equal(NEW_BUILDING_IDS.length,6);
+ beacon.enabled=false;state.tick++;assert.ok(!visible(state,n.id,{x:beacon.x+100,y:beacon.y}));assert.equal(NEW_BUILDING_IDS.length,8);
 });
 test('named military roles carry distinct gear and cavalry batches include real horse meshes',()=>{
  for(const unit of Object.values(UNITS).filter(u=>!u.ship&&u.id!=='caravan')){const style=MILITARY_STYLES[unit.id];assert.ok(style,unit.id);const batch=new PeopleBatch(8,true,unit.id);assert.equal(batch.group.userData.role,unit.id);assert.ok(batch.group.userData.equipment.includes(style.weapon));releaseModel(batch.group)}

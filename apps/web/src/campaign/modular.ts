@@ -6,7 +6,7 @@ import {BUILDING_DESIGNS} from './buildingDesigns.ts';
 import {animatedFlag} from './heraldry.ts';
 import {natureObject} from './nature.ts';
 const STONE='#c5b99d',PLASTER='#e1d0ad',WOOD='#73513a',DARK='#403e36',IRON='#424b50',GOLD='#c5a45c',LIGHT='#ffc977';
-export const ARCHITECTURE_VISUAL_REVISION='dominion-workshops-r3';
+export const ARCHITECTURE_VISUAL_REVISION='dominion-textured-workshops-r4';
 /** All permanent buildings use the supplied modular meshes, with equipment appropriate to their purpose. */
 export function modularBuilding(kind:string,level:number,residenceClass:number,flag:Heraldry):THREE.Group|null{
  const def=BUILDINGS[kind],design=BUILDING_DESIGNS[kind];if(!def||!design||['dirt_road','paved_road','flagpole'].includes(kind))return null;

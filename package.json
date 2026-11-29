@@ -26,7 +26,9 @@
     "assets:modular": "node tools/prepare-modular-models.mjs",
     "test:world-browser": "node --import tsx --test tests/world-visuals.test.mjs",
     "assets:nature": "node tools/prepare-nature-models.mjs",
-    "test:flag-browser": "node --import tsx --test tests/flag-studio.test.mjs"
+    "test:flag-browser": "node --import tsx --test tests/flag-studio.test.mjs",
+    "test:realm-browser": "node --import tsx --test tests/realm-browser.test.mjs",
+    "assets:realm": "python3 tools/prepare-realm-art.py"
   },
   "dependencies": {
     "fastify": "^5.6.2",

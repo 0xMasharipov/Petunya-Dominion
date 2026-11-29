@@ -1,3 +1,5 @@
+import {mountains} from '../../../../packages/content/src/mountains.ts';
+import {surfaceTexture} from './materials.ts';
 import * as THREE from 'three';
 import {isLand,MAP_WIDTH,MAP_HEIGHT,type MapId} from '../../../../packages/content/src/maps.ts';
 import {FOG_WIDTH,FOG_HEIGHT,type FogMemory} from './fog.ts';
@@ -13,21 +15,21 @@ export class Landscape {
   this.profile=terrainFor(map);const data=new Uint8Array(TERRAIN_WIDTH*TERRAIN_HEIGHT*4);
   for(let i=0;i<this.profile.shore.length;i++){data[i*4]=Math.round((Math.max(-64,Math.min(64,this.profile.shore[i]))+64)/128*255);data[i*4+3]=255}
   this.shore=new THREE.DataTexture(data,TERRAIN_WIDTH,TERRAIN_HEIGHT);this.shore.minFilter=this.shore.magFilter=THREE.LinearFilter;this.shore.needsUpdate=true;
-  const positions:number[]=[],colors:number[]=[],indices:number[]=[],vertices=new Map<string,number>(),linear=new THREE.Color();
+  const positions:number[]=[],colors:number[]=[],mountainWeights:number[]=[],indices:number[]=[],vertices=new Map<string,number>(),linear=new THREE.Color();
   type V={x:number;y:number;inside:boolean;coast?:boolean};
   const grid:V[]=[];for(let y=0;y<TERRAIN_HEIGHT;y++)for(let x=0;x<TERRAIN_WIDTH;x++)grid.push({x:x*TERRAIN_STEP,y:y*TERRAIN_STEP,inside:isLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)});
-  const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);positions.push(p.x,p.coast?.08:this.profile.height(p.x,p.y),p.y);const c=this.profile.colour(p.coast?land.x:p.x,p.coast?land.y:p.y);linear.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);colors.push(linear.r,linear.g,linear.b);return i};
+  const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);mountainWeights.push(Math.max(0,...mountains(map).map(m=>1-THREE.MathUtils.smoothstep(Math.hypot(p.x-m.x,p.y-m.y),m.radius*.7,m.radius*1.15))));positions.push(p.x,p.coast?.08:this.profile.height(p.x,p.y),p.y);const c=this.profile.colour(p.coast?land.x:p.x,p.coast?land.y:p.y);linear.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);colors.push(linear.r,linear.g,linear.b);return i};
   const triangle=(vs:V[])=>{
    const land=vs.find(v=>v.inside);if(!land)return;const polygon:V[]=[];
    for(let i=0;i<3;i++){const a=vs[i],b=vs[(i+1)%3];if(a.inside)polygon.push(a);if(a.inside!==b.inside){let lo=0,hi=1;for(let step=0;step<9;step++){const t=(lo+hi)/2;if(isLand(map,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)===a.inside)lo=t;else hi=t}const t=(lo+hi)/2;polygon.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,inside:true,coast:true})}}
    for(let i=1;i<polygon.length-1;i++)indices.push(index(polygon[0],land),index(polygon[i],land),index(polygon[i+1],land));
   };
   for(let y=0;y<TERRAIN_HEIGHT-1;y++)for(let x=0;x<TERRAIN_WIDTH-1;x++){const i=y*TERRAIN_WIDTH+x,a=grid[i],b=grid[i+1],c=grid[i+TERRAIN_WIDTH],d=grid[i+TERRAIN_WIDTH+1];triangle([a,c,b]);triangle([b,c,d])}
-  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();geometry.computeBoundingSphere();
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setAttribute('aMountain',new THREE.Float32BufferAttribute(mountainWeights,1));geometry.setIndex(indices);geometry.computeVertexNormals();geometry.computeBoundingSphere();
   const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});material.onBeforeCompile=shader=>{
-   shader.vertexShader='varying vec3 vTerrain;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTerrain=position;');
-   shader.fragmentShader='varying vec3 vTerrain;\nfloat terrainGrain(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\n'+shader.fragmentShader;
-   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat grain=terrainGrain(floor(vTerrain.xz*4.));float fleck=terrainGrain(floor(vTerrain.xz*1.5));diffuseColor.rgb*=.955+grain*.07+fleck*.025;diffuseColor.rgb+=sin(vTerrain.y*5.+fleck*2.)*.006;');
+   shader.uniforms.mountainRock={value:surfaceTexture('rock')};shader.vertexShader='attribute float aMountain;varying float vMountain;varying vec3 vTerrain;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTerrain=position;vMountain=aMountain;');
+   shader.fragmentShader='uniform sampler2D mountainRock;varying float vMountain;varying vec3 vTerrain;\nfloat terrainGrain(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\n'+shader.fragmentShader;
+   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat grain=terrainGrain(floor(vTerrain.xz*4.));float fleck=terrainGrain(floor(vTerrain.xz*1.5));diffuseColor.rgb*=.955+grain*.07+fleck*.025;diffuseColor.rgb+=sin(vTerrain.y*5.+fleck*2.)*.006;vec3 rockTex=texture2D(mountainRock,vTerrain.xz*.13+vTerrain.y*.02).rgb;diffuseColor.rgb*=mix(vec3(1.),.65+rockTex*.65,vMountain);');
   };material.customProgramCacheKey=()=>TERRAIN_REVISION;
   for(let face=0;face<indices.length;face+=3){const vs=indices.slice(face,face+3),xs=vs.map(i=>positions[i*3]),zs=vs.map(i=>positions[i*3+2]);for(let y=Math.floor(Math.min(...zs)/4);y<=Math.floor(Math.max(...zs)/4);y++)for(let x=Math.floor(Math.min(...xs)/4);x<=Math.floor(Math.max(...xs)/4);x++){const key=`${x},${y}`,list=this.surfaceCells.get(key)??[];list.push(face);this.surfaceCells.set(key,list)}}
   this.terrain=new THREE.Mesh(geometry,material);this.terrain.receiveShadow=true;this.terrain.castShadow=true;
@@ -95,7 +97,7 @@ export class FogLayer {
  uniform sampler2D mask;uniform sampler2D clouds;uniform sampler2D ground;uniform float time;uniform mat4 inverseProjection;uniform mat4 cameraWorld;uniform vec3 eye;varying vec2 vUv;
  void main(){
   vec4 projected=inverseProjection*vec4(vUv*2.-1.,1.,1.);projected/=projected.w;vec3 ray=normalize((cameraWorld*vec4(projected.xyz,1.)).xyz-eye);float down=max(.01,-ray.y);vec3 point=eye+ray*(eye.y/down);
-  for(int i=0;i<2;i++){float h=texture2D(ground,clamp(point.xz/vec2(${MAP_WIDTH}.,${MAP_HEIGHT}.),0.,1.)).r*32.;point=eye+ray*((eye.y-h)/down);}
+  for(int i=0;i<2;i++){float h=texture2D(ground,clamp(point.xz/vec2(${MAP_WIDTH}.,${MAP_HEIGHT}.),0.,1.)).r*128.;point=eye+ray*((eye.y-h)/down);}
   vec2 uv=point.xz/vec2(${MAP_WIDTH}.,${MAP_HEIGHT}.);float inside=step(0.,uv.x)*step(0.,uv.y)*step(uv.x,1.)*step(uv.y,1.);float sight=texture2D(mask,clamp(uv,0.,1.)).r*inside;
   vec3 canopy=eye+ray*((eye.y-28.)/down);vec2 drift=vec2(time*.00009,-time*.000055),p=canopy.xz*.0016+drift;
   float broad=texture2D(clouds,p).r;float detail=texture2D(clouds,p*2.7+vec2(.31,.17)-drift*.4).r;float volume=broad*.7+detail*.3;
@@ -113,7 +115,7 @@ export class FogLayer {
   // Separable filtering softens only presentation; explored and authoritative visibility stay unchanged.
   for(let y=0;y<FOG_HEIGHT;y++)for(let x=0;x<FOG_WIDTH;x++){const i=y*FOG_WIDTH+x;this.blur[i]=(source[y*FOG_WIDTH+Math.max(0,x-1)]+source[i]*2+source[y*FOG_WIDTH+Math.min(FOG_WIDTH-1,x+1)])/4}
   for(let y=0;y<FOG_HEIGHT;y++)for(let x=0;x<FOG_WIDTH;x++){const i=y*FOG_WIDTH+x;target[i]=(this.blur[Math.max(0,y-1)*FOG_WIDTH+x]+this.blur[i]*2+this.blur[Math.min(FOG_HEIGHT-1,y+1)*FOG_WIDTH+x])/4}this.texture.needsUpdate=true;
-  if(this.landscape&&this.landscape.revision!==this.revision){this.revision=this.landscape.revision;const data=this.heights.image.data as Uint8Array;for(let y=0;y<TERRAIN_HEIGHT;y++)for(let x=0;x<TERRAIN_WIDTH;x++)data[y*TERRAIN_WIDTH+x]=Math.round(this.landscape.height(x*TERRAIN_STEP,y*TERRAIN_STEP)/32*255);this.heights.needsUpdate=true;}
+  if(this.landscape&&this.landscape.revision!==this.revision){this.revision=this.landscape.revision;const data=this.heights.image.data as Uint8Array;for(let y=0;y<TERRAIN_HEIGHT;y++)for(let x=0;x<TERRAIN_WIDTH;x++)data[y*TERRAIN_WIDTH+x]=Math.round(this.landscape.height(x*TERRAIN_STEP,y*TERRAIN_STEP)/128*255);this.heights.needsUpdate=true;}
  }
  camera(camera:THREE.Camera){camera.updateMatrixWorld();const uniforms=(this.mesh.material as THREE.ShaderMaterial).uniforms;uniforms.inverseProjection.value.copy((camera as THREE.PerspectiveCamera).projectionMatrixInverse);uniforms.cameraWorld.value.copy(camera.matrixWorld);camera.getWorldPosition(uniforms.eye.value)}
 }

@@ -1,0 +1,314 @@
+[
+  {
+    "id": "national-gold",
+    "path": "/assets/realm/v1/national-gold.png",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "cdd54aa7c65cda38b94b2761aa5bc982aebc87e459ac33343810ffd5dc029d19",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "population",
+    "path": "/assets/realm/v1/population.png",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "610f35e588862f32641dd489b571adec72db4c799c6c146d1628eb01ef393952",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "satisfaction",
+    "path": "/assets/realm/v1/satisfaction.png",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "811dd0a3718b2cdf8f7d991b2a3fb5fa3f815ff0581948fa515558bf955f5b57",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "spring",
+    "path": "/assets/realm/v1/spring.png",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "f1cbbbc1b45f293ee9714ec3ec4b6d448c2b5e61218ea78e2ad8c3579ccd9c07",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "summer",
+    "path": "/assets/realm/v1/summer.png",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "1d6778f5648dbca628f380437ee4dc31cf17be144de7449ca07ca33d1ba21dc2",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "autumn",
+    "path": "/assets/realm/v1/autumn.png",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "de52a746b6c11e6e8256c1096172d262bed1518e3397e842869be48ec19c2fcd",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "winter",
+    "path": "/assets/realm/v1/winter.png",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "4926f4c0ea14a0e32aadd5a6c2c23fa1ce2cb505eaf67c9804b78a808c9cf825",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "minimap-frame",
+    "path": "/assets/realm/v1/minimap-frame.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "e4baa29bd3a627882c44e41081d98790dde0c3e7ab9a59f73e33806c85bdcf18",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "lighthouse",
+    "path": "/assets/realm/v1/lighthouse.png",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "c69c37085b4775f08625cc1c2b9032959f79b8b95228978e50333d9efec2ba85",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "granary",
+    "path": "/assets/realm/v1/granary.png",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "e544ff205d98c6dfc91665f411233bef6ceeacec5953624f624d4ed63d0dbc05",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "carpentry-workshop",
+    "path": "/assets/realm/v1/carpentry-workshop.png",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "912d9cbf3d4133dfbef054bca7a9a709f0f5dcb4d4cdc1e91b934a92167b1895",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "charcoal-kiln",
+    "path": "/assets/realm/v1/charcoal-kiln.png",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "d6f2334aa131471fd1b7579528364c1e123fc76ac44342401b4cfd31411cd70f",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "observatory",
+    "path": "/assets/realm/v1/observatory.png",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "894b2aee05129c61b90e12d9b56421444612e52fb31911a25766919b1fbdb3d7",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "public-bathhouse",
+    "path": "/assets/realm/v1/public-bathhouse.png",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "f5d117252b710c4114cfabee55c7751443ac9f59a7332a4e0ab6968b434e33d8",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "gold-mine",
+    "path": "/assets/realm/v1/gold-mine.png",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "75255885f12b94842daa81424b34e89f6f9215235b07d96c64947ddfab04f2eb",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "gem-mine",
+    "path": "/assets/realm/v1/gem-mine.png",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "74697977e51cd6622526a591865fdd189adf12df1432825c92329ac2646fd4c9",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-plaster",
+    "path": "/assets/realm/v1/texture-plaster.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "710b3524b68dad5a3cb9a533fb2181fa07becde32e7986ad142bfa4f5f3c742b",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-stone",
+    "path": "/assets/realm/v1/texture-stone.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "d55f078b194aa2b301ed33be22abe4c6cb9ceae94ac79240e31aea5b6a88e6f0",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-brick",
+    "path": "/assets/realm/v1/texture-brick.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "08e55943fdf5e2a2c89fd0fb28495b38d684770ce79a0a88142c90a6d3cb4ec7",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-timber",
+    "path": "/assets/realm/v1/texture-timber.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "749ef0334ac786571a87e6f175da50b6cab1248a34d7d1f9d2879ed6f3a9ff05",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-roof",
+    "path": "/assets/realm/v1/texture-roof.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "3a8d4bbcd40b16613ff866bd7c5d6ac6ceba0808130b67ed55b27864e617593f",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-metal",
+    "path": "/assets/realm/v1/texture-metal.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "69392bf0f826f9e662f4330e7e261ceff0074cad1a2600e0b1f0a016880e192b",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-rock",
+    "path": "/assets/realm/v1/texture-rock.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "db98d8dfc8849921f49ca4d015e3fd1e795a20bfa4ab2ee05c2c59410637f3f2",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "command-frame",
+    "path": "/assets/realm/v1/command-frame.png",
+    "canvas": [
+      789,
+      256
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "45bb249fba69cdaaf786056c42e779abb3cdf451004397e44a43486caefffb7c",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "gems",
+    "path": "/assets/realm/v1/gems.png",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "7e1b996976eecc7bdc049be1498dc8d9c2185f6d1f99994a4c0b96e7db355bad",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "gems-commodity",
+    "path": "/assets/campaign/goods/gems.png",
+    "canvas": [
+      128,
+      128
+    ],
+    "format": "png",
+    "alpha": true,
+    "sha256": "9a5341bc9a6ee386bfa5ce98ed8d82bf49e6f34f2d23e47cf83d5cc12f42885a",
+    "source": "Prepared from the original gemstone illustration"
+  }
+]

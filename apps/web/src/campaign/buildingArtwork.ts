@@ -9,5 +9,6 @@ export function constructionFamily(kind:string,level=1):ConstructionFamily{
  if(/mine|quarry|pit/.test(kind))return 'quarry';if(/farm|ranch|plantation|orchard|fish|pasture/.test(kind))return 'farm';
  if(/road|bridge|rail|depot|store/.test(kind))return 'warehouse';return 'lumber';
 }
-export const constructionImage=(kind:string,level=1)=>`/assets/campaign/construction/${constructionFamily(kind,level)}-v2.png`;
+const bespoke=new Set(['lighthouse','granary','carpentry_workshop','charcoal_kiln','observatory','public_bathhouse','gold_mine','gem_mine']);
+export const constructionImage=(kind:string,level=1)=>bespoke.has(kind)?`/assets/realm/v1/${kind.replaceAll('_','-')}.png`:`/assets/campaign/construction/${constructionFamily(kind,level)}-v2.png`;
 export const navigationImage=(kind:NavigationIcon)=>`/assets/campaign/navigation/${kind}-v2.png`;

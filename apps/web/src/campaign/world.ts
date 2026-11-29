@@ -1,9 +1,10 @@
+import {retainSurfaceTextures} from './materials.ts';
 import {MilitaryRenderer,artilleryModel} from './military';
 import {cameraOffset,cameraPan,orbitStep} from './camera';
 import {modularBuilding,modularFence} from './modular';
 import * as THREE from 'three';
 import {BUILDINGS,UNITS} from '../../../../packages/content/src/index.ts';
-import {deposits,MAP_WIDTH,MAP_HEIGHT,type MapId,type Point} from '../../../../packages/content/src/maps.ts';
+import {deposits,islandAt,MAP_WIDTH,MAP_HEIGHT,type MapId,type Point} from '../../../../packages/content/src/maps.ts';
 import {buildingTransform,foundingSiteError,previewPlacementError} from '../../../../packages/simulation/src/planning.ts';
 import {isRoad,roadLine} from '../../../../packages/simulation/src/roads.ts';
 import type {BuildingState,PlayerView} from '../../../../packages/simulation/src/types.ts';
@@ -25,6 +26,7 @@ export interface WorldCallbacks {
  road(tiles:Point[],kind:'dirt_road'|'paved_road'):void;
 }
 export class CampaignWorld {
+ private releaseTextures=retainSurfaceTextures();
  private scene=new THREE.Scene();private camera=new THREE.PerspectiveCamera(45,1,.5,3000);private renderer:THREE.WebGLRenderer;private sun:THREE.DirectionalLight;
  private target=new THREE.Vector3(260,0,200);private zoom=100;private cameraAngle=0;private cameraTargetAngle=0;private meshes=new Map<string,THREE.Group>();private unitMeshes=new Map<string,THREE.Group>();
  private animalMixers=new Map<string,{root:THREE.Group;mixer:THREE.AnimationMixer}[]>();
@@ -34,15 +36,15 @@ export class CampaignWorld {
  private listeners:{type:string;fn:EventListener}[]=[];private ghost:THREE.Mesh;private roadGhost:THREE.InstancedMesh;private stroke:Point[]=[];
  private time=0;private previousFrame=0;private buildKind:string|null=null;private placementSettlementId='';private high:boolean;private orientation=0;
  private claimMeshes=new Map<string,THREE.Group>();private treeTopology='';
- private landscape:Landscape;private scenery:TerrainScenery;private resourceMarks=new THREE.Group();private ocean:THREE.Mesh;private fog:FogLayer;private models=new ModelLibrary();private roadMaps=[roadTexture(false),roadTexture(true)];
+ private landscape:Landscape;private scenery:TerrainScenery;private resourceMarks=new THREE.Group();private warehouseAreas=new THREE.Group();private warehouseTopology='';private ocean:THREE.Mesh;private fog:FogLayer;private models=new ModelLibrary();private roadMaps=[roadTexture(false),roadTexture(true)];
  private villagers:PeopleBatch;private soldiers=new MilitaryRenderer(640);private routes:VillagerRoute[]=[];private peopleTopology='';private disposed=false;
  constructor(private host:HTMLElement,private map:MapId,private cb:WorldCallbacks,quality='high') {
   this.high=quality==='high';this.villagers=new PeopleBatch(this.high?72:32,false);
   this.renderer=new THREE.WebGLRenderer({antialias:this.high,alpha:false,powerPreference:'high-performance'});this.renderer.setPixelRatio(Math.min(devicePixelRatio,this.high?1.5:1));this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.shadowMap.enabled=this.high;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   this.host.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','Campaign map');this.renderer.domElement.setAttribute('role','img');
   this.scene.background=new THREE.Color('#234951');this.scene.add(new THREE.HemisphereLight('#fff2d0','#233e49',2.2));const sun=new THREE.DirectionalLight('#fff2d5',2.4);sun.position.set(-200,400,100);sun.castShadow=this.high;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=1;sun.shadow.camera.far=350;sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;this.sun=sun;this.scene.add(sun,sun.target);
-  this.landscape=new Landscape(map);this.fog=new FogLayer(this.landscape);this.scenery=new TerrainScenery(this.landscape,this.high);this.scene.add(this.scenery.group,this.resourceMarks);this.ocean=oceanMesh(this.landscape.shore);this.scene.add(this.landscape.terrain,this.ocean,this.fog.mesh,this.villagers.group,this.soldiers.group);
-  for(const d of deposits(map)){const color=d.kind==='oil'?'#9c809d':d.kind==='copper'?'#c48b57':d.kind==='forest'?'#72a272':d.kind==='fertile'?'#d5be72':'#b1b6a3',points:THREE.Vector3[]=[];for(let i=0;i<=64;i++){const angle=i/64*Math.PI*2,x=d.x+Math.cos(angle)*d.radius,y=d.y+Math.sin(angle)*d.radius;points.push(new THREE.Vector3(x,this.landscape.height(x,y)+.18,y))}const marker=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:.7,depthWrite:false}));marker.userData.resource=d.kind;marker.visible=false;this.resourceMarks.add(marker)}
+  this.landscape=new Landscape(map);this.fog=new FogLayer(this.landscape);this.scenery=new TerrainScenery(this.landscape,this.high);this.scene.add(this.scenery.group,this.resourceMarks,this.warehouseAreas);this.ocean=oceanMesh(this.landscape.shore);this.scene.add(this.landscape.terrain,this.ocean,this.fog.mesh,this.villagers.group,this.soldiers.group);
+  for(const d of deposits(map)){const color=d.kind==='gold'?'#e9bd5b':d.kind==='gems'?'#ac8ad0':d.kind==='coal'?'#78848b':d.kind==='iron'?'#b28365':d.kind==='oil'?'#9c809d':d.kind==='copper'?'#c48b57':d.kind==='forest'?'#72a272':d.kind==='fertile'?'#d5be72':'#b1b6a3',points:THREE.Vector3[]=[];for(let i=0;i<=64;i++){const angle=i/64*Math.PI*2,x=d.x+Math.cos(angle)*d.radius,y=d.y+Math.sin(angle)*d.radius;points.push(new THREE.Vector3(x,this.landscape.height(x,y)+.18,y))}const marker=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:.7,depthWrite:false}));marker.userData.resource=d.kind;marker.visible=false;this.resourceMarks.add(marker)}
   this.ghost=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:'#e6cb83',transparent:true,opacity:.5}));this.ghost.visible=false;this.scene.add(this.ghost);
   this.roadGhost=new THREE.InstancedMesh(new THREE.BoxGeometry(.94,.16,.94),new THREE.MeshBasicMaterial({transparent:true,opacity:.72}),192);this.roadGhost.count=0;this.roadGhost.frustumCulled=false;this.scene.add(this.roadGhost);
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(host);this.resize();
@@ -86,12 +88,12 @@ export class CampaignWorld {
  center(p:Point){this.target.set(p.x,0,p.y)}
  focusResource(kind:string){
   const view=this.view,settlement=view?.settlements.find(s=>s.id===this.placementSettlementId)??view?.settlements[0];if(!view||!settlement)return;
-  const allocation=BUILDINGS[kind]?.recipe?.allocation,candidates=allocation==='fish'?view.buildings.filter(b=>b.settlementId===settlement.id&&b.kind==='trading_harbor'):allocation?deposits(this.map).filter(d=>d.kind===allocation&&Math.hypot(d.x-settlement.x,d.y-settlement.y)<settlement.claimRadius+d.radius):[settlement];
+  const allocation=BUILDINGS[kind]?.recipe?.allocation,candidates=allocation==='fish'?view.buildings.filter(b=>b.settlementId===settlement.id&&b.kind==='trading_harbor'):allocation?deposits(this.map).filter(d=>d.kind===allocation&&islandAt(this.map,d.x,d.y)===islandAt(this.map,settlement.x,settlement.y)):[settlement];
   candidates.sort((a,b)=>Math.hypot(a.x-settlement.x,a.y-settlement.y)-Math.hypot(b.x-settlement.x,b.y-settlement.y));
   for(const candidate of candidates)for(let radius=0;radius<=40;radius+=2)for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8){const p={x:Math.floor(candidate.x+Math.cos(angle)*radius),y:Math.floor(candidate.y+Math.sin(angle)*radius)};const issue=previewPlacementError(view,settlement.id,kind,p,this.orientation,this.map);if(!issue||issue==='error.stock'||issue==='error.gold'){this.center(p);this.preview(p);return}}
-  this.cb.placement(allocation?'error.deposit':'error.terrain');
+  if(allocation&&candidates[0]){this.center(candidates[0]);this.preview(candidates[0]);this.cb.placement('error.territory')}else this.cb.placement(allocation?'error.deposit':'error.terrain');
  }
- setTool(kind:string|null,orientation:number,settlementId=''){this.buildKind=kind;for(const marker of this.resourceMarks.children)marker.visible=!!kind&&marker.userData.resource===BUILDINGS[kind]?.recipe?.allocation;this.orientation=orientation;this.placementSettlementId=settlementId;this.ghost.visible=false;this.roadGhost.count=0;this.cb.placement('');if(kind){const size=BUILDINGS[kind].size;this.ghost.scale.set(size[orientation?1:0],1,size[orientation?0:1])}}
+ setTool(kind:string|null,orientation:number,settlementId=''){this.buildKind=kind;this.warehouseAreas.visible=!!kind;for(const marker of this.resourceMarks.children)marker.visible=!!kind&&marker.userData.resource===BUILDINGS[kind]?.recipe?.allocation;this.orientation=orientation;this.placementSettlementId=settlementId;this.ghost.visible=false;this.roadGhost.count=0;this.cb.placement('');if(kind){const size=BUILDINGS[kind].size;this.ghost.scale.set(size[orientation?1:0],1,size[orientation?0:1])}}
  select(ids:string[]){this.selected=new Set(ids)}
  movement(units:({id:string}&Point)[]){for(const u of units)this.movementTargets.set(u.id,u)}
  private stopAnimals(id:string){for(const {root,mixer}of this.animalMixers.get(id)??[]){mixer.stopAllAction();mixer.uncacheRoot(mixer.getRoot());root.traverse(o=>{if(o instanceof THREE.SkinnedMesh)o.skeleton.dispose()})}this.animalMixers.delete(id)}
@@ -116,7 +118,11 @@ export class CampaignWorld {
   }
  }
  update(view:PlayerView){
-  this.view=view;this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
+  this.view=view;
+  const warehouses=view.buildings.filter(b=>b.nationId===view.nation.id&&b.kind==='warehouse'&&!b.construction&&b.enabled&&b.health>0),warehouseKey=warehouses.map(b=>`${b.id}:${b.x}:${b.y}`).join('|');
+  if(warehouseKey!==this.warehouseTopology){this.warehouseTopology=warehouseKey;releaseModel(this.warehouseAreas);this.warehouseAreas.clear();for(const b of warehouses){const points:THREE.Vector3[]=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2,x=b.x+Math.cos(a)*32,y=b.y+Math.sin(a)*32;points.push(new THREE.Vector3(x,this.landscape.height(x,y)+.35,y))}this.warehouseAreas.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#edcb85',transparent:true,opacity:.7,depthWrite:false})))}}
+  this.warehouseAreas.visible=!!this.buildKind;
+this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
   const claims=view.territories??view.settlements;for(const claim of claims){const color=view.publicNations.find(n=>n.id===claim.nationId)?.color??view.nation.color,key=JSON.stringify({...claim,color}),old=this.claimMeshes.get(claim.id);if(old?.userData.claimKey===key)continue;if(old){this.scene.remove(old);releaseModel(old)}const border=territoryModel(claim,color,this.map,this.landscape);border.userData.claimKey=key;this.scene.add(border);this.claimMeshes.set(claim.id,border)}
   for(const [id,g] of this.claimMeshes)if(!claims.some(s=>s.id===id)){this.scene.remove(g);releaseModel(g);this.claimMeshes.delete(id)}
   const current=new Set<string>();
@@ -173,7 +179,7 @@ export class CampaignWorld {
   if(running)for(const animals of this.animalMixers.values())for(const {mixer}of animals)mixer.update(dt*(this.view?.speed??1));
   this.renderer.render(this.scene,this.camera);
  }
- dispose(){
+ dispose(){this.releaseTextures();
   this.disposed=true;this.renderer.setAnimationLoop(null);this.observer.disconnect();for(const {type,fn}of this.listeners)this.renderer.domElement.removeEventListener(type,fn);
   for(const id of this.animalMixers.keys())this.stopAnimals(id);releaseModel(this.scene);this.models.dispose();this.landscape.shore.dispose();this.roadMaps.forEach(t=>t.dispose());this.renderer.dispose();this.renderer.domElement.remove();
  }

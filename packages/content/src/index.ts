@@ -1,16 +1,16 @@
-export const CONTENT_VERSION = 'petunya-0.4.0';
-export const RULES_VERSION = 2;
+export const CONTENT_VERSION = 'petunya-0.5.0';
+export const RULES_VERSION = 3;
 export const SCALE = 1000;
 export type Locale = 'en' | 'tr';
 export type Text = Record<Locale, string>;
-export const GOODS = ['logs','planks','stone','clay','bricks','coal','iron_ore','iron','steel','copper_ore','copper','sand','grain','flour','bread','fish','meat','wool','hops','herbs','cloth','garments','beer','medicine','glass','paper','newspapers','tools','weapons','machinery','crude_oil','fuel'] as const;
+export const GOODS = ['logs','planks','stone','clay','bricks','coal','iron_ore','iron','steel','copper_ore','copper','sand','grain','flour','bread','fish','meat','wool','hops','herbs','cloth','garments','beer','medicine','glass','paper','newspapers','tools','weapons','machinery','crude_oil','fuel','gems'] as const;
 export type Good = typeof GOODS[number];
 export type Goods = Partial<Record<Good, number>>;
 export type Cost = Goods & {gold?: number};
-export interface Recipe {input: Goods; output: Goods; crop?: boolean; allocation?: string; electricity?: boolean}
+export interface Recipe {input: Goods; output: Goods; crop?: boolean; allocation?: string; electricity?: boolean; treasury?:number}
 export type Category = 'production' | 'civic' | 'logistics' | 'military' | 'faction';
 export interface BuildingDef {id: string; name: Text; category: Category; age: number; size: [number, number]; cost: Cost; seconds: number; workers: number; upkeep: number; recipe?: Recipe; coastal?: boolean; faction?: string; service?: string; description?:Text; storage?:number; researchRate?:number; visionRadius?:number; logisticsHub?:boolean;}
-export const GOOD_NAMES: Record<Good, Text> = Object.fromEntries(GOODS.map((id,i)=>[id,{en:['Logs','Planks','Stone','Clay','Bricks','Coal','Iron ore','Iron','Steel','Copper ore','Copper','Sand','Grain','Flour','Bread','Fish','Meat','Wool','Hops','Herbs','Cloth','Garments','Beer','Medicine','Glass','Paper','Newspapers','Tools','Weapons','Machinery','Crude oil','Fuel'][i],tr:['Kütük','Tahta','Taş','Kil','Tuğla','Kömür','Demir cevheri','Demir','Çelik','Bakır cevheri','Bakır','Kum','Tahıl','Un','Ekmek','Balık','Et','Yün','Şerbetçiotu','Otlar','Kumaş','Giysi','Bira','İlaç','Cam','Kâğıt','Gazete','Alet','Silah','Makine','Ham petrol','Yakıt'][i]}])) as Record<Good,Text>;
+export const GOOD_NAMES: Record<Good, Text> = Object.fromEntries(GOODS.map((id,i)=>[id,{en:['Logs','Planks','Stone','Clay','Bricks','Coal','Iron ore','Iron','Steel','Copper ore','Copper','Sand','Grain','Flour','Bread','Fish','Meat','Wool','Hops','Herbs','Cloth','Garments','Beer','Medicine','Glass','Paper','Newspapers','Tools','Weapons','Machinery','Crude oil','Fuel','Gemstones'][i],tr:['Kütük','Tahta','Taş','Kil','Tuğla','Kömür','Demir cevheri','Demir','Çelik','Bakır cevheri','Bakır','Kum','Tahıl','Un','Ekmek','Balık','Et','Yün','Şerbetçiotu','Otlar','Kumaş','Giysi','Bira','İlaç','Cam','Kâğıt','Gazete','Alet','Silah','Makine','Ham petrol','Yakıt','Değerli taşlar'][i]}])) as Record<Good,Text>;
 export const FACTIONS = [
  {id:'verdant',name:{en:'Verdant Commonwealth',tr:'Yeşil Milletler Topluluğu'},color:'#547b55',roof:'#397355',bonus:{en:'Agricultural output +10%',tr:'Tarım üretimi +%10'},exclusive:'agricultural_institute',unit:'forester_rifles'},
  {id:'ironridge',name:{en:'Ironridge Directorate',tr:'Demir Sırtı Direktörlüğü'},color:'#b95f49',roof:'#65545b',bonus:{en:'Iron and steel output +10%',tr:'Demir ve çelik üretimi +%10'},exclusive:'central_foundry',unit:'armored_howitzer'},
@@ -21,7 +21,7 @@ export type Faction = typeof FACTIONS[number]['id'];
 export const RESIDENCE_CLASSES = ['settlers','workers','artisans','engineers'] as const;
 export const CAPACITY = [10,20,30,40];
 export const AGE_REQUIREMENTS = [null,{population:160,discoveries:4,cost:{gold:1500,planks:150,bricks:60}},{population:500,discoveries:4,cost:{gold:6000,steel:100,tools:80}},{population:1200,discoveries:4,cost:{gold:18000,machinery:40,glass:100}}] as const;
-export const PRICES: Record<Good,number> = Object.fromEntries(GOODS.map((id,i)=>[id,[2,4,3,2,5,4,5,9,16,6,12,2,2,4,6,5,8,4,5,4,8,14,10,18,8,6,10,14,20,40,12,18][i]])) as Record<Good,number>;
+export const PRICES: Record<Good,number> = Object.fromEntries(GOODS.map((id,i)=>[id,[2,4,3,2,5,4,5,9,16,6,12,2,2,4,6,5,8,4,5,4,8,14,10,18,8,6,10,14,20,40,12,18,28][i]])) as Record<Good,number>;
 export function constructionCost(size:[number,number],tier:number):Cost {
  const q=Math.ceil(size[0]*size[1]/4);
  return tier===1?{gold:40*q,planks:4*q}:tier===2?{gold:100*q,planks:6*q,bricks:4*q,tools:q}:tier===3?{gold:250*q,bricks:8*q,steel:2*q,tools:2*q}:{gold:600*q,bricks:12*q,steel:4*q,glass:4*q,machinery:q};
@@ -32,13 +32,15 @@ buildingRows.push({id:'flagpole',name:{en:'Ceremonial flag',tr:'Tören bayrağı
 buildingRows.push({id:'general_store',name:{en:'General store',tr:'Bakkal'},category:'civic',age:1,size:[3,3],workers:0,service:'general_store'});
 export const BUILDINGS: Record<string, BuildingDef> = Object.fromEntries(buildingRows.map(b=>[b.id,{...b, size:b.size as [number,number], category:b.category as Category, cost:({flagpole:{gold:15,planks:2},dirt_road:{gold:1},paved_road:{gold:2,stone:1},railway:{gold:4,steel:1},stone_wall:{gold:5,stone:2}} as Record<string,Cost>)[b.id] ?? constructionCost(b.size as [number,number],b.age), seconds:Math.max(20,b.size[0]*b.size[1]*b.age*2),upkeep:b.workers} as BuildingDef]));
 /** Additional buildable infrastructure uses the same authoritative construction and economy rules. */
-export const NEW_BUILDING_IDS=['lighthouse','granary','carpentry_workshop','charcoal_kiln','observatory','public_bathhouse'] as const;
+export const NEW_BUILDING_IDS=['lighthouse','granary','carpentry_workshop','charcoal_kiln','observatory','public_bathhouse','gold_mine','gem_mine'] as const;
 const additions:BuildingDef[]=[
  {id:'lighthouse',name:{en:'Lighthouse',tr:'Deniz feneri'},description:{en:'A coastal beacon with a 120-tile line of sight.',tr:'120 kare görüş sağlayan kıyı feneri.'},category:'logistics',age:1,size:[3,3],workers:1,upkeep:2,cost:{gold:220,planks:12,stone:10},seconds:50,coastal:true,visionRadius:120},
  {id:'granary',name:{en:'Granary',tr:'Tahıl ambarı'},description:{en:'Adds 1,500 storage per level and connects local road freight.',tr:'Seviye başına 1.500 depo kapasitesi ekler ve yerel yük yollarını bağlar.'},category:'logistics',age:1,size:[4,4],workers:0,upkeep:1,cost:{gold:200,planks:20,stone:8},seconds:45,storage:1500,logisticsHub:true},
  {id:'carpentry_workshop',name:{en:'Carpentry workshop',tr:'Marangoz atölyesi'},description:{en:'Produces basic tools from logs and planks. Requires road access.',tr:'Kütük ve tahtadan temel alet üretir. Yol bağlantısı gerekir.'},category:'production',age:1,size:[4,3],workers:3,upkeep:3,cost:{gold:180,planks:18},seconds:40,recipe:{input:{logs:3,planks:1},output:{tools:1}}},
  {id:'charcoal_kiln',name:{en:'Charcoal kiln',tr:'Kömürleştirme fırını'},description:{en:'Converts four logs into two coal without a coal deposit.',tr:'Kömür yatağı gerektirmeden dört kütüğü iki kömüre dönüştürür.'},category:'production',age:1,size:[3,3],workers:2,upkeep:2,cost:{gold:140,planks:10,stone:8},seconds:35,recipe:{input:{logs:4},output:{coal:2}}},
  {id:'observatory',name:{en:'Observatory',tr:'Gözlemevi'},description:{en:'Generates 0.3 research per second and surveys a 100-tile radius.',tr:'Saniyede 0,3 araştırma üretir ve 100 kare çevreyi gözlemler.'},category:'civic',age:3,size:[4,4],workers:2,upkeep:6,cost:{gold:1200,bricks:30,glass:20,tools:8},seconds:100,researchRate:.3,visionRadius:100},
+ {id:'gold_mine',name:{en:'Gold mine',tr:'Altın madeni'},description:{en:'Extracts 24 national gold per 30-second cycle from a marked mountain gold seam. Needs workers and road access.',tr:'İşaretli dağ altın damarından 30 saniyede 24 ulusal altın çıkarır. İşçi ve yol bağlantısı gerekir.'},category:'production',age:2,size:[4,4],workers:6,upkeep:4,cost:{gold:700,planks:24,stone:18,tools:8},seconds:75,recipe:{input:{tools:1},output:{},allocation:'gold',treasury:24}},
+ {id:'gem_mine',name:{en:'Gemstone mine',tr:'Değerli taş madeni'},description:{en:'Extracts two tradable gemstones per 30-second cycle at a marked mountain seam.',tr:'İşaretli dağ damarından 30 saniyede iki ticari değerli taş çıkarır.'},category:'production',age:3,size:[4,4],workers:6,upkeep:5,cost:{gold:1000,bricks:24,steel:8,tools:10},seconds:90,recipe:{input:{tools:1},output:{gems:2},allocation:'gems'}},
  {id:'public_bathhouse',name:{en:'Public bathhouse',tr:'Halk hamamı'},description:{en:'Provides the water and sanitation service of a well to homes within 40 tiles.',tr:'40 kare içindeki konutlara kuyu yerine su ve temizlik hizmeti sağlar.'},category:'civic',age:2,size:[4,4],workers:2,upkeep:3,cost:{gold:450,bricks:20,stone:20,tools:4},seconds:70,service:'well'}
 ];
 for(const building of additions)BUILDINGS[building.id]=building;

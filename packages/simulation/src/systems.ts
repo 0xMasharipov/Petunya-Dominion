@@ -70,6 +70,7 @@ export function economy(s:CampaignState) {
    if(n.discoveries.includes('automation'))permille=Math.floor(permille*1.1);
    if((b.kind==='lumber_camp'&&n.discoveries.includes('forestry'))||(r.crop&&n.discoveries.includes('crop_rotation')))permille=Math.floor(permille*1.1);
    const exclusive=(r.crop&&(workingByKind.get('agricultural_institute')??[]).some(x=>distance(x,b)<32))||(['iron_furnace','steelworks','copper_smelter'].includes(b.kind)&&(workingByKind.get('central_foundry')??[]).some(x=>distance(x,b)<32));if(exclusive)permille=Math.floor(permille*1.1);
+   if(r.treasury)n.gold+=Math.floor(r.treasury*permille);
    for(const [g,q] of Object.entries(r.output)){const output=Math.floor(q*permille);b.outputBuffer[g as Good]=(b.outputBuffer[g as Good]??0)+output;n.statistics.produced+=output}
   }
   const homes=buildings.filter(b=>b.kind==='residence'&&working(b)),population=homes.reduce((sum,b)=>sum+b.residents,0);

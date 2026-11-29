@@ -1,3 +1,4 @@
+import {mountainDeposits} from './mountains.ts';
 import type {Text} from './index.ts';
 export const MAP_WIDTH=1536, MAP_HEIGHT=1152, CHUNK_SIZE=32;
 export const NEW_MAP_IDS=['crown_seas','twin_empires','shattered_coast','five_sails','emperors_cross','sunward_keys','stormbound'] as const;
@@ -15,7 +16,7 @@ export const MAPS: Record<MapId, MapDefinition> = {
 } as Record<MapId,MapDefinition>;
 const shape=(x:number,y:number,rx:number,ry:number,phase=0):IslandShape=>({x,y,rx,ry,phase});
 function chart(id:typeof NEW_MAP_IDS[number],en:string,tr:string,description:Text,players:4|5,islands:IslandShape[],spawns?:Point[]){
- MAPS[id]={id,version:1,name:{en,tr},description,players,islands,spawns:spawns??islands.slice(0,players).map(({x,y})=>({x,y}))};
+ MAPS[id]={id,version:2,name:{en,tr},description,players,islands,spawns:spawns??islands.slice(0,players).map(({x,y})=>({x,y}))};
 }
 chart('crown_seas','Crown Seas','Taç Denizleri',{en:'Four broad homelands surround a copper-and-oil strait. Build inland, then contest the imperial sea.',tr:'Dört geniş anayurt, bakır ve petrol boğazını çevreler. İç kesimlerde büyüyün ve denizi ele geçirin.'},4,[shape(325,280,245,220,.2),shape(1211,280,245,220,1.1),shape(325,872,245,220,2.4),shape(1211,872,245,220,3.2),shape(768,360,65,70),shape(768,792,65,70,1)]);
 chart('twin_empires','Twin Empires','İkiz İmparatorluklar',{en:'Two immense continents, two rivals on each, and a long shipping channel between them.',tr:'İki dev kıta, her kıtada iki rakip ve aralarında uzun bir deniz ticaret yolu.'},4,[shape(360,576,280,490,.7),shape(1176,576,280,490,2.1),shape(768,310,65,70),shape(768,842,65,70,1)],[{x:360,y:290},{x:360,y:862},{x:1176,y:290},{x:1176,y:862}]);
@@ -83,8 +84,9 @@ export function settlementAnchor(map:MapId,port:Point):Point {
 const depositCache=new Map<MapId,Deposit[]>();
 export function deposits(map:MapId):Deposit[] {
  const cached=depositCache.get(map);if(cached)return cached;
- const essential=MAPS[map].spawns.flatMap(spawn=>{const p=settlementAnchor(map,harborPoint(map,spawn));return ['forest','stone','clay','coal','iron','fertile','sand'].map((kind,i)=>({kind,x:p.x+Math.round(Math.cos(i*Math.PI*2/7)*24),y:p.y+Math.round(Math.sin(i*Math.PI*2/7)*24),radius:18}))});
+ const essential=MAPS[map].spawns.flatMap(spawn=>{const p=settlementAnchor(map,harborPoint(map,spawn));return (MAPS[map].islands?['forest','clay','fertile','sand']:['forest','stone','clay','coal','iron','fertile','sand']).map((kind,i)=>({kind,x:p.x+Math.round(Math.cos(i*Math.PI*2/7)*24),y:p.y+Math.round(Math.sin(i*Math.PI*2/7)*24),radius:18}))});
  const special=resourceIslands(map).flatMap(p=>[{kind:p.resource,x:p.x,y:p.y,radius:25},{kind:p.resource==='copper'?'stone':'sand',x:p.x-12,y:p.y+8,radius:14},{kind:'forest',x:p.x+12,y:p.y-8,radius:14}]);
- for(const deposit of essential)if(!isLand(map,deposit.x,deposit.y)){const nearest=MAPS[map].spawns.map(spawn=>settlementAnchor(map,harborPoint(map,spawn))).sort((a,b)=>Math.hypot(a.x-deposit.x,a.y-deposit.y)-Math.hypot(b.x-deposit.x,b.y-deposit.y))[0];deposit.x=nearest.x;deposit.y=nearest.y}const result=[...essential,...special];depositCache.set(map,result);return result;
+ if(MAPS[map].islands)for(let i=special.length-1;i>=0;i--)if(special[i].kind==='stone')special.splice(i,1);
+ for(const deposit of essential)if(!isLand(map,deposit.x,deposit.y)){const nearest=MAPS[map].spawns.map(spawn=>settlementAnchor(map,harborPoint(map,spawn))).sort((a,b)=>Math.hypot(a.x-deposit.x,a.y-deposit.y)-Math.hypot(b.x-deposit.x,b.y-deposit.y))[0];deposit.x=nearest.x;deposit.y=nearest.y}const mountains=mountainDeposits(map);for(const d of special)if(MAPS[map].islands&&['copper','oil'].includes(d.kind)){const source=mountains.find(p=>p.kind==='gold'&&islandAt(map,p.x,p.y)===islandAt(map,d.x,d.y));if(source){d.x=source.x;d.y=source.y;d.radius=12}}const result=[...essential,...special,...mountains];depositCache.set(map,result);return result;
 }
 export function allocated(map:MapId,kind:string,p:Point) {return kind==='fish'?isCoast(map,p.x,p.y,12):deposits(map).some(d=>d.kind===kind&&Math.hypot(d.x-p.x,d.y-p.y)<=d.radius)}

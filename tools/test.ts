@@ -17,3 +17,5 @@ import '../tests/village-scale.test.ts';
 import '../tests/dominion.test.ts';
 
 import '../tests/world-upgrade.test.ts';
+
+import '../tests/realm-world.test.ts';

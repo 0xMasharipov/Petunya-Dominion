@@ -1,6 +1,6 @@
 {
-  "version": "petunya-0.4.0",
-  "rulesVersion": 2,
+  "version": "petunya-0.5.0",
+  "rulesVersion": 3,
   "maps": [
     {
       "id": "verdant_strait",
@@ -16,38 +16,38 @@
     },
     {
       "id": "crown_seas",
-      "version": 1
+      "version": 2
     },
     {
       "id": "twin_empires",
-      "version": 1
+      "version": 2
     },
     {
       "id": "shattered_coast",
-      "version": 1
+      "version": 2
     },
     {
       "id": "five_sails",
-      "version": 1
+      "version": 2
     },
     {
       "id": "emperors_cross",
-      "version": 1
+      "version": 2
     },
     {
       "id": "sunward_keys",
-      "version": 1
+      "version": 2
     },
     {
       "id": "stormbound",
-      "version": 1
+      "version": 2
     }
   ],
-  "goods": 32,
-  "buildings": 83,
+  "goods": 33,
+  "buildings": 85,
   "technologies": 32,
   "units": 20,
-  "hash": "365d4d4a9ab4a56e2a9c4e915de7bb5aaef10dc8a85496471550cdb8e5e15fb5",
+  "hash": "6a4edbae6a75dc8d21c34357dac42df78c14f93aec58c1f3703087dff798d39f",
   "assets": [
     {
       "path": "/assets/campaign/harbor-style-v1.png",
@@ -460,6 +460,110 @@
     {
       "path": "/assets/heraldry/royal-caravel.png",
       "provenance": "Built-in imagegen; preserved original in docs/art-source/heraldry/royal-caravel.png"
+    },
+    {
+      "path": "/assets/realm/v1/national-gold.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/population.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/satisfaction.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/spring.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/summer.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/autumn.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/winter.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/minimap-frame.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/lighthouse.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/granary.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/carpentry-workshop.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/charcoal-kiln.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/observatory.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/public-bathhouse.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/gold-mine.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/gem-mine.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/texture-plaster.webp",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/texture-stone.webp",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/texture-brick.webp",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/texture-timber.webp",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/texture-roof.webp",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/texture-metal.webp",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/texture-rock.webp",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/command-frame.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/realm/v1/gems.png",
+      "provenance": "Original built-in image generation; local authoring masters retained privately"
+    },
+    {
+      "path": "/assets/campaign/goods/gems.png",
+      "provenance": "Prepared from the original gemstone illustration"
     }
   ]
 }

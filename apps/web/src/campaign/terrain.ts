@@ -1,5 +1,6 @@
+import {mountainRelief,mountainAt} from '../../../../packages/content/src/mountains.ts';
 import {MAPS,MAP_WIDTH,MAP_HEIGHT,isLand,harborPoint,settlementAnchor,type MapId} from '../../../../packages/content/src/maps.ts';
-export const TERRAIN_REVISION='dominion-terrain-r2';
+export const TERRAIN_REVISION='dominion-mountain-r3';
 export const TERRAIN_STEP=4,TERRAIN_WIDTH=MAP_WIDTH/TERRAIN_STEP+1,TERRAIN_HEIGHT=MAP_HEIGHT/TERRAIN_STEP+1;
 export type RGB=readonly [number,number,number];
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
@@ -33,7 +34,7 @@ export class TerrainProfile {
    if(!land[i])continue;
    const broad=fbm(px*.007,py*.007,this.seed),ridge=Math.pow(fbm(px*.014+13,py*.014+17,this.seed+97),2)*2.2,inland=smooth(3,35,d);
    const height=.12+inland*(1.5+broad*7+ridge*(map==='iron_crescent'?13:map==='emerald_reach'?10:7)*smooth(14,65,d));
-   this.elevations[i]=Math.min(23,height);
+   this.elevations[i]=Math.min(23,height)+mountainRelief(map,px,py);
   }
  }
  private sample(data:Float32Array,x:number,y:number){const fx=Math.max(0,Math.min(TERRAIN_WIDTH-1,x/TERRAIN_STEP)),fy=Math.max(0,Math.min(TERRAIN_HEIGHT-1,y/TERRAIN_STEP)),ix=Math.min(TERRAIN_WIDTH-2,Math.floor(fx)),iy=Math.min(TERRAIN_HEIGHT-2,Math.floor(fy)),tx=fx-ix,ty=fy-iy,a=iy*TERRAIN_WIDTH+ix;return (data[a]*(1-tx)+data[a+1]*tx)*(1-ty)+(data[a+TERRAIN_WIDTH]*(1-tx)+data[a+TERRAIN_WIDTH+1]*tx)*ty}
@@ -45,7 +46,8 @@ export class TerrainProfile {
   const d=this.distance(x,y),p=palettes[this.map];
   if(!isLand(this.map,x,y)){const t=smooth(0,65,Math.max(0,-d));return mix([.22,.55,.53],[.055,.23,.31],clamp(-d/60)*.9+t*.1)}
   const h=this.height(x,y),wet=this.wetness(x,y),grass=mix(p.grass,p.forest,smooth(.42,.78,wet)*.65),rock=smooth(.2,.5,this.slope(x,y))*.65+smooth(12,21,h)*.38;
-  const inland=mix(grass,p.rock,Math.min(.82,rock)),color=mix(p.sand,inland,smooth(2,17+wet*8,d)),variation=.94+terrainNoise(x*.09,y*.09,this.seed+170)*.12;
+  const mountain=mountainAt(this.map,{x,y},3);
+  const inland=mountain?mix([.43,.46,.47],[.66,.68,.67],1-smooth(0,mountain.radius*.65,Math.hypot(x-mountain.x,y-mountain.y))):mix(grass,p.rock,Math.min(.82,rock)),color=mix(p.sand,inland,smooth(2,17+wet*8,d)),variation=.94+terrainNoise(x*.09,y*.09,this.seed+170)*.12;
   return color.map(c=>Math.min(1,c*variation)) as unknown as RGB;
  }
 }

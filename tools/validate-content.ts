@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFile,stat,writeFile,mkdir} from 'node:fs/promises';
-import {BUILDINGS,CONTENT_VERSION,FACTIONS,GOODS,TECHNOLOGIES,UNITS,RULES_VERSION} from '../packages/content/src/index.ts';
+import {BUILDINGS,CONTENT_VERSION,FACTIONS,GOODS,GOOD_NAMES,PRICES,TECHNOLOGIES,UNITS,RULES_VERSION} from '../packages/content/src/index.ts';
 import {MAPS,deposits,isLand,harborPoint,isCoast} from '../packages/content/src/maps.ts';
 import type {ContentManifest} from '../packages/simulation/src/types.ts';
 import {AUDIO_ASSETS} from '../apps/web/src/audio/catalog.ts';
@@ -12,7 +12,8 @@ function checkPublicMetadata(value:unknown,label:string){
   else checkPublicMetadata(child,label);
  }
 }
-for(const [name,count,expected]of [['goods',GOODS.length,32],['buildings',Object.keys(BUILDINGS).length,83],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
+for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,85],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
+for(const good of GOODS)if(!GOOD_NAMES[good]?.en||!GOOD_NAMES[good]?.tr||!Number.isFinite(PRICES[good])||PRICES[good]<=0)errors.push(`${good}: missing localized name or trade price`);
 for(const b of Object.values(BUILDINGS)){
  if(!b.name.en||!b.name.tr)errors.push(`${b.id}: missing localization`);
  for(const good of Object.keys({...b.recipe?.input,...b.recipe?.output}))if(!GOODS.includes(good as typeof GOODS[number]))errors.push(`${b.id}: unknown ${good}`);
@@ -69,5 +70,17 @@ for(const asset of heraldry){try{
  if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256||bytes.subarray(1,4).toString()!=='PNG'||bytes.readUInt32BE(16)!==512||bytes.readUInt32BE(20)!==512||bytes[25]!==6||!asset.source)throw new Error('invalid heraldry asset');
 }catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
 manifest.assets.push(...heraldry.map(asset=>({path:asset.path,provenance:asset.source})));
+const realm=JSON.parse(await readFile('apps/web/public/assets/realm/v1/manifest.json','utf8')) as {id:string;path:string;format:string;canvas:number[];alpha:boolean;sha256:string;source:string}[];
+checkPublicMetadata(realm,'Realm artwork');
+for(const asset of realm){try{
+ if(!/^\/assets\/(realm\/v1\/[a-z-]+\.(png|webp)|campaign\/goods\/gems\.png)$/.test(asset.path))throw new Error('invalid realm path');
+ const bytes=await readFile('apps/web/public'+asset.path);
+ if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256)throw new Error('artwork hash mismatch');
+ if(asset.format==='png'&&(bytes.readUInt32BE(16)!==asset.canvas[0]||bytes.readUInt32BE(20)!==asset.canvas[1]||asset.alpha&&bytes[25]!==6))throw new Error('invalid PNG metadata');
+ if(asset.format==='webp'&&(bytes.subarray(0,4).toString()!=='RIFF'||bytes.subarray(8,12).toString()!=='WEBP'))throw new Error('invalid texture');
+ if(!asset.source)throw new Error('missing provenance');
+}catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
+manifest.assets.push(...realm.map(asset=>({path:asset.path,provenance:asset.source})));
+
 await writeFile('packages/content/manifest.json',JSON.stringify(manifest,null,2)+'\n');await writeFile('apps/web/public/content-manifest.json',JSON.stringify(manifest,null,2)+'\n');
 console.log(JSON.stringify({valid:errors.length===0,errors,hash:manifest.hash,panorama:{width,height,bytes:(await stat('apps/web/public/assets/campaign/harbor-style-v1.png')).size}},null,2));if(errors.length)process.exitCode=1;

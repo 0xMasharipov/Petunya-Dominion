@@ -9,20 +9,24 @@ Petunya Dominion
 
 An island strategy game about founding ports, building cities, moving goods and commanding fleets. Play solo against bots or share an authoritative campaign with friends, in English or Turkish.
 
-`Play online → <https://petunya-wars.vercel.app>`_ · `Production verification <docs/heraldry-deployment-verification.json>`_ · `Asset licenses <docs/licenses>`_
+`Play online → <https://petunya-wars.vercel.app>`_ · `Asset licenses <docs/licenses>`_
 
 Build a nation of your own
 --------------------------
 
 
 - **Seven large maps:** three for four nations and four for five nations, each spanning 1536 × 1152 tiles. Unclaimed nations are run by bots; solo campaigns use the same game systems and saves.
-- **A growing economy:** 32 goods, 83 buildings, 32 discoveries, physical freight, production chains, trade, finance and diplomacy. Upgrade panels show the resources and requirements before you commit.
-- **Distinct settlements and armies:** modular homes, civic buildings and industry; eleven military appearances, eight ship classes, animated seas and cloud-like fog of war.
+- **A growing economy:** 33 goods, 85 buildings, 32 discoveries, physical freight, production chains, trade, finance and diplomacy. Upgrade panels show the resources and requirements before you commit.
+- **Mountain industry:** each current island has one rocky mountain with marked stone, coal, iron, gold and gemstone seams. Buildings and roads must clear the mountain by eight tiles. Mines work on the foothills; gold mines pay the national treasury and gemstones can be traded.
+- **Warehouse expansion:** a completed, enabled warehouse extends construction by 32 tiles on its island. Enemy territory, deposits, road access and resource costs still apply.
+- **Distinct settlements and armies:** modular homes, civic buildings and industry; eleven military appearances, eight ship classes, generated plaster, masonry, timber, roof and metal textures; richer vegetation and rocks; animated seas and cloud-like fog of war.
 - **A personal national flag:** 22 patterns, 20 emblems, eight shapes, four colours, five border treatments and twelve curated presets. Adjust emblem position, size, angle, backing and finish, or mirror it. Four new illustrated charges—eagle, lion, stag and caravel—join the vector symbols.
 - **Take your design with you:** export a transparent PNG or a reusable JSON design; import it into another campaign. Saved flags fly on ships, civic squares and army standards.
 - **Persistent multiplayer:** invitations, recovery codes, shared pause votes and server-side validation. Local play uses WebSockets; the hosted Vercel game uses an authoritative HTTP API and Redis saves.
 
-This is a playable game in development. Full four-browser acceptance, hardware profiling and human campaign balance remain release work. Older maps remain available to their existing saves and are retired from new campaign selection.
+This is a playable game in development. The game HUD includes illustrated treasury, population, satisfaction and season emblems, readable navy-and-ivory controls, and a circular nautical minimap.
+
+Full four-browser acceptance, hardware profiling and human campaign balance remain release work. Older maps remain available to their existing saves and are retired from new campaign selection.
 
 Run locally
 -----------
@@ -140,6 +144,8 @@ After building, browser checks exercise the compiled client:
    npm run test:world-browser
 
 
+``npm run test:realm-browser`` additionally checks the illustrated HUD, circular minimap, construction readability and mountain terrain.
+
 These use an installed Chromium (``PETUNYA_CHROMIUM`` overrides ``/usr/bin/chromium``) and controlled campaign fixtures. ``npm run test:browser`` separately requires a running development server and exercises four independent browsers. Passing fixture checks does not establish full multiplayer browser acceptance or performance on every GPU. Accelerated simulation profiling is available through ``SOAK_HOURS=6 npm run soak``; reports are written to ignored ``artifacts/``.
 
 Hosting
@@ -188,3 +194,5 @@ Project layout and artwork
 Runtime meshes derived from **Free 3D Modular Game Assets for Prototyping** by Rgsdev and **Ultimate Nature Pack** by Quaternius ship with their `CC0 license texts <docs/licenses>`_. Optional raw downloads belong in ignored ``models/``; running the game or its checks does not require them. Rebuilding those meshes uses ``npm run assets:modular`` and ``npm run assets:nature`` after restoring the source packs.
 
 Generated flag masters are preserved in `docs/art-source/heraldry <docs/art-source/heraldry>`_. ``python3 tools/prepare-heraldry-art.py`` (Pillow required) prepares the transparent charges and composes this banner using the approved Dominion wordmark. The `heraldry manifest <apps/web/public/assets/heraldry/manifest.json>`_ records runtime hashes and provenance. A `1280 × 640 social preview <docs/images/github-social-preview.png>`_ is also provided for repository settings. Asset and audio metadata are recorded in `docs/assets.json <docs/assets.json>`_ and `docs/audio-assets.json <docs/audio-assets.json>`_.
+
+The generated HUD, building portraits and texture files are listed in `the runtime artwork manifest <apps/web/public/assets/realm/v1/manifest.json>`_. Generation briefs, prompts, original authoring records and internal Markdown stay local and are excluded from Git and Vercel uploads. Mountain charts and new goods use content version 0.5; old campaigns stay stored and require their matching earlier rules.

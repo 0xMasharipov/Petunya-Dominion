@@ -1,6 +1,9 @@
+import {constructionAccess} from './planning.ts';
+import {mountainFootprintBlocked} from '../../content/src/mountains.ts';
+import {pathfind} from './pathfinding.ts';
 import {PROMOTION_COST} from '../../content/src/upgrades.ts';
 import {AGE_REQUIREMENTS,BUILDINGS,CAPACITY,GOODS,PRICES,SCALE,TECHNOLOGIES,type Good,type Goods} from '../../content/src/index.ts';
-import {isLand,islandAt,harborPoint,seaPoint,type Point} from '../../content/src/maps.ts';
+import {isLand,islandAt,harborPoint,seaPoint,deposits,type Point} from '../../content/src/maps.ts';
 import type {Payload} from '../../protocol/src/index.ts';
 import {placementError} from './commands.ts';
 import {fixed,holds,total,space} from './inventory.ts';
@@ -14,7 +17,7 @@ function roadFor(s:CampaignState,t:SettlementState,b:BuildingState,seat:Seat):Pa
  if(roads.some(r=>touches(r.x,r.y,b)))return null;
  const occupied=new Set<string>();for(const p of buildings){const d=BUILDINGS[p.kind],w=d.size[p.orientation?1:0],h=d.size[p.orientation?0:1];for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)occupied.add(`${p.x+dx},${p.y+dy}`)}
  const previous=new Map<string,string|null>(),queue=roads.map(r=>({x:r.x,y:r.y}));for(const r of roads)previous.set(`${r.x},${r.y}`,null);let found:string|null=null;
- for(let at=0;at<queue.length&&at<11000;at++){const p=queue[at],key=`${p.x},${p.y}`;if(touches(p.x,p.y,b)){found=key;break}for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const x=p.x+dx,y=p.y+dy,next=`${x},${y}`;if(previous.has(next)||occupied.has(next)||Math.hypot(x-t.x,y-t.y)>t.claimRadius-1||!isLand(s.config.map,x,y))continue;previous.set(next,key);queue.push({x,y})}}
+ for(let at=0;at<queue.length&&at<11000;at++){const p=queue[at],key=`${p.x},${p.y}`;if(touches(p.x,p.y,b)){found=key;break}for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const x=p.x+dx,y=p.y+dy,next=`${x},${y}`;if(previous.has(next)||occupied.has(next)||!constructionAccess(s.config.map,t.nationId,t,buildings,{x,y})||!isLand(s.config.map,x,y)||mountainFootprintBlocked(s.config.map,{x,y},1,1))continue;previous.set(next,key);queue.push({x,y})}}
  if(!found)return null;const tiles:{x:number;y:number}[]=[];let node:string|null=found;while(node&&previous.get(node)!==null){const [x,y]=node.split(',').map(Number);tiles.push({x,y});node=previous.get(node)??null}tiles.reverse();seat.aiRoadPlan={buildingId:b.id,tiles};const point=tiles[0];return point?{type:'build',kind:'dirt_road',settlementId:t.id,...point,orientation:0}:null;
 }
 export function planAI(s:CampaignState,seat:Seat):Payload|null {
@@ -24,10 +27,16 @@ export function planAI(s:CampaignState,seat:Seat):Payload|null {
  const buy=(goods:Goods):Payload|null=>{for(const [good,quantity]of Object.entries(goods)){const g=good as Good,need=Math.max(0,quantity*SCALE-t.inventory.available[g]),amount=Math.min(Math.ceil(need/SCALE),100,Math.floor(s.npcStocks[g]/SCALE));if(amount>0&&n.gold>=Math.ceil(amount*SCALE*PRICES[g]*1.2))return {type:'npc_trade',settlementId:t.id,good:g,amount,buy:true}}return null};
  function build(kind:string,preferred?:{x:number;y:number}):Payload|null {
   const d=BUILDINGS[kind];if(n.age<d.age||n.gold<(d.cost.gold??0)*SCALE||(seat.aiCooldowns?.['build:'+kind]??0)>s.time)return null;if(!holds(t.inventory.available,fixed(d.cost)))return buy(d.cost);
-  const harbor=own.find(b=>b.kind==='trading_harbor'),origin=preferred??(d.coastal?harbor:t);if(!origin)return null;
-  let missingStock=false;const range=d.coastal?18:preferred?8:42,step=kind==='residence'?3:4;
+  const harbor=own.find(b=>b.kind==='trading_harbor'),sites=!preferred&&d.recipe?.allocation&&d.recipe.allocation!=='fish'?deposits(s.config.map).filter(p=>p.kind===d.recipe!.allocation&&islandAt(s.config.map,p.x,p.y)===islandAt(s.config.map,t.x,t.y)).sort((a,b)=>Math.hypot(a.x-t.x,a.y-t.y)-Math.hypot(b.x-t.x,b.y-t.y)):[];
+  const origin=preferred??sites[0]??(d.coastal?harbor:t);if(!origin)return null;
+  let missingStock=false;const range=d.coastal?18:preferred||sites.length?8:42,step=kind==='residence'?3:4;
   const points:{x:number;y:number;d:number}[]=[];for(let y=-range;y<=range;y+=step)for(let x=-range;x<=range;x+=step)points.push({x:Math.round(origin.x+x),y:Math.round(origin.y+y),d:x*x+y*y});points.sort((a,b)=>a.d-b.d);
   for(const p of points){if(p.x<0||p.y<0)continue;const error=placementError(s,n.id,t.id,kind,p.x,p.y);if(!error)return {type:'build',kind,settlementId:t.id,x:p.x,y:p.y,orientation:0};if(error==='error.stock')missingStock=true}
+  if(sites.length&&kind!=='warehouse'&&!own.some(b=>b.kind==='warehouse'&&b.construction)){
+   const origins=[{x:t.x,y:t.y,range:t.claimRadius},...own.filter(b=>b.kind==='warehouse'&&!b.construction&&b.enabled&&b.health>0).map(b=>({x:b.x,y:b.y,range:32}))].sort((a,b)=>Math.hypot(a.x-origin.x,a.y-origin.y)-Math.hypot(b.x-origin.x,b.y-origin.y));
+   const hub=origins[0],route=pathfind(s.config.map,hub,origin,false);
+   if(route){let edge:Point|undefined;for(const p of route){if(Math.hypot(p.x-hub.x,p.y-hub.y)>hub.range-8)break;edge=p}if(edge&&Math.hypot(edge.x-hub.x,edge.y-hub.y)>12){const expansion=build('warehouse',edge);if(expansion)return expansion}}
+  }
   if(!preferred)(seat.aiCooldowns??={})['build:'+kind]=s.time+60;return missingStock?buy(d.cost):null;
  }
  const port=own.find(b=>b.settlementId===t.id&&b.kind==='trading_harbor');if(port?.construction)return null;

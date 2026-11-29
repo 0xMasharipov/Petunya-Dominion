@@ -1,5 +1,5 @@
 import {BUILDINGS,type Locale} from '../../../../packages/content/src/index.ts';
-const names:Record<string,[string,string]>={forest:['forest','orman'],stone:['stone deposit','taş yatağı'],clay:['clay deposit','kil yatağı'],coal:['coal deposit','kömür yatağı'],iron:['iron deposit','demir yatağı'],copper:['copper deposit','bakır yatağı'],sand:['sand deposit','kum yatağı'],fertile:['fertile soil','verimli toprak'],fish:['coast','kıyı'],oil:['oil deposit','petrol yatağı']};
+const names:Record<string,[string,string]>={forest:['forest','orman'],stone:['stone deposit','taş yatağı'],clay:['clay deposit','kil yatağı'],gold:['Mountain gold seam','Dağ altın damarı'],gems:['Mountain gemstone seam','Dağ değerli taş damarı'],coal:['coal deposit','kömür yatağı'],iron:['iron deposit','demir yatağı'],copper:['copper deposit','bakır yatağı'],sand:['sand deposit','kum yatağı'],fertile:['fertile soil','verimli toprak'],fish:['coast','kıyı'],oil:['oil deposit','petrol yatağı']};
 export function resourceName(kind:string,locale:Locale){return names[kind]?.[locale==='tr'?1:0]??kind}
 export function placementHint(kind:string,locale:Locale){
  const d=BUILDINGS[kind],tr=locale==='tr';

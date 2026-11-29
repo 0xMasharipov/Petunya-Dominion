@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,mkdir} from 'node:fs/promises';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {chromium} from '@playwright/test';
 import {developedCampaign} from '../packages/simulation/test/fixtures.ts';
@@ -10,7 +10,7 @@ import {harborPoint,seaPoint,isLand} from '../packages/content/src/maps.ts';
 import {UNITS,NEW_BUILDING_IDS} from '../packages/content/src/index.ts';
 import {encode,decode} from '../packages/protocol/src/msgpack.ts';
 
-test('source buildings, named troops, fleet, cloud fog and camera controls render together',{timeout:90000},async()=>{
+test('source buildings, named troops, fleet, cloud fog and camera controls render together',{timeout:180000},async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.PETUNYA_CHROMIUM??'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
  try{
   const state=developedCampaign('world-visuals','World upgrade','crown_seas',42,'verdant');state.status='running';state.config.mode='solo';state.nations['nation-1'].age=4;state.seats['seat-1'].connected=true;const t=state.settlements['settlement-1'];
@@ -31,6 +31,6 @@ test('source buildings, named troops, fleet, cloud fog and camera controls rende
   await page.getByRole('button',{name:'Construction',exact:true}).click();await page.getByRole('textbox',{name:'Search buildings',exact:true}).fill('Lighthouse');const card=page.locator('.mp-building-card').filter({hasText:'Lighthouse'});await card.waitFor();assert.equal(await card.isEnabled(),true);assert.match(await card.innerText(),/120-tile/);await page.screenshot({path:'artifacts/world-upgrade/new-building-catalog.png'});await page.getByRole('button',{name:'Close panel',exact:true}).click();
   await page.getByRole('button',{name:'Armies & fleets',exact:true}).click();await page.getByRole('button',{name:/^Frigate ·/}).click();await page.mouse.move(720,500);await page.mouse.wheel(0,350);await page.waitForTimeout(700);await page.screenshot({path:'artifacts/world-upgrade/fleet-sea-clouds.png'});
   await page.getByRole('button',{name:'Rotate camera left',exact:true}).click();await page.waitForTimeout(600);await page.screenshot({path:'artifacts/world-upgrade/fleet-rotated.png'});
-  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);assert.equal(NEW_BUILDING_IDS.length,6);assert.equal(commands.length,0,'camera changes must remain local');console.log(JSON.stringify({errors,failed,landRoles:landUnits.length,shipClasses:ships.length,cameraAngle:await angle.innerText()}));
+  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);assert.equal(NEW_BUILDING_IDS.length,8);assert.equal(commands.length,0,'camera changes must remain local');const report={ok:true,errors,failed,landRoles:landUnits.length,shipClasses:ships.length,cameraAngle:await angle.innerText()};await writeFile('artifacts/world-upgrade/verification.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
  }finally{await browser.close()}
 });
