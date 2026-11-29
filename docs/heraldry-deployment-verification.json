@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-29T12:21:44.446Z",
+  "productionUrl": "https://petunya-wars.vercel.app",
+  "productionEntry": "/assets/index-Cyv5lJsg.js",
+  "checkedAssets": [
+    "/assets/dominion/wordmark.png",
+    "/assets/dominion/seal.png",
+    "/assets/dominion/heraldic.png",
+    "/assets/dominion/button-primary.png",
+    "/assets/dominion/button-secondary.png",
+    "/assets/dominion/button-hover.png",
+    "/assets/dominion/button-disabled.png",
+    "/assets/dominion/button-frame.png",
+    "/assets/dominion/navy-surface.png",
+    "/assets/dominion/divider.png",
+    "/assets/dominion/panel-frame.png",
+    "/assets/dominion/harbor-1280.webp",
+    "/assets/dominion/harbor-1920.webp",
+    "/assets/heraldry/imperial-eagle.png",
+    "/assets/heraldry/rampant-lion.png",
+    "/assets/heraldry/white-stag.png",
+    "/assets/heraldry/royal-caravel.png"
+  ],
+  "health": {
+    "ok": true,
+    "contentVersion": "petunya-0.4.0",
+    "transport": "http"
+  },
+  "validation": {
+    "core": {
+      "passed": 127,
+      "failed": 0,
+      "skipped": 0
+    },
+    "content": "passed",
+    "build": "passed",
+    "flagStudio": {
+      "ok": true,
+      "commands": 2,
+      "patterns": 22,
+      "emblems": 20,
+      "shapes": 8,
+      "presets": 12,
+      "png": [
+        1600,
+        1000
+      ],
+      "errors": [],
+      "failed": []
+    },
+    "dominionBrowser": "passed",
+    "worldBrowser": "passed",
+    "liveApi": {
+      "ok": true,
+      "humanPlayers": 4,
+      "soloNations": 5,
+      "checks": [
+        "origin protection",
+        "one-use invitations",
+        "private views",
+        "shared ticking",
+        "four founded ports",
+        "ownership",
+        "idempotency",
+        "save",
+        "seat takeover",
+        "recovery",
+        "resume list",
+        "disconnect pause",
+        "unanimous resume",
+        "extended heraldry persistence and public views",
+        "five-nation solo bots",
+        "solo invitation rejection"
+      ],
+      "cleanup": "all isolated test seats disconnected"
+    }
+  },
+  "notes": [
+    "Live smoke creates isolated test campaigns and disconnects all seats.",
+    "Four-browser end-to-end acceptance remains a separate release gate.",
+    "README banner is published in Git; the supplied social preview can be selected in GitHub repository settings."
+  ],
+  "deployment": {
+    "id": "dpl_CCWvx6coGR8zLNzw5XDFnbwTyQmE",
+    "state": "READY",
+    "target": "production",
+    "gameCommit": "995df9b6cc715c303ad689f07ad90b4e4a5de71e"
+  },
+  "github": {
+    "branch": "main",
+    "readmeBanner": "docs/images/petunya-dominion-banner.png",
+    "verified": true
+  }
+}
