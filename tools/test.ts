@@ -20,3 +20,5 @@ import '../tests/world-upgrade.test.ts';
 
 import '../tests/realm-world.test.ts';
 import '../tests/campaign-polish.test.ts';
+
+import '../tests/mobile-controls.test.ts';

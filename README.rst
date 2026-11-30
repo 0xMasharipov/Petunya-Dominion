@@ -200,3 +200,13 @@ Runtime meshes derived from **Free 3D Modular Game Assets for Prototyping** by R
 Generated flag masters are preserved in `docs/art-source/heraldry <docs/art-source/heraldry>`_. ``python3 tools/prepare-heraldry-art.py`` (Pillow required) prepares the transparent charges and composes this banner using the approved Dominion wordmark. The `heraldry manifest <apps/web/public/assets/heraldry/manifest.json>`_ records runtime hashes and provenance. A `1280 × 640 social preview <docs/images/github-social-preview.png>`_ is also provided for repository settings. Asset and audio metadata are recorded in `docs/assets.json <docs/assets.json>`_ and `docs/audio-assets.json <docs/audio-assets.json>`_.
 
 The generated HUD, building portraits and texture files are listed in `the runtime artwork manifest <apps/web/public/assets/realm/v1/manifest.json>`_. Generation briefs, prompts, original authoring records and internal Markdown stay local and are excluded from Git and Vercel uploads. Mountain charts and new goods use content version 0.5; old campaigns stay stored and require their matching earlier rules.
+
+Copyright and asset credits
+--------------------------
+
+© 2026 0xMasharipov. Game development and original project assets are credited to 0xMasharipov. Third-party assets remain under their respective licenses, including Rgsdev, Kay Lousberg (KayKit), Quaternius, Phosphor Icons, and the Cinzel and Manrope font contributors. Provider notices and license texts remain in ``docs/licenses/`` and the runtime asset packs.
+
+Mobile controls
+---------------
+
+Drag one finger to pan; use two fingers to pan, pinch to zoom, or twist to rotate the camera. Tap a company, choose its order and tap a destination or target. Clear the selection to inspect buildings. In construction mode, tap to place a building or drag to lay a road; two fingers still control the camera. The touch toolbar provides zoom, home, a circular minimap, pause and save. New touch devices default to low graphics; the setting remains adjustable.

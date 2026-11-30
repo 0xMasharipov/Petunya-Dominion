@@ -1,0 +1,29 @@
+.mp-touch-controls,.mp-touch-minimap,.mp-touch-hint{display:none}
+.mp-world canvas{touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:760px){
+ .mp-root.mp-game .mp-world{pointer-events:auto}
+ .mp-root.mp-game .mp-hud.pd-imperial-hud .mp-nation{max-width:none;min-width:0;flex:1}
+ .mp-root.mp-game .pd-resource-ledger.mp-local{height:55px;min-height:55px}
+ .mp-root.mp-game .pd-resource-ledger .mp-pinned{display:flex;justify-content:flex-start;overflow-x:auto;min-width:0}
+ .mp-root.mp-game .pd-resource-ledger .mp-pinned button{flex:0 0 57px}
+ .mp-root.mp-game .mp-map-control{display:none}
+ .mp-root.mp-game .mp-touch-controls{display:flex;position:absolute;left:8px;right:8px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:5;gap:4px;align-items:center;padding:5px;background:#102b36f5;border:1px solid #ad945e;border-radius:6px;box-shadow:0 4px 18px #06151b80}
+ .mp-root.mp-game .mp-touch-controls button{flex:1;min-width:0;min-height:44px;padding:6px;color:#eed8a6;background:#203c46;border-color:#8b7955}
+ .mp-root.mp-game .mp-touch-controls output{font-size:11px;min-width:36px;text-align:center;color:#eddaad;font-variant-numeric:tabular-nums}
+ .mp-root.mp-game .mp-touch-minimap{display:block;position:absolute;left:8px;bottom:calc(204px + env(safe-area-inset-bottom));width:145px;z-index:6;background:#102b36;border-radius:50%;box-shadow:0 6px 20px #0008}
+ .mp-root.mp-game .mp-inspector{bottom:calc(204px + env(safe-area-inset-bottom));max-height:min(260px,calc(100dvh - 380px));overflow:auto}
+ .mp-root.mp-game .mp-inspector button{min-height:44px;min-width:44px}
+ .mp-root.mp-game .mp-unit-inspector{max-height:180px}
+ .mp-root.mp-game .mp-placement{display:grid;grid-template-columns:36px 1fr auto auto auto;left:8px;right:8px;bottom:calc(140px + env(safe-area-inset-bottom));width:auto;max-width:none;gap:5px;padding:7px;z-index:6}
+ .mp-root.mp-game .mp-placement>.mp-construction-art{width:36px;height:36px}
+ .mp-root.mp-game .mp-placement>b{font-size:12px}
+ .mp-root.mp-game .mp-placement>span{display:block;grid-column:1/-1;grid-row:2;font-size:12px;line-height:1.4}
+ .mp-root.mp-game .mp-placement button{min-height:44px;min-width:44px;padding:6px;font-size:12px}
+ .mp-root.mp-game .mp-placement .mp-placement-error{display:block;color:#9c3025}
+ .mp-root.mp-game .mp-touch-hint{display:block;font-size:12px;font-style:normal;line-height:1.5}
+ .mp-root.mp-game .mp-mouse-hint{display:none}
+ .mp-root.mp-game .mp-nav{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:360px){
+ .mp-root.mp-game .mp-touch-controls output{position:absolute;right:4px;top:-20px;padding:2px 5px;background:#102b36;border-radius:3px}
+}

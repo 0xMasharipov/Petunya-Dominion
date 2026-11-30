@@ -3,6 +3,7 @@ import {nextPaint,type LoadProgress} from './loading';
 import {FARM_ANIMALS} from './farmAnimals.ts';
 import {retainSurfaceTextures} from './materials.ts';
 import {MilitaryRenderer,artilleryModel} from './military';
+import {touchMetrics,touchCamera,zoomDistance,type TouchPoint,type TouchMetrics} from './touchCamera';
 import {cameraOffset,cameraPan,orbitStep} from './camera';
 import {modularBuilding,modularFence} from './modular';
 import * as THREE from 'three';
@@ -26,6 +27,7 @@ export interface WorldCallbacks {
  select(ids:string[]):void;
  placement(issue:string):void;
  camera?(degrees:number):void;
+ zoom?(percent:number):void;
  loading?(progress:LoadProgress):void;
  road(tiles:Point[],kind:'dirt_road'|'paved_road'):void;
 }
@@ -36,7 +38,8 @@ export class CampaignWorld {
  private animalMixers=new Map<string,{root:THREE.Group;mixer:THREE.AnimationMixer}[]>();
  private view:PlayerView|null=null;private movementTargets=new Map<string,Point>();private ray=new THREE.Raycaster();private plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);private point=new THREE.Vector3();private pointer=new THREE.Vector2();
  private observer:ResizeObserver;private keys=new Map<string,string>();private selected=new Set<string>();
- private drag:{x:number;y:number;button:number;target:THREE.Vector3;angle:number;start:Point|null}|null=null;
+ private touches=new Map<number,TouchPoint>();private touchCameraActive=false;private pinch:{metrics:TouchMetrics;distance:number;angle:number;target:THREE.Vector3}|null=null;
+ private drag:{x:number;y:number;button:number;target:THREE.Vector3;angle:number;start:Point|null;moved:boolean}|null=null;
  private listeners:{type:string;fn:EventListener}[]=[];private ghost:THREE.Mesh;private roadGhost:THREE.InstancedMesh;private stroke:Point[]=[];
  private time=0;private previousFrame=0;private buildKind:string|null=null;private placementSettlementId='';private high:boolean;private orientation=0;
  private claimMeshes=new Map<string,THREE.Group>();private treeTopology='';
@@ -53,15 +56,22 @@ export class CampaignWorld {
   this.roadGhost=new THREE.InstancedMesh(new THREE.BoxGeometry(.94,.16,.94),new THREE.MeshBasicMaterial({transparent:true,opacity:.72}),192);this.roadGhost.count=0;this.roadGhost.frustumCulled=false;this.scene.add(this.roadGhost);
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(host);this.resize();
   this.listen('contextmenu',e=>e.preventDefault());
-  this.listen('pointerdown',e=>{const p=e as PointerEvent;if(p.button===1)p.preventDefault();this.drag={x:p.clientX,y:p.clientY,button:p.button,target:this.target.clone(),angle:this.cameraAngle,start:this.pick(p)};this.renderer.domElement.setPointerCapture(p.pointerId)});
-  this.listen('pointermove',e=>{const p=e as PointerEvent,pos=this.pick(p);
-   if(this.drag&&this.drag.button===0&&!p.shiftKey&&!this.buildKind){const pan=cameraPan(p.clientX-this.drag.x,p.clientY-this.drag.y,this.zoom,host.clientHeight,this.cameraAngle);this.target.x=this.drag.target.x+pan.x;this.target.z=this.drag.target.z+pan.z}
-   if(this.drag?.button===1){this.cameraTargetAngle=this.drag.angle+(p.clientX-this.drag.x)*.007;this.cameraAngle=this.cameraTargetAngle;this.cb.camera?.(Math.round((this.cameraTargetAngle*180/Math.PI%360+360)%360))}
-   if(pos&&this.buildKind)this.preview(pos);
+  this.renderer.domElement.style.touchAction='none';
+  this.listen('pointerdown',e=>{const p=e as PointerEvent;if(p.pointerType==='touch'||p.button===1)p.preventDefault();this.renderer.domElement.setPointerCapture(p.pointerId);
+   if(p.pointerType==='touch'){this.touches.set(p.pointerId,{x:p.clientX,y:p.clientY});if(this.touches.size>=2){this.startPinch();return}if(this.touchCameraActive)return}
+   this.drag={x:p.clientX,y:p.clientY,button:p.button,moved:false,target:this.target.clone(),angle:this.cameraAngle,start:this.pick(p)};if(this.buildKind&&this.drag.start)this.preview(this.drag.start);
   });
-  this.listen('pointercancel',()=>{this.drag=null;this.stroke=[];this.roadGhost.count=0});
-  this.listen('pointerup',e=>this.pointerUp(e as PointerEvent));
-  this.listen('wheel',e=>{e.preventDefault();this.zoom=Math.max(25,Math.min(850,this.zoom*Math.exp((e as WheelEvent).deltaY*.001)))});
+  this.listen('pointermove',e=>{const p=e as PointerEvent;
+   if(p.pointerType==='touch'){if(!this.touches.has(p.pointerId))return;p.preventDefault();this.touches.set(p.pointerId,{x:p.clientX,y:p.clientY});const metrics=touchMetrics([...this.touches.values()]);if(metrics&&this.pinch){const gesture=touchCamera(this.pinch.metrics,metrics,this.pinch.distance,this.pinch.angle,host.clientHeight);this.zoom=gesture.distance;this.cameraAngle=this.cameraTargetAngle=gesture.angle;this.target.x=this.pinch.target.x+gesture.pan.x;this.target.z=this.pinch.target.z+gesture.pan.z;this.reportCamera();this.cb.zoom?.(Math.round(10000/this.zoom));return}if(this.touchCameraActive)return}
+   if(this.drag&&Math.hypot(p.clientX-this.drag.x,p.clientY-this.drag.y)>(p.pointerType==='touch'?8:6))this.drag.moved=true;
+   if(this.drag&&this.drag.button===0&&!p.shiftKey&&!this.buildKind&&(p.pointerType!=='touch'||Math.hypot(p.clientX-this.drag.x,p.clientY-this.drag.y)>8)){const pan=cameraPan(p.clientX-this.drag.x,p.clientY-this.drag.y,this.zoom,host.clientHeight,this.cameraAngle);this.target.x=this.drag.target.x+pan.x;this.target.z=this.drag.target.z+pan.z}
+   if(this.drag?.button===1){this.cameraTargetAngle=this.drag.angle+(p.clientX-this.drag.x)*.007;this.cameraAngle=this.cameraTargetAngle;this.reportCamera()}
+   const pos=this.pick(p);if(pos&&this.buildKind)this.preview(pos);
+  });
+  const cancel=(e:Event)=>{const p=e as PointerEvent;this.touches.delete(p.pointerId);this.pinch=null;this.touchCameraActive=this.touches.size>0;this.drag=null;this.stroke=[];this.roadGhost.count=0;this.ghost.visible=false};
+  this.listen('pointercancel',cancel);this.listen('lostpointercapture',e=>{if(this.touches.has((e as PointerEvent).pointerId))cancel(e)});
+  this.listen('pointerup',e=>{const p=e as PointerEvent;if(p.pointerType==='touch'){this.touches.delete(p.pointerId);if(this.touchCameraActive){if(this.touches.size>=2)this.startPinch();else this.pinch=null;if(!this.touches.size)this.touchCameraActive=false;this.drag=null;return}}this.pointerUp(p)});
+  this.listen('wheel',e=>{e.preventDefault();this.zoomCamera(Math.exp((e as WheelEvent).deltaY*.001))});
   document.addEventListener('visibilitychange',this.visibilityListener);
  }
  async prepare(){
@@ -84,14 +94,18 @@ export class CampaignWorld {
   }
   const issue=this.issue(pos);this.ghost.position.set(pos.x+this.ghost.scale.x/2,this.landscape.height(pos.x,pos.y)+.5,pos.y+this.ghost.scale.z/2);this.ghost.visible=true;(this.ghost.material as THREE.MeshBasicMaterial).color.set(issue?'#e0806e':'#a6d68c');this.cb.placement(issue);
  }
+ private reportCamera(){this.cb.camera?.(Math.round((this.cameraTargetAngle*180/Math.PI%360+360)%360))}
+ private startPinch(){const metrics=touchMetrics([...this.touches.values()]);if(!metrics)return;this.pinch={metrics,distance:this.zoom,angle:this.cameraAngle,target:this.target.clone()};this.touchCameraActive=true;this.drag=null;this.stroke=[];this.roadGhost.count=0;this.ghost.visible=false;this.cb.placement('')}
+ zoomCamera(factor:number){this.zoom=zoomDistance(this.zoom,factor);this.cb.zoom?.(Math.round(10000/this.zoom))}
  private pointerUp(p:PointerEvent){
   const start=this.drag,pos=this.pick(p);if(!start)return;
   if(this.roadTool()&&start.button===0&&pos){this.preview(pos);const tiles=this.stroke;this.drag=null;this.cb.road(tiles,this.buildKind as 'dirt_road'|'paved_road');return}
   this.drag=null;const dist=Math.hypot(p.clientX-start.x,p.clientY-start.y);
-  if(dist>6){if(p.shiftKey&&start.button===0){const ids:string[]=[],rect=this.host.getBoundingClientRect();for(const u of this.view?.units??[])if(u.nationId===this.view?.nation.id&&!u.embarkedOn){const point=new THREE.Vector3(u.x,this.landscape.height(u.x,u.y)+1,u.y).project(this.camera),x=(point.x+1)*rect.width/2+rect.left,y=(1-point.y)*rect.height/2+rect.top;if(x>=Math.min(start.x,p.clientX)&&x<=Math.max(start.x,p.clientX)&&y>=Math.min(start.y,p.clientY)&&y<=Math.max(start.y,p.clientY))ids.push(u.id)}this.cb.select(ids)}return}
+  if(start.moved||dist>(p.pointerType==='touch'?8:6)){if(p.shiftKey&&start.button===0){const ids:string[]=[],rect=this.host.getBoundingClientRect();for(const u of this.view?.units??[])if(u.nationId===this.view?.nation.id&&!u.embarkedOn){const point=new THREE.Vector3(u.x,this.landscape.height(u.x,u.y)+1,u.y).project(this.camera),x=(point.x+1)*rect.width/2+rect.left,y=(1-point.y)*rect.height/2+rect.top;if(x>=Math.min(start.x,p.clientX)&&x<=Math.max(start.x,p.clientX)&&y>=Math.min(start.y,p.clientY)&&y<=Math.max(start.y,p.clientY))ids.push(u.id)}this.cb.select(ids)}return}
   if(start.button===1||!pos)return;const hits=this.ray.intersectObjects([...this.meshes.values(),...this.unitMeshes.values()].filter(g=>g.visible),true);let id:string|null=null;
   for(const hit of hits){let obj:THREE.Object3D|null=hit.object;while(obj){if(obj.userData.entityId){id=obj.userData.entityId;break}obj=obj.parent}if(id)break}
-  if(start.button===2)this.cb.order(pos,id,p.shiftKey);else this.cb.click(pos,id,p.shiftKey);
+  const touchOrder=p.pointerType==='touch'&&!this.buildKind&&this.selected.size>0&&!this.view?.units.some(u=>u.id===id&&u.nationId===this.view?.nation.id);
+  if(start.button===2||touchOrder)this.cb.order(pos,id,p.shiftKey);else this.cb.click(pos,id,p.shiftKey);
  }
  rotateCamera(direction:-1|1){this.cameraTargetAngle+=direction*Math.PI/4;this.cb.camera?.(Math.round((this.cameraTargetAngle*180/Math.PI%360+360)%360))}
  resetCamera(){this.cameraTargetAngle=0;this.cb.camera?.(0)}
