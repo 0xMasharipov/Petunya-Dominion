@@ -13,7 +13,7 @@ backups
 test-results
 .playwright
 *.tsbuildinfo
-models
+/models/
 new_assets
 docs/art-source
 .openai
