@@ -1,14 +1,14 @@
-import {useState} from 'react';
+import {ArtImage} from './ArtImage';
 import {Buildings} from '@phosphor-icons/react';
 import {BUILDINGS,GOOD_NAMES,type Good,type Locale} from '../../../../packages/content/src/index.ts';
 import {CommodityIcon,BuildingGlyph} from './CommodityIcon';
 import {constructionImage,navigationImage,type NavigationIcon} from './buildingArtwork';
 import {resourceName} from './guidance';
 export function ConstructionPortrait({kind,level=1,className=''}:{kind:string;level?:number;className?:string}){
- const [failed,setFailed]=useState(false);return <span className={`mp-construction-art ${className}`} aria-hidden="true">{failed?<BuildingGlyph kind={kind}/>:<img key={constructionImage(kind,level)} src={constructionImage(kind,level)} alt="" width={288} height={288} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>}</span>;
+ return <span className={`mp-construction-art ${className}`} aria-hidden="true"><ArtImage key={constructionImage(kind,level)} src={constructionImage(kind,level)} alt="" width={384} height={384} loading="lazy" fallback={<BuildingGlyph kind={kind}/>}/></span>;
 }
 export function MenuIcon({kind}:{kind:NavigationIcon}){
- const [failed,setFailed]=useState(false);return <span className="mp-menu-art" aria-hidden="true">{failed?<Buildings size={28}/>:<img src={navigationImage(kind)} alt="" width={64} height={64} decoding="async" onError={()=>setFailed(true)}/>}</span>;
+ return <span className="mp-menu-art" aria-hidden="true"><ArtImage src={navigationImage(kind)} alt="" width={64} height={64} fallback={<Buildings size={28}/>}/></span>;
 }
 export function ConstructionCard({kind,locale,selected,disabled,onChoose}:{kind:string;locale:Locale;selected:boolean;disabled:boolean;onChoose:()=>void}){
  const d=BUILDINGS[kind];return <button className={`mp-building-card ${selected?'selected':''}`} onClick={onChoose} disabled={disabled} aria-pressed={selected}>

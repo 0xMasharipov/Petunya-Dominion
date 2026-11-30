@@ -1,0 +1,10 @@
+Farm Animals Animated by Quaternius
+Creator: Quaternius
+Source: https://quaternius.itch.io/lowpoly-animated-animals
+Pack page: https://quaternius.com/packs/farmanimal.html
+License: Creative Commons Zero v1.0 Universal (CC0-1.0)
+License text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The supplied Cow.fbx, Sheep.fbx and Horse.fbx are used as animated runtime
+models at cattle farms, sheep farms and stables. The horse source also
+provides baked cavalry geometry. Attribution is appreciated, not required.

@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "admiralty_exchange",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/admiralty_exchange.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "6aee4b14569e8126d1ad30b182f20734e85c08c91aba6a2b3c48b39bf6297f03",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "agricultural_institute",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/agricultural_institute.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "28444da784c854aa0a296c685e602617a58e54a0752209be234fe92524fd7b25",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "apothecary",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/apothecary.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "e9c8cc30f18c86f48052965e18b6496d69a4df82f397e65dc8877b880800801e",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "arms_factory",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/arms_factory.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "3380176061522d91544dbc886cb5345888faeeaf05d8d10689d029d38d234ca5",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "artillery_works",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/artillery_works.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "6f869a719986283c685318377ab93db12f5254acb5c5305e46c0ece5354a5963",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "bakery",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/bakery.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "59a548bedc8043c42bedf9a62a529b129e4b66fdec3067eac04654e0541f3aa3",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "bank",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/bank.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "9047868c7def7d6ef13471883cad4aaa190e5e60c7ff95ae564438107ce9d5b7",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "barracks",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/barracks.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "f2343fcae0f0e908c8fb8de1bb49b1e9141cf33769300461f1c87b4bb0b37585",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "brewery",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/brewery.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "a081ac62715ab04e2e32fb5549e6635292bc0724ab0b859b5d96f0dd1eeb877d",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "brick_kiln",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/brick_kiln.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "30f1db2d342c882b7e6cc02d2c31ea192b25292d4ce2ef4f17e075962ab03e51",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "bridge",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/bridge.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "b0819ce9b2a087f13ddccdb5a8d622bf17a4eb26dfd2da6b22da0bdd3f95c0eb",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "carpentry_workshop",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/carpentry_workshop.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "be240f78d2f9c28e3d53e25fe662c029210bffe0fc742cc1bbcee84cef79c0e6",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "cattle_farm",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/cattle_farm.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "c7379e981dd22b57fd686017f5bafc4bddb86ee856096bd48cc0c53bad4e4b1b",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "central_foundry",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/central_foundry.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "a6d9eaf4446d58fbf42de057a98a6e1446afd05fbc99b83e7f9cecccb23a1e0b",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "charcoal_kiln",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/charcoal_kiln.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "1231b14ad121f8e1f11c72bba8546f34d7c5ee5bf2f90c8eaf3453f9aadaf3f3",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "clay_pit",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/clay_pit.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "4383d1a745a626a8eaea924a2884bbb33baa67790f7016bd3e3c30c36ed0860a",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "coal_mine",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/coal_mine.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "fa000abf46fdb83b67ca6c3f551f414bac325427ba6e9110e55bec5b504df3ee",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "coastal_battery",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/coastal_battery.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "cc14ca48de3d2f25f5f8a11c7127354e0754c2c20f858767cfd1fc8b76a961e2",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "commercial_exchange",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/commercial_exchange.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "1e0b85a107c4b9bbcef24cdb107cb13b6c5487d8b9d6e5f1ad1e82adcbe21c06",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "copper_mine",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/copper_mine.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "659a229b7fce50392026724b2d718c288b7c9e4d1862eb4fbc087486408b8008",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "copper_smelter",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/copper_smelter.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "aa3ed3d17abc4fe7983367064e83b905a3d8ce6470cd771ed9a25a9690910942",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "customs_house",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/customs_house.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "fb76fa0d1346b2ad5a9b29da475e700dd85564cf92ad288b0ef454c5c828fd85",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "dirt_road",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/dirt_road.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "33d5fe1978835480f8ac14f440b307ed4cf143d9313e4ea908dfb0f195b4d23d",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "fire_station",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/fire_station.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "f305bb0be51e61801b0e068697939706ed39dc8c9e03660609e34d9413de742a",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "fishing_hut",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/fishing_hut.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "9b3e597235537f8b27b10be1fb64d0b17d5412145f9cf66bee23eb5b1fa8c9a8",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "flagpole",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/flagpole.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "e0721981ff1d122b77ab8951c2177d2902a99e840d138638f427b80eb6ad52e1",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "flour_mill",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/flour_mill.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "40a373325dc88ad27b0a3caf81a9998a451bfd375d438eaa9aeae4411b1dc2d0",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "freight_depot",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/freight_depot.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "b14760d70e37cc35976f24e92a148e296dfed777c25bbca6f95ef260ff06e2dd",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "freight_station",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/freight_station.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "a4b56fbf2eca8a0e2c3e2f57a59293f9689344d95728b241071f672193697fe1",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "frontier_outpost",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/frontier_outpost.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "6fa20e16728242ec4904788638402254f3ec7e46a5ca8512f9021c1586c40c87",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "garden",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/garden.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "a84f35cbdb2e24be617db3051a0033875a3781de9ec18124e42e708a06b0915c",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "gatehouse",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/gatehouse.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "93edddfc4e92ea117a48f5f59f462dddc9ac94ef1f9ddc97e73632f5883d09e7",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "gem_mine",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/gem_mine.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "8f22fab52d28c95d41e3a19d5262fa54f59dd08ee3f4745c294c338401120b4b",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "general_store",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/general_store.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "b3abfedc7fed327a4c19eda16b5f496ba6965a24d269b987ed3faf271e7fedcb",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "glassworks",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/glassworks.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "be27f5fa38df2d4be60356847d7a47b626c437c9631d40a89e46794765993ee8",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "gold_mine",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/gold_mine.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "6f154c09e4f403e86bc4ea9d4329ec27bba01b1652e8b8d659f2634157871471",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "grain_farm",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/grain_farm.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "c354fbf65184035116c38dc8d5dbf3c67ca599478f66f6d6be13cdb0374bc2f6",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "granary",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/granary.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "0eb9ad17f2e0121badc3e697ea19689ad312dfeb12f2b8fff5e5e0f6a38f8f14",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "herb_garden",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/herb_garden.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "a8d44b7b469a74cc70c74c30adde8dc95225b505c27ce17e3518163a01ea4adf",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "hop_farm",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/hop_farm.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "f5d526355fbabd7f2f36f2e1761b20e32857f67372b969c352ec9be281b42f3b",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "hospital",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/hospital.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "497bedad6eb0bdeff719212298c2821d4cedd0037843b0e8eff03001184743cd",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "iron_furnace",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/iron_furnace.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "f6cf8e288e3eb9cc972ae9aa3ea928b32722888e0023eb19a59ab4dc004cfba0",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "iron_mine",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/iron_mine.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "8cbfb10dd31f0fe7d6bf0ce99aa214b938fef9488f54cd0f5c6e8644f6156db4",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "lighthouse",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/lighthouse.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "6faff9845607ecb26cc42b71d232ebd33fe84dd52a6ee66079b5326f8c97fe3d",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "loading-countryside",
+    "kind": "background",
+    "path": "/assets/campaign-polish/v1/loading-countryside.webp",
+    "canvas": [
+      1280,
+      720
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "026e83e464fb5af3394dcb129d170efc2686015e5e1e4bc4251aadbeffcfb1f5",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "loading-harbor",
+    "kind": "background",
+    "path": "/assets/campaign-polish/v1/loading-harbor.webp",
+    "canvas": [
+      1280,
+      720
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "298e06a09107c0be7bbad6c298a0ae26381527b7aaccd6b9eb5b15671285f9c1",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "loading_pier",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/loading_pier.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "461b01944cffd8d3f393395105d1bfa19d78f00c88968a60e3011bc17c7f2107",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "lumber_camp",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/lumber_camp.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "cd5daf0653f6b443326f5b06f1dcd584cefc892391111ae8d6f15e5a182550df",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "machine_works",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/machine_works.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "29f6fe11912848218ac55421381e47362e2f4a7f745f8c27f1c85d763039ec62",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "marketplace",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/marketplace.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "be02f67fa1dca882b706a0647dc945bb207a6d0abd810ab80388fee5be73d3f1",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "military_academy",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/military_academy.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "479d03e5c6f6b6ccda5f0e1173f401c18c517a6c4d0227b3b8e058d1cebbd290",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "observatory",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/observatory.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "4e57ba83d8d9e72b7da83e8b5c0c87e85d3e625d651b09deda4280ac62da8de8",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "oil_well",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/oil_well.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "d65e55b5ce214fe5d050af15fba70403a86011fd2bfbc87cdd8dc9bff9562293",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "palace",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/palace.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "5943b12fc67d34bba32c3dfb8b175be5747f84ed5d03b6670626f3b2785b9ded",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "panel-header",
+    "kind": "ui",
+    "path": "/assets/campaign-polish/v1/panel-header.webp",
+    "canvas": [
+      730,
+      240
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "b7b3b940d8cfdedab65f72d5d2993f10abc9cb89c1ffc672913ced5d0994a7b3",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "paper_mill",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/paper_mill.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "977ae3a51f36bf49cec1ed0a74fe45e091aa42780e677de29eb41bac62ece717",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "parliament",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/parliament.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "7c65088e735dc7c9bda6c02aa7c254d0238e008b323d79d0f5c2f5124446ac85",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "paved_road",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/paved_road.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "f5b93f5f333dd05f9591177987d7cc90375afe198b227b4046dbbb54b28b1d84",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "plaza",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/plaza.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "58817f8b0cdeaf0e89794b5b0c1cdcd1c33789ccc7bfa54a68dc3e7ad94203e8",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "police_station",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/police_station.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "87c2a7537551f8c415b0b47bddc7f13ebb49e65e9cb2741cfce506fa021b8131",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "power_station",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/power_station.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "ca4dc750fcd6082a82b4507a6d9c1429bdbb835b691cbccb2522379fb03c24db",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "prestige",
+    "kind": "hud",
+    "path": "/assets/campaign-polish/v1/prestige.webp",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "4ab5e46d1d15521d7facd67c4870f035b0d72b74dfa0a3c71399621ab209a70a",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "printing_house",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/printing_house.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "460e617d905fb509ffd9960898ead3bff94f33170b11325b6b6882cb9238a488",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "public_bathhouse",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/public_bathhouse.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "bdbf7cd11907d50690a5884dd9dfdaff9a8440ed4a19be0b1c9dcc4ac1ffc31b",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "railway",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/railway.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "186e344c9dbb63a3bafff19f5cb5fc43838962c72ab331f89954bfb63cfbd3cd",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "refinery",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/refinery.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "2e23aa25d4b500977992003aaf6e93d85999214da935bbbb474ed50c57bf0ec0",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "repair_dock",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/repair_dock.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "b94bdf50dcecf1a46629566f68af29e9db1af6077efddec66e7126a566deee38",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "research",
+    "kind": "hud",
+    "path": "/assets/campaign-polish/v1/research.webp",
+    "canvas": [
+      192,
+      192
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "214a2dc145f5a3b1422d38d28804de5a07281b7f2618ef379e72bbc497bfd798",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "residence",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/residence.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "37da0dd4eda3676ce0bb3849884b7556ccf13cd6c6c08cd2f42c6c7d8b9ecaa1",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "rifle_range",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/rifle_range.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "6a2c81e9985e26e7f8c4a0a023091029639f841f991923b5c6c867549c8547f7",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "sand_pit",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/sand_pit.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "32b52d452c6bf07d7f53914bf49278331f4455bad48e64442339191ce7ca8a55",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "sawmill",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/sawmill.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "de48d8b87a665b019a4fd96151d173cd0ede3d139f8975dd7f6eb8e5543acce9",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "school",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/school.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "6394010faa8546ba9ba3d06d21cb921d012081c9b111b5dd1676ddc0580eeae5",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "sheep_farm",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/sheep_farm.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "7258b81345b83283779cbe37aa514557d43086f724a9f820c328bdb02ffd0b88",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "shipyard",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/shipyard.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "8d014b7d211a0e5416d88c4d6dde157c44b644ed798f23304a52ee894d7bb2de",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "stables",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/stables.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "3188716cf63710122a3750b31dc599c6852927de8f122ea1f23f33f06973f8d7",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "steelworks",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/steelworks.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "e863e35d6a4c0e392c273ba9ce77b93bf72966609eb61783a6686811024d0f1a",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "stone_quarry",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/stone_quarry.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "5b378dd09d0f93a5cc4ffe38ccaaa6fbd56279d781bf59383e658d7fcc0dbbba",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "stone_wall",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/stone_wall.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "178881f2d84d23b70cf4dc411c6b88a7b9d9930d1f242aedc64dbb659378a4a7",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "tailor",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/tailor.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "ba8e02132e98bf6d06e78ca524c1f939bb71511dba55a0252e9a6ff9c9da7c93",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "tavern",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/tavern.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "84ada669a76eeb77896b282f3411c0c2d8e005429f6d936378e925bb822eeeac",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "toolmaker",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/toolmaker.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "ac72c254dd71c768c1c5b34842712399239141c273b05cf21f3abf5972589733",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "town_hall",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/town_hall.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "a1afa32c9176528de78e767a78e64641780a2151fd746495525c9049e0b14206",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "trading_harbor",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/trading_harbor.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "6c1d84dcfa73db17ffec500fa7b105d40a810674610f74440ed3a2dd6d1aecde",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "university",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/university.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "f4f4eec415371cbc1b0e4ba8dbd3277d058c93b9ad1a9f049d1e17a201567fde",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "warehouse",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/warehouse.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "8ddbc4dc7d2bd2f3feb349bbaf2bb3568080f1227165ba8e52486de71b16aab5",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "watchtower",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/watchtower.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "479fbc8cb3801b852e92d9af050987c146cb033ff3ec6cc746021a3adc9e726f",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "weaving_workshop",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/weaving_workshop.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "1b83fc1638d87457bb9a58520f9801ddb6aef06fa41176dab5ecfe3c9101e387",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "well",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/well.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "3e669132486abbe8c8a5b31846ac35f0ef6fe7ac2c076bb5d6d98ed1dcd5d3fa",
+    "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "world_fair",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/world_fair.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "f59c5d691c873595aa13912ed51ce8f95e3c85d76652cc191ac35b4e03bb61e7",
+    "source": "Original built-in image generation; authoring records remain private"
+  }
+]

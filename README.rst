@@ -24,7 +24,11 @@ Build a nation of your own
 - **Take your design with you:** export a transparent PNG or a reusable JSON design; import it into another campaign. Saved flags fly on ships, civic squares and army standards.
 - **Persistent multiplayer:** invitations, recovery codes, shared pause votes and server-side validation. Local play uses WebSockets; the hosted Vercel game uses an authoritative HTTP API and Redis saves.
 
-This is a playable game in development. The game HUD includes illustrated treasury, population, satisfaction and season emblems, readable navy-and-ivory controls, and a circular nautical minimap.
+This is a playable game in development. The illustrated navy-and-gold command interface includes treasury, population, research, prestige, satisfaction and seasonal emblems, readable section windows, and a circular nautical minimap. All 85 construction choices have separate generated portraits. Images keep their layout while loading, show a shimmer, and fade into place; windows animate when opened and respect reduced-motion preferences.
+
+Entering a campaign shows rotating illustrated backgrounds and gameplay tips while actual model/texture requests and first-view shader preparation finish. Farms use animated sheep and cows from the supplied animal pack, and stables use its horses. Quarries and pits are open excavations; workshops and civic buildings carry equipment suited to their names.
+
+Terrain and scenery are partitioned so off-screen sectors can be skipped, animation references are cached, and rendering pauses in hidden tabs. In the same controlled software-renderer scene, median submitted triangles fell from 6.07 million to 1.07 million and frame time from 1467 ms to 750 ms. This measures the change on that fixture; representative hardware profiling remains necessary.
 
 Full four-browser acceptance, hardware profiling and human campaign balance remain release work. Older maps remain available to their existing saves and are retired from new campaign selection.
 
@@ -191,7 +195,7 @@ Project layout and artwork
      - Runtime asset metadata, source artwork, licenses and verification
 
 
-Runtime meshes derived from **Free 3D Modular Game Assets for Prototyping** by Rgsdev and **Ultimate Nature Pack** by Quaternius ship with their `CC0 license texts <docs/licenses>`_. Optional raw downloads belong in ignored ``models/``; running the game or its checks does not require them. Rebuilding those meshes uses ``npm run assets:modular`` and ``npm run assets:nature`` after restoring the source packs.
+Runtime meshes derived from **Free 3D Modular Game Assets for Prototyping** by Rgsdev and **Ultimate Nature Pack** and **Farm Animals Animated** by Quaternius ship with their `CC0 license texts <docs/licenses>`_. Optional raw downloads belong in ignored ``models/``; running the game or its checks does not require them. Rebuilding those meshes uses ``npm run assets:modular`` and ``npm run assets:nature`` after restoring the source packs.
 
 Generated flag masters are preserved in `docs/art-source/heraldry <docs/art-source/heraldry>`_. ``python3 tools/prepare-heraldry-art.py`` (Pillow required) prepares the transparent charges and composes this banner using the approved Dominion wordmark. The `heraldry manifest <apps/web/public/assets/heraldry/manifest.json>`_ records runtime hashes and provenance. A `1280 × 640 social preview <docs/images/github-social-preview.png>`_ is also provided for repository settings. Asset and audio metadata are recorded in `docs/assets.json <docs/assets.json>`_ and `docs/audio-assets.json <docs/audio-assets.json>`_.
 

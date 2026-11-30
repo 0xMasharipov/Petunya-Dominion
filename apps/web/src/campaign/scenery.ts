@@ -1,3 +1,4 @@
+import {spatialBins} from './spatialRendering.ts';
 import {constructionMaterial,surfaceUVs} from './materials.ts';
 import {mountains,mountainAt} from '../../../../packages/content/src/mountains.ts';
 import * as THREE from 'three';
@@ -23,15 +24,15 @@ export class TerrainScenery {
    const list=bins.get(kind)??[];list.push({x,y,scale,turn:random()*Math.PI*2});bins.set(kind,list);
   }
   for(const m of mountains(landscape.map))for(let i=0;i<(high?70:28);i++){const a=random()*Math.PI*2,r=m.radius*(.45+random()*.85),p={x:m.x+Math.cos(a)*r,y:m.y+Math.sin(a)*r,scale:1.3+random()*2.8,turn:random()*Math.PI*2};const list=bins.get('rock')??[];list.push(p);bins.set('rock',list)}
-  for(const [kind,props]of bins){const batch=new NatureInstances(kind,props.length,high&&['oak','birch','pine','willow','palm'].includes(kind));this.batches.push({batch,props});this.group.add(batch.group)}this.group.userData.natureKinds=[...bins.keys()];
+  for(const [kind,all]of bins){let shared:{geometry:THREE.BufferGeometry;material:THREE.Material}[]|undefined;for(const props of spatialBins(all)){const batch=new NatureInstances(kind,props.length,high&&['oak','birch','pine','willow','palm'].includes(kind),shared);shared??=batch.meshes.map(mesh=>({geometry:mesh.geometry,material:mesh.material as THREE.Material}));this.batches.push({batch,props});this.group.add(batch.group)}}this.group.userData.natureKinds=[...bins.keys()];
   for(const [kind,color]of Object.entries({stone:'#a9aaa3',coal:'#3e4546',iron:'#a17656',gold:'#d2af55',gems:'#a083b0',copper:'#b4815b'})){
    const props:Prop[]=[];for(const d of deposits(landscape.map).filter(p=>p.kind===kind))for(let i=0;i<6;i++){const a=i*Math.PI/3+random(),r=1+random()*4;props.push({x:d.x+Math.cos(a)*r,y:d.y+Math.sin(a)*r,scale:.45+random()*.75,turn:random()*7})}
-   if(!props.length)continue;const indexed=new THREE.IcosahedronGeometry(1,0),geometry=indexed.index?indexed.toNonIndexed():indexed;surfaceUVs(geometry);const mesh=new THREE.InstancedMesh(geometry,constructionMaterial(color,'rock'),props.length);mesh.receiveShadow=true;mesh.castShadow=high;mesh.frustumCulled=false;mesh.userData.deposit=kind;this.seams.push({mesh,props});this.group.add(mesh);
+   if(!props.length)continue;for(const sector of spatialBins(props)){const indexed=new THREE.IcosahedronGeometry(1,0),geometry=indexed.index?indexed.toNonIndexed():indexed;surfaceUVs(geometry);const mesh=new THREE.InstancedMesh(geometry,constructionMaterial(color,'rock'),sector.length);mesh.receiveShadow=true;mesh.castShadow=high;mesh.frustumCulled=true;mesh.userData.deposit=kind;this.seams.push({mesh,props:sector});this.group.add(mesh);}
   }this.update([]);
  }
  update(buildings:BuildingState[]){
   const occupied=new Set<string>();for(const b of buildings){const size=BUILDINGS[b.kind].size,w=size[b.orientation?1:0],d=size[b.orientation?0:1];for(let y=b.y-2;y<=b.y+d+2;y++)for(let x=b.x-2;x<=b.x+w+2;x++)occupied.add(`${x},${y}`)}
   for(const {batch,props}of this.batches){for(const [i,p]of props.entries()){const radius=p.scale*.2,blocked=[[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]].some(([dx,dy])=>occupied.has(`${Math.floor(p.x+dx)},${Math.floor(p.y+dy)}`));batch.place(i,p.x,this.landscape.surfaceHeight(p.x,p.y),p.y,p.scale,p.turn,blocked)}batch.finish(props.length)}
-  for(const {mesh,props}of this.seams){for(const [i,p]of props.entries()){const hidden=occupied.has(`${Math.floor(p.x)},${Math.floor(p.y)}`);this.pose.position.set(p.x,this.landscape.surfaceHeight(p.x,p.y)+p.scale*.4,p.y);this.pose.rotation.set(.2,p.turn,.1);this.pose.scale.set(p.scale,hidden?0:p.scale*1.6,p.scale);this.pose.updateMatrix();mesh.setMatrixAt(i,this.pose.matrix)}mesh.instanceMatrix.needsUpdate=true}
+  for(const {mesh,props}of this.seams){for(const [i,p]of props.entries()){const hidden=occupied.has(`${Math.floor(p.x)},${Math.floor(p.y)}`);this.pose.position.set(p.x,this.landscape.surfaceHeight(p.x,p.y)+p.scale*.4,p.y);this.pose.rotation.set(.2,p.turn,.1);this.pose.scale.set(p.scale,hidden?0:p.scale*1.6,p.scale);this.pose.updateMatrix();mesh.setMatrixAt(i,this.pose.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere()}
  }
 }

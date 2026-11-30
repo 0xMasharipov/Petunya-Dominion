@@ -81,6 +81,18 @@ for(const asset of realm){try{
  if(!asset.source)throw new Error('missing provenance');
 }catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
 manifest.assets.push(...realm.map(asset=>({path:asset.path,provenance:asset.source})));
+const polish=JSON.parse(await readFile('apps/web/public/assets/campaign-polish/v1/manifest.json','utf8')) as {id:string;kind:string;path:string;canvas:number[];sha256:string;source:string}[];
+checkPublicMetadata(polish,'Campaign artwork');
+const construction=JSON.parse(await readFile('apps/web/src/campaign/assets/construction-art.json','utf8')) as Record<string,string>;
+if(polish.length!==90||new Set(polish.map(a=>a.id)).size!==90)errors.push('Campaign artwork must contain 90 distinct illustrations');
+if(JSON.stringify(Object.keys(construction).sort())!==JSON.stringify(Object.keys(BUILDINGS).sort())||new Set(Object.values(construction)).size!==85)errors.push('Every construction kind requires a distinct portrait');
+for(const asset of polish){try{
+ if(!/^\/assets\/campaign-polish\/v1\/(construction\/)?[a-z_-]+\.webp$/.test(asset.path))throw new Error('invalid campaign illustration path');
+ const bytes=await readFile('apps/web/public'+asset.path);
+ if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256||bytes.subarray(0,4).toString()!=='RIFF'||bytes.subarray(8,12).toString()!=='WEBP'||!asset.source)throw new Error('invalid campaign illustration');
+ if(asset.kind==='building'&&(construction[asset.id]!==asset.path||asset.canvas[0]!==384||asset.canvas[1]!==384))throw new Error('invalid construction portrait');
+}catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
+manifest.assets.push(...polish.map(asset=>({path:asset.path,provenance:asset.source})));
 
 await writeFile('packages/content/manifest.json',JSON.stringify(manifest,null,2)+'\n');await writeFile('apps/web/public/content-manifest.json',JSON.stringify(manifest,null,2)+'\n');
 console.log(JSON.stringify({valid:errors.length===0,errors,hash:manifest.hash,panorama:{width,height,bytes:(await stat('apps/web/public/assets/campaign/harbor-style-v1.png')).size}},null,2));if(errors.length)process.exitCode=1;

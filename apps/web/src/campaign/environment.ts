@@ -1,3 +1,4 @@
+import {terrainChunks,refreshTerrainBounds} from './spatialRendering.ts';
 import {mountains} from '../../../../packages/content/src/mountains.ts';
 import {surfaceTexture} from './materials.ts';
 import * as THREE from 'three';
@@ -10,7 +11,7 @@ import {terrainFor,TERRAIN_WIDTH,TERRAIN_HEIGHT,TERRAIN_STEP,TERRAIN_REVISION,ty
 interface Foundation {x:number;y:number;w:number;d:number;height:number}
 /** Terrain and all grounded objects share one elevation sampler, including building foundations. */
 export class Landscape {
- readonly shore:THREE.DataTexture;readonly terrain:THREE.Mesh;readonly profile:TerrainProfile;private foundations=new Map<string,Foundation[]>();private topology='';revision=0;private surfaceCells=new Map<string,number[]>();
+ readonly shore:THREE.DataTexture;readonly terrain:THREE.Mesh;readonly renderedTerrain:THREE.Group;readonly profile:TerrainProfile;private foundations=new Map<string,Foundation[]>();private topology='';revision=0;private surfaceCells=new Map<string,number[]>();
  constructor(readonly map:MapId){
   this.profile=terrainFor(map);const data=new Uint8Array(TERRAIN_WIDTH*TERRAIN_HEIGHT*4);
   for(let i=0;i<this.profile.shore.length;i++){data[i*4]=Math.round((Math.max(-64,Math.min(64,this.profile.shore[i]))+64)/128*255);data[i*4+3]=255}
@@ -32,7 +33,7 @@ export class Landscape {
    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat grain=terrainGrain(floor(vTerrain.xz*4.));float fleck=terrainGrain(floor(vTerrain.xz*1.5));diffuseColor.rgb*=.955+grain*.07+fleck*.025;diffuseColor.rgb+=sin(vTerrain.y*5.+fleck*2.)*.006;vec3 rockTex=texture2D(mountainRock,vTerrain.xz*.13+vTerrain.y*.02).rgb;diffuseColor.rgb*=mix(vec3(1.),.65+rockTex*.65,vMountain);');
   };material.customProgramCacheKey=()=>TERRAIN_REVISION;
   for(let face=0;face<indices.length;face+=3){const vs=indices.slice(face,face+3),xs=vs.map(i=>positions[i*3]),zs=vs.map(i=>positions[i*3+2]);for(let y=Math.floor(Math.min(...zs)/4);y<=Math.floor(Math.max(...zs)/4);y++)for(let x=Math.floor(Math.min(...xs)/4);x<=Math.floor(Math.max(...xs)/4);x++){const key=`${x},${y}`,list=this.surfaceCells.get(key)??[];list.push(face);this.surfaceCells.set(key,list)}}
-  this.terrain=new THREE.Mesh(geometry,material);this.terrain.receiveShadow=true;this.terrain.castShadow=true;
+  this.terrain=new THREE.Mesh(geometry,material);this.terrain.receiveShadow=true;this.terrain.castShadow=true;this.renderedTerrain=terrainChunks(geometry,material);
  }
  distance(x:number,y:number){return this.profile.distance(x,y)}
  height(x:number,y:number){const base=this.profile.height(x,y);if(!isLand(this.map,x,y))return 0;let weight=0,target=base;for(const f of this.foundations.get(`${Math.floor(x/32)},${Math.floor(y/32)}`)??[]){const distance=Math.hypot(Math.max(0,Math.abs(x-f.x)-f.w/2),Math.max(0,Math.abs(y-f.y)-f.d/2));const blend=1-THREE.MathUtils.smoothstep(distance,0,2.5);if(blend>weight){weight=blend;target=f.height;if(weight===1)break}}return base+(target-base)*weight}
@@ -48,7 +49,7 @@ export class Landscape {
  setBuildings(buildings:BuildingState[]){
   const relevant=buildings.filter(b=>!isRoad(b.kind)),topology=relevant.map(b=>`${b.id}:${b.x}:${b.y}:${b.orientation}`).join('|');if(topology===this.topology)return;this.topology=topology;this.revision++;this.foundations.clear();
   for(const b of relevant){const size=BUILDINGS[b.kind].size,w=size[b.orientation?1:0],d=size[b.orientation?0:1],f={x:b.x+w/2,y:b.y+d/2,w,d,height:this.profile.height(b.x+w/2,b.y+d/2)};for(let y=Math.floor((b.y-3)/32);y<=Math.floor((b.y+d+3)/32);y++)for(let x=Math.floor((b.x-3)/32);x<=Math.floor((b.x+w+3)/32);x++){const key=`${x},${y}`,list=this.foundations.get(key)??[];list.push(f);this.foundations.set(key,list)}}
-  const positions=this.terrain.geometry.attributes.position;for(let i=0;i<positions.count;i++)positions.setY(i,Math.max(.08,this.height(positions.getX(i),positions.getZ(i))));positions.needsUpdate=true;this.terrain.geometry.computeVertexNormals();this.terrain.geometry.computeBoundingSphere();
+  const positions=this.terrain.geometry.attributes.position;for(let i=0;i<positions.count;i++)positions.setY(i,Math.max(.08,this.height(positions.getX(i),positions.getZ(i))));positions.needsUpdate=true;this.terrain.geometry.computeVertexNormals();this.terrain.geometry.computeBoundingSphere();refreshTerrainBounds(this.renderedTerrain);
  }
 }
 export const SEA_LEVEL=-.55;
@@ -98,7 +99,7 @@ export class FogLayer {
  void main(){
   vec4 projected=inverseProjection*vec4(vUv*2.-1.,1.,1.);projected/=projected.w;vec3 ray=normalize((cameraWorld*vec4(projected.xyz,1.)).xyz-eye);float down=max(.01,-ray.y);vec3 point=eye+ray*(eye.y/down);
   for(int i=0;i<2;i++){float h=texture2D(ground,clamp(point.xz/vec2(${MAP_WIDTH}.,${MAP_HEIGHT}.),0.,1.)).r*128.;point=eye+ray*((eye.y-h)/down);}
-  vec2 uv=point.xz/vec2(${MAP_WIDTH}.,${MAP_HEIGHT}.);float inside=step(0.,uv.x)*step(0.,uv.y)*step(uv.x,1.)*step(uv.y,1.);float sight=texture2D(mask,clamp(uv,0.,1.)).r*inside;
+  vec2 uv=point.xz/vec2(${MAP_WIDTH}.,${MAP_HEIGHT}.);float inside=step(0.,uv.x)*step(0.,uv.y)*step(uv.x,1.)*step(uv.y,1.);float sight=texture2D(mask,clamp(uv,0.,1.)).r*inside;if(sight>=.999){discard;}
   vec3 canopy=eye+ray*((eye.y-28.)/down);vec2 drift=vec2(time*.00009,-time*.000055),p=canopy.xz*.0016+drift;
   float broad=texture2D(clouds,p).r;float detail=texture2D(clouds,p*2.7+vec2(.31,.17)-drift*.4).r;float volume=broad*.7+detail*.3;
   float light=texture2D(clouds,p+vec2(-.012,.009)).r-volume;float ridge=smoothstep(.3,.7,volume);

@@ -1,4 +1,5 @@
-/** Shared, illustrative construction families; names and resource requirements remain authoritative. */
+import portraits from './assets/construction-art.json' with {type:'json'};
+/** Every current kind has a dedicated portrait; retired or unknown kinds retain family fallbacks. */
 export const CONSTRUCTION_FAMILIES=['cottage','townhouse','town-hall','palace','market','warehouse','harbor','farm','lumber','quarry','windmill','bakery','barracks','watchtower','school','hospital'] as const;
 export const NAVIGATION_ICONS=['build','needs','research','trade','diplomacy','finance','army','events'] as const;
 export type NavigationIcon=typeof NAVIGATION_ICONS[number];
@@ -10,5 +11,5 @@ export function constructionFamily(kind:string,level=1):ConstructionFamily{
  if(/road|bridge|rail|depot|store/.test(kind))return 'warehouse';return 'lumber';
 }
 const bespoke=new Set(['lighthouse','granary','carpentry_workshop','charcoal_kiln','observatory','public_bathhouse','gold_mine','gem_mine']);
-export const constructionImage=(kind:string,level=1)=>bespoke.has(kind)?`/assets/realm/v1/${kind.replaceAll('_','-')}.png`:`/assets/campaign/construction/${constructionFamily(kind,level)}-v2.png`;
+export const constructionImage=(kind:string,level=1)=>(portraits as Record<string,string>)[kind]??(bespoke.has(kind)?`/assets/realm/v1/${kind.replaceAll('_','-')}.png`:`/assets/campaign/construction/${constructionFamily(kind,level)}-v2.png`);
 export const navigationImage=(kind:NavigationIcon)=>`/assets/campaign/navigation/${kind}-v2.png`;

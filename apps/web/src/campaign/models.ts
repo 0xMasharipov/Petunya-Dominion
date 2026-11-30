@@ -1,3 +1,4 @@
+import {ANIMAL_BOUNDS,type AnimalKind} from './farmAnimals.ts';
 import {releaseModel} from './resources.ts';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
 import * as THREE from 'three';
@@ -23,17 +24,18 @@ function harbor(){const g=new THREE.Group(),wood=material('#94714b'),dark=materi
  pole(g,.08,2,1,1.3,.6,dark);box(g,1.1,.1,.12,.65,2.2,.6,dark);box(g,.5,.5,.5,-.8,.6,.9,wood);return g;
 }
 export class ModelLibrary {
- private loader=new GLTFLoader();private loaded=new Map<string,THREE.Group>();private pending=new Map<string,Promise<THREE.Group>>();disposed=false;
+ private loader:GLTFLoader;
+ constructor(private manager?:THREE.LoadingManager){this.loader=new GLTFLoader(manager)}private loaded=new Map<string,THREE.Group>();private pending=new Map<string,Promise<THREE.Group>>();disposed=false;
  async load(name:string){
   if(this.loaded.has(name))return this.loaded.get(name)!;
   let job=this.pending.get(name);if(!job){job=this.loader.loadAsync(path+name+'.gltf').then(({scene})=>{scene.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;o.userData.sharedResource=true}});if(!this.disposed)this.loaded.set(name,scene);else releaseModel(scene,true);return scene});this.pending.set(name,job);job.catch(()=>this.pending.delete(name))}return job;
  }
- async animal(kind:'sheep'|'cow'){
+ async animal(kind:AnimalKind){
   const key='animal_'+kind;let template=this.loaded.get(key);
-  if(!template){let job=this.pending.get(key);if(!job){job=import('three/addons/loaders/FBXLoader.js').then(({FBXLoader})=>new FBXLoader().loadAsync(path+key+'.fbx')).then(model=>{model.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=o.receiveShadow=true;o.userData.sharedResource=true}});if(this.disposed){releaseModel(model,true);return model}this.loaded.set(key,model);return model});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job;}
+  if(!template){let job=this.pending.get(key);if(!job){job=import('three/addons/loaders/FBXLoader.js').then(({FBXLoader})=>new FBXLoader(this.manager).loadAsync(path+key+'.fbx')).then(model=>{model.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=o.receiveShadow=true;o.userData.sharedResource=true}});if(this.disposed){releaseModel(model,true);return model}this.loaded.set(key,model);return model});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job;}
   if(this.disposed)return null;
   const model=cloneSkinned(template) as THREE.Group,mixer=new THREE.AnimationMixer(model),idle=template.animations.find(a=>/Idle/.test(a.name))??template.animations[0];if(idle)mixer.clipAction(idle).play();
-  return {model:this.normalize(model,kind==='sheep'?.5:.68,kind==='sheep'?.65:.9),mixer};
+  return {model:this.normalize(model,ANIMAL_BOUNDS[kind].width,ANIMAL_BOUNDS[kind].depth),mixer};
  }
  async building(kind:string,variant:number){const name=kind==='residence'?(variant%2?'home_A':'home_B'):imported[kind];if(!name)return null;const template=await this.load('building_'+name+'_green');if(this.disposed)return null;return template.clone(true)}
  fallback(kind:string){if(kind==='trading_harbor')return harbor();const model=buildingModel(fallbacks[kind]??(BUILDINGS[kind].recipe?.crop?'farm':BUILDINGS[kind].category==='production'?'smithy':'townhall'),9,1),copies=new Map<THREE.Material,THREE.Material>();const owned=(m:THREE.Material)=>{let copy=copies.get(m);if(!copy){copy=m.clone();copies.set(m,copy)}return copy};model.traverse(o=>{if(o instanceof THREE.Mesh)o.material=Array.isArray(o.material)?o.material.map(owned):owned(o.material)});return model}

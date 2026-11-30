@@ -6,7 +6,7 @@ import {BUILDING_DESIGNS} from './buildingDesigns.ts';
 import {animatedFlag} from './heraldry.ts';
 import {natureObject} from './nature.ts';
 const STONE='#c5b99d',PLASTER='#e1d0ad',WOOD='#73513a',DARK='#403e36',IRON='#424b50',GOLD='#c5a45c',LIGHT='#ffc977';
-export const ARCHITECTURE_VISUAL_REVISION='dominion-textured-workshops-r4';
+export const ARCHITECTURE_VISUAL_REVISION='dominion-working-buildings-r5';
 /** All permanent buildings use the supplied modular meshes, with equipment appropriate to their purpose. */
 export function modularBuilding(kind:string,level:number,residenceClass:number,flag:Heraldry):THREE.Group|null{
  const def=BUILDINGS[kind],design=BUILDING_DESIGNS[kind];if(!def||!design||['dirt_road','paved_road','flagpole'].includes(kind))return null;
@@ -57,7 +57,7 @@ export function modularBuilding(kind:string,level:number,residenceClass:number,f
  case 'farm':case 'livestock':{
   shell(-fw*.25,.12,-fd*.23,fw*.31,fd*.35,h*.8,1);fence(fw*.87,fd*.87);
   if(design.family==='farm')for(let row=0;row<5;row++)for(let col=0;col<7;col++){const x=-fw*.32+col*fw*.105,z=fd*.02+row*fd*.073;box(x,.13,z,.08,.04,fd*.052,'#78603d');a.piece(feature==='trellis'?'pillar':'cone2',x,.18,z,feature==='herbs'?.18:.08,feature==='trellis'?.8:.3+((row+col)%3)*.05,.08,accent)}
-  else{box(fw*.22,.14,fd*.24,fw*.32,.2,.22,WOOD);box(fw*.22,.31,fd*.24,fw*.29,.03,.18,'#c6b261');box(fw*.2,.14,-fd*.2,.5,.23,.4,STONE);box(fw*.2,.35,-fd*.2,.4,.025,.3,'#79a6a2');if(feature==='stables'){shell(fw*.1,.12,0,fw*.42,fd*.58,h*.8);const horse=natureObject('horse',.64);horse.position.set(fw*.2,.14,fd*.24);horse.rotation.y=-.5;a.group.add(horse);a.tags.add('horse_stalls')}}
+  else{box(fw*.22,.14,fd*.24,fw*.32,.2,.22,WOOD);box(fw*.22,.31,fd*.24,fw*.29,.03,.18,'#c6b261');box(fw*.2,.14,-fd*.2,.5,.23,.4,STONE);box(fw*.2,.35,-fd*.2,.4,.025,.3,'#79a6a2');if(feature==='stables'){shell(fw*.1,.12,0,fw*.42,fd*.58,h*.8);box(fw*.2,.14,fd*.24,.5,.22,.36,'#bba469');a.tags.add('horse_stalls')}}
   break;
  }
  case 'lumber':{
@@ -68,6 +68,14 @@ export function modularBuilding(kind:string,level:number,residenceClass:number,f
   break;
  }
  case 'mine':{
+  if(feature==='quarry'||feature==='pit'){
+   // An open excavation has retaining ledges, exposed material and a lifting derrick.
+   for(let i=0;i<3;i++){const y=.13+i*.14,ww=fw*(.87-i*.18),dd=fd*(.87-i*.18);for(const side of [-1,1]){box(side*ww/2,y,0,.18,.15,dd,accent);box(0,y,side*dd/2,ww,.15,.18,accent)}}
+   box(0,.14,0,fw*.36,.035,fd*.36,feature==='quarry'?DARK:accent);
+   if(feature==='quarry'){for(let i=0;i<4;i++)box((i%2-.5)*w*.36,.17,d*.1+Math.floor(i/2)*.27,.4,.28,.25,STONE)}
+   else for(let i=0;i<5;i++)a.piece('sphere',(i-2)*w*.13,.15,d*.18,.42,.24,.36,accent);
+   post(-w*.32,.15,-d*.22,h*1.6,.12);beam(-w*.32,h*1.7,-d*.22,w*.15,h*1.7,-d*.22,.09);post(w*.15,.28,-d*.22,h*1.35,.02,IRON);keg(w*.15,.18,-d*.22,.22,.3);a.tags.add('open_excavation');break;
+  }
   const steps=3;for(let i=0;i<steps;i++)box(0,.13+i*.09,0,fw*(.86-i*.16),.10,fd*(.86-i*.16),accent);
   box(0,.4,-d*.1,w*.48,h*.8,.07,DARK);for(const side of [-1,1]){post(side*w*.26,.3,-d*.1,h*1.2,.14);beam(side*w*.26,.45,-d*.1,0,h+1,-d*.1,.11)}box(0,h+1,-d*.1,w*.7,.14,.25);
   if(feature==='shaft'){a.piece('torus',0,h*.85,-d*.05,.6,.12,.6,IRON,Math.PI/2);for(const side of [-1,1])box(side*.18,.25,d*.18,.045,.055,d*.67,IRON);crate(0,.3,d*.26,.55)}
@@ -88,11 +96,17 @@ export function modularBuilding(kind:string,level:number,residenceClass:number,f
   if(feature==='pumpjack'){
    post(w*.15,.15,d*.16,h*1.8,.16,IRON);for(const side of [-1,1])beam(w*.15,h*1.8,d*.16,w*.15+side*w*.3,.15,d*.16,.1,IRON);
    const pump=new Assembly();pump.box(0,0,0,w*.65,.13,.14,IRON);pump.box(w*.32,-.35,0,.22,.65,.16,IRON);const g=pump.finish();g.position.set(w*.15,h*1.8,d*.16);g.name='pumpjack';a.group.add(g);a.tags.add('pumpjack');
-  }else if(['distillery','brewery','generator'].includes(feature)){
+  }else if(feature==='generator'){
+   cylinder(w*.12,.15,d*.24,.65,.55,IRON);a.piece('torus',w*.12,.75,d*.24,.8,.11,.8,GOLD,Math.PI/2);for(const side of [-1,1]){post(side*w*.33,.15,d*.3,h*.8,.065,IRON);a.piece('sphere',side*w*.33,h*.8+.15,d*.3,.18,.12,.18,'#b6c7bf')}a.tags.add('generator_flywheel');
+  }else if(['distillery','brewery'].includes(feature)){
    for(let i=0;i<3;i++){cylinder(-w*.25+i*w*.25,.15,d*.29,w*.22,h,feature==='brewery'?'#b98b58':IRON);roof(-w*.25+i*w*.25,h+.15,d*.29,w*.24,.22,w*.24,IRON)}a.tags.add('storage_tanks');
   }else if(['loom','printing','anvil','machinery','armory'].includes(feature)){
-   box(w*.2,.2,d*.24,w*.38,.45,d*.3,WOOD);box(w*.2,.65,d*.24,w*.4,.08,d*.33,IRON);
-   for(let i=0;i<4;i++)a.piece(feature==='loom'?'pillar':'cylinder',w*.03+i*.15,.74,d*.24,.07,feature==='loom'?.55:.22,.07,feature==='loom'?'#d7c8a3':IRON);a.tags.add(feature+'_equipment');
+   const x=w*.2,z=d*.24;box(x,.2,z,w*.38,.45,d*.3,WOOD);box(x,.65,z,w*.4,.08,d*.33,IRON);
+   if(feature==='loom'){for(const side of [-1,1])post(x+side*w*.18,.7,z,.8,.06);box(x,.98,z,w*.3,.5,.035,'#d7c8a3');box(x,1.48,z,w*.43,.07,.12,WOOD)}
+   if(feature==='printing'){for(const side of [-1,1])post(x+side*w*.17,.7,z,.85,.065);box(x,1.55,z,w*.45,.08,.14,WOOD);post(x,.84,z,.7,.045,IRON);box(x,.78,z,.5,.06,.38,PLASTER);box(x,1.2,z,.5,.09,.4,IRON)}
+   if(feature==='anvil'){box(x,.73,z,.35,.16,.25,IRON);box(x, .89,z,.64,.09,.28,IRON);a.piece('cone',x+.37,.89,z,.25,.09,.2,IRON,0,0,-Math.PI/2)}
+   if(feature==='machinery'){for(const side of [-1,1])a.piece('torus',x+side*.22,.95,z,.38,.08,.38,IRON,Math.PI/2);box(x,.85,z,.7,.12,.16,IRON)}
+   if(feature==='armory'){for(let i=0;i<4;i++){post(x+(i-1.5)*.17,.74,z,.7,.028,WOOD);box(x+(i-1.5)*.17,1.25,z,.045,.35,.045,IRON)}}a.tags.add(feature+'_equipment');
   }
   if(!['pumpjack','loom','printing'].includes(feature))chimney(-w*.32,-d*.23,top+.15,large?1.4:.8);
   crate(-w*.33,.15,d*.3,.4);break;
@@ -134,6 +148,11 @@ export function modularBuilding(kind:string,level:number,residenceClass:number,f
   if(formal){box(0,.21,d*.28,w*.74,.16,.72,STONE);for(let i=0;i<5;i++)cylinder((i-2)*w*.14,.37,d*.28,.14,h*.9,PLASTER);roof(0,h*.9+.37,d*.28,w*.9,.45,.7,STONE);a.tags.add('portico')}
   if(['clock','bell','fire','academy'].includes(feature)){const th=h*1.4;box(0,top+.25,-d*.1,w*.22,th,d*.22,PLASTER);roof(0,top+th+.25,-d*.1,w*.34,.65,d*.34,accent);a.piece('cylinder',0,top+.5,-d*.1+d*.12,.29,.04,.29,GOLD,Math.PI/2);if(feature==='fire')chimney(w*.3,-d*.2,top,1.4);a.tags.add('civic_tower')}
   if(feature==='medical'){box(0,top+.05,d*.28,.44,.11,.05,'#ad5f50');box(0,top-.1,d*.28,.11,.4,.05,'#ad5f50')}
+  if(feature==='chamber'){cylinder(0,top+.1,-d*.1,w*.43,.2,STONE);a.piece('sphere',0,top+.28,-d*.1,w*.57,.85,w*.57,'#799a8c');a.tags.add('parliament_dome')}
+  if(feature==='bank'){for(let i=0;i<3;i++)for(let j=0;j<=i;j++)cylinder((i-1)*.2,.37+j*.055,d*.43,.16,.05,GOLD);a.tags.add('coin_stacks')}
+  if(feature==='bell'||feature==='campus'){box(-w*.24,.15,d*.42,.6,.45,.35,WOOD);box(-w*.24,.6,d*.42,.5,.055,.29,PLASTER);box(-w*.24,.66,d*.42,.025,.06,.28,WOOD);a.tags.add('school_books')}
+  if(feature==='fire'){for(const side of [-1,1])a.piece('cylinder',w*.25+side*.2,.35,d*.34,.4,.07,.4,DARK,0,0,Math.PI/2);cylinder(w*.25,.3,d*.34,.28,.4,'#b77149');a.piece('torus',w*.25,.9,d*.34,.42,.075,.42,WOOD,Math.PI/2);a.tags.add('fire_pump')}
+  if(feature==='exchange'){post(0,.4,d*.43,.7,.04,GOLD);box(0,1.1,d*.43,.7,.04,.05,GOLD);for(const side of [-1,1]){post(side*.3,.75,d*.43,.35,.015,GOLD);cylinder(side*.3,.7,d*.43,.24,.035,GOLD)}a.tags.add('trade_scales')}
   if(feature==='baths'){for(const side of [-1,1])a.piece('sphere',side*w*.23,top+.05,-d*.1,w*.38,.7,w*.38,'#b6c5b3');box(0,.15,d*.32,w*.6,.17,.45,STONE);box(0,.31,d*.32,w*.54,.025,.38,'#7cb4b7');a.tags.add('bathing_pools')}
   if(feature==='greenhouse'){shell(w*.25,.15,d*.26,w*.43,d*.42,.6,1,'#8daaa2');a.tags.add('glasshouse')}
   if(feature==='palace'){for(const side of [-1,1])shell(side*w*.36,.12,-d*.08,w*.25,d*.75,h*1.4,2);a.tags.add('palace_wings')}

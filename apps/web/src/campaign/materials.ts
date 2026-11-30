@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 export type Surface='plaster'|'stone'|'brick'|'timber'|'roof'|'metal'|'rock';
-const textures=new Map<Surface,THREE.Texture>();let worlds=0;
+const textures=new Map<Surface,THREE.Texture>();let worlds=0;let loadingManager:THREE.LoadingManager|undefined;
 /** One shared texture per surface per live world; pure simulation tests need no browser globals. */
 export function surfaceTexture(surface:Surface){
  if(typeof document==='undefined')return null;let texture=textures.get(surface);if(texture)return texture;
- texture=new THREE.TextureLoader().load(`/assets/realm/v1/texture-${surface}.webp`);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;texture.name='realm-'+surface;textures.set(surface,texture);return texture;
+ texture=new THREE.TextureLoader(loadingManager).load(`/assets/realm/v1/texture-${surface}.webp`);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;texture.name='realm-'+surface;textures.set(surface,texture);return texture;
 }
-export function retainSurfaceTextures(){worlds++;let released=false;return()=>{if(released)return;released=true;if(--worlds===0){for(const texture of textures.values())texture.dispose();textures.clear()}}}
+export function retainSurfaceTextures(manager?:THREE.LoadingManager){worlds++;if(manager)loadingManager=manager;let released=false;return()=>{if(released)return;released=true;if(--worlds===0){for(const texture of textures.values())texture.dispose();textures.clear()}}}
 export function surfaceFor(color:string,piece=''):Surface{
  if(piece==='cone')return 'roof';if(['#c5b99d','#b0ab96','#d4c8ad'].includes(color))return 'stone';
  if(['#424b50','#8a8f88','#c5a45c','#6b7576','#636c70'].includes(color))return 'metal';

@@ -1,3 +1,6 @@
+import {WorldLoading} from './WorldLoading';
+import {nextPaint,type LoadProgress} from './loading';
+import {FARM_ANIMALS} from './farmAnimals.ts';
 import {retainSurfaceTextures} from './materials.ts';
 import {MilitaryRenderer,artilleryModel} from './military';
 import {cameraOffset,cameraPan,orbitStep} from './camera';
@@ -23,10 +26,11 @@ export interface WorldCallbacks {
  select(ids:string[]):void;
  placement(issue:string):void;
  camera?(degrees:number):void;
+ loading?(progress:LoadProgress):void;
  road(tiles:Point[],kind:'dirt_road'|'paved_road'):void;
 }
 export class CampaignWorld {
- private releaseTextures=retainSurfaceTextures();
+ private loading=new WorldLoading(p=>{if(!this.prepared||p.stage==='ready')this.cb.loading?.(p)});private releaseTextures=retainSurfaceTextures(this.loading.manager);private assetJobs:Promise<unknown>[]=[];private prepared=false;private visibilityListener=()=>{if(!this.prepared||this.disposed)return;this.previousFrame=0;this.renderer.setAnimationLoop(document.hidden?null:time=>this.frame(time))};
  private scene=new THREE.Scene();private camera=new THREE.PerspectiveCamera(45,1,.5,3000);private renderer:THREE.WebGLRenderer;private sun:THREE.DirectionalLight;
  private target=new THREE.Vector3(260,0,200);private zoom=100;private cameraAngle=0;private cameraTargetAngle=0;private meshes=new Map<string,THREE.Group>();private unitMeshes=new Map<string,THREE.Group>();
  private animalMixers=new Map<string,{root:THREE.Group;mixer:THREE.AnimationMixer}[]>();
@@ -36,14 +40,14 @@ export class CampaignWorld {
  private listeners:{type:string;fn:EventListener}[]=[];private ghost:THREE.Mesh;private roadGhost:THREE.InstancedMesh;private stroke:Point[]=[];
  private time=0;private previousFrame=0;private buildKind:string|null=null;private placementSettlementId='';private high:boolean;private orientation=0;
  private claimMeshes=new Map<string,THREE.Group>();private treeTopology='';
- private landscape:Landscape;private scenery:TerrainScenery;private resourceMarks=new THREE.Group();private warehouseAreas=new THREE.Group();private warehouseTopology='';private ocean:THREE.Mesh;private fog:FogLayer;private models=new ModelLibrary();private roadMaps=[roadTexture(false),roadTexture(true)];
+ private landscape:Landscape;private scenery:TerrainScenery;private resourceMarks=new THREE.Group();private warehouseAreas=new THREE.Group();private warehouseTopology='';private ocean:THREE.Mesh;private fog:FogLayer;private models=new ModelLibrary(this.loading.manager);private roadMaps=[roadTexture(false),roadTexture(true)];
  private villagers:PeopleBatch;private soldiers=new MilitaryRenderer(640);private routes:VillagerRoute[]=[];private peopleTopology='';private disposed=false;
  constructor(private host:HTMLElement,private map:MapId,private cb:WorldCallbacks,quality='high') {
   this.high=quality==='high';this.villagers=new PeopleBatch(this.high?72:32,false);
   this.renderer=new THREE.WebGLRenderer({antialias:this.high,alpha:false,powerPreference:'high-performance'});this.renderer.setPixelRatio(Math.min(devicePixelRatio,this.high?1.5:1));this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.shadowMap.enabled=this.high;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   this.host.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','Campaign map');this.renderer.domElement.setAttribute('role','img');
   this.scene.background=new THREE.Color('#234951');this.scene.add(new THREE.HemisphereLight('#fff2d0','#233e49',2.2));const sun=new THREE.DirectionalLight('#fff2d5',2.4);sun.position.set(-200,400,100);sun.castShadow=this.high;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=1;sun.shadow.camera.far=350;sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;this.sun=sun;this.scene.add(sun,sun.target);
-  this.landscape=new Landscape(map);this.fog=new FogLayer(this.landscape);this.scenery=new TerrainScenery(this.landscape,this.high);this.scene.add(this.scenery.group,this.resourceMarks,this.warehouseAreas);this.ocean=oceanMesh(this.landscape.shore);this.scene.add(this.landscape.terrain,this.ocean,this.fog.mesh,this.villagers.group,this.soldiers.group);
+  this.landscape=new Landscape(map);this.fog=new FogLayer(this.landscape);this.scenery=new TerrainScenery(this.landscape,this.high);this.scene.add(this.scenery.group,this.resourceMarks,this.warehouseAreas);this.ocean=oceanMesh(this.landscape.shore);this.scene.add(this.landscape.renderedTerrain,this.ocean,this.fog.mesh,this.villagers.group,this.soldiers.group);
   for(const d of deposits(map)){const color=d.kind==='gold'?'#e9bd5b':d.kind==='gems'?'#ac8ad0':d.kind==='coal'?'#78848b':d.kind==='iron'?'#b28365':d.kind==='oil'?'#9c809d':d.kind==='copper'?'#c48b57':d.kind==='forest'?'#72a272':d.kind==='fertile'?'#d5be72':'#b1b6a3',points:THREE.Vector3[]=[];for(let i=0;i<=64;i++){const angle=i/64*Math.PI*2,x=d.x+Math.cos(angle)*d.radius,y=d.y+Math.sin(angle)*d.radius;points.push(new THREE.Vector3(x,this.landscape.height(x,y)+.18,y))}const marker=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:.7,depthWrite:false}));marker.userData.resource=d.kind;marker.visible=false;this.resourceMarks.add(marker)}
   this.ghost=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:'#e6cb83',transparent:true,opacity:.5}));this.ghost.visible=false;this.scene.add(this.ghost);
   this.roadGhost=new THREE.InstancedMesh(new THREE.BoxGeometry(.94,.16,.94),new THREE.MeshBasicMaterial({transparent:true,opacity:.72}),192);this.roadGhost.count=0;this.roadGhost.frustumCulled=false;this.scene.add(this.roadGhost);
@@ -58,8 +62,14 @@ export class CampaignWorld {
   this.listen('pointercancel',()=>{this.drag=null;this.stroke=[];this.roadGhost.count=0});
   this.listen('pointerup',e=>this.pointerUp(e as PointerEvent));
   this.listen('wheel',e=>{e.preventDefault();this.zoom=Math.max(25,Math.min(850,this.zoom*Math.exp((e as WheelEvent).deltaY*.001)))});
-  this.renderer.setAnimationLoop((time)=>this.frame(time));
+  document.addEventListener('visibilitychange',this.visibilityListener);
  }
+ async prepare(){
+  this.loading.emit('assets');let count=-1;while(count!==this.assetJobs.length){count=this.assetJobs.length;await Promise.allSettled([...this.assetJobs]);await this.loading.wait()}
+  if(this.disposed)return;this.loading.emit('prepare');await nextPaint();if(this.disposed)return;this.positionCamera(0);await this.renderer.compileAsync(this.scene,this.camera);if(this.disposed)return;
+  this.prepared=true;this.assetJobs=[];this.frame(performance.now());await nextPaint();if(this.disposed)return;this.loading.emit('ready');this.visibilityListener();
+ }
+ private trackAsset(job:Promise<unknown>){if(!this.prepared)this.assetJobs.push(job)}
  private listen(type:string,fn:EventListener){this.renderer.domElement.addEventListener(type,fn,{passive:false});this.listeners.push({type,fn})}
  private resize(){const w=this.host.clientWidth,h=this.host.clientHeight;this.camera.aspect=w/Math.max(1,h);this.camera.updateProjectionMatrix();this.renderer.setSize(w,h)}
  private pick(e:PointerEvent){const rect=this.host.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.ray.setFromCamera(this.pointer,this.camera);const hit=this.ray.intersectObject(this.landscape.terrain,false)[0];if(hit)this.point.copy(hit.point);else{this.plane.constant=.55;if(!this.ray.ray.intersectPlane(this.plane,this.point))return null}return {x:Math.floor(Math.max(0,Math.min(MAP_WIDTH-1,this.point.x))),y:Math.floor(Math.max(0,Math.min(MAP_HEIGHT-1,this.point.z)))}}
@@ -104,17 +114,17 @@ export class CampaignWorld {
   if(b.kind==='railway'){
    visual.updateMatrixWorld(true);const p=new THREE.Vector3(),base=this.landscape.surfaceHeight(transform.centerX,transform.centerZ);visual.traverse(node=>{if(!(node instanceof THREE.Mesh))return;const positions=node.geometry.attributes.position,inverse=node.matrixWorld.clone().invert();for(let i=0;i<positions.count;i++){p.fromBufferAttribute(positions,i).applyMatrix4(node.matrixWorld);p.y+=this.landscape.surfaceHeight(transform.centerX+p.x,transform.centerZ+p.z)-base;p.applyMatrix4(inverse);positions.setXYZ(i,p.x,p.y,p.z)}positions.needsUpdate=true;node.geometry.computeVertexNormals()});
   }
-  if(b.health<=0)group.scale.y=.15;group.userData.entityId=b.id;this.meshes.set(b.id,group);this.scene.add(group);
-  if(!b.construction&&['sheep_farm','cattle_farm'].includes(b.kind)){
-   const kind=b.kind==='sheep_farm'?'sheep':'cow';
-   for(let i=0;i<(this.high?3:1);i++)void this.models.animal(kind).then(animal=>{
-    if(!animal)return;if(this.disposed||this.meshes.get(b.id)!==group){animal.mixer.stopAllAction();animal.mixer.uncacheRoot(animal.mixer.getRoot());return}
-    animal.model.position.set((i-1)*transform.width*.2,.1,transform.depth*.22);animal.model.rotation.y=(i-.5)*.8;group.add(animal.model);animal.mixer.setTime(i*1.7);const list=this.animalMixers.get(b.id)??[];list.push({root:animal.model,mixer:animal.mixer});this.animalMixers.set(b.id,list);
-   }).catch(()=>{});
+  if(b.health<=0)group.scale.y=.15;group.userData.entityId=b.id;group.userData.animatedParts={windmill:group.getObjectByName('windmill'),waterwheel:group.getObjectByName('waterwheel'),pumpjack:group.getObjectByName('pumpjack')};this.meshes.set(b.id,group);this.scene.add(group);
+  if(!b.construction&&FARM_ANIMALS[b.kind]){
+   const definition=FARM_ANIMALS[b.kind],kind=definition.kind,count=this.high?definition.high:definition.low;
+   for(let i=0;i<count;i++)this.trackAsset(this.models.animal(kind).then(animal=>{
+    if(!animal)return;if(this.disposed||this.meshes.get(b.id)!==group){animal.mixer.stopAllAction();animal.mixer.uncacheRoot(animal.mixer.getRoot());animal.model.traverse(o=>{if(o instanceof THREE.SkinnedMesh)o.skeleton.dispose()});return}
+    animal.model.position.set((i-(count-1)/2)*transform.width*.22,.1,transform.depth*.22);animal.model.rotation.y=(i-.5)*.8;group.add(animal.model);animal.mixer.setTime(i*1.7);const list=this.animalMixers.get(b.id)??[];list.push({root:animal.model,mixer:animal.mixer});this.animalMixers.set(b.id,list);
+   }).catch(()=>{}));
   }
   if(!b.construction&&['warehouse','trading_harbor','marketplace','tavern','general_store'].includes(b.kind)){
    const prop=b.kind==='tavern'?'barrel_large':'crates_stacked';
-   void this.models.load('prop_'+prop).then(template=>{if(this.disposed||this.meshes.get(b.id)!==group)return;const cargo=this.models.normalize(template.clone(true),b.kind==='trading_harbor'?1.2:.65,.65);cargo.position.set(transform.width*.29,.08,transform.depth*.33);group.add(cargo)}).catch(()=>{});
+   this.trackAsset(this.models.load('prop_'+prop).then(template=>{if(this.disposed||this.meshes.get(b.id)!==group)return;const cargo=this.models.normalize(template.clone(true),b.kind==='trading_harbor'?1.2:.65,.65);cargo.position.set(transform.width*.29,.08,transform.depth*.33);group.add(cargo)}).catch(()=>{}));
   }
  }
  update(view:PlayerView){
@@ -158,29 +168,33 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
     const standard=animatedFlag(flag,1.4);standard.position.set(-1,0,0);group.add(standard);
     if(['field_guns','siege_battery','armored_howitzer'].includes(u.kind))group.add(artilleryModel(u.kind,color));
    }
-   const ring=new THREE.Mesh(new THREE.RingGeometry(UNITS[u.kind]?.ship?3.5:u.kind==='caravan'?2.2:1.1,UNITS[u.kind]?.ship?4:u.kind==='caravan'?2.5:1.3,24),new THREE.MeshBasicMaterial({color:'#e9cb7c',side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.12;ring.name='selection';group.add(ring);group.position.set(u.x,UNITS[u.kind]?.ship?SEA_LEVEL:this.landscape.height(u.x,u.y),u.y);group.userData={entityId:u.id,modelKey:key};group.visible=!u.embarkedOn;this.unitMeshes.set(u.id,group);this.scene.add(group);
+   const ring=new THREE.Mesh(new THREE.RingGeometry(UNITS[u.kind]?.ship?3.5:u.kind==='caravan'?2.2:1.1,UNITS[u.kind]?.ship?4:u.kind==='caravan'?2.5:1.3,24),new THREE.MeshBasicMaterial({color:'#e9cb7c',side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.12;ring.name='selection';group.add(ring);group.position.set(u.x,UNITS[u.kind]?.ship?SEA_LEVEL:this.landscape.height(u.x,u.y),u.y);const clouds:THREE.Object3D[]=[];group.traverse(node=>{if(node.name==='funnel-smoke')clouds.push(...node.children)});group.userData={entityId:u.id,modelKey:key,selectionRing:ring,wake:group.getObjectByName('wake'),smokeClouds:clouds};group.visible=!u.embarkedOn;this.unitMeshes.set(u.id,group);this.scene.add(group);
   }
   for(const [id,g]of this.unitMeshes)if(!unitIds.has(id)){this.scene.remove(g);releaseModel(g);this.unitMeshes.delete(id);this.movementTargets.delete(id)}
  }
+ private positionCamera(elapsed:number){
+  this.target.x=THREE.MathUtils.clamp(this.target.x,0,MAP_WIDTH);this.target.z=THREE.MathUtils.clamp(this.target.z,0,MAP_HEIGHT);this.target.y=this.landscape.height(this.target.x,this.target.z);this.cameraAngle=orbitStep(this.cameraAngle,this.cameraTargetAngle,Math.min(.5,elapsed));const offset=cameraOffset(this.zoom,this.cameraAngle);this.camera.position.set(this.target.x+offset.x,this.target.y+offset.y,this.target.z+offset.z);this.camera.lookAt(this.target);this.fog.camera(this.camera);flagWind.value=this.time;this.sun.position.set(this.target.x-80,140,this.target.z+50);this.sun.target.position.set(this.target.x,0,this.target.z);const shadowRange=Math.min(160,Math.max(40,this.zoom*.65));if(this.sun.shadow.camera.right!==shadowRange){Object.assign(this.sun.shadow.camera,{left:-shadowRange,right:shadowRange,top:shadowRange,bottom:-shadowRange});this.sun.shadow.camera.updateProjectionMatrix()}
+ }
  private frame(timestamp:number){
+  if(this.disposed||document.hidden)return;
   const elapsed=this.previousFrame?Math.max(0,(timestamp-this.previousFrame)/1000):0,dt=Math.min(.05,elapsed);this.previousFrame=timestamp;const running=this.view?.status==='running';if(running)this.time+=dt*(this.view?.speed??1);
   (this.ocean.material as THREE.ShaderMaterial).uniforms.time.value=timestamp/1000;(this.fog.mesh.material as THREE.ShaderMaterial).uniforms.time.value=timestamp/1000;
-  this.target.x=THREE.MathUtils.clamp(this.target.x,0,MAP_WIDTH);this.target.z=THREE.MathUtils.clamp(this.target.z,0,MAP_HEIGHT);this.target.y=this.landscape.height(this.target.x,this.target.z);this.cameraAngle=orbitStep(this.cameraAngle,this.cameraTargetAngle,Math.min(.5,elapsed));const offset=cameraOffset(this.zoom,this.cameraAngle);this.camera.position.set(this.target.x+offset.x,this.target.y+offset.y,this.target.z+offset.z);this.camera.lookAt(this.target);this.fog.camera(this.camera);flagWind.value=this.time;this.sun.position.set(this.target.x-80,140,this.target.z+50);this.sun.target.position.set(this.target.x,0,this.target.z);const shadowRange=Math.min(160,Math.max(40,this.zoom*.65));if(this.sun.shadow.camera.right!==shadowRange){Object.assign(this.sun.shadow.camera,{left:-shadowRange,right:shadowRange,top:shadowRange,bottom:-shadowRange});this.sun.shadow.camera.updateProjectionMatrix()}
+  this.positionCamera(elapsed);
   const blend=1-Math.exp(-12*dt);this.soldiers.begin();
   for(const u of this.view?.units??[]){const group=this.unitMeshes.get(u.id);if(!group||!group.visible)continue;const target=this.movementTargets.get(u.id)??u,dx=target.x-group.position.x,dz=target.y-group.position.z,moving=running&&(Math.hypot(dx,dz)>.05||u.path.length>0);
    if(Math.hypot(dx,dz)>.05)group.rotation.y=Math.atan2(dx,dz);group.position.x+=dx*blend;group.position.z+=dz*blend;group.position.y=UNITS[u.kind]?.ship?oceanHeight(group.position.x,group.position.z,timestamp/1000):this.landscape.height(group.position.x,group.position.z);if(UNITS[u.kind]?.ship){group.rotation.z=Math.sin(timestamp/1000*.9+u.y)*.012;group.rotation.x=Math.cos(timestamp/1000*1.1+u.x)*.009}
-   const ring=group.getObjectByName('selection');if(ring)ring.visible=this.selected.has(u.id);const wake=group.getObjectByName('wake');if(wake)wake.visible=!!moving;group.traverse(node=>{if(node.name!=='funnel-smoke')return;for(const cloud of node.children){const phase=(timestamp/4500+(cloud.userData.phase??0))%1;cloud.position.set(-phase*.35,phase*1.9,-phase*.8);cloud.scale.setScalar(.5+phase)}})
+   const ring=group.userData.selectionRing as THREE.Object3D|undefined;if(ring)ring.visible=this.selected.has(u.id);const wake=group.userData.wake as THREE.Object3D|undefined;if(wake)wake.visible=!!moving;for(const cloud of group.userData.smokeClouds as THREE.Object3D[]){const phase=(timestamp/4500+(cloud.userData.phase??0))%1;cloud.position.set(-phase*.35,phase*1.9,-phase*.8);cloud.scale.setScalar(.5+phase)}
    if(UNITS[u.kind]?.ship||u.kind==='caravan')continue;
    const color=this.view?.publicNations.find(n=>n.id===u.nationId)?.color??'#aaa';this.soldiers.company(u.kind,group.position.x,group.position.z,group.rotation.y,this.time,moving,color,(x,z)=>this.landscape.surfaceHeight(x,z));
   }
   this.soldiers.finish();this.villagers.begin(this.routes.length);
   this.routes.forEach((route,i)=>{const p=villagerPose(route,this.time);this.villagers.person(i,p.x,this.landscape.height(p.x,p.y),p.y,p.yaw,this.time,p.moving&&!!running,route.variant,'#aaa')});this.villagers.finish();
-  for(const b of this.view?.buildings??[]){if(b.operating!=='working')continue;const model=this.meshes.get(b.id);const blades=model?.getObjectByName('windmill');if(blades)blades.rotation.z=this.time*.65;const wheel=model?.getObjectByName('waterwheel');if(wheel)wheel.rotation.z=this.time*.5;const pump=model?.getObjectByName('pumpjack');if(pump)pump.rotation.z=Math.sin(this.time*.8)*.2}
+  for(const b of this.view?.buildings??[]){if(b.operating!=='working')continue;const parts=this.meshes.get(b.id)?.userData.animatedParts;const blades=parts?.windmill as THREE.Object3D|undefined;if(blades)blades.rotation.z=this.time*.65;const wheel=parts?.waterwheel as THREE.Object3D|undefined;if(wheel)wheel.rotation.z=this.time*.5;const pump=parts?.pumpjack as THREE.Object3D|undefined;if(pump)pump.rotation.z=Math.sin(this.time*.8)*.2}
   if(running)for(const animals of this.animalMixers.values())for(const {mixer}of animals)mixer.update(dt*(this.view?.speed??1));
   this.renderer.render(this.scene,this.camera);
  }
- dispose(){this.releaseTextures();
+ dispose(){document.removeEventListener('visibilitychange',this.visibilityListener);this.releaseTextures();
   this.disposed=true;this.renderer.setAnimationLoop(null);this.observer.disconnect();for(const {type,fn}of this.listeners)this.renderer.domElement.removeEventListener(type,fn);
-  for(const id of this.animalMixers.keys())this.stopAnimals(id);releaseModel(this.scene);this.models.dispose();this.landscape.shore.dispose();this.roadMaps.forEach(t=>t.dispose());this.renderer.dispose();this.renderer.domElement.remove();
+  for(const id of this.animalMixers.keys())this.stopAnimals(id);releaseModel(this.scene);this.models.dispose();this.landscape.terrain.geometry.dispose();this.landscape.shore.dispose();this.roadMaps.forEach(t=>t.dispose());this.renderer.dispose();this.renderer.domElement.remove();
  }
 }

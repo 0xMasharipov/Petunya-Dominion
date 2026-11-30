@@ -28,7 +28,9 @@
     "assets:nature": "node tools/prepare-nature-models.mjs",
     "test:flag-browser": "node --import tsx --test tests/flag-studio.test.mjs",
     "test:realm-browser": "node --import tsx --test tests/realm-browser.test.mjs",
-    "assets:realm": "python3 tools/prepare-realm-art.py"
+    "assets:realm": "python3 tools/prepare-realm-art.py",
+    "assets:polish": "python3 tools/prepare-campaign-polish.py",
+    "test:polish-browser": "node --import tsx tests/campaign-polish-browser.test.mjs"
   },
   "dependencies": {
     "fastify": "^5.6.2",
