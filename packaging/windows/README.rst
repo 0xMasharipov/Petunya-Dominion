@@ -41,7 +41,7 @@ The three original generated masters are preserved under
 are 887 x 1774 (sidebar), 1672 x 941 (background) and 1905 x 825 (header).
 Delivered sizes are mechanical crops/resizes; larger exports do not imply
 additional generated detail. The portrait keeps its ship and lighthouse; the
-header crop keeps the complete crowned shield.
+header crop keeps the complete approved round seal and ribbons.
 The shareable ZIP also includes these originals in its ``masters`` directory.
 
 Integration
