@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "60edb97db96a8b5afe3b2648bff5124598c6f6d7",
+  "workflowRun": "https://github.com/0xMasharipov/Petunya_Wars/actions/runs/46635638789",
+  "signerWorkflow": "0xMasharipov/Petunya_Wars/.github/workflows/provenance.yml",
+  "verifiedAt": "2026-12-01T11:40:15.049075+00:00",
+  "verification": "gh attestation verify succeeded for both JSON records against the stated repository and signer workflow using the preserved bundle.",
+  "scope": "Repository origin and integrity of this committed snapshot, not legal authorship or a signature on v0.3.0 binaries.",
+  "contentSetSha256": "b10ebe86ddb7cdb6b37f6b6eac1fab2ab06e6c7a9ae5e3c5f52e15c0465ed0af",
+  "files": [
+    {
+      "path": "60edb97/source-origin.json",
+      "sha256": "df1dbe2ca3e7b18ab349dea13328957fdec6fd5dfb3b76aef0548454120ac08f"
+    },
+    {
+      "path": "60edb97/source-inventory.spdx.json",
+      "sha256": "9146c43ee97a6eb8d63ac00a19ae0c3f1625b035881a93c7656e3b3801e35745"
+    },
+    {
+      "path": "60edb97/source-origin.sigstore.json",
+      "sha256": "06f9c5ece9d115a494aa789da45eb260b70e630797a3f1f03bbacf0e08690d1f"
+    }
+  ]
+}

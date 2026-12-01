@@ -387,7 +387,8 @@ A verified attestation ties the recorded artifact to a repository workflow and
 commit. It does **not** prove first authorship, establish every contributor's
 rights, register a copyright, or certify safety. The maintainer's authorship claim
 is explicitly distinguished from cryptographic integrity and origin evidence.
-See `authorship, verification and limitations <docs/AUTHORSHIP.rst>`_.
+See the `preserved signed source record <docs/provenance/README.rst>`_ and
+`authorship, verification and limitations <docs/AUTHORSHIP.rst>`_.
 
 Mobile controls
 ---------------
