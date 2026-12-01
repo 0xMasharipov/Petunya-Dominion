@@ -89,10 +89,11 @@ export function isShore(map:MapId,x:number,y:number,width:number,depth:number,re
 /** Unit vector from a waterfront footprint towards its nearest open water, or null when the sea is out of reach. */
 export function shoreFacing(map:MapId,x:number,y:number,width:number,depth:number,reach=SHORE_REACH+4):Point|null {
  const cx=x+width/2,cy=y+depth/2;let best:Point|null=null,distance=Infinity;
- for(let step=0;step<16;step++){const angle=step*Math.PI/8,dx=Math.cos(angle),dy=Math.sin(angle),edge=Math.min(Math.abs(width/2/(dx||1e-9)),Math.abs(depth/2/(dy||1e-9)));
+ // Eight headings only: neighbours along one shore then share a heading and their jetties run parallel instead of crossing.
+ for(let step=0;step<8;step++){const angle=step*Math.PI/4,dx=Math.cos(angle),dy=Math.sin(angle),edge=Math.min(Math.abs(width/2/(dx||1e-9)),Math.abs(depth/2/(dy||1e-9)));
   for(let d=edge;d<=edge+reach;d+=.5)if(!isLand(map,Math.floor(cx+dx*d),Math.floor(cy+dy*d))){
    // Jetties look and work best square to the building, so a diagonal must be clearly closer to win.
-   const score=d-edge+(1-Math.max(Math.abs(dx),Math.abs(dy)))*4;if(score<distance){distance=score;best={x:Math.abs(dx)<1e-9?0:dx,y:Math.abs(dy)<1e-9?0:dy}}break}}
+   const score=d-edge+(1-Math.max(Math.abs(dx),Math.abs(dy)))*10;if(score<distance){distance=score;best={x:Math.abs(dx)<1e-9?0:dx,y:Math.abs(dy)<1e-9?0:dy}}break}}
  return best;
 }
 const harborCache=new Map<string,Point>(),legacyHarborCache=new Map<string,Point>();

@@ -23,7 +23,7 @@ import {territoryModel} from './territory';
 import {animatedFlag,flagWind,installFlagBody} from './heraldry';
 import {civicCenter,residenceModel,mainStructureModel,buildingDress,constructionSite} from './architecture';
 import {TerrainScenery} from './scenery';
-import {waterfront,loadHarborKit,PIER_DECK,type HarborKit} from './waterfront';
+import {waterfront,jettyPath,loadHarborKit,PIER_DECK,type HarborKit} from './waterfront';
 import {Landscape,FogLayer,oceanMesh,oceanHeight,SEA_LEVEL,roadTexture,roadSurfaceGeometry} from './environment';
 import {fogFor} from './fog';
 import {PeopleBatch,villagerRoutes,villagerPose,type VillagerRoute} from './people';
@@ -119,7 +119,7 @@ export class CampaignWorld {
   // A waterfront building shows where its quay and jetties will reach before it is placed.
   const quayKey=issue||!BUILDINGS[kind].coastal?'':`${kind}:${pos.x}:${pos.y}:${this.orientation}`;
   if(quayKey!==this.ghostQuayKey){this.ghostQuayKey=quayKey;if(this.ghostQuay){this.scene.remove(this.ghostQuay);releaseModel(this.ghostQuay);this.ghostQuay=null}
-   if(quayKey){const quay=waterfront(this.map,{kind,x:pos.x,y:pos.y,orientation:this.orientation},this.harborKit);if(quay){quay.traverse(node=>{if(node instanceof THREE.Mesh){(node.material as THREE.Material).dispose();node.material=this.ghostMaterial;node.castShadow=false;node.userData.sharedResource=false}});quay.position.set(transform.centerX,0,transform.centerZ);this.ghostQuay=quay;this.scene.add(quay)}}}
+   if(quayKey){const quay=waterfront(this.map,{kind,x:pos.x,y:pos.y,orientation:this.orientation},this.harborKit,this.jettyClear({id:'',kind,x:pos.x,y:pos.y,orientation:this.orientation}));if(quay){quay.traverse(node=>{if(node instanceof THREE.Mesh){(node.material as THREE.Material).dispose();node.material=this.ghostMaterial;node.castShadow=false;node.userData.sharedResource=false}});quay.position.set(transform.centerX,0,transform.centerZ);this.ghostQuay=quay;this.scene.add(quay)}}}
   if(this.ghostQuay)this.ghostQuay.visible=true;
   this.cb.placement(issue);
  }
@@ -149,6 +149,18 @@ export class CampaignWorld {
   if(allocation&&candidates[0]){this.center(candidates[0]);this.preview(candidates[0]);this.cb.placement('error.territory')}else this.cb.placement(allocation?'error.deposit':'error.terrain');
  }
  setTool(kind:string|null,orientation:number,settlementId=''){this.buildKind=kind;this.warehouseAreas.visible=!!kind;for(const marker of this.resourceMarks.children)marker.visible=!!kind&&marker.userData.resource===BUILDINGS[kind]?.recipe?.allocation;this.orientation=orientation;this.placementSettlementId=settlementId;this.hideGhost();this.roadGhost.count=0;this.cb.placement('');if(kind!==this.ghostKind){this.ghostKind=kind;this.stageGhost(kind)}if(kind){const size=BUILDINGS[kind].size;this.ghost.scale.set(size[orientation?1:0],1,size[orientation?0:1])}}
+ /** A jetty is only built where no other building or earlier jetty stands in its way; the quay itself is always drawn. */
+ private jettyClear(b:{id:string;kind:string;x:number;y:number;orientation:number}){
+  const path=jettyPath(this.map,b);if(!path.length)return true;
+  const mine=new Set(path.map(p=>p.x+','+p.y));
+  for(const other of this.sourceView?.buildings??[]){
+   if(other.id===b.id||isRoad(other.kind))continue;const size=BUILDINGS[other.kind].size,w=size[other.orientation?1:0],d=size[other.orientation?0:1];
+   if(path.some(p=>p.x>=other.x&&p.x<other.x+w&&p.y>=other.y&&p.y<other.y+d))return false;
+   // Of two jetties that would cross, the building that was founded first keeps its own.
+   if(BUILDINGS[other.kind].coastal&&(!b.id||other.id<b.id)&&jettyPath(this.map,other).some(p=>mine.has(p.x+','+p.y)))return false;
+  }
+  return true;
+ }
  private hideGhost(){this.ghost.visible=false;if(this.ghostModel)this.ghostModel.visible=false;if(this.ghostQuay)this.ghostQuay.visible=false}
  /** Builds the tinted stand-in shown while a building is being placed, from the same parts as the finished building. */
  private stageGhost(kind:string|null){
@@ -183,7 +195,7 @@ export class CampaignWorld {
   const previous=this.meshes.get(b.id);if(previous){this.stopAnimals(b.id);this.importedBoats.delete(b.id);this.scene.remove(previous);releaseModel(previous)}
   const transform=buildingTransform(b),group=new THREE.Group(),nation=this.view?.publicNations.find(n=>n.id===b.nationId),flag=heraldryFor(nation??{color:'#547b55'});let visual=content.userData.styled?content:buildingDress(content,b,flag);if(b.kind==='well')visual.scale.multiplyScalar(WELL_VISUAL_SCALE);if(b.construction&&!isRoad(b.kind))visual=constructionSite(b,visual);if(!content.userData.modular&&(BUILDINGS[b.kind].recipe?.crop||['sheep_farm','cattle_farm'].includes(b.kind))){const fence=modularFence(transform.width*.95,transform.depth*.95);visual.add(fence)}group.add(visual);group.position.set(transform.centerX,this.landscape.surfaceHeight(transform.centerX,transform.centerZ)+.08,transform.centerZ);group.rotation.y=isRoad(b.kind)?0:transform.rotationY;
   // Quays and jetties are laid out in map axes and at sea-level heights, so they undo the building's own turn and lift.
-  const quay=waterfront(this.map,b,this.harborKit);if(quay){quay.rotation.y=-group.rotation.y;quay.position.y=-group.position.y;group.add(quay);if(group.position.y<PIER_DECK){visual.position.y+=PIER_DECK-group.position.y}}
+  const quay=waterfront(this.map,b,this.harborKit,this.jettyClear(b));if(quay){quay.rotation.y=-group.rotation.y;quay.position.y=-group.position.y;group.add(quay);if(group.position.y<PIER_DECK){visual.position.y+=PIER_DECK-group.position.y}}
   const marker=quay?.getObjectByName('moored-boat');if(this.high&&quay&&marker&&!b.construction&&b.health>0)this.trackAsset(this.models.importedProp('fishing-boat').then(model=>{
    if(!model)return;if(this.disposed||this.meshes.get(b.id)!==group){releaseModel(model);return}const boat=fitImportedFishingBoat(model);boat.position.copy(marker.position);boat.position.y=SEA_LEVEL-.13;boat.rotation.copy(marker.rotation);marker.visible=false;quay.add(boat);this.importedBoats.set(b.id,{boat,waterline:boat.position.y});
   }).catch(()=>{/* The small procedural boat remains available if the supplied asset cannot load. */}));

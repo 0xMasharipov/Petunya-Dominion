@@ -27,6 +27,7 @@ test('Dominion developed settlement loads modular models, exposes upgrade defici
   await page.routeWebSocket('**/ws',ws=>{ws.onMessage(message=>commands.push(decode(new Uint8Array(message))));ws.send(Buffer.from(encode({type:'state',view}))) });
   await page.goto('https://petunya.test/');await page.getByRole('button',{name:'Continue',exact:true}).click();await page.locator('.mp-world canvas').waitFor();
   // Source FBX animals and KayKit props are fetched by the real renderer.
+  await page.locator('.pd-loading-screen').waitFor({state:'detached'});
   await page.waitForFunction(()=>performance.getEntriesByType('resource').some(r=>r.name.includes('animal_sheep.fbx'))&&performance.getEntriesByType('resource').some(r=>r.name.includes('animal_cow.fbx')));await page.waitForTimeout(1200);
   await page.mouse.move(720,500);await page.mouse.wheel(0,-600);await page.waitForTimeout(250);
   await page.screenshot({path:'artifacts/dominion/developed-settlement.png'});

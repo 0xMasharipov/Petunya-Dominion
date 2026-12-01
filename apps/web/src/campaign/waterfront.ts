@@ -31,7 +31,17 @@ function beach(map:MapId,cx:number,cy:number,edge:number,dx:number,dy:number){fo
  * A stone quay under every waterfront building and timber jetties from it into open water.
  * The group is laid out in map axes around the footprint centre: x east, z south, y measured from sea level zero.
  */
-export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientation:number},kit:HarborKit|null=null):THREE.Group|null {
+/** Where a waterfront building's jetties would run: the tiles from its seaward edge out to the jetty head. */
+export function jettyPath(map:MapId,b:{kind:string;x:number;y:number;orientation:number}):{x:number;y:number}[]{
+ const definition=BUILDINGS[b.kind],plan=PIERS[b.kind];if(!definition?.coastal||!plan)return [];
+ const width=definition.size[b.orientation?1:0],depth=definition.size[b.orientation?0:1],facing=shoreFacing(map,b.x,b.y,width,depth,9);if(!facing)return [];
+ const cx=b.x+width/2,cy=b.y+depth/2,edge=Math.min(Math.abs(width/2/(facing.x||1e-9)),Math.abs(depth/2/(facing.y||1e-9))),reach=beach(map,cx,cy,edge,facing.x,facing.y)+plan.reach,tiles:{x:number;y:number}[]=[];
+ // Only the centre line of each jetty counts, so neighbours may stand shoulder to shoulder.
+ for(let along=edge+.8;along<=edge+reach;along+=.5)for(const across of plan.offsets)tiles.push({x:Math.floor(cx+facing.x*along-facing.y*across),y:Math.floor(cy+facing.y*along+facing.x*across)});
+ return tiles;
+}
+/** jetties:false keeps the quay but leaves out jetties, for a building whose way to the water is taken. */
+export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientation:number},kit:HarborKit|null=null,jetties=true):THREE.Group|null {
  const definition=BUILDINGS[b.kind];if(!definition?.coastal)return null;
  const width=definition.size[b.orientation?1:0],depth=definition.size[b.orientation?0:1],facing=shoreFacing(map,b.x,b.y,width,depth,9);if(!facing)return null;
  const group=new THREE.Group(),stone=constructionMaterial('#b0ab96','stone'),timber=constructionMaterial('#a17e50','timber'),dark=constructionMaterial('#73513a','timber'),iron=constructionMaterial('#424b50','metal');group.name='waterfront';
@@ -49,7 +59,7 @@ export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientatio
   const nx=Math.max(1,Math.round(apronW/2.4)),nz=Math.max(1,Math.round(apronD/2.4)),tx=apronW/nx,tz=apronD/nz;
   for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++)piece('floor_tile_large',-apronW/2+tx*(ix+.5),top+.05,-apronD/2+tz*(iz+.5),tx/4,.9,tz/4,Math.floor(random()*4)*Math.PI/2*(Math.abs(tx-tz)<.02?1:0));
  }else add(new THREE.BoxGeometry(apronW,.1,apronD),stone,0,top+.03,0);
- const plan=PIERS[b.kind];if(!plan)return finish();
+ const plan=PIERS[b.kind];if(!plan||!jetties)return finish();
  const dx=facing.x,dy=facing.y,yaw=Math.atan2(dx,dy),edge=Math.min(Math.abs(width/2/(dx||1e-9)),Math.abs(depth/2/(dy||1e-9))),sand=beach(map,b.x+width/2,b.y+depth/2,edge,dx,dy),length=sand+plan.reach,px=-dy,py=dx;
  for(const offset of plan.offsets){
   const start=edge+.3,mid=start+length/2,cx=dx*mid+px*offset,cz=dy*mid+py*offset;

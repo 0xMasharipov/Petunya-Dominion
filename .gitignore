@@ -32,3 +32,6 @@ backups/
 
 # Public AI-use instructions requested as part of the project policy.
 !/AGENTS.md
+
+# Website generation briefs remain private; prepared runtime art is tracked.
+/tools/generate-website-art.mjs

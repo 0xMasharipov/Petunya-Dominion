@@ -338,6 +338,8 @@ Waterfront buildings (harbour, fishing hut, shipyard, piers, lighthouse, battery
 
 Harbour quays are paved, decked and stocked with cargo from the KayKit Dungeon pack (CC0), baked into one mesh per quay. Wild herds of sheep, horses, pigs and llamas from Quaternius' Farm Animals pack (CC0) roam open land; the campaign seed decides where they live, they are scenery only, and a herd leaves once its range is built on.
 
+The download site (``npm run website:build``) has no navigation bar: a centred wordmark and the game's crowned button lead into in-game screenshots, unit portraits and goods taken from the game's own artwork. ``node tools/prepare-website-art.mjs`` rebuilds every site image from captures in ``artifacts/website-shots`` (taken with ``tools/capture-world.mjs`` at twice the display size), game assets and the generated platform medallions and closing key art from the private authoring workflow (billable; generation briefs and masters stay local). ``node tools/capture-website.mjs`` takes full-page review screenshots.
+
 Intellectual Property and AI Usage Policy
 -----------------------------------------
 

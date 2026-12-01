@@ -35,3 +35,5 @@ release
 apps/web/public/assets/meshy
 apps/web/public/assets/imported-meshy
 apps/web/public/assets/campaign/models
+
+tools/generate-website-art.mjs
