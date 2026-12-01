@@ -45,7 +45,21 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npx electron-builder --config packaging/electron-builder.json --${{ matrix.target }} --publish never
+      - name: Allow the packaged Linux binary to create its sandbox
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo tee /etc/apparmor.d/petunya-ci >/dev/null <<PROFILE
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile petunya-ci "${GITHUB_WORKSPACE}/release/linux-unpacked/petunya-dominion" flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          sudo apparmor_parser -r /etc/apparmor.d/petunya-ci
       - name: Test the packaged game
+        env:
+          ELECTRON_ENABLE_LOGGING: '1'
         run: node tools/smoke-desktop.mjs
       - uses: actions/upload-artifact@v4
         with:
