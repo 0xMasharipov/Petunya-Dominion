@@ -4,12 +4,12 @@
     "path": "/assets/dominion/wordmark.png",
     "canvas": [
       1200,
-      295
+      303
     ],
     "format": "png",
     "runtime": [
       1200,
-      295
+      303
     ],
     "usage": "wordmark",
     "alpha": true,
@@ -25,9 +25,9 @@
       "loading",
       "locked"
     ],
-    "version": 1,
-    "source": "new_assets/logo_and_seal/Petunya Dominion Gold Emblem(1).png",
-    "sha256": "e1911eb4a765f986a46af7d8bbbb217c465cbb01977e0d91055baabb907a14af"
+    "version": 4,
+    "source": "docs/art-source/branding/v4/wordmark.png",
+    "sha256": "51a28249cf89d4c399a01f22c677afaaa2a2030db2fca6ce1d6964c64119787f"
   },
   {
     "id": "seal",
@@ -262,7 +262,127 @@
     ],
     "version": 1,
     "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
-    "sha256": "fa6152d5f1b5df5906e591331865acc03ce8536e228b7297ae1e3989c2f2eaef"
+    "sha256": "10da36cff250b21411b114e39b10f80f7831f29ef82198b2ffc812b7f3beb05a"
+  },
+  {
+    "id": "button-primary-left",
+    "path": "/assets/dominion/button-primary-left.png",
+    "canvas": [
+      160,
+      247
+    ],
+    "format": "png",
+    "runtime": [
+      160,
+      247
+    ],
+    "usage": "button-primary-left",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "7044b54e4ecb994bd51104b2a633892bbd9842651c9a8364fa4d90f312dce572"
+  },
+  {
+    "id": "button-primary-right",
+    "path": "/assets/dominion/button-primary-right.png",
+    "canvas": [
+      160,
+      247
+    ],
+    "format": "png",
+    "runtime": [
+      160,
+      247
+    ],
+    "usage": "button-primary-right",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "f1675b8d19b2cbb1f9ed0ef46ebf49eef0408d31816972dd63800d10adf7e8bb"
+  },
+  {
+    "id": "button-primary-mid",
+    "path": "/assets/dominion/button-primary-mid.png",
+    "canvas": [
+      24,
+      247
+    ],
+    "format": "png",
+    "runtime": [
+      24,
+      247
+    ],
+    "usage": "button-primary-mid",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "13bc8fdfaa54313e866dbf8f6906122a1332ab1b692469b8e7fa2898568ff689"
+  },
+  {
+    "id": "button-primary-crest",
+    "path": "/assets/dominion/button-primary-crest.png",
+    "canvas": [
+      282,
+      247
+    ],
+    "format": "png",
+    "runtime": [
+      282,
+      247
+    ],
+    "usage": "button-primary-crest",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 1,
+    "source": "new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png",
+    "sha256": "01c9a16ae77563af65efdc479cb51f2affd1cf8b58c9c83f644445e239d1423f"
   },
   {
     "id": "navy-surface",

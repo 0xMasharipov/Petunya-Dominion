@@ -5,6 +5,7 @@ import {Assembly,fitBuilding,KIT_SOURCE} from './kit.ts';
 import {BUILDING_DESIGNS} from './buildingDesigns.ts';
 import {animatedFlag} from './heraldry.ts';
 import {natureObject} from './nature.ts';
+import {windmillSails} from './movingBuildings.ts';
 const STONE='#c5b99d',PLASTER='#e1d0ad',WOOD='#73513a',DARK='#403e36',IRON='#424b50',GOLD='#c5a45c',LIGHT='#ffc977';
 export const ARCHITECTURE_VISUAL_REVISION='dominion-working-buildings-r5';
 /** All permanent buildings use the supplied modular meshes, with equipment appropriate to their purpose. */
@@ -84,7 +85,7 @@ export function modularBuilding(kind:string,level:number,residenceClass:number,f
  }
  case 'mill':{
   const top=shell(0,.12,0,w*.64,d*.67,h*1.2,2);if(feature==='windmill'){
-   const rotor=new Assembly();for(const turn of [0,Math.PI/2,Math.PI,Math.PI*1.5]){rotor.box(0,.05,0,.06,h*1.7,.06,WOOD);const geo=new THREE.BoxGeometry(.36,h*.9,.035);geo.translate(.17,h*.95,0);geo.rotateZ(turn);rotor.geometry(geo,PLASTER)}const blades=rotor.finish();blades.name='windmill';blades.position.set(0,top*.78,d*.37);a.group.add(blades);a.tags.add('windmill');
+   const blades=windmillSails(h*1.5);blades.position.set(0,top*.78,d*.37);a.group.add(blades);a.tags.add('windmill');
   }else{const wheel=new Assembly();wheel.piece('torus',0,0,0,h*1.8,.14,h*1.8,WOOD,Math.PI/2);for(let i=0;i<10;i++){const angle=i*Math.PI/5,geo=new THREE.BoxGeometry(.16,.28,.5);geo.rotateZ(angle);geo.translate(Math.sin(angle)*h*.8,Math.cos(angle)*h*.8,0);wheel.geometry(geo,WOOD)}const g=wheel.finish();g.name='waterwheel';g.position.set(w*.43,h*.85,0);g.rotation.y=Math.PI/2;a.group.add(g);a.tags.add('waterwheel')}
   break;
  }

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "charter-bank",
+    "path": "/assets/living-world/v1/charter-bank.png",
+    "sha256": "52286680a11d75074756c260189d0054a7a48a7e145369e4098bfe9ce71a3dc2",
+    "canvas": [
+      1254,
+      1254
+    ],
+    "source": "Generated with the built-in OpenAI image_gen tool. Authoring prompts and masters are retained in docs/art-source/living-world/v1."
+  },
+  {
+    "id": "pirate-cove",
+    "path": "/assets/living-world/v1/pirate-cove.png",
+    "sha256": "9a1032a29770fb04c98c11ba7ebd2113697d1235b95518b329fbd21b6ee0ae3e",
+    "canvas": [
+      1672,
+      941
+    ],
+    "source": "Generated with the built-in OpenAI image_gen tool. Authoring prompts and masters are retained in docs/art-source/living-world/v1."
+  }
+]

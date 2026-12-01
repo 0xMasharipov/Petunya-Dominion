@@ -6,6 +6,7 @@ const run=promisify(execFile);
 import {createHash} from 'node:crypto';
 const file='docs/audio-assets.json',manifest=JSON.parse(readFileSync(file,'utf8')),backup='artifacts/audio-before-polish';mkdirSync(backup,{recursive:true});
 for(const asset of manifest.assets){
+ if(asset.processingRevision>=3)continue; // Later effects are mastered once by tools/audio-assets.mjs.
  const original=`${backup}/${asset.id}.mp3`;if(!existsSync(original))copyFileSync(asset.path,original);
  const sourceId=asset.id==='select'?'build':asset.id==='research'?'ship_move':asset.id==='diplomacy'?'coins':asset.id;
  const source=`${backup}/${sourceId}.mp3`;if(!existsSync(source))copyFileSync(`apps/web/public/assets/audio/${sourceId}.mp3`,source);
@@ -25,4 +26,4 @@ for(const asset of manifest.assets){
  if(sourceId!==asset.id)asset.remasterSource={id:sourceId,sha256:createHash('sha256').update(readFileSync(source)).digest('hex')};
  console.log('Remastered '+asset.id);
 }
-manifest.revision=2;manifest.verification='All remastered files decoded with FFmpeg and measured with FFprobe. Browser listening acceptance remains pending.';writeFileSync(file,JSON.stringify(manifest,null,2)+'\n');
+manifest.revision=Math.max(2,manifest.revision??0);manifest.verification='All remastered files decoded with FFmpeg and measured with FFprobe. Browser listening acceptance remains pending.';writeFileSync(file,JSON.stringify(manifest,null,2)+'\n');

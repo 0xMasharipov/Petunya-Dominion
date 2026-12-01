@@ -86,14 +86,14 @@ test('an accepted alliance ends an existing war and prevents a new war until the
 
 test('resource islands have distinct copper and oil deposits and homelands remain substantially larger',()=>{
  for(const map of Object.keys(MAPS) as MapId[]){const count=new Map<number,number>();for(let y=0;y<MAP_HEIGHT;y+=4)for(let x=0;x<MAP_WIDTH;x+=4){const island=islandAt(map,x,y);if(island>=0)count.set(island,(count.get(island)??0)+1)}const special=resourceIslands(map);assert.deepEqual(special.map(p=>p.resource),['copper','oil']);
-  const largestResource=Math.max(...special.map(p=>count.get(p.id)??0));for(const [id,area]of count)if(!special.some(p=>p.id===id))assert.ok(area>largestResource*(MAPS[map].retired?12:5),map+': homeland '+id);
+  const largestResource=Math.max(...special.map(p=>count.get(p.id)??0));for(const [id,area]of count)if(id!==100&&!special.some(p=>p.id===id))assert.ok(area>largestResource*(MAPS[map].retired?12:5),map+': homeland '+id);
  }
 });
 test('each major island supports all four players with separate legal founding claims',()=>{
  const sites={verdant_strait:[[[240,60],[280,704],[64,392],[452,352]],[[744,60],[784,704],[568,392],[956,352]]],iron_crescent:[[[68,192],[952,220],[512,64],[292,280]],[[68,544],[952,572],[504,704],[728,492]]]};
  for(const map of Object.keys(sites) as (keyof typeof sites)[])for(const [island,ports]of sites[map].entries()){
   let s=voyage(map);
-  for(const [index,[x,y]]of ports.entries()){
+  for(const [index,site]of ports.entries()){const {x,y}=harborPoint(map,{x:site[0],y:site[1]});
    const seatId=`seat-${index+1}`,nationId=s.seats[seatId].nationId,ship=Object.values(s.units).find(u=>u.nationId===nationId)!;
    Object.assign(ship,seaPoint(map,{x,y}));const result=command(s,seatId,{type:'found_port',shipId:ship.id,x,y});
    assert.equal(result.result.accepted,true,`${map} island ${island}, player ${index+1}: ${result.result.key}`);s=result.state;

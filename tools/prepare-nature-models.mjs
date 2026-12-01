@@ -8,7 +8,10 @@ import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUt
 import {SimplifyModifier} from 'three/addons/modifiers/SimplifyModifier.js';
 THREE.TextureLoader.prototype.load=function(){return new THREE.Texture()};
 const root=resolve('models'),assets={};
-const selections={oak:'CommonTree_1',birch:'BirchTree_1',pine:'PineTree_2',palm:'PalmTree_1',willow:'Willow_1',rock:'Rock_1',moss_rock:'Rock_Moss_1',berry_bush:'BushBerries_1',grass:'Grass_2',plant:'Plant_1',stump:'TreeStump'};
+const selections={oak:'CommonTree_1',birch:'BirchTree_1',pine:'PineTree_2',palm:'PalmTree_1',willow:'Willow_1',rock:'Rock_1',moss_rock:'Rock_Moss_1',berry_bush:'BushBerries_1',grass:'Grass_2',plant:'Plant_1',stump:'TreeStump',
+ // Second and third silhouettes per species, autumn crowns and ground cover keep forests from repeating.
+ oak_2:'CommonTree_3',oak_3:'CommonTree_5',oak_autumn:'CommonTree_Autumn_2',birch_2:'BirchTree_3',birch_autumn:'BirchTree_Autumn_4',pine_2:'PineTree_4',pine_3:'PineTree_1',palm_2:'PalmTree_3',willow_2:'Willow_4',
+ rock_2:'Rock_4',rock_3:'Rock_6',moss_rock_2:'Rock_Moss_5',bush:'Bush_1',bush_2:'Bush_2',flowers:'Flowers',plant_2:'Plant_4',grass_short:'Grass_Short',log:'WoodLog_Moss',stump_moss:'TreeStump_Moss'};
 for(const [id,name]of [...Object.entries(selections),['horse','Horse']]){
  const relative=id==='horse'?`Farm Animals Animated by Quaternius/FBX/${name}.fbx`:`Ultimate Nature Pack by Quaternius/FBX/${name}.fbx`,bytes=readFileSync(resolve(root,relative)),model=new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');model.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=1/size.y,bins=new Map();

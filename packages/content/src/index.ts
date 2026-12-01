@@ -1,5 +1,5 @@
-export const CONTENT_VERSION = 'petunya-0.5.0';
-export const RULES_VERSION = 3;
+export const CONTENT_VERSION = 'petunya-0.7.0';
+export const RULES_VERSION = 4;
 export const SCALE = 1000;
 export type Locale = 'en' | 'tr';
 export type Text = Record<Locale, string>;

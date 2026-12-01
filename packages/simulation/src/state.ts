@@ -1,3 +1,4 @@
+import {createWorld} from './living-world.ts';
 import {BUILDINGS,CONTENT_VERSION,FACTIONS,GOODS,RULES_VERSION,SCALE,type Faction} from '../../content/src/index.ts';
 import {MAPS,harborPoint,seaPoint,type MapId} from '../../content/src/maps.ts';
 import {fixed,stock,total} from './inventory.ts';
@@ -25,6 +26,7 @@ export function createCampaign(id:string,name:string,map:MapId,seed:number,facti
   const u={id:uid(s,'unit'),nationId,settlementId:'',kind:'merchant_schooner',...sea,health:60,morale:100,supply:100,orders:[],path:[],cargo:loadout.goods,capacity:Math.max(total(loadout.goods),Math.floor(100*SCALE*(f.id==='azure'?1.15:1))),contractId:null,cooldown:0,founder:true};s.units[u.id]=u;
   s.lastSeen[nationId]={};
  }
+ s.world=createWorld(s);
  for(const good of GOODS)s.npcStocks[good]=200*SCALE;
  return s;
 }

@@ -1,6 +1,6 @@
 import {spatialBins} from './spatialRendering.ts';
 import {constructionMaterial,surfaceUVs} from './materials.ts';
-import {mountains,mountainAt} from '../../../../packages/content/src/mountains.ts';
+import {mountains,mountainAt,mountainRelief,MOUNTAIN_FOOTHILLS} from '../../../../packages/content/src/mountains.ts';
 import * as THREE from 'three';
 import {isLand,deposits,MAP_WIDTH,MAP_HEIGHT,type Point} from '../../../../packages/content/src/maps.ts';
 import {BUILDINGS} from '../../../../packages/content/src/index.ts';
@@ -14,19 +14,33 @@ export class TerrainScenery {
  constructor(private landscape:Landscape,high=true){
   const bins=new Map<NatureKind,Prop[]>();let seed=482119;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   let trees=0,rocks=0,cover=0;
-  for(let i=0;i<(high?60000:30000);i++){
+  const add=(kind:NatureKind,prop:Prop)=>{const list=bins.get(kind)??[];list.push(prop);bins.set(kind,list)};
+  // Each species has several source silhouettes; a few autumn crowns break up large woods.
+  const silhouettes:Record<string,NatureKind[]>={oak:['oak','oak_2','oak_3'],birch:['birch','birch_2'],pine:['pine','pine_2','pine_3'],palm:['palm','palm_2'],willow:['willow','willow_2']};
+  const tree=(species:string):NatureKind=>{const turned=random();if(species==='oak'&&turned<.07)return 'oak_autumn';if(species==='birch'&&turned<.1)return 'birch_autumn';const options=silhouettes[species];return options[Math.floor(random()*options.length)]};
+  const town=(x:number,y:number,reach:number)=>landscape.profile.centers.some(p=>Math.hypot(p.x-x,p.y-y)<reach);
+  for(let i=0;i<(high?72000:30000);i++){
    const x=random()*MAP_WIDTH,y=random()*MAP_HEIGHT;if(!isLand(landscape.map,x,y))continue;
    const distance=landscape.distance(x,y),slope=landscape.profile.slope(x,y),wet=landscape.profile.wetness(x,y),chance=random();let kind:NatureKind,scale:number;
-   if(!mountainAt(landscape.map,{x,y},3)&&distance>12&&wet>.36&&trees<(high?2400:850)&&chance<.27&&!landscape.profile.centers.some(p=>Math.hypot(p.x-x,p.y-y)<26)){
-    const species=random();kind=distance<22&&y>MAP_HEIGHT*.5?'palm':wet>.62?'willow':species<.3?'pine':species<.6?'birch':'oak';scale=3.2+random()*3.6;trees++;
-   }else if(rocks<(high?1400:520)&&(distance<10||slope>.26)&&chance<.63){kind=wet>.58?'moss_rock':'rock';scale=.35+random()*.9;rocks++}
-   else if(cover<(high?6000:1800)&&distance>8&&chance<.55){kind=chance<.14?'berry_bush':chance<.32?'plant':'grass';scale=kind==='berry_bush'?.5+random()*.4:.16+random()*.26;cover++}else continue;
-   const list=bins.get(kind)??[];list.push({x,y,scale,turn:random()*Math.PI*2});bins.set(kind,list);
+   if(!mountainAt(landscape.map,{x,y},3)&&distance>12&&wet>.33&&trees<(high?4200:1200)&&chance<.36&&!town(x,y,26)){
+    const species=random();kind=tree(distance<22&&y>MAP_HEIGHT*.5?'palm':wet>.62?'willow':species<.3?'pine':species<.6?'birch':'oak');scale=3.2+random()*3.6;trees++;
+   }else if(rocks<(high?1600:520)&&(distance<10||slope>.26)&&chance<.63){kind=wet>.58?(random()<.5?'moss_rock':'moss_rock_2'):(['rock','rock_2','rock_3'] as const)[Math.floor(random()*3)];scale=.35+random()*.9;rocks++}
+   else if(cover<(high?7500:1800)&&distance>8&&chance<.6){
+    const pick=random();kind=pick<.07?'berry_bush':pick<.15?'bush':pick<.21?'bush_2':pick<.33?'flowers':pick<.45?'plant':pick<.55?'plant_2':pick<.58&&wet>.4?'log':pick<.61&&wet>.4?'stump_moss':pick<.8?'grass_short':'grass';
+    scale=kind==='berry_bush'||kind==='bush'||kind==='bush_2'?.5+random()*.45:kind==='log'?.5+random()*.3:kind==='stump_moss'?.45+random()*.25:kind==='flowers'?.3+random()*.2:.16+random()*.26;cover++}else continue;
+   add(kind,{x,y,scale,turn:random()*Math.PI*2});
   }
+  // Marked resources read at a glance: woodland deposits are real woods, fertile land is a flowering meadow.
+  for(const d of deposits(landscape.map,landscape.seed)){
+   if(d.kind==='forest')for(let i=0;i<(high?44:18);i++){const a=random()*Math.PI*2,r=Math.sqrt(random())*d.radius*.95,x=d.x+Math.cos(a)*r,y=d.y+Math.sin(a)*r;if(!isLand(landscape.map,x,y)||landscape.distance(x,y)<5||town(x,y,13)||mountainAt(landscape.map,{x,y},3))continue;const species=random();add(tree(species<.4?'pine':species<.7?'oak':'birch'),{x,y,scale:3+random()*3.2,turn:random()*Math.PI*2})}
+   if(d.kind==='fertile')for(let i=0;i<(high?36:12);i++){const a=random()*Math.PI*2,r=Math.sqrt(random())*d.radius*.9,x=d.x+Math.cos(a)*r,y=d.y+Math.sin(a)*r;if(!isLand(landscape.map,x,y)||landscape.distance(x,y)<4)continue;add(random()<.6?'flowers':'grass_short',{x,y,scale:.26+random()*.22,turn:random()*Math.PI*2})}
+  }
+  // A belt of pines climbs the foothills of every massif and thins out where the rock begins.
+  for(const m of mountains(landscape.map))for(let i=0;i<(high?260:80);i++){const a=random()*Math.PI*2,r=m.radius*.55+random()*(m.radius*.45+MOUNTAIN_FOOTHILLS+3),x=m.x+Math.cos(a)*r,y=m.y+Math.sin(a)*r,climb=mountainRelief(landscape.map,x,y)/m.height;if(!isLand(landscape.map,x,y)||climb>.3+random()*.08||town(x,y,20))continue;add((['pine','pine_2','pine_3'] as const)[Math.floor(random()*3)],{x,y,scale:2.6+random()*2.6-climb*3,turn:random()*Math.PI*2})}
   for(const m of mountains(landscape.map))for(let i=0;i<(high?70:28);i++){const a=random()*Math.PI*2,r=m.radius*(.45+random()*.85),p={x:m.x+Math.cos(a)*r,y:m.y+Math.sin(a)*r,scale:1.3+random()*2.8,turn:random()*Math.PI*2};const list=bins.get('rock')??[];list.push(p);bins.set('rock',list)}
-  for(const [kind,all]of bins){let shared:{geometry:THREE.BufferGeometry;material:THREE.Material}[]|undefined;for(const props of spatialBins(all)){const batch=new NatureInstances(kind,props.length,high&&['oak','birch','pine','willow','palm'].includes(kind),shared);shared??=batch.meshes.map(mesh=>({geometry:mesh.geometry,material:mesh.material as THREE.Material}));this.batches.push({batch,props});this.group.add(batch.group)}}this.group.userData.natureKinds=[...bins.keys()];
+  for(const [kind,all]of bins){let shared:{geometry:THREE.BufferGeometry;material:THREE.Material}[]|undefined;for(const props of spatialBins(all)){const batch=new NatureInstances(kind,props.length,high&&/^(oak|birch|pine|willow|palm)/.test(kind),shared);shared??=batch.meshes.map(mesh=>({geometry:mesh.geometry,material:mesh.material as THREE.Material}));this.batches.push({batch,props});this.group.add(batch.group)}}this.group.userData.natureKinds=[...bins.keys()];
   for(const [kind,color]of Object.entries({stone:'#a9aaa3',coal:'#3e4546',iron:'#a17656',gold:'#d2af55',gems:'#a083b0',copper:'#b4815b'})){
-   const props:Prop[]=[];for(const d of deposits(landscape.map).filter(p=>p.kind===kind))for(let i=0;i<6;i++){const a=i*Math.PI/3+random(),r=1+random()*4;props.push({x:d.x+Math.cos(a)*r,y:d.y+Math.sin(a)*r,scale:.45+random()*.75,turn:random()*7})}
+   const props:Prop[]=[];for(const d of deposits(landscape.map,landscape.seed).filter(p=>p.kind===kind))for(let i=0;i<6;i++){const a=i*Math.PI/3+random(),r=1+random()*4;props.push({x:d.x+Math.cos(a)*r,y:d.y+Math.sin(a)*r,scale:.45+random()*.75,turn:random()*7})}
    if(!props.length)continue;for(const sector of spatialBins(props)){const indexed=new THREE.IcosahedronGeometry(1,0),geometry=indexed.index?indexed.toNonIndexed():indexed;surfaceUVs(geometry);const mesh=new THREE.InstancedMesh(geometry,constructionMaterial(color,'rock'),sector.length);mesh.receiveShadow=true;mesh.castShadow=high;mesh.frustumCulled=true;mesh.userData.deposit=kind;this.seams.push({mesh,props:sector});this.group.add(mesh);}
   }this.update([]);
  }

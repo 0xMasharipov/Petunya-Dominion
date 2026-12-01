@@ -1,7 +1,9 @@
-import {AUDIO_ASSETS,DEFAULT_AUDIO,audioPreferences,audioUrl,type AudioBus,type AudioId,type AudioPreferences,type AudioScene} from './catalog.ts';
+import {AUDIO_ASSETS,DEFAULT_AUDIO,audioPreferences,audioUrl,cueSettings,type AudioBus,type AudioId,type AudioPreferences,type AudioScene} from './catalog.ts';
 
 interface Voice {source:AudioBufferSourceNode;gain:GainNode}
-interface Dependencies {context?:()=>AudioContext;fetch?:typeof fetch;now?:()=>number;onError?:()=>void}
+interface Dependencies {context?:()=>AudioContext;fetch?:typeof fetch;now?:()=>number;random?:()=>number;onError?:()=>void}
+/** How long the distant-battle ambience lingers after the last nearby exchange of fire. */
+export const COMBAT_LINGER_MS=14_000;
 export const MAX_EFFECT_VOICES=6;
 export class GameAudio {
   private context:AudioContext|null=null;
@@ -19,6 +21,9 @@ export class GameAudio {
   private disposed=false;
   private epoch=0;
   private duckTimer:ReturnType<typeof setTimeout>|undefined;
+  private duckUntil=0;
+  private combatUntil=0;
+  private combatTimer:ReturnType<typeof setTimeout>|undefined;
   constructor(private deps:Dependencies={}){}
 
   // Only a user gesture calls unlock. Constructing the engine never opens audio or fetches assets.
@@ -51,6 +56,12 @@ export class GameAudio {
     if(!visible){this.stopAll();void this.context?.suspend().catch(()=>{});}
     else if(this.preferences.enabled&&this.context)void this.context.resume().then(()=>{if(!this.disposed){this.applyVolumes();this.syncLoops();}}).catch(()=>{});
   }
+  private clock(){return this.deps.now?.()??Date.now();}
+  /** Fighting close to the player's focus swaps the ambience for a distant battlefield until it has been quiet for a while. */
+  combat() {
+    this.combatUntil=this.clock()+COMBAT_LINGER_MS;if(this.combatTimer)clearTimeout(this.combatTimer);
+    this.combatTimer=setTimeout(()=>{this.combatTimer=undefined;if(!this.disposed)this.syncLoops();},COMBAT_LINGER_MS+50);this.syncLoops();
+  }
   private available(){return !this.disposed&&this.visible&&this.preferences.enabled&&this.preferences.master>0&&this.context?.state==='running';}
   private applyVolumes(){
     const context=this.context;if(!context||!this.master)return;
@@ -78,7 +89,7 @@ export class GameAudio {
   private syncLoops() {
     if(!this.available())return;
     const music:AudioId=this.scene==='menu'?'menu_music':this.scene==='battle'?'battle_music':'settlement_music';
-    const ambience:AudioId=this.scene==='village'||this.scene==='battle'?'village_ambience':'harbor_ambience';
+    const ambience:AudioId=this.scene!=='menu'&&this.clock()<this.combatUntil?'battle_ambience':this.scene==='village'||this.scene==='battle'?'village_ambience':this.scene==='voyage'?'open_sea_ambience':'harbor_ambience';
     for(const [bus,id] of [['music',music],['ambience',ambience]] as const){
       if(!this.preferences[bus]||(this.paused&&bus==='ambience')){const old=this.loops.get(bus);if(old)this.release(old.voice,.3);this.loops.delete(bus);this.pendingLoops.delete(bus);continue;}
       if(this.loops.get(bus)?.id===id||this.pendingLoops.get(bus)===id)continue;
@@ -93,21 +104,22 @@ export class GameAudio {
   }
   async cue(id:AudioId) {
     if(!this.available()||!this.preferences.effects||AUDIO_ASSETS[id].bus!=='effects')return;
-    const now=this.deps.now?.()??Date.now(),cooldown=id==='select'?130:['troop_ready','troop_march','troop_attack','cannon'].includes(id)?2200:450;
+    const now=this.clock(),{gain,cooldown,vary,duck}=cueSettings(id);
     if(now-(this.cooldowns.get(id)??-Infinity)<cooldown)return;
     this.cooldowns.set(id,now);const epoch=this.epoch;
     try{
       const buffer=await this.buffer(id);if(!this.available()||!this.preferences.effects||epoch!==this.epoch)return;
       if(this.effects.size>=MAX_EFFECT_VOICES){const first=this.effects.values().next().value!;this.effects.delete(first);this.release(first,.02);}
       const voice=this.voice(buffer,'effects',false);this.effects.add(voice);
-      voice.gain.gain.value=id==='select'?.42:id==='error'?.55:id==='research'?.72:.85;if(voice.source.playbackRate)voice.source.playbackRate.value=1+(this.effects.size%3-1)*.025;
+      voice.gain.gain.value=gain;if(voice.source.playbackRate&&vary)voice.source.playbackRate.value=1+((this.deps.random?.()??Math.random())*2-1)*vary;
       voice.source.onended=()=>{this.effects.delete(voice);voice.source.disconnect();voice.gain.disconnect();};voice.source.start();
-      if(id==='troop_ready'){
-        if(this.duckTimer)clearTimeout(this.duckTimer);this.buses.music?.gain.setTargetAtTime(this.preferences.music*.55,this.context!.currentTime,.05);
-        this.duckTimer=setTimeout(()=>{this.duckTimer=undefined;if(!this.disposed)this.applyVolumes();},1800);
+      if(duck&&now+duck*1000>this.duckUntil){
+        // Stings step in front of the music; a longer duck already in progress is never cut short.
+        this.duckUntil=now+duck*1000;if(this.duckTimer)clearTimeout(this.duckTimer);this.buses.music?.gain.setTargetAtTime(this.preferences.music*.5,this.context!.currentTime,.05);
+        this.duckTimer=setTimeout(()=>{this.duckTimer=undefined;this.duckUntil=0;if(!this.disposed)this.applyVolumes();},duck*1000);
       }
     }catch{/* Missing audio must never interrupt a game command. */}
   }
   private stopAll(){this.epoch++;this.pendingLoops.clear();for(const entry of this.loops.values())this.release(entry.voice);this.loops.clear();for(const voice of this.effects)this.release(voice);this.effects.clear();}
-  dispose(){if(this.disposed)return;this.disposed=true;this.stopAll();if(this.duckTimer)clearTimeout(this.duckTimer);this.buffers.clear();void this.context?.close().catch(()=>{});this.context=null;}
+  dispose(){if(this.disposed)return;this.disposed=true;this.stopAll();if(this.duckTimer)clearTimeout(this.duckTimer);if(this.combatTimer)clearTimeout(this.combatTimer);this.buffers.clear();void this.context?.close().catch(()=>{});this.context=null;}
 }

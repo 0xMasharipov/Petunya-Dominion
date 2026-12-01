@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "Petunya Dominion",
+  "short_name": "Petunya",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A1721",
+  "theme_color": "#0A1721",
+  "icons": [
+    {"src": "/assets/brand/v4/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/brand/v4/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

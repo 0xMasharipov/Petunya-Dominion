@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "provider": "Meshy",
+  "models": [
+    {
+      "id": "windmill-body",
+      "category": "part",
+      "path": "/assets/meshy/v1/parts/windmill-body.glb",
+      "bytes": 3650924,
+      "sha256": "9af110834f9a6336b398a819adbb116c8c128845f50d2cfead3c5c664b4ba56b",
+      "triangles": 3149,
+      "resource": "image-to-3d",
+      "taskId": "01a2308f-253a-7692-ae49-d98a896ed4f1",
+      "reference": "docs/art-source/mechanical-parts/v1/windmill-body.png",
+      "geometryModel": "meshy-t2",
+      "textureModel": "meshy-n1",
+      "consumedCredits": 15,
+      "preview": ".local-authoring/meshy/parts/windmill-body/delivery/thumbnail.png"
+    },
+    {
+      "id": "flagpole-body",
+      "category": "part",
+      "path": "/assets/meshy/v1/parts/flagpole-body.glb",
+      "bytes": 1244584,
+      "sha256": "c9aa62a1ec11aaacf6244d84293481dcca51933a679180e4c8ee770dc3d15d26",
+      "triangles": 1300,
+      "resource": "image-to-3d",
+      "taskId": "01a2308f-37c2-77ed-9f59-b218de6e261f",
+      "reference": "docs/art-source/mechanical-parts/v1/flagpole-body.png",
+      "geometryModel": "meshy-t2",
+      "textureModel": "meshy-n1",
+      "consumedCredits": 15,
+      "preview": ".local-authoring/meshy/parts/flagpole-body/delivery/thumbnail.png"
+    }
+  ]
+}

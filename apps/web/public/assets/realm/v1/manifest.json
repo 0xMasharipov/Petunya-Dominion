@@ -310,5 +310,41 @@
     "alpha": true,
     "sha256": "9a5341bc9a6ee386bfa5ce98ed8d82bf49e6f34f2d23e47cf83d5cc12f42885a",
     "source": "Prepared from the original gemstone illustration"
+  },
+  {
+    "id": "texture-grass",
+    "path": "/assets/realm/v1/texture-grass.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "c9a588475b429b45534088661116126f1cdf431be2044df804c875b7efd611f6",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-sand",
+    "path": "/assets/realm/v1/texture-sand.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "9a9ff467c3f5462cd22b2b1d9abcef9b4945caad50b24228c8c95b946a890d7d",
+    "source": "Original built-in image generation; local authoring masters retained privately"
+  },
+  {
+    "id": "texture-snow",
+    "path": "/assets/realm/v1/texture-snow.webp",
+    "canvas": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "alpha": false,
+    "sha256": "b37f903be21321358dd978767e38399fdebf5d869e07d49b9074aa2cf16974b4",
+    "source": "Original built-in image generation; local authoring masters retained privately"
   }
 ]

@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "provider": "Meshy",
+  "authentication": "verified",
+  "counts": {
+    "buildings": 80,
+    "units": 20,
+    "world": 1,
+    "rigs": 6,
+    "referenceTasks": 23,
+    "glbFiles": 121,
+    "parts": 2
+  },
+  "geometry": {
+    "minTriangles": 1300,
+    "maxTriangles": 5774,
+    "source": "Meshy inspect faces"
+  },
+  "bytes": 543230808,
+  "credits": {
+    "initial": 3100,
+    "consumed": 1851,
+    "remainingVerified": 1249
+  },
+  "manifests": [
+    "apps/web/public/assets/meshy/v1/manifest.json",
+    "apps/web/public/assets/meshy/v1/units-manifest.json",
+    "apps/web/public/assets/meshy/v1/rigs-manifest.json",
+    "apps/web/public/assets/meshy/v1/parts-manifest.json"
+  ],
+  "referenceTasks": [
+    {
+      "id": "militia",
+      "resource": "image-to-image",
+      "taskId": "01a22eb4-4be5-73fa-80b5-28dd46eb7021",
+      "consumedCredits": 12
+    },
+    {
+      "id": "line_infantry",
+      "resource": "image-to-image",
+      "taskId": "01a22eb4-4a69-76e4-a097-6935e28e6a7c",
+      "consumedCredits": 12
+    },
+    {
+      "id": "rifle_company",
+      "resource": "image-to-image",
+      "taskId": "01a22eb4-bf3e-774c-8719-2c4e700d61cf",
+      "consumedCredits": 12
+    },
+    {
+      "id": "skirmishers",
+      "resource": "image-to-image",
+      "taskId": "01a22eb4-d4f3-72b7-8121-d079ff270baf",
+      "consumedCredits": 12
+    },
+    {
+      "id": "engineers",
+      "resource": "image-to-image",
+      "taskId": "01a22eb5-33c9-75a5-ac0f-a43dd1467dca",
+      "consumedCredits": 12
+    },
+    {
+      "id": "forester_rifles",
+      "resource": "image-to-image",
+      "taskId": "01a22eb5-4d20-73ee-93df-43286bfbd656",
+      "consumedCredits": 12
+    },
+    {
+      "id": "merchant_schooner",
+      "resource": "image-to-image",
+      "taskId": "01a22eb5-c6df-7060-9da3-9804f208fa72",
+      "consumedCredits": 12
+    },
+    {
+      "id": "merchant_clipper",
+      "resource": "image-to-image",
+      "taskId": "01a22eb5-dd5f-7232-997c-9175911d08e7",
+      "consumedCredits": 12
+    },
+    {
+      "id": "transport_barge",
+      "resource": "image-to-image",
+      "taskId": "01a22eb6-5637-7478-8a20-f713e17b2e62",
+      "consumedCredits": 12
+    },
+    {
+      "id": "patrol_cutter",
+      "resource": "image-to-image",
+      "taskId": "01a22eb6-6c76-70c5-b029-03605fb6729c",
+      "consumedCredits": 12
+    },
+    {
+      "id": "frigate",
+      "resource": "image-to-image",
+      "taskId": "01a22eb6-cf1a-7180-b630-39f2eddcbcce",
+      "consumedCredits": 12
+    },
+    {
+      "id": "steam_freighter",
+      "resource": "image-to-image",
+      "taskId": "01a22eb6-e23b-7397-b8e0-97f878c0c4bc",
+      "consumedCredits": 12
+    },
+    {
+      "id": "ironclad",
+      "resource": "image-to-image",
+      "taskId": "01a22eb7-5f7a-71e4-a88b-9d7837a4b094",
+      "consumedCredits": 12
+    },
+    {
+      "id": "fast_clipper",
+      "resource": "image-to-image",
+      "taskId": "01a22eb7-795a-7427-acea-5ddf18e16386",
+      "consumedCredits": 12
+    },
+    {
+      "id": "dragoons",
+      "resource": "image-to-image",
+      "taskId": "01a22eb7-e94b-73da-bd4d-f8e356768514",
+      "consumedCredits": 12
+    },
+    {
+      "id": "mounted_guard",
+      "resource": "image-to-image",
+      "taskId": "01a22eb7-f498-7242-823c-fce5d4f2a8f4",
+      "consumedCredits": 12
+    },
+    {
+      "id": "field_guns",
+      "resource": "image-to-image",
+      "taskId": "01a22eb8-6b2b-7567-ae8d-c353083fb5bf",
+      "consumedCredits": 12
+    },
+    {
+      "id": "siege_battery",
+      "resource": "image-to-image",
+      "taskId": "01a22eb8-75c3-7665-abc7-202644b8513e",
+      "consumedCredits": 12
+    },
+    {
+      "id": "armored_howitzer",
+      "resource": "image-to-image",
+      "taskId": "01a22eb8-da32-7178-80f0-09260853d076",
+      "consumedCredits": 12
+    },
+    {
+      "id": "caravan",
+      "resource": "image-to-image",
+      "taskId": "01a22eb8-e8eb-70be-90ce-7957db2605a8",
+      "consumedCredits": 12
+    },
+    {
+      "id": "pirate-cove",
+      "resource": "image-to-image",
+      "taskId": "01a22eb9-600b-718e-bbf1-d06a4146e269",
+      "consumedCredits": 12
+    },
+    {
+      "id": "merchant_schooner",
+      "resource": "image-to-image",
+      "taskId": "01a2301d-1915-756a-b24c-a596b498ad6c",
+      "parentTaskId": "01a22eb5-c6df-7060-9da3-9804f208fa72",
+      "consumedCredits": 12
+    },
+    {
+      "id": "patrol_cutter",
+      "resource": "image-to-image",
+      "taskId": "01a2301d-a3ae-7617-9ede-52964c0d2b71",
+      "parentTaskId": "01a22eb6-6c76-70c5-b029-03605fb6729c",
+      "consumedCredits": 12
+    }
+  ],
+  "validation": {
+    "glbHeaders": true,
+    "sha256": true,
+    "embeddedTexturesAndBuffers": true,
+    "renderedPreviewsReviewed": 103,
+    "tests": {
+      "passed": 172,
+      "skipped": 1,
+      "failed": 0
+    },
+    "typecheck": true,
+    "productionBuild": true,
+    "contentCheck": true,
+    "browser": {
+      "passed": true,
+      "errors": [],
+      "failedAssets": [],
+      "infantryHeightMeters": 1.6,
+      "walkingAdvances": true,
+      "walkingBonesChange": true,
+      "idlePauses": true,
+      "report": "artifacts/meshy/verification.json",
+      "screenshots": [
+        "artifacts/meshy/campaign-models.png",
+        "artifacts/meshy/pirate-hideout.png"
+      ],
+      "machinery": {
+        "rotates": true,
+        "towerFixed": true,
+        "pauseStops": true,
+        "idleStops": true
+      }
+    }
+  }
+}

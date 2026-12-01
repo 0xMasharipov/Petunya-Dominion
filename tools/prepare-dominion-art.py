@@ -37,10 +37,25 @@ def cutout(path):
    if a and min(r,g,b)>240 and max(r,g,b)-min(r,g,b)<9:p[x,y]=(0,0,0,0)
  bbox=im.getbbox();return im.crop(bbox)
 for name,source in [('wordmark','Petunya Dominion Gold Emblem(1).png'),('seal','petunya_dominion_seal.png'),('heraldic','Petunya Dominion Heraldic Emblem.png')]:
- path=root/'new_assets/logo_and_seal'/source;im=cutout(path);im.thumbnail((1200,500),Image.Resampling.LANCZOS);save(name,im,'new_assets/logo_and_seal/'+source)
+ clean_wordmark=root/'docs/art-source/branding/v4/wordmark.png'
+ if name=='wordmark' and clean_wordmark.exists():
+  im=Image.open(clean_wordmark).convert('RGBA');box=im.getchannel('A').point(lambda a:255 if a>32 else 0).getbbox();im=im.crop(box);im.thumbnail((1200,500),Image.Resampling.LANCZOS);save(name,im,clean_wordmark.relative_to(root).as_posix())
+ else:
+  path=root/'new_assets/logo_and_seal'/source;im=cutout(path);im.thumbnail((1200,500),Image.Resampling.LANCZOS);save(name,im,'new_assets/logo_and_seal/'+source)
 source='new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-1.png'
 im=Image.open(root/source).convert('RGBA')
 # Coordinates are in a 1000x750 inspection preview, scaled back to master pixels.
+def heal(name,columns,rows):
+ """Fill the pinholes that keying leaves in a stretched straight edge with that row's own colour."""
+ im=Image.open(out/(name+'.png')).convert('RGBA');p=im.load()
+ for y in range(*rows):
+  solid=[p[x,y] for x in range(*columns) if p[x,y][3]>250]
+  if len(solid)<(columns[1]-columns[0])*.6:continue
+  mean=tuple(round(sum(c[i] for c in solid)/len(solid)) for i in range(3))+(255,)
+  for x in range(*columns):
+   if p[x,y][3]<=250:p[x,y]=mean
+ im.save(out/(name+'.png'),optimize=True)
+ next(r for r in registry if r['id']==name)['sha256']=hashlib.sha256((out/(name+'.png')).read_bytes()).hexdigest()
 def sprite(box):
  crop=im.crop(tuple(round(v*1.448) for v in box));p=crop.load()
  for y in range(crop.height):
@@ -52,6 +67,11 @@ for name,box in [('button-primary',(20,8,560,179)),('button-secondary',(580,45,9
  crop=sprite(box);save(name,crop,source,[40,95,40,95])
 # Reusable separate surface and frame: preserve corners through CSS nine-slice.
 frame=sprite((580,45,970,132));draw=ImageDraw.Draw(frame);draw.rectangle((82,34,frame.width-83,frame.height-34),fill=(0,0,0,0));save('button-frame',frame,source,[40,95,40,95])
+heal('button-frame',(100,465),(100,frame.height))
+# The crowned primary button is drawn from fixed-shape pieces; only the plain band stretches.
+primary=Image.open(out/'button-primary.png')
+for piece,(x0,x1) in [('left',(0,160)),('right',(primary.width-160,primary.width)),('mid',(190,214)),('crest',(250,primary.width-250))]:
+ save('button-primary-'+piece,primary.crop((x0,0,x1,primary.height)),source)
 surface=im.crop((970,105,1280,150));save('navy-surface',surface,source)
 source2='new_assets/ui_elements/ChatGPT Image Nov 29, 2026, 11_54_57 AM-2.png';atlas=Image.open(root/source2)
 # Gold divider and reusable panel, from the separate components master.

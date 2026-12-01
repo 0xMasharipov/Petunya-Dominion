@@ -1,0 +1,146 @@
+{
+ "model": "z-image-turbo",
+ "style": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame",
+ "units": {
+  "militia": {
+   "subject": "a small group of village militia in plain brown coats and straw hats holding old muskets, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a small group of village militia in plain brown coats and straw hats holding old muskets, standing on a grassy coastal hill.",
+   "seed": 1801,
+   "model": "z-image-turbo",
+   "sha256": "844148be73e3e68d7d2c3917afa838c211b318ac848e5e1268678230bed9fea0"
+  },
+  "line_infantry": {
+   "subject": "a rank of line infantry soldiers in dark green coats with white crossbelts and shako hats, muskets with bayonets shouldered, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a rank of line infantry soldiers in dark green coats with white crossbelts and shako hats, muskets with bayonets shouldered, standing on a grassy coastal hill.",
+   "seed": 1802,
+   "model": "z-image-turbo",
+   "sha256": "36e94e754d2d3a7a591d43557111b5e00603b8be18a54eb290a435d2f65a8232"
+  },
+  "rifle_company": {
+   "subject": "riflemen in dark green uniforms kneeling and aiming long rifles, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: riflemen in dark green uniforms kneeling and aiming long rifles, standing on a grassy coastal hill.",
+   "seed": 1803,
+   "model": "z-image-turbo",
+   "sha256": "0d5b3cb2ddd7ac6334d1960096669058c201e023e44152ab441c919569aaf9e2"
+  },
+  "skirmishers": {
+   "subject": "light infantry skirmishers in loose order with short muskets and soft caps, moving through tall grass, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: light infantry skirmishers in loose order with short muskets and soft caps, moving through tall grass, standing on a grassy coastal hill.",
+   "seed": 1804,
+   "model": "z-image-turbo",
+   "sha256": "901f6e8342873a83a2e2e0e6b50c4dd24479f740b38a5f75cbc7e15bdee94914"
+  },
+  "dragoons": {
+   "subject": "mounted dragoon cavalry in green coats with brass helmets and sabres on brown horses, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: mounted dragoon cavalry in green coats with brass helmets and sabres on brown horses, standing on a grassy coastal hill.",
+   "seed": 1805,
+   "model": "z-image-turbo",
+   "sha256": "05b8d78dd67cf1afc10527070575b32355a6b4e600a74041abf45bdeb2f3b83f"
+  },
+  "field_guns": {
+   "subject": "a bronze field cannon on a wooden carriage with two artillery crewmen, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a bronze field cannon on a wooden carriage with two artillery crewmen, standing on a grassy coastal hill.",
+   "seed": 1806,
+   "model": "z-image-turbo",
+   "sha256": "288959ea4e19f303a155496c4661da2bdd7901d3f55549572de9d866148b9506"
+  },
+  "siege_battery": {
+   "subject": "a heavy iron siege mortar and large siege cannon behind wicker gabions with crew, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a heavy iron siege mortar and large siege cannon behind wicker gabions with crew, standing on a grassy coastal hill.",
+   "seed": 1807,
+   "model": "z-image-turbo",
+   "sha256": "e8f5a37990dc7b047e8c77042d73a39d715bdc03fdc3f5908d112f42a1b611b9"
+  },
+  "engineers": {
+   "subject": "military engineers with shovels, axes, timber and a surveying instrument beside a supply cart, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: military engineers with shovels, axes, timber and a surveying instrument beside a supply cart, standing on a grassy coastal hill.",
+   "seed": 1808,
+   "model": "z-image-turbo",
+   "sha256": "fdb5ec35198510da8b120b8d12f24ce9d497ad6ef8138ce9b3624ee131a8fa5c"
+  },
+  "merchant_schooner": {
+   "subject": "a two-masted wooden merchant schooner with cream sails and crates on deck, at sea on deep teal water with small white-capped waves",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a two-masted wooden merchant schooner with cream sails and crates on deck, at sea on deep teal water with small white-capped waves.",
+   "seed": 1809,
+   "model": "z-image-turbo",
+   "sha256": "bf108a06d5d946c5fad69fb5c7e2820d8ae5a60a2e4b1aef7ced88200722e4c6"
+  },
+  "merchant_clipper": {
+   "subject": "a sleek three-masted merchant clipper ship under a great spread of white sails, at sea on deep teal water with small white-capped waves",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a sleek three-masted merchant clipper ship under a great spread of white sails, at sea on deep teal water with small white-capped waves.",
+   "seed": 1810,
+   "model": "z-image-turbo",
+   "sha256": "7c376d0b7d53e5101ae0e2842fc300dd1670e855cd7e5d44658ecfe7e4d69dcc"
+  },
+  "transport_barge": {
+   "subject": "a broad flat wooden transport barge with a single square sail carrying soldiers and crates, at sea on deep teal water with small white-capped waves",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a broad flat wooden transport barge with a single square sail carrying soldiers and crates, at sea on deep teal water with small white-capped waves.",
+   "seed": 1811,
+   "model": "z-image-turbo",
+   "sha256": "9b66da5a5f545f852cf3f8e2c32f8fa8d6df2253a11b4678350b954c850e2d94"
+  },
+  "patrol_cutter": {
+   "subject": "a small fast single-masted naval patrol cutter with a few light guns, at sea on deep teal water with small white-capped waves",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a small fast single-masted naval patrol cutter with a few light guns, at sea on deep teal water with small white-capped waves.",
+   "seed": 1812,
+   "model": "z-image-turbo",
+   "sha256": "8b0af2723efd43abfd5b486f391a4c55fe69900547cbc15075e914349b8dfca1"
+  },
+  "frigate": {
+   "subject": "a three-masted naval frigate under full cream sails with a row of gun ports, at sea on deep teal water with small white-capped waves",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a three-masted naval frigate under full cream sails with a row of gun ports, at sea on deep teal water with small white-capped waves.",
+   "seed": 1813,
+   "model": "z-image-turbo",
+   "sha256": "62fb5e50fe3a09d373a3c34d77f575fd8e366e09785d29f34ac7e4969c06b6d3"
+  },
+  "steam_freighter": {
+   "subject": "an early iron steam freighter with a tall black funnel trailing smoke, paddle wheel and auxiliary masts, at sea on deep teal water with small white-capped waves",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: an early iron steam freighter with a tall black funnel trailing smoke, paddle wheel and auxiliary masts, at sea on deep teal water with small white-capped waves.",
+   "seed": 1814,
+   "model": "z-image-turbo",
+   "sha256": "c1de7e37471f98741711e30af3e8f2d602527a004f7d6e0e1c45b50d502dd34f"
+  },
+  "ironclad": {
+   "subject": "a low armoured ironclad warship with riveted iron plates, a funnel and heavy guns, at sea on deep teal water with small white-capped waves",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a low armoured ironclad warship with riveted iron plates, a funnel and heavy guns, at sea on deep teal water with small white-capped waves.",
+   "seed": 1815,
+   "model": "z-image-turbo",
+   "sha256": "180acec2d7edd6b582d0c14b20e913f8dc8dc7880b746aee64a6f67e95f2bc25"
+  },
+  "forester_rifles": {
+   "subject": "forest rangers in moss green cloaks and feathered hats with long hunting rifles, at the edge of a pine wood",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: forest rangers in moss green cloaks and feathered hats with long hunting rifles, at the edge of a pine wood.",
+   "seed": 1816,
+   "model": "z-image-turbo",
+   "sha256": "b5b68f10564f901ec04829f89edc937b3df772ec78a01e15951f4213be6b8cee"
+  },
+  "armored_howitzer": {
+   "subject": "a heavy steel-shielded howitzer on iron wheels with its crew, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a heavy steel-shielded howitzer on iron wheels with its crew, standing on a grassy coastal hill.",
+   "seed": 1817,
+   "model": "z-image-turbo",
+   "sha256": "02dc62b4daa84eef4d3370f5c0d85fc4a9f501a5286299ef189fceb37a983724"
+  },
+  "fast_clipper": {
+   "subject": "a very fast narrow clipper ship heeling under full sail with golden pennants, at sea on deep teal water with small white-capped waves",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a very fast narrow clipper ship heeling under full sail with golden pennants, at sea on deep teal water with small white-capped waves.",
+   "seed": 1818,
+   "model": "z-image-turbo",
+   "sha256": "116a4df31c247ba04ec7a98b0152b27e2d2573f0025b9e9876fede2113064d3d"
+  },
+  "mounted_guard": {
+   "subject": "elite mounted guard cavalry in polished cuirasses and plumed helmets on white horses, standing on a grassy coastal hill",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: elite mounted guard cavalry in polished cuirasses and plumed helmets on white horses, standing on a grassy coastal hill.",
+   "seed": 1819,
+   "model": "z-image-turbo",
+   "sha256": "60ee3403e3ecd8c66db7aedb5aa88b68cc5a0e4d131c768d2faef5c23a156717"
+  },
+  "caravan": {
+   "subject": "a trade caravan of two covered wagons pulled by oxen, loaded with barrels and bales, on a dirt road by the coast",
+   "prompt": "Painterly realistic strategy game unit portrait, early 19th century, three-quarter view, warm golden hour light, dark navy blue vignette background, rich oil painting detail, single centered subject filling the frame, no text, no lettering, no border, no frame. Subject: a trade caravan of two covered wagons pulled by oxen, loaded with barrels and bales, on a dirt road by the coast.",
+   "seed": 1820,
+   "model": "z-image-turbo",
+   "sha256": "7cf620dccc6d815720bf4c65dfcd362aec94f121b140645ea11ad389ed7de5d9"
+  }
+ }
+}

@@ -32,6 +32,24 @@ Terrain and scenery are partitioned so off-screen sectors can be skipped, animat
 
 Full four-browser acceptance, hardware profiling and human campaign balance remain release work. Older maps remain available to their existing saves and are retired from new campaign selection.
 
+Living world
+------------
+
+New campaigns add tax-driven unrest and rebellion, private espionage and secret societies, a finite merchant charter bank, pirates and a separate island on current maps, expeditions, competing commissions, city specializations, repeating supply routes, veteran captains and public projects. Decisions and crises create notifications in English and Turkish. Start a new campaign for content version ``petunya-0.7.0``.
+
+See `Living world mechanics <docs/LIVING-WORLD.rst>`_ for costs, thresholds, controls and validation.
+
+Meshy is connected through the official CLI and agent skills. The local library
+contains 80 buildings, 20 units, a pirate hideout and six infantry rigs with walking
+and running animations, plus separate windmill and flagpole bodies. The windmill
+has moving sails, and the poles keep the player's editable waving flags. High
+graphics uses the generated assets; see
+`Meshy setup, delivery and validation <docs/MESHY.rst>`_.
+
+The `Windows installer artwork pack <packaging/windows/README.rst>`_ includes
+generated harbor illustrations, NSIS bitmaps, matching Windows icons and an
+interactive four-screen preview. The desktop installer itself is not built yet.
+
 Run locally
 -----------
 
@@ -200,6 +218,10 @@ Runtime meshes derived from **Free 3D Modular Game Assets for Prototyping** by R
 Generated flag masters are preserved in `docs/art-source/heraldry <docs/art-source/heraldry>`_. ``python3 tools/prepare-heraldry-art.py`` (Pillow required) prepares the transparent charges and composes this banner using the approved Dominion wordmark. The `heraldry manifest <apps/web/public/assets/heraldry/manifest.json>`_ records runtime hashes and provenance. A `1280 × 640 social preview <docs/images/github-social-preview.png>`_ is also provided for repository settings. Asset and audio metadata are recorded in `docs/assets.json <docs/assets.json>`_ and `docs/audio-assets.json <docs/audio-assets.json>`_.
 
 The generated HUD, building portraits and texture files are listed in `the runtime artwork manifest <apps/web/public/assets/realm/v1/manifest.json>`_. Generation briefs, prompts, original authoring records and internal Markdown stay local and are excluded from Git and Vercel uploads. Mountain charts and new goods use content version 0.5; old campaigns stay stored and require their matching earlier rules.
+
+Sound is opt-in and listed in `the audio manifest <docs/audio-assets.json>`_ with hashes, levels and provenance. Each construction action, unit type, campaign event and window has its own effect; open water and nearby fighting have their own ambience, and stings briefly lower the music. ``node --import tsx tools/check-audio-browser.mjs`` decodes every file in Chromium against a built client.
+
+Waterfront buildings (harbour, fishing hut, shipyard, piers, lighthouse, battery) must stand within three tiles of the sea; the client draws their stone quay and timber jetties into the water. Seasons last fifteen campaign minutes each: in winter snow falls, settles in patches on open ground and roofs, and thaws in early spring, while summits keep a cap all year. Ground textures come from ``node tools/generate-terrain-textures.mjs`` (billable, needs ImageMagick and the ignored local key), and ``node --import tsx tools/capture-world.mjs [map]`` frames harbour, town and mountain views of a built client (``TIME=3200`` for winter, ``PLACE=1`` for the placement preview).
 
 Copyright and asset credits
 --------------------------

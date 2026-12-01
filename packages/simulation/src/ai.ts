@@ -23,13 +23,14 @@ function roadFor(s:CampaignState,t:SettlementState,b:BuildingState,seat:Seat):Pa
 export function planAI(s:CampaignState,seat:Seat):Payload|null {
  const founder=Object.values(s.units).find(u=>u.nationId===seat.nationId&&u.founder);if(founder&&!Object.values(s.settlements).some(t=>t.nationId===seat.nationId)){const port=harborPoint(s.config.map,founder);return {type:'found_port',shipId:founder.id,...port,orientation:0};}
  const n=s.nations[seat.nationId],settlement=Object.values(s.settlements).find(t=>t.nationId===n.id&&!t.occupiedBy);if(!settlement)return null;const t:SettlementState=settlement;
+ if(['high','emergency'].includes(n.tax)&&n.happiness<50)return {type:'tax',policy:'low'};
  const own=Object.values(s.buildings).filter(b=>b.nationId===n.id),population=n.population.reduce((a,b)=>a+b,0),count=(kind:string)=>own.filter(b=>b.kind===kind).length;
  const buy=(goods:Goods):Payload|null=>{for(const [good,quantity]of Object.entries(goods)){const g=good as Good,need=Math.max(0,quantity*SCALE-t.inventory.available[g]),amount=Math.min(Math.ceil(need/SCALE),100,Math.floor(s.npcStocks[g]/SCALE));if(amount>0&&n.gold>=Math.ceil(amount*SCALE*PRICES[g]*1.2))return {type:'npc_trade',settlementId:t.id,good:g,amount,buy:true}}return null};
  function build(kind:string,preferred?:{x:number;y:number}):Payload|null {
   const d=BUILDINGS[kind];if(n.age<d.age||n.gold<(d.cost.gold??0)*SCALE||(seat.aiCooldowns?.['build:'+kind]??0)>s.time)return null;if(!holds(t.inventory.available,fixed(d.cost)))return buy(d.cost);
-  const harbor=own.find(b=>b.kind==='trading_harbor'),sites=!preferred&&d.recipe?.allocation&&d.recipe.allocation!=='fish'?deposits(s.config.map).filter(p=>p.kind===d.recipe!.allocation&&islandAt(s.config.map,p.x,p.y)===islandAt(s.config.map,t.x,t.y)).sort((a,b)=>Math.hypot(a.x-t.x,a.y-t.y)-Math.hypot(b.x-t.x,b.y-t.y)):[];
+  const harbor=own.find(b=>b.kind==='trading_harbor'),sites=!preferred&&d.recipe?.allocation&&d.recipe.allocation!=='fish'?deposits(s.config.map,s.config.seed).filter(p=>p.kind===d.recipe!.allocation&&islandAt(s.config.map,p.x,p.y)===islandAt(s.config.map,t.x,t.y)).sort((a,b)=>Math.hypot(a.x-t.x,a.y-t.y)-Math.hypot(b.x-t.x,b.y-t.y)):[];
   const origin=preferred??sites[0]??(d.coastal?harbor:t);if(!origin)return null;
-  let missingStock=false;const range=d.coastal?18:preferred||sites.length?8:42,step=kind==='residence'?3:4;
+  let missingStock=false;const range=d.coastal?24:preferred||sites.length?8:42,step=d.coastal?2:kind==='residence'?3:4;
   const points:{x:number;y:number;d:number}[]=[];for(let y=-range;y<=range;y+=step)for(let x=-range;x<=range;x+=step)points.push({x:Math.round(origin.x+x),y:Math.round(origin.y+y),d:x*x+y*y});points.sort((a,b)=>a.d-b.d);
   for(const p of points){if(p.x<0||p.y<0)continue;const error=placementError(s,n.id,t.id,kind,p.x,p.y);if(!error)return {type:'build',kind,settlementId:t.id,x:p.x,y:p.y,orientation:0};if(error==='error.stock')missingStock=true}
   if(sites.length&&kind!=='warehouse'&&!own.some(b=>b.kind==='warehouse'&&b.construction)){

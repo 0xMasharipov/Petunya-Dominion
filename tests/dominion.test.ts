@@ -1,8 +1,9 @@
+import {mountainFootprintBlocked} from '../packages/content/src/mountains.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import * as THREE from 'three';
-import {NEW_MAP_IDS,PLAYABLE_MAPS,MAPS,harborPoint,seaPoint,resourceIslands,islandAt} from '../packages/content/src/maps.ts';
+import {NEW_MAP_IDS,PLAYABLE_MAPS,MAPS,harborPoint,seaPoint,resourceIslands,islandAt,deposits,allocated,isLand,settlementAnchor} from '../packages/content/src/maps.ts';
 import {AGE_REQUIREMENTS,BUILDINGS,CONTENT_VERSION,SCALE,TECHNOLOGIES} from '../packages/content/src/index.ts';
 import {PROMOTION_COST} from '../packages/content/src/upgrades.ts';
 import {createCampaign,makeBuilding} from '../packages/simulation/src/state.ts';
@@ -15,9 +16,20 @@ import {Landscape,roadSurfaceGeometry} from '../apps/web/src/campaign/environmen
 import {modularBuilding} from '../apps/web/src/campaign/modular.ts';
 import {defaultHeraldry} from '../packages/content/src/heraldry.ts';
 const command=(s:CampaignState,seatId:string,payload:Payload)=>applyCommand(s,seatId,{id:randomUUID(),sequence:s.seats[seatId].sequence+1,contentVersion:CONTENT_VERSION,payload});
-test('the active catalog contains exactly three four-player and four five-player maps',()=>{
- assert.equal(NEW_MAP_IDS.length,7);assert.equal(PLAYABLE_MAPS.filter(m=>m.players===4).length,3);assert.equal(PLAYABLE_MAPS.filter(m=>m.players===5).length,4);assert.ok(PLAYABLE_MAPS.every(m=>!m.retired));
+test('the active catalog contains five four-player and six five-player maps',()=>{
+ assert.equal(NEW_MAP_IDS.length,11);assert.equal(PLAYABLE_MAPS.filter(m=>m.players===4).length,5);assert.equal(PLAYABLE_MAPS.filter(m=>m.players===5).length,6);assert.ok(PLAYABLE_MAPS.every(m=>!m.retired));
 });
+test('a campaign seed moves deposits while every homeland keeps the same kinds on its own island',()=>{
+ for(const m of PLAYABLE_MAPS){
+  assert.deepEqual(deposits(m.id,7),deposits(m.id,7));assert.notDeepEqual(deposits(m.id,7),deposits(m.id,8));
+  for(const seed of [1,42,90210]){const sites=deposits(m.id,seed);assert.ok(sites.every(d=>isLand(m.id,d.x,d.y)),`${m.id}/${seed}`);
+   assert.deepEqual(resourceIslands(m.id,seed).map(r=>r.resource).sort(),['copper','oil']);
+   for(const spawn of m.spawns){const anchor=settlementAnchor(m.id,harborPoint(m.id,spawn)),island=islandAt(m.id,anchor.x,anchor.y),mine=sites.filter(d=>islandAt(m.id,d.x,d.y)===island);
+    for(const kind of ['forest','clay','fertile','sand','stone','coal','iron','gold','gems'])assert.ok(mine.some(d=>d.kind===kind),`${m.id}/${seed}: ${kind}`);
+    assert.equal(mine.filter(d=>d.kind==='forest').length>=2,true);assert.ok(mine.every(d=>allocated(m.id,d.kind,d,seed)))}}
+ }
+});
+
 test('every Dominion seat can found a separate capital and reach both resource islands by sea',()=>{
  for(const map of NEW_MAP_IDS){let state=createCampaign(map,map,map,73,'azure','normal',1,'standard','solo');state.status='running';
   for(const seat of Object.values(state.seats)){
@@ -47,8 +59,8 @@ test('age advancement debits the displayed capital resource costs, rather than a
 });
 test('roads clear the actual terrain triangles before and after an adjacent foundation reshapes the surface',()=>{
  const landscape=new Landscape('crown_seas'),point=MAPS.crown_seas.spawns[0],state=createCampaign('road','Road','crown_seas',42,'verdant');
- // Find a steep inland tile so bilinear-vs-triangle interpolation errors are observable.
- let x=point.x,y=point.y;for(let dy=-20;dy<20;dy++)for(let dx=-20;dx<20;dx++)if(landscape.profile.slope(point.x+dx,point.y+dy)>landscape.profile.slope(x,y)){x=point.x+dx;y=point.y+dy}
+ // Find the steepest buildable tile near the spawn (roads cannot be laid on a massif) so interpolation errors are observable.
+ let x=point.x,y=point.y;for(let dy=-20;dy<20;dy++)for(let dx=-20;dx<20;dx++)if(!mountainFootprintBlocked('crown_seas',{x:point.x+dx-2,y:point.y+dy-4},6,8)&&(mountainFootprintBlocked('crown_seas',{x,y},1,1)||landscape.profile.slope(point.x+dx,point.y+dy)>landscape.profile.slope(x,y))){x=point.x+dx;y=point.y+dy}
  const ship=Object.values(state.units).find(u=>u.nationId==='nation-1')!,port=harborPoint(state.config.map,ship);state.status='running';const founded=command(state,'seat-1',{type:'found_port',shipId:ship.id,...port,orientation:0}).state,settlement=Object.values(founded.settlements)[0];const building=makeBuilding(founded,settlement.id,'warehouse',x+1,y-2);
  let previousRevision=-1,previous:number[]=[];
  for(const buildings of [[],[building],[]]){

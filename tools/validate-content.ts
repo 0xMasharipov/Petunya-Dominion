@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
 import {readFile,stat,writeFile,mkdir} from 'node:fs/promises';
 import {BUILDINGS,CONTENT_VERSION,FACTIONS,GOODS,GOOD_NAMES,PRICES,TECHNOLOGIES,UNITS,RULES_VERSION} from '../packages/content/src/index.ts';
-import {MAPS,deposits,isLand,harborPoint,isCoast} from '../packages/content/src/maps.ts';
+import {MAPS,deposits,isLand,harborPoint,isShore} from '../packages/content/src/maps.ts';
+import {foundingSiteError} from '../packages/simulation/src/planning.ts';
 import type {ContentManifest} from '../packages/simulation/src/types.ts';
 import {AUDIO_ASSETS} from '../apps/web/src/audio/catalog.ts';
 const errors:string[]=[];
@@ -20,7 +21,7 @@ for(const b of Object.values(BUILDINGS)){
  if(b.faction&&!FACTIONS.some(f=>f.id===b.faction))errors.push(`${b.id}: unknown faction`);
 }
 for(const tech of TECHNOLOGIES)if(tech.prerequisite&&!TECHNOLOGIES.some(t=>t.id===tech.prerequisite&&t.age<tech.age))errors.push(`${tech.id}: invalid prerequisite`);
-for(const map of Object.values(MAPS)){if(map.spawns.length!==map.players)errors.push(`${map.id}: incorrect seat count`);for(const p of map.spawns){const h=harborPoint(map.id,p);if(!isLand(map.id,p.x,p.y)||!isCoast(map.id,h.x,h.y,12))errors.push(`${map.id}: invalid spawn`)}for(const d of deposits(map.id))if(!isLand(map.id,d.x,d.y))errors.push(`${map.id}: inaccessible ${d.kind}`)}
+for(const map of Object.values(MAPS)){if(map.spawns.length!==map.players)errors.push(`${map.id}: incorrect seat count`);for(const p of map.spawns){const h=harborPoint(map.id,p);if(!isLand(map.id,p.x,p.y)||!isShore(map.id,h.x,h.y,6,4))errors.push(`${map.id}: invalid spawn`);const founding=foundingSiteError(map.id,h,h,[],0);if(founding)errors.push(`${map.id}: suggested harbour cannot be founded (${founding})`)}for(const d of deposits(map.id))if(!isLand(map.id,d.x,d.y))errors.push(`${map.id}: inaccessible ${d.kind}`)}
 const image=await readFile('apps/web/public/assets/campaign/harbor-style-v1.png');const width=image.readUInt32BE(16),height=image.readUInt32BE(20);
 if(width<1000||height<700)errors.push('Menu panorama is too small for the style reference');
 const art=JSON.parse(await readFile('docs/assets.json','utf8')) as {assets:{id:string;path:string;provenance:string;sha256:string;dimensions:number[]}[]};
@@ -94,5 +95,35 @@ for(const asset of polish){try{
 }catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
 manifest.assets.push(...polish.map(asset=>({path:asset.path,provenance:asset.source})));
 
+const worldArt=JSON.parse(await readFile('apps/web/public/assets/living-world/v1/manifest.json','utf8')) as {id:string;path:string;sha256:string;canvas:number[];source:string}[];
+checkPublicMetadata(worldArt,'Living world artwork');
+for(const asset of worldArt){try{
+ if(!/^\/assets\/living-world\/v1\/[a-z-]+\.png$/.test(asset.path))throw new Error('invalid living-world artwork path');
+ const bytes=await readFile('apps/web/public'+asset.path);
+ if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256||bytes.subarray(1,4).toString()!=='PNG'||bytes.readUInt32BE(16)!==asset.canvas[0]||bytes.readUInt32BE(20)!==asset.canvas[1]||!asset.source)throw new Error('invalid living-world artwork');
+}catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
+manifest.assets.push(...worldArt.map(asset=>({path:asset.path,provenance:asset.source})));
+for(const manifestPath of ['apps/web/public/assets/meshy/v1/manifest.json','apps/web/public/assets/meshy/v1/units-manifest.json','apps/web/public/assets/meshy/v1/parts-manifest.json']){
+ let generated:{models:{id:string;path:string;sha256:string;bytes:number;triangles:number;resource:string;taskId:string;geometryModel:string;consumedCredits:number}[]};
+ try{generated=JSON.parse(await readFile(manifestPath,'utf8'))}catch(error){if((error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error}
+ checkPublicMetadata(generated,'Meshy models');
+ for(const model of generated.models){try{
+  if(!/^\/assets\/meshy\/v1\/(buildings|units|world|parts)\/[a-z_-]+\.glb$/.test(model.path))throw new Error('invalid generated model path');
+  const bytes=await readFile('apps/web/public'+model.path);
+  if(bytes.toString('utf8',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length||bytes.length!==model.bytes||createHash('sha256').update(bytes).digest('hex')!==model.sha256)throw new Error('invalid GLB or fingerprint');
+  if(!Number.isSafeInteger(model.triangles)||model.triangles<=0||!model.taskId||!model.resource)throw new Error('missing mesh verification or provenance');
+  manifest.assets.push({path:model.path,provenance:`Meshy ${model.geometryModel}; ${model.resource} task ${model.taskId}; measured ${model.triangles} triangles`});
+ }catch(error){errors.push(`${model.id}: ${String(error)}`)}}
+}
+const rigs=JSON.parse(await readFile('apps/web/public/assets/meshy/v1/rigs-manifest.json','utf8')) as {rigs:{id:string;resource:string;taskId:string;files:Record<string,{path:string;sha256:string;bytes:number;triangles:number}>}[]};
+checkPublicMetadata(rigs,'Meshy rigs');
+for(const rig of rigs.rigs)for(const [motion,model]of Object.entries(rig.files)){try{
+ if(!/^\/assets\/meshy\/v1\/animations\/[a-z_-]+\.glb$/.test(model.path))throw new Error('invalid rig path');
+ const bytes=await readFile('apps/web/public'+model.path);
+ if(bytes.toString('utf8',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length||bytes.length!==model.bytes||createHash('sha256').update(bytes).digest('hex')!==model.sha256)throw new Error('invalid rig GLB or fingerprint');
+ const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)).trim());
+ if(!gltf.skins?.length||(motion!=='rigged'&&!gltf.animations?.length)||!rig.taskId||!rig.resource||model.triangles<=0)throw new Error('missing skeleton, animation or provenance');
+ manifest.assets.push({path:model.path,provenance:`Meshy ${rig.resource} task ${rig.taskId}; ${motion}; measured ${model.triangles} triangles`});
+}catch(error){errors.push(`${rig.id}/${motion}: ${String(error)}`)}}
 await writeFile('packages/content/manifest.json',JSON.stringify(manifest,null,2)+'\n');await writeFile('apps/web/public/content-manifest.json',JSON.stringify(manifest,null,2)+'\n');
 console.log(JSON.stringify({valid:errors.length===0,errors,hash:manifest.hash,panorama:{width,height,bytes:(await stat('apps/web/public/assets/campaign/harbor-style-v1.png')).size}},null,2));if(errors.length)process.exitCode=1;

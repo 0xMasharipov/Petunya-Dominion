@@ -1,0 +1,80 @@
+{
+  "version": 4,
+  "provider": "User-approved existing seal",
+  "sourceSha256": "e1f506ae5750aea415c34028306575cf90c593505f7a329f7cd1b8a564be28a4",
+  "assets": [
+    {
+      "path": "/assets/brand/v4/icon-1024.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "7abd0b0696692e55fbdca9baa895e9908b6a8909b2892d3979be41ecd056fa78"
+    },
+    {
+      "path": "/assets/brand/v4/icon-512.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "sha256": "68a226a4d5e97ebaadd9c90b12503109dab8c90ec5d7878edf0510216e90fbf3"
+    },
+    {
+      "path": "/assets/brand/v4/icon-256.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "sha256": "6bb28f301679d2144d870530e7d34b93a7c385af2ffad73e374fe42166e6d4a7"
+    },
+    {
+      "path": "/assets/brand/v4/icon-192.png",
+      "dimensions": [
+        192,
+        192
+      ],
+      "sha256": "c417da39251eacd717249710b61ba1433d8814617633ffaa3aba2a6b06b5da21"
+    },
+    {
+      "path": "/assets/brand/v4/apple-touch-icon.png",
+      "dimensions": [
+        180,
+        180
+      ],
+      "sha256": "a9324005201a81b709ae53cfcad937173254c22b9a22e2a4ccf5dc0d016b874e"
+    },
+    {
+      "path": "/assets/brand/v4/favicon-32.png",
+      "dimensions": [
+        32,
+        32
+      ],
+      "sha256": "b5d42975e7dd26f21a1f89d61e8a4de0184ffd4e28a637cee55b24e504807718"
+    },
+    {
+      "path": "/assets/brand/v4/favicon-16.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "03f0c6bfa087b90e68f086d0af1cb22b38796028a163d120aa2a7585c207f16f"
+    }
+  ],
+  "svgIcon": {
+    "path": "/favicon.svg",
+    "content": "Self-contained SVG embedding the approved seal PNG to preserve its painted details",
+    "sha256": "28a11a57949255d92336eaa98ad19cf81aad1e12d77f50740c22cb4943e97672"
+  },
+  "windowsIcon": {
+    "path": "/favicon.ico",
+    "sizes": [
+      16,
+      32,
+      48,
+      64,
+      128,
+      256
+    ],
+    "sha256": "21758535215fc08617edbfc407ad22f98b0f9a2a4e525bfcf437088c7994700a"
+  }
+}

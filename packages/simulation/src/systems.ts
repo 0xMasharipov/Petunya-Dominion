@@ -1,5 +1,6 @@
+import {updateWorld,settlementYield,taxYield,researchYield,pirateTarget,isHostile,damagePirate,reservedShip} from './living-world.ts';
 import {isFreightHub,storageBonus,providesService,BUILDINGS,CAPACITY,GOODS,SCALE,TECHNOLOGIES,UNITS,type Good,type Goods} from '../../content/src/index.ts';
-import {isLand} from '../../content/src/maps.ts';
+import {isLand,seaPoint} from '../../content/src/maps.ts';
 import {applyCommand} from './commands.ts';
 import {cancelContract,repay,updateContracts,updateLoans} from './commerce.ts';
 import {add,fixed,holds,space,total,inventory} from './inventory.ts';
@@ -42,8 +43,8 @@ export function economy(s:CampaignState) {
    const needs=Math.ceil(d.workers*(1+(b.level-1)*.2));
    if(needs>workers){b.operating='workers';continue}workers-=needs;
    const upkeep=d.upkeep*SCALE/60;if(n.gold<upkeep){b.operating='funds';continue}n.gold-=Math.floor(upkeep);
-   if(d.researchRate)n.research+=Math.round(d.researchRate*SCALE);
-   if(d.id==='school'||d.id==='university')n.research+=Math.round((d.id==='university'?.5:.12)*SCALE);
+   if(d.researchRate)n.research+=Math.round(d.researchRate*SCALE*researchYield(s,t));
+   if(d.id==='school'||d.id==='university')n.research+=Math.round((d.id==='university'?.5:.12)*SCALE*researchYield(s,t));
    if(!d.recipe||d.id==='power_station'){b.operating='working';continue}
    const r=d.recipe;
    if(!roads.some(road=>touching(road,b))&&!d.coastal){b.operating='transport';continue}
@@ -62,7 +63,7 @@ export function economy(s:CampaignState) {
    if(total(b.outputBuffer)>=total(fixed(r.output))*2&&total(b.outputBuffer)>0){b.operating='storage';continue}
    b.operating='working';b.cycle++;
    if(b.cycle<30)continue;b.cycle=0;add(b.inputBuffer,cycleInput,-1);
-   let permille=1000+(b.level-1)*350;
+   let permille=Math.floor((1000+(b.level-1)*350)*settlementYield(s,t,b.kind));
    if(r.crop)permille=Math.floor(permille*[1000,1150,1250,650][season]/1000);
    if(n.faction==='verdant'&&(r.crop||['cattle_farm','sheep_farm'].includes(b.kind)))permille=Math.floor(permille*1.1);
    if(n.faction==='ironridge'&&['iron_furnace','steelworks'].includes(b.kind))permille=Math.floor(permille*1.1);
@@ -89,7 +90,7 @@ export function economy(s:CampaignState) {
    const met=healthy&&covered===services.length&&supplied===requiredGoods.length&&(!requiresPower||powered);
    if(met)satisfied++;
    if(Math.floor(s.time)%30===0){if(met&&home.satisfaction>=60&&home.residents<residenceCapacity(home))home.residents++;else if(t.shortageSeconds>120&&home.residents>0)home.residents--}
-   home.taxIncome=residenceTaxPerMinute(home.residents,home.residenceClass,home.satisfaction,n.tax,n.faction);n.taxIncome+=home.taxIncome;n.gold+=Math.floor(home.taxIncome/60);
+   home.taxIncome=Math.floor(residenceTaxPerMinute(home.residents,home.residenceClass,home.satisfaction,n.tax,n.faction)*taxYield(s,t));n.taxIncome+=home.taxIncome;n.gold+=Math.floor(home.taxIncome/60);
   }
   if(t.occupiedBy){const tribute=Math.min(n.gold,Math.floor(population*SCALE/120));n.gold-=tribute;s.nations[t.occupiedBy].gold+=tribute}
   if(satisfied===homes.length&&homes.length)n.servicePrestige=Math.min(1000,n.servicePrestige+.1);
@@ -112,6 +113,7 @@ function moveUnits(s:CampaignState) {
   const d=UNITS[u.kind],ship=d?.ship??false,n=s.nations[u.nationId],order=u.orders[0];u.cooldown=Math.max(0,u.cooldown-1);
   if(u.contractId&&s.contracts[u.contractId]?.status==='blocked')continue;
   if(!order)continue;
+  if(order.type==='escort'){const target=s.units[order.targetId??''];if(!target||target.nationId!==u.nationId){u.orders.shift();u.path=[];continue}if(distance(order,target)>8)u.path=[];const destination=target.id==='pirate-cove'?seaPoint(s.config.map,target):target;order.x=destination.x;order.y=destination.y;if(distance(u,target)<10)continue}
   if(u.embarkedOn)continue;
   if(order.type==='outpost'&&distance(u,order)<12){
    const kit=fixed({planks:100,tools:20});
@@ -122,13 +124,13 @@ function moveUnits(s:CampaignState) {
    }u.orders.shift();continue;
   }
   if(order.type==='attack') {
-   const target=(s.units[order.targetId??'']??s.buildings[order.targetId??'']) as CompanyState|BuildingState|undefined;if(!target||!n.wars.includes(target.nationId)||!visible(s,n.id,target)){u.orders.shift();u.path=[];continue}
-   if(distance(u,target)<(d?.range??3)){if(!u.cooldown&&s.time>=1800){const damage=(d?.attack??1)*(u.supply<20?.5:1)*(u.morale<30?.5:1)*('morale' in target?combatMultiplier(u.kind,target.kind):d?.points>=4?2:.5);target.health-=damage;u.cooldown=20;u.morale=Math.max(0,u.morale-.2);if('morale' in target){target.morale=Math.max(0,target.morale-damage);if(target.health<=0)removeUnit(s,target)}else if(target.health<=0){target.health=0;target.operating='ruined'}updateVision(s)}continue}
-   order.x=target.x;order.y=target.y;
+   const target=(s.units[order.targetId??'']??s.buildings[order.targetId??'']??pirateTarget(s,order.targetId??'')) as CompanyState|BuildingState|undefined;if(!target||!isHostile(s,n.id,target.nationId)||!(visible(s,n.id,target)||target.nationId==='pirates'&&target.id==='pirate-cove'&&s.world?.pirates.revealed)){u.orders.shift();u.path=[];continue}
+   if(distance(u,target)<(d?.range??3)+(target.id==='pirate-cove'?20:0)){if(!u.cooldown&&(s.time>=1800||target.nationId==='pirates')){const damage=(d?.attack??1)*(u.captain==='gunner'?1.2:1)*(u.supply<20?.5:1)*(u.morale<30?.5:1)*('morale' in target?combatMultiplier(u.kind,target.kind):d?.points>=4?2:.5);if(target.nationId==='pirates'){if(damagePirate(s,target.id,damage,n.id))u.experience=(u.experience??0)+1;u.cooldown=20;continue}target.health-=damage;u.cooldown=20;u.morale=Math.max(0,u.morale-.2);if('morale' in target){target.morale=Math.max(0,target.morale-damage);if(target.health<=0)removeUnit(s,target)}else if(target.health<=0){target.health=0;target.operating='ruined'}updateVision(s)}continue}
+   const destination=target.id==='pirate-cove'?seaPoint(s.config.map,target):target;order.x=destination.x;order.y=destination.y;
   }
-  if(['escort','garrison','repair','load','unload'].includes(order.type)&&distance(u,order)<8){if(order.type==='repair'&&d)u.health=Math.min(d.hp,u.health+.05);if(order.type==='escort'){const target=s.units[order.targetId??''];if(target){order.x=target.x;order.y=target.y;continue}}u.orders.shift();continue}
+  if(['escort','garrison','repair','load','unload'].includes(order.type)&&distance(u,order)<8){if(order.type==='repair'&&d)u.health=Math.min(d.hp,u.health+.05);if(order.type==='escort')continue;u.orders.shift();continue}
   if(!u.path.length&&pathBudget>0){pathBudget--;const path=pathfind(s.config.map,u,order,ship,blockedNavigation(s,u,order));if(path)u.path=path;else{u.orders.shift();event(s,'event.no_route',[u.nationId]);continue}}
-  const next=u.path[0];if(next&&!canTravel(s,u,next)){u.orders=[];u.path=[];event(s,'error.treaty',[u.nationId]);continue}if(next){const len=distance(u,next),steam=['steam_freighter','ironclad'].includes(u.kind),speed=(d?.speed??5)/20*(u.supply<20?.6:1)*(steam&&(u.cargo.fuel??0)<=0?.5:1);if(len<=speed){u.x=next.x;u.y=next.y;u.path.shift()}else{u.x+=(next.x-u.x)*speed/len;u.y+=(next.y-u.y)*speed/len}}
+  const next=u.path[0];if(next&&!canTravel(s,u,next)){u.orders=[];u.path=[];event(s,'error.treaty',[u.nationId]);continue}if(next){const len=distance(u,next),steam=['steam_freighter','ironclad'].includes(u.kind),speed=(d?.speed??5)/20*(u.captain==='navigator'?1.15:1)*(u.supply<20?.6:1)*(steam&&(u.cargo.fuel??0)<=0?.5:1);if(len<=speed){u.x=next.x;u.y=next.y;u.path.shift()}else{u.x+=(next.x-u.x)*speed/len;u.y+=(next.y-u.y)*speed/len}}
   if(u.path.length===0&&distance(u,order)<2){if(order.type==='patrol'){u.orders.shift();u.orders.push(order)}else if(order.type!=='attack')u.orders.shift()}
   for(const id of u.loadedUnitIds??[]){const company=s.units[id];if(company){company.x=u.x;company.y=u.y}}
   if(s.tick%20===0){if(['steam_freighter','ironclad'].includes(u.kind))u.cargo.fuel=Math.max(0,(u.cargo.fuel??0)-100);const supplied=Object.values(s.settlements).some(t=>t.nationId===u.nationId&&distance(t,u)<80);u.supply=Math.max(0,Math.min(100,u.supply+(supplied?2:-.1)));if(u.morale<25&&s.settlements[u.settlementId])u.orders=[{type:'retreat',x:s.settlements[u.settlementId].x,y:s.settlements[u.settlementId].y}];if(['attack_move','patrol'].includes(order.type)&&s.time>=1800){const target=Object.values(s.units).find(v=>n.wars.includes(v.nationId)&&distance(u,v)<(d?.range??4));if(target)u.orders.unshift({type:'attack',targetId:target.id,x:target.x,y:target.y})}}
@@ -160,5 +162,5 @@ function ai(s:CampaignState):CampaignState {
 export function advanceTick(s:CampaignState):CampaignState {
  if(s.status!=='running')return s;s.tick++;s.time=s.tick/20;
  for(const b of Object.values(s.buildings))if(b.construction){b.construction.remaining=Math.max(0,b.construction.remaining-.05);if(b.construction.remaining<=0){add(s.settlements[b.settlementId].inventory.reserved,b.construction.cost,-1);b.construction=null;b.operating='idle';if(b.kind==='world_fair')s.nations[b.nationId].fairStage=b.level}}
- moveUnits(s);if(s.tick%20===0)economy(s);if(s.tick%5===0)updateVision(s);s=ai(s);return s;
+ moveUnits(s);if(s.tick%20===0){economy(s);if(s.status==='running')updateWorld(s);}if(s.tick%5===0)updateVision(s);s=ai(s);return s;
 }

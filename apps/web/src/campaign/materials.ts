@@ -1,10 +1,36 @@
 import * as THREE from 'three';
-export type Surface='plaster'|'stone'|'brick'|'timber'|'roof'|'metal'|'rock';
+export type Surface='plaster'|'stone'|'brick'|'timber'|'roof'|'metal'|'rock'|'grass'|'sand'|'snow';
 const textures=new Map<Surface,THREE.Texture>();let worlds=0;let loadingManager:THREE.LoadingManager|undefined;
 /** One shared texture per surface per live world; pure simulation tests need no browser globals. */
 export function surfaceTexture(surface:Surface){
  if(typeof document==='undefined')return null;let texture=textures.get(surface);if(texture)return texture;
  texture=new THREE.TextureLoader(loadingManager).load(`/assets/realm/v1/texture-${surface}.webp`);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;texture.name='realm-'+surface;textures.set(surface,texture);return texture;
+}
+/** Seasons run on campaign time: fifteen minutes each, spring first. The same clock drives crop yields in the simulation. */
+export const SEASON_SECONDS=900;
+export interface Season {index:number;snow:number;snowfall:number;tint:readonly [number,number,number]}
+const TINTS=[[.97,1.05,.93],[1,1,1],[1.13,.98,.76],[.9,.94,.95]] as const;
+const ease=(a:number,b:number,v:number)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+/** Snow settles through the first part of winter and thaws early in spring; foliage colours drift into the next season near its end. */
+export function seasonAt(time:number):Season {
+ const phase=Math.max(0,time)/SEASON_SECONDS,index=Math.floor(phase)%4,f=phase-Math.floor(phase),next=TINTS[(index+1)%4],now=TINTS[index],blend=ease(.88,1,f);
+ const snow=index===3?ease(.02,.16,f):index===0?1-ease(0,.14,f):0;
+ // Flurries come and go: steady light snow all winter with heavier spells, and a last shower as spring begins.
+ const spell=.5+.5*Math.sin(time*.021)*Math.sin(time*.0057+1.3),snowfall=index===3?ease(0,.04,f)*(.35+.65*spell):index===0?(1-ease(0,.06,f))*.4:index===2?ease(.94,1,f)*.5:0;
+ return {index,snow,snowfall,tint:[now[0]+(next[0]-now[0])*blend,now[1]+(next[1]-now[1])*blend,now[2]+(next[2]-now[2])*blend]};
+}
+/** One set of uniforms is shared by the terrain, scenery and buildings, so a season change costs no recompilation. */
+export const seasonUniforms={seasonSnow:{value:0},seasonTint:{value:new THREE.Color(1,1,1)}};
+export function applySeason(season:Season){seasonUniforms.seasonSnow.value=season.snow;seasonUniforms.seasonTint.value.setRGB(season.tint[0],season.tint[1],season.tint[2])}
+const SNOW_FRAGMENT=`
+{vec3 seasonUp=inverseTransformDirection(normal,viewMatrix);float seasonCover=seasonSnow*smoothstep(.15,.75,seasonUp.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.64,.67,.72),seasonCover*SNOW_HOLD);}`;
+/** Upward faces of this material whiten as snow settles. hold is how much of a full cover it keeps (roofs more than walls of leaves). */
+export function snowCapped<T extends THREE.Material>(material:T,hold=.85):T {
+ if(material.userData.snowCapped)return material;material.userData.snowCapped=true;
+ const previous=material.onBeforeCompile,key=material.customProgramCacheKey?.()??'';
+ material.onBeforeCompile=(shader,renderer)=>{previous?.call(material,shader,renderer);shader.uniforms.seasonSnow=seasonUniforms.seasonSnow;
+  shader.fragmentShader='uniform float seasonSnow;\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>'+SNOW_FRAGMENT.replace('SNOW_HOLD',hold.toFixed(2)))};
+ material.customProgramCacheKey=()=>`${key}|snow-${hold.toFixed(2)}`;return material;
 }
 export function retainSurfaceTextures(manager?:THREE.LoadingManager){worlds++;if(manager)loadingManager=manager;let released=false;return()=>{if(released)return;released=true;if(--worlds===0){for(const texture of textures.values())texture.dispose();textures.clear()}}}
 export function surfaceFor(color:string,piece=''):Surface{
@@ -24,4 +50,4 @@ export function constructionMaterial(color:string,surface:Surface){const emissiv
  material.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
 vec4 surfaceSample=texture2D(map,vMapUv);
 diffuseColor*=vec4(mix(vec3(1.),surfaceSample.rgb,.38),surfaceSample.a);
-#endif`)};material.customProgramCacheKey=()=> 'realm-painterly-surfaces-r1';return material}
+#endif`)};material.customProgramCacheKey=()=> 'realm-painterly-surfaces-r1';return snowCapped(material,surface==='roof'?.95:.8)}

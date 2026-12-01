@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "rigs": [
+    {
+      "id": "line_infantry",
+      "resource": "rigging",
+      "taskId": "01a23025-6828-71c8-8d8b-14957b4641ed",
+      "parentTaskId": "01a23020-4f42-75de-a6b0-22c7780e1658",
+      "consumedCredits": 5,
+      "heightMeters": 1.7,
+      "files": {
+        "rigged": {
+          "path": "/assets/meshy/v1/animations/line_infantry-rigged.glb",
+          "sha256": "e6c9e633a95ce739d6108724e5e2fe62e51408a467a844440d3c5557456bf25d",
+          "bytes": 3364452,
+          "triangles": 3056
+        },
+        "walking": {
+          "path": "/assets/meshy/v1/animations/line_infantry-walking.glb",
+          "sha256": "7606653258a538c590eea7b2a48e493aca8f1a8329fb3b4746d7d06895af350e",
+          "bytes": 3344612,
+          "triangles": 3056
+        },
+        "running": {
+          "path": "/assets/meshy/v1/animations/line_infantry-running.glb",
+          "sha256": "351db58c850e6bde965081e3b4202d89f29ac615974bc9242fd4b0200dc9d131",
+          "bytes": 3334000,
+          "triangles": 3056
+        }
+      },
+      "preview": ".local-authoring/meshy/models/line_infantry/delivery/thumbnail.png"
+    },
+    {
+      "id": "militia",
+      "resource": "rigging",
+      "taskId": "01a23025-6995-7147-becb-c8bb258e4653",
+      "parentTaskId": "01a23020-50b8-71a5-870a-613861b637d3",
+      "consumedCredits": 5,
+      "heightMeters": 1.7,
+      "files": {
+        "rigged": {
+          "path": "/assets/meshy/v1/animations/militia-rigged.glb",
+          "sha256": "da044365d48f1d88b72a8d76216c0ecf0bbfa161b0b5874d21b2761ef86cc902",
+          "bytes": 3425724,
+          "triangles": 3160
+        },
+        "walking": {
+          "path": "/assets/meshy/v1/animations/militia-walking.glb",
+          "sha256": "ee3109f00c4f3c10aa4c4f7847cfba9db8e2418b04788e4583116283f1019c22",
+          "bytes": 3406480,
+          "triangles": 3160
+        },
+        "running": {
+          "path": "/assets/meshy/v1/animations/militia-running.glb",
+          "sha256": "58bb063be7f8c96e80c8deac186185aab1103822488dbdce164aa8066ec7fbd2",
+          "bytes": 3395868,
+          "triangles": 3160
+        }
+      },
+      "preview": ".local-authoring/meshy/models/militia/delivery/thumbnail.png"
+    },
+    {
+      "id": "rifle_company",
+      "resource": "rigging",
+      "taskId": "01a23025-dfc5-71ed-8161-f598cfc65995",
+      "parentTaskId": "01a23021-2251-7763-a84c-7eab696081bc",
+      "consumedCredits": 5,
+      "heightMeters": 1.7,
+      "files": {
+        "rigged": {
+          "path": "/assets/meshy/v1/animations/rifle_company-rigged.glb",
+          "sha256": "67ad9514c3167316be5a3957c01b4e941534582b9657e3be77ff27891951434b",
+          "bytes": 3078052,
+          "triangles": 3158
+        },
+        "walking": {
+          "path": "/assets/meshy/v1/animations/rifle_company-walking.glb",
+          "sha256": "a3a2f97b8ea222be821723733f3596bf1ac1480e5d387dc96f692f1c9658ceff",
+          "bytes": 3058284,
+          "triangles": 3158
+        },
+        "running": {
+          "path": "/assets/meshy/v1/animations/rifle_company-running.glb",
+          "sha256": "c65b4c559f8f15afb3bdaafaae42a37d816347d7ab8e6d602f794b1ee59cc7b5",
+          "bytes": 3047676,
+          "triangles": 3158
+        }
+      },
+      "preview": ".local-authoring/meshy/models/rifle_company/delivery/thumbnail.png"
+    },
+    {
+      "id": "skirmishers",
+      "resource": "rigging",
+      "taskId": "01a23025-e15a-77e2-8b83-5f1c9fcedd00",
+      "parentTaskId": "01a23021-7d4e-7740-a97f-97b46ab0eda5",
+      "consumedCredits": 5,
+      "heightMeters": 1.7,
+      "files": {
+        "rigged": {
+          "path": "/assets/meshy/v1/animations/skirmishers-rigged.glb",
+          "sha256": "050af096ae684478f72bc86b091edf51f7f784ecec69d40de8a36e59c5c16c7c",
+          "bytes": 3260512,
+          "triangles": 2916
+        },
+        "walking": {
+          "path": "/assets/meshy/v1/animations/skirmishers-walking.glb",
+          "sha256": "98e14df76185ce5803dbe2893c066e10cf192aa4c41e7dd13f7516cae0b0c956",
+          "bytes": 3240772,
+          "triangles": 2916
+        },
+        "running": {
+          "path": "/assets/meshy/v1/animations/skirmishers-running.glb",
+          "sha256": "f0ce6ed171a152d8f5943ec585ebde7c758f89a1281cdabfc1dea76593bdf63f",
+          "bytes": 3230160,
+          "triangles": 2916
+        }
+      },
+      "preview": ".local-authoring/meshy/models/skirmishers/delivery/thumbnail.png"
+    },
+    {
+      "id": "engineers",
+      "resource": "rigging",
+      "taskId": "01a23026-6490-74b3-b1ed-715230c67fe5",
+      "parentTaskId": "01a23022-eee9-7202-a891-e73c81f40156",
+      "consumedCredits": 5,
+      "heightMeters": 1.7,
+      "files": {
+        "rigged": {
+          "path": "/assets/meshy/v1/animations/engineers-rigged.glb",
+          "sha256": "632baa83a52840b45a9d5cf1002c63b17e2ab26b54cc74e1eaf3528b9c98dd5a",
+          "bytes": 3354508,
+          "triangles": 2937
+        },
+        "walking": {
+          "path": "/assets/meshy/v1/animations/engineers-walking.glb",
+          "sha256": "a59327a3c732e8eb0a78c2bf665da6cb8ec6a06d7904766fd8278e8323cb9a4e",
+          "bytes": 3335332,
+          "triangles": 2937
+        },
+        "running": {
+          "path": "/assets/meshy/v1/animations/engineers-running.glb",
+          "sha256": "8663b481e18557af5859e6abac8de2750d04b486bc85a8a623135fa7c3aae796",
+          "bytes": 3324716,
+          "triangles": 2937
+        }
+      },
+      "preview": ".local-authoring/meshy/models/engineers/delivery/thumbnail.png"
+    },
+    {
+      "id": "forester_rifles",
+      "resource": "rigging",
+      "taskId": "01a23027-502a-721b-a790-83437c2f7d0b",
+      "parentTaskId": "01a23025-bc6a-769d-9dc2-d3162151a15f",
+      "consumedCredits": 5,
+      "heightMeters": 1.7,
+      "files": {
+        "rigged": {
+          "path": "/assets/meshy/v1/animations/forester_rifles-rigged.glb",
+          "sha256": "889c7df62007c53fdbc26777a8224e13244a00f7b7d199ef2c676fcef93743fc",
+          "bytes": 3951540,
+          "triangles": 3141
+        },
+        "walking": {
+          "path": "/assets/meshy/v1/animations/forester_rifles-walking.glb",
+          "sha256": "79c33c82e43ea67325f9945972f2ab5998d4d12c942f0d75f6cc8f2444817795",
+          "bytes": 3931788,
+          "triangles": 3141
+        },
+        "running": {
+          "path": "/assets/meshy/v1/animations/forester_rifles-running.glb",
+          "sha256": "f4d143ddc7e3d45f339f5f9456da8792f5682c2f784df40576dafabb9afa0b76",
+          "bytes": 3921164,
+          "triangles": 3141
+        }
+      },
+      "preview": ".local-authoring/meshy/models/forester_rifles/delivery/thumbnail.png"
+    }
+  ]
+}

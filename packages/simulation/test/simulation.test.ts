@@ -2,7 +2,7 @@ import {developedCampaign as createCampaign} from './fixtures.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CONTENT_VERSION,SCALE,GOODS,BUILDINGS,TECHNOLOGIES,UNITS,PRICES} from '../../content/src/index.ts';
-import {MAPS,MAP_WIDTH,MAP_HEIGHT,settlementAnchor,isLand,islandAt,isCoast,harborPoint,deposits,type MapId} from '../../content/src/maps.ts';
+import {MAPS,MAP_WIDTH,MAP_HEIGHT,settlementAnchor,isLand,islandAt,isShore,harborPoint,layoutHarborPoint,deposits,type MapId} from '../../content/src/maps.ts';
 import {applyCommand,advanceTick,playerView,setConnected,assertInventory,fixed,add,updateVision,makeBuilding,visible} from '../src/index.ts';
 import {updateContracts,updateLoans,repay,reserveContract,dispatchContract,cancelContract} from '../src/commerce.ts';
 import {pathfind} from '../src/pathfinding.ts';
@@ -19,8 +19,8 @@ test('content includes exact planned functional catalogs',()=>{assert.equal(GOOD
 test('authored maps have their declared islands, fair starting resources and usable harbors',()=>{
  for(const map of Object.keys(MAPS) as MapId[]){const w=MAP_WIDTH/4,h=MAP_HEIGHT/4,seen=new Uint8Array(w*h);let islands=0;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const first=y*w+x;if(seen[first]||!isLand(map,x*4,y*4))continue;islands++;const q=[first];seen[first]=1;for(let at=0;at<q.length;at++){const i=q[at],cx=i%w,cy=Math.floor(i/w);for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+dx,ny=cy+dy,n=ny*w+nx;if(nx<0||ny<0||nx>=w||ny>=h||seen[n]||!isLand(map,nx*4,ny*4))continue;seen[n]=1;q.push(n)}}}
-  assert.equal(islands,MAPS[map].islands?.length??4,map);assert.equal(MAPS[map].spawns.length,MAPS[map].players);
-  for(const p of MAPS[map].spawns){assert.ok(isLand(map,p.x,p.y));const port=harborPoint(map,p),anchor=settlementAnchor(map,port);assert.ok(isCoast(map,port.x,port.y,12));for(const kind of ['forest','stone','clay','coal','iron','fertile'])assert.ok(deposits(map).some(d=>d.kind===kind&&(MAPS[map].islands&&['stone','coal','iron'].includes(kind)?islandAt(map,d.x,d.y)===islandAt(map,anchor.x,anchor.y):Math.hypot(d.x-anchor.x,d.y-anchor.y)<=40)),map+': '+kind)}
+  assert.equal(islands,MAPS[map].islands?MAPS[map].islands.length+1:4,map);assert.equal(MAPS[map].spawns.length,MAPS[map].players);
+  for(const p of MAPS[map].spawns){assert.ok(isLand(map,p.x,p.y));const port=harborPoint(map,p),anchor=settlementAnchor(map,layoutHarborPoint(map,p));assert.ok(isShore(map,port.x,port.y,6,4),map+': the suggested harbour stands on the waterfront');for(const kind of ['forest','stone','clay','coal','iron','fertile'])assert.ok(deposits(map).some(d=>d.kind===kind&&(MAPS[map].islands&&['stone','coal','iron'].includes(kind)?islandAt(map,d.x,d.y)===islandAt(map,anchor.x,anchor.y):Math.hypot(d.x-anchor.x,d.y-anchor.y)<=40)),map+': '+kind)}
  }
 });
 test('ownership, malformed commands, version and stale sequences are rejected without mutation',()=>{const s=state(),before=JSON.stringify(s);assert.equal(command(s,'seat-2',{type:'demolish',buildingId:Object.keys(s.buildings)[0]}).result.accepted,false);assert.equal(command(s,'seat-1',{type:'tax',policy:'balanced',gold:999}).result.accepted,false);assert.equal(command(s,'seat-1',{type:'tax',policy:'balanced'},{contentVersion:'wrong'}).result.key,'error.version');assert.equal(command(s,'seat-1',{type:'tax',policy:'balanced'},{sequence:0}).result.accepted,false);assert.equal(JSON.stringify(s),before)});

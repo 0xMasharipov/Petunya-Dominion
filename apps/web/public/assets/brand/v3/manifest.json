@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "provider": "Built-in image generation",
+  "sourceSha256": "97817781c60ebeca3b44ec79240dc3592874316fcf12d397f76f8329ea6396fb",
+  "assets": [
+    {
+      "path": "/assets/brand/v3/icon-1024.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "36ef9e3f4036a37c8b497d6943aaf704cd39de7caa72227616be80bef7f7759d"
+    },
+    {
+      "path": "/assets/brand/v3/icon-512.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "sha256": "1b0b09c66c8b79e6a92e3648e2fc12d912f625a71ea837ad9352ec31bd6a103a"
+    },
+    {
+      "path": "/assets/brand/v3/icon-256.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "sha256": "bd94a8ebc7cf463ef68b5eef5fa41c94e984c11536477ef671cf9bce5b47206f"
+    },
+    {
+      "path": "/assets/brand/v3/icon-192.png",
+      "dimensions": [
+        192,
+        192
+      ],
+      "sha256": "c3a04e05d2170057929ad85a6105d8e01980dde499c83db5996bf9c4348814ca"
+    },
+    {
+      "path": "/assets/brand/v3/apple-touch-icon.png",
+      "dimensions": [
+        180,
+        180
+      ],
+      "sha256": "0d1b41bdecff35947ddda82f584c5d4310e2ce029d6e1b9801645bbb31e1646a"
+    },
+    {
+      "path": "/assets/brand/v3/favicon-32.png",
+      "dimensions": [
+        32,
+        32
+      ],
+      "sha256": "c7914492e76690bdc0eafe0c2015d70eac4368e6d6d43fee18e02a4761591574"
+    },
+    {
+      "path": "/assets/brand/v3/favicon-16.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "198bcd2b6fdcc3839e27d9177fff0a7ee4f1958c333f1d4cb0b1ad3f56ce3dba"
+    }
+  ],
+  "windowsIcon": {
+    "path": "/favicon.ico",
+    "sizes": [
+      16,
+      32,
+      48,
+      64,
+      128,
+      256
+    ],
+    "sha256": "5f4ba657c4a63cd43febd511aa3c090418b783744282b6b062c3ad81ff5f992f"
+  }
+}

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { BUILDINGS, PALETTES } from './data';
-import type { BuildingKind, FlagConfig } from './data';
-import { hash, islandRadius, placementError, terrain } from './engine';
-import type { GameState } from './engine';
+import { BUILDINGS, PALETTES } from './data.ts';
+import type { BuildingKind, FlagConfig } from './data.ts';
+import { hash, islandRadius, placementError, terrain } from './engine.ts';
+import type { GameState } from './engine.ts';
 
 const materialCache=new Map<string,THREE.MeshStandardMaterial>();
 function material(color:string) {if(!materialCache.has(color))materialCache.set(color,new THREE.MeshStandardMaterial({color,roughness:1,flatShading:true}));return materialCache.get(color)!;}

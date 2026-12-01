@@ -4,10 +4,12 @@ import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {defaultHeraldry} from '../../../../packages/content/src/heraldry.ts';
-import {animatedFlag} from './heraldry';
+import {animatedFlag} from './heraldry.ts';
 import {BUILDINGS} from '../../../../packages/content/src/index.ts';
-import {buildingModel} from '../game/world';
-import type {BuildingKind} from '../game/data';
+import meshyRegistry from './assets/meshy-models.json' with {type:'json'};
+import {inPlaceClip} from './meshyRendering.ts';
+import {buildingModel} from '../game/world.ts';
+import type {BuildingKind} from '../game/data.ts';
 const path='/assets/campaign/models/';
 const imported:Record<string,string>={residence:'home_A',town_hall:'castle',marketplace:'market',general_store:'market',warehouse:'home_B',lumber_camp:'lumbermill',sawmill:'watermill',stone_quarry:'mine',clay_pit:'mine',coal_mine:'mine',iron_mine:'mine',copper_mine:'mine',flour_mill:'windmill',tavern:'tavern',barracks:'barracks',well:'well',school:'home_B',university:'castle',hospital:'church',chapel:'church',watchtower:'castle',bank:'home_B',parliament:'castle'};
 const fallbacks:Record<string,BuildingKind>={residence:'house',warehouse:'warehouse',marketplace:'market',general_store:'market',lumber_camp:'lumber',sawmill:'lumber',flour_mill:'windmill',barracks:'barracks',garden:'garden',plaza:'garden',frontier_outpost:'tower',coastal_battery:'tower',stone_wall:'wall',gatehouse:'wall',shipyard:'shipyard'};
@@ -30,6 +32,19 @@ export class ModelLibrary {
   if(this.loaded.has(name))return this.loaded.get(name)!;
   let job=this.pending.get(name);if(!job){job=this.loader.loadAsync(path+name+'.gltf').then(({scene})=>{scene.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;o.userData.sharedResource=true}});if(!this.disposed)this.loaded.set(name,scene);else releaseModel(scene,true);return scene});this.pending.set(name,job);job.catch(()=>this.pending.delete(name))}return job;
  }
+ hasMeshyBuilding(kind:string){return !!(meshyRegistry.buildings as Record<string,string>)[kind]}
+ hasMeshyUnit(kind:string){return !!(meshyRegistry.units as Record<string,string>)[kind]}
+ hasMeshyWorld(kind:string){return !!(meshyRegistry.world as Record<string,string>)[kind]}
+ hasMeshyPart(kind:string){return !!(meshyRegistry.parts as Record<string,string>)[kind]}
+ private async meshyTemplate(key:string,url:string|undefined){
+  if(!url||this.disposed)return null;let template=this.loaded.get(key);
+  if(!template){let job=this.pending.get(key);if(!job){job=this.loader.loadAsync(url).then(({scene,animations})=>{scene.animations=(animations??[]).map(inPlaceClip);scene.traverse(node=>{if(node instanceof THREE.Mesh){node.castShadow=node.receiveShadow=true;node.userData.sharedResource=true}});if(this.disposed){releaseModel(scene,true);return scene}this.loaded.set(key,scene);return scene});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job}
+  return this.disposed?null:template;
+ }
+ async meshyBuilding(kind:string){const template=await this.meshyTemplate('meshy:'+kind,(meshyRegistry.buildings as Record<string,string>)[kind]);if(!template)return null;const model=template.clone(true);model.userData.meshy=true;return model}
+ async meshyWorld(kind:string){const template=await this.meshyTemplate('meshy-world:'+kind,(meshyRegistry.world as Record<string,string>)[kind]);return template?.clone(true)??null}
+ async meshyPart(kind:string){const template=await this.meshyTemplate('meshy-part:'+kind,(meshyRegistry.parts as Record<string,string>)[kind]);return template?.clone(true)??null}
+ async meshyUnit(kind:string){const rig=(meshyRegistry.rigs as Record<string,{walking:string}>)[kind],url=rig?.walking??(meshyRegistry.units as Record<string,string>)[kind],template=await this.meshyTemplate('meshy-unit:'+kind,url);if(!template)return null;return {model:cloneSkinned(template) as THREE.Group,animations:template.animations}}
  async animal(kind:AnimalKind){
   const key='animal_'+kind;let template=this.loaded.get(key);
   if(!template){let job=this.pending.get(key);if(!job){job=import('three/addons/loaders/FBXLoader.js').then(({FBXLoader})=>new FBXLoader(this.manager).loadAsync(path+key+'.fbx')).then(model=>{model.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=o.receiveShadow=true;o.userData.sharedResource=true}});if(this.disposed){releaseModel(model,true);return model}this.loaded.set(key,model);return model});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job;}

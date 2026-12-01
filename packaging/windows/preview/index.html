@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Petunya Dominion — Windows installer artwork preview</title>
+  <link rel="icon" href="../assets/icon.ico">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="preview-heading"><div><p class="eyebrow">PETUNYA DOMINION</p><h1>Windows installer</h1></div><p class="preview-note">Interactive design preview<br><span>No files are installed or launched.</span></p></header>
+  <main>
+    <section class="installer" aria-label="Windows installer design preview">
+      <div class="titlebar"><img src="../assets/icon.png" width="22" height="22" alt=""><span>Petunya Dominion Setup</span><div class="window-controls" aria-hidden="true"><span>−</span><span>□</span><span>×</span></div></div>
+      <div class="window-brand"><img class="wordmark" src="../assets/wordmark.png" width="1200" height="330" alt="Petunya Dominion"></div>
+      <div class="wizard-body">
+        <aside class="sidebar">
+          <div class="sidebar-bottom"><p class="eyebrow">AN EMPIRE OF YOUR OWN</p><p>Build your nation.<br>Command the seas.</p><ol class="journey" aria-label="Setup steps"><li data-journey="welcome">Welcome</li><li data-journey="location">Location</li><li data-journey="installing">Install</li><li data-journey="finish">Finish</li></ol></div>
+        </aside>
+        <div class="content">
+          <img class="header-emblem" src="../assets/header.png" width="600" height="228" alt="">
+          <section class="pane" data-pane="welcome" aria-labelledby="welcome-title"><p class="eyebrow">01 / WELCOME ABOARD</p><h2 id="welcome-title" tabindex="-1">A new voyage<br>begins.</h2><div class="gold-line"></div><p class="lead">An island. A harbor. The beginning of a great nation.</p><p>Welcome to Petunya Dominion. This setup will guide you through preparing the game on your PC.</p><div class="feature-list"><span><i>01</i> Build thriving cities</span><span><i>02</i> Forge trade and alliances</span><span><i>03</i> Command your fleet</span></div></section>
+          <section class="pane" data-pane="location" aria-labelledby="location-title" hidden><p class="eyebrow">02 / CHOOSE YOUR BERTH</p><h2 id="location-title" tabindex="-1">Make room for<br>your dominion.</h2><p>Choose where to install Petunya Dominion.</p><label class="field-label" for="install-path">Installation folder</label><input id="install-path" spellcheck="false" value="C:\Users\Player\AppData\Local\Programs\Petunya Dominion"><fieldset><legend>Shortcuts</legend><label class="option"><input type="checkbox" checked> Create a desktop shortcut</label><label class="option"><input type="checkbox" checked> Add to the Start menu</label></fieldset></section>
+          <section class="pane" data-pane="installing" aria-labelledby="installing-title" hidden><p class="eyebrow">03 / PREPARING THE VOYAGE</p><h2 id="installing-title" tabindex="-1">Your world<br>takes shape.</h2><p id="install-stage">Preparing game artwork</p><div class="progress-caption"><span>Installing Petunya Dominion</span><strong id="percent">46%</strong></div><div class="progress" role="progressbar" aria-label="Installation preview progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46"><div id="progress-fill"></div></div><div class="install-detail"><span class="compass" aria-hidden="true">✧</span><span>Cities to build. Islands to discover.<br><small>Your next story is just over the horizon.</small></span></div></section>
+          <section class="pane" data-pane="finish" aria-labelledby="finish-title" hidden><p class="eyebrow">04 / READY TO SET SAIL</p><div class="ready-seal" aria-hidden="true">✓</div><h2 id="finish-title" tabindex="-1">The horizon<br>is yours.</h2><p class="lead">Petunya Dominion is ready.</p><p>Leave a small beginning behind. Build a nation that will be remembered.</p><label class="option launch-option"><input id="launch-game" type="checkbox" checked> Launch Petunya Dominion</label></section>
+        </div>
+      </div>
+      <footer class="wizard-footer"><span class="footer-brand">PETUNYA <b>DOMINION</b></span><div><button id="cancel" class="quiet">Cancel</button><button id="back" class="secondary" hidden>Back</button><button id="next" class="primary">Continue <span aria-hidden="true">→</span></button></div></footer>
+    </section>
+    <nav class="preview-controls" aria-label="Preview screens"><div class="screen-buttons"><button data-screen="welcome" aria-pressed="true">Welcome</button><button data-screen="location" aria-pressed="false">Location</button><button data-screen="installing" aria-pressed="false">Installing</button><button data-screen="finish" aria-pressed="false">Finish</button></div><label id="preview-progress-control" hidden>Preview progress <input id="preview-progress" type="range" min="0" max="100" value="46"></label></nav>
+    <p class="preview-status" role="status">Select a screen or use the setup buttons to explore the design.</p>
+    <section class="asset-gallery" aria-labelledby="assets-title"><div class="gallery-heading"><p class="eyebrow">THE ARTWORK PACK</p><h2 id="assets-title">One identity, from setup to first launch.</h2></div><figure><img src="../assets/background.png" width="1920" height="1080" alt="Generated sunrise harbor, with ivory sails and an island city"><figcaption>Cinematic background <span>1920 × 1080 PNG</span></figcaption></figure><figure><img class="portrait-art" src="../assets/sidebar.png" width="492" height="942" alt="Generated portrait harbor illustration for the setup wizard"><figcaption>Welcome & finish <span>164 × 314 BMP · 2× / 3× included</span></figcaption></figure><figure><img class="banner-art" src="../assets/header.png" width="600" height="228" alt="Navy and gold petunia shield header"><figcaption>Wizard header <span>150 × 57 BMP · 2× / 3× included</span></figcaption></figure><figure><img class="icon-art" src="../assets/icon.png" width="512" height="512" alt="Petunya flower, crown and wave inside a gold shield"><figcaption>Game, setup & uninstall icons <span>Multi-resolution Windows ICO</span></figcaption></figure></section>
+  </main>
+  <footer class="page-footer">Artwork and interface concept. The desktop application and installer build pipeline are separate work.</footer>
+  <script src="preview.js"></script>
+</body>
+</html>

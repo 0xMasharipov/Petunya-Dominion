@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import * as THREE from 'three';
-import {MAP_IDS,MAPS,isLand,islandAt,isCoast,harborPoint,seaPoint,resourceIslands,settlementAnchor,type MapId} from '../packages/content/src/maps.ts';
+import {MAP_IDS,MAPS,isLand,islandAt,isCoast,isShore,harborPoint,seaPoint,resourceIslands,settlementAnchor,type MapId} from '../packages/content/src/maps.ts';
 import {CONTENT_VERSION} from '../packages/content/src/index.ts';
 import {createCampaign,makeBuilding} from '../packages/simulation/src/state.ts';
 import {applyCommand} from '../packages/simulation/src/commands.ts';
@@ -42,7 +42,7 @@ test('Emerald Reach supports four legal ship-first foundations and navigable res
 test('both Emerald Reach homelands can accommodate four separate founding claims',()=>{
  const map:MapId='emerald_reach';for(const island of [0,1]){
   const candidates:{x:number;y:number;anchor:{x:number;y:number}}[]=[];
-  for(let y=8;y<760;y+=8)for(let x=8;x<1016;x+=8)if(islandAt(map,x,y)===island&&isCoast(map,x,y,10)&&[[0,0],[5,0],[0,3],[5,3]].every(([dx,dy])=>isLand(map,x+dx,y+dy))){const anchor=settlementAnchor(map,{x,y});if(Math.hypot(anchor.x-x,anchor.y-y)>=28)candidates.push({x,y,anchor})}
+  for(let y=8;y<760;y+=4)for(let x=8;x<1016;x+=4)if(islandAt(map,x,y)===island&&[[0,0],[5,0],[0,3],[5,3]].every(([dx,dy])=>isLand(map,x+dx,y+dy))&&isShore(map,x,y,6,4)){const anchor=settlementAnchor(map,{x,y});if(Math.hypot(anchor.x-x,anchor.y-y)>=28)candidates.push({x,y,anchor})}
   const chosen:typeof candidates=[];for(let i=0;i<4;i++){candidates.sort((a,b)=>i===0?a.anchor.y-b.anchor.y:Math.min(...chosen.map(p=>Math.hypot(b.anchor.x-p.anchor.x,b.anchor.y-p.anchor.y)))-Math.min(...chosen.map(p=>Math.hypot(a.anchor.x-p.anchor.x,a.anchor.y-p.anchor.y))));const next=candidates.find(p=>chosen.every(q=>Math.hypot(p.anchor.x-q.anchor.x,p.anchor.y-q.anchor.y)>=205));assert.ok(next,'four claims must fit on island '+island);chosen.push(next);candidates.splice(candidates.indexOf(next),1)}
   let state=createCampaign('four-homeland','Homeland',map,42,'verdant');state.status='running';for(const [i,point]of chosen.entries()){const seat=state.seats['seat-'+(i+1)],ship=Object.values(state.units).find(u=>u.nationId===seat.nationId)!;Object.assign(ship,seaPoint(map,point));const result=applyCommand(state,seat.id,{id:'same-island-found-'+i,sequence:1,contentVersion:CONTENT_VERSION,payload:{type:'found_port',shipId:ship.id,x:point.x,y:point.y,orientation:0}});assert.equal(result.result.accepted,true,result.result.key);state=result.state}assert.equal(Object.keys(state.settlements).length,4);
  }

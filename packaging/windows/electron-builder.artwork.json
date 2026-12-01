@@ -1,0 +1,14 @@
+{
+  "win": {
+    "icon": "packaging/windows/assets/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "installerIcon": "packaging/windows/assets/installerIcon.ico",
+    "uninstallerIcon": "packaging/windows/assets/uninstallerIcon.ico",
+    "installerHeader": "packaging/windows/assets/installerHeader.bmp",
+    "installerSidebar": "packaging/windows/assets/installerSidebar.bmp",
+    "uninstallerSidebar": "packaging/windows/assets/uninstallerSidebar.bmp"
+  }
+}

@@ -22,3 +22,7 @@ import '../tests/realm-world.test.ts';
 import '../tests/campaign-polish.test.ts';
 
 import '../tests/mobile-controls.test.ts';
+
+import '../tests/living-world.test.ts';
+
+import '../tests/meshy-models.test.ts';

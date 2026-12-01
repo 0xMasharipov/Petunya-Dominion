@@ -11,6 +11,21 @@ const point={x:z.number().int().min(0).max(MAP_WIDTH-1),y:z.number().int().min(0
 const term=z.union([z.literal(900),z.literal(1800),z.literal(3600)]);
 export const treatyKinds=['trade','civilian_passage','military_passage','port_access','alliance','shared_vision','non_aggression','ceasefire','embargo'] as const;
 export const payloadSchema=z.discriminatedUnion('type',[
+ z.object({type:z.literal('civic_action'),settlementId:id,action:z.enum(['relief','negotiate','suppress'])}).strict(),
+ z.object({type:z.literal('specialize'),settlementId:id,specialization:z.enum(['balanced','agriculture','commerce','naval','scholarship'])}).strict(),
+ z.object({type:z.literal('society_join'),society:z.enum(['lantern','tide','oak'])}).strict(),
+ z.object({type:z.literal('spy_mission'),targetNationId:id,kind:z.enum(['recon','sabotage','incite'])}).strict(),
+ z.object({type:z.literal('counterspy')}).strict(),
+ z.object({type:z.literal('expedition'),shipId:id,siteId:id,approach:z.enum(['careful','bold'])}).strict(),
+ z.object({type:z.literal('objective_deliver'),objectiveId:id,settlementId:id}).strict(),
+ z.object({type:z.literal('incident_choice'),incidentId:id,choice:z.enum(['accept','decline'])}).strict(),
+ z.object({type:z.literal('bank_charter'),charter:z.enum(['guild','cooperative'])}).strict(),
+ z.object({type:z.literal('bank_deposit'),amount,withdraw:z.boolean()}).strict(),
+ z.object({type:z.literal('route_create'),shipId:id,fromId:id,toId:id,good:z.enum(GOODS),amount,reserve:z.number().int().nonnegative().max(1000000)}).strict(),
+ z.object({type:z.literal('route_cancel'),routeId:id}).strict(),
+ z.object({type:z.literal('captain'),shipId:id,specialization:z.enum(['navigator','gunner','quartermaster']),name:z.string().trim().min(1).max(32)}).strict(),
+ z.object({type:z.literal('public_project'),settlementId:id,kind:z.enum(['observatory','harbor','exhibition'])}).strict(),
+
  z.object({type:z.literal('road_stroke'),settlementId:id,kind:z.enum(['dirt_road','paved_road']),tiles:z.array(z.object(point).strict()).min(1).max(192)}).strict(),
  z.object({type:z.literal('found_port'),shipId:id,...point,orientation:z.union([z.literal(0),z.literal(1)]).default(0)}).strict(),
  z.object({type:z.literal('build'),settlementId:id,kind:id,...point,orientation:z.union([z.literal(0),z.literal(1)]).default(0)}).strict(),

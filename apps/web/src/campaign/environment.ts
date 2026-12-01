@@ -1,6 +1,6 @@
 import {terrainChunks,refreshTerrainBounds} from './spatialRendering.ts';
-import {mountains} from '../../../../packages/content/src/mountains.ts';
-import {surfaceTexture} from './materials.ts';
+import {mountains,mountainRelief,MOUNTAIN_FOOTHILLS} from '../../../../packages/content/src/mountains.ts';
+import {surfaceTexture,seasonUniforms} from './materials.ts';
 import * as THREE from 'three';
 import {isLand,MAP_WIDTH,MAP_HEIGHT,type MapId} from '../../../../packages/content/src/maps.ts';
 import {FOG_WIDTH,FOG_HEIGHT,type FogMemory} from './fog.ts';
@@ -12,25 +12,76 @@ interface Foundation {x:number;y:number;w:number;d:number;height:number}
 /** Terrain and all grounded objects share one elevation sampler, including building foundations. */
 export class Landscape {
  readonly shore:THREE.DataTexture;readonly terrain:THREE.Mesh;readonly renderedTerrain:THREE.Group;readonly profile:TerrainProfile;private foundations=new Map<string,Foundation[]>();private topology='';revision=0;private surfaceCells=new Map<string,number[]>();
- constructor(readonly map:MapId){
-  this.profile=terrainFor(map);const data=new Uint8Array(TERRAIN_WIDTH*TERRAIN_HEIGHT*4);
-  for(let i=0;i<this.profile.shore.length;i++){data[i*4]=Math.round((Math.max(-64,Math.min(64,this.profile.shore[i]))+64)/128*255);data[i*4+3]=255}
-  this.shore=new THREE.DataTexture(data,TERRAIN_WIDTH,TERRAIN_HEIGHT);this.shore.minFilter=this.shore.magFilter=THREE.LinearFilter;this.shore.needsUpdate=true;
-  const positions:number[]=[],colors:number[]=[],mountainWeights:number[]=[],indices:number[]=[],vertices=new Map<string,number>(),linear=new THREE.Color();
+ constructor(readonly map:MapId,readonly seed=0){
+  this.profile=terrainFor(map);
+  // Water shading needs a smoother coastline than the terrain grid: boundary cells measure the true shore by bisection.
+  const w=TERRAIN_WIDTH,h=TERRAIN_HEIGHT,landCell=new Uint8Array(w*h),coast=new Float32Array(w*h).fill(1e4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)landCell[y*w+x]=isLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)?1:0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h||landCell[ny*w+nx]===landCell[i])continue;let lo=0,hi=1;for(let step=0;step<7;step++){const t=(lo+hi)/2;if((isLand(map,(x+dx*t)*TERRAIN_STEP,(y+dy*t)*TERRAIN_STEP)?1:0)===landCell[i])lo=t;else hi=t}coast[i]=Math.min(coast[i],(lo+hi)/2)}}
+  const relax=(i:number,j:number,cost:number)=>{if(coast[j]+cost<coast[i])coast[i]=coast[j]+cost};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(x)relax(i,i-1,1);if(y)relax(i,i-w,1);if(x&&y)relax(i,i-w-1,Math.SQRT2);if(y&&x<w-1)relax(i,i-w+1,Math.SQRT2)}
+  for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;if(x<w-1)relax(i,i+1,1);if(y<h-1)relax(i,i+w,1);if(x<w-1&&y<h-1)relax(i,i+w+1,Math.SQRT2);if(x&&y<h-1)relax(i,i+w-1,Math.SQRT2)}
+  const data=new Uint16Array(w*h);for(let i=0;i<data.length;i++){const d=Math.min(64,coast[i]*TERRAIN_STEP)*(landCell[i]?1:-1);data[i]=THREE.DataUtils.toHalfFloat((d+64)/128)}
+  this.shore=new THREE.DataTexture(data,w,h,THREE.RedFormat,THREE.HalfFloatType);this.shore.minFilter=this.shore.magFilter=THREE.LinearFilter;this.shore.needsUpdate=true;
+  const positions:number[]=[],colors:number[]=[],mountainWeights:number[]=[],sandWeights:number[]=[],indices:number[]=[],peaks=mountains(map),vertices=new Map<string,number>(),linear=new THREE.Color();
   type V={x:number;y:number;inside:boolean;coast?:boolean};
   const grid:V[]=[];for(let y=0;y<TERRAIN_HEIGHT;y++)for(let x=0;x<TERRAIN_WIDTH;x++)grid.push({x:x*TERRAIN_STEP,y:y*TERRAIN_STEP,inside:isLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)});
-  const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);mountainWeights.push(Math.max(0,...mountains(map).map(m=>1-THREE.MathUtils.smoothstep(Math.hypot(p.x-m.x,p.y-m.y),m.radius*.7,m.radius*1.15))));positions.push(p.x,p.coast?.08:this.profile.height(p.x,p.y),p.y);const c=this.profile.colour(p.coast?land.x:p.x,p.coast?land.y:p.y);linear.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);colors.push(linear.r,linear.g,linear.b);return i};
+  const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);const peak=peaks.find(m=>Math.hypot(p.x-m.x,p.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS);mountainWeights.push(peak?mountainRelief(map,p.x,p.y)/peak.height:0);sandWeights.push(this.profile.sandiness(p.coast?land.x:p.x,p.coast?land.y:p.y));positions.push(p.x,p.coast?.08:this.profile.height(p.x,p.y),p.y);const c=this.profile.colour(p.coast?land.x:p.x,p.coast?land.y:p.y);linear.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);colors.push(linear.r,linear.g,linear.b);return i};
   const triangle=(vs:V[])=>{
    const land=vs.find(v=>v.inside);if(!land)return;const polygon:V[]=[];
    for(let i=0;i<3;i++){const a=vs[i],b=vs[(i+1)%3];if(a.inside)polygon.push(a);if(a.inside!==b.inside){let lo=0,hi=1;for(let step=0;step<9;step++){const t=(lo+hi)/2;if(isLand(map,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)===a.inside)lo=t;else hi=t}const t=(lo+hi)/2;polygon.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,inside:true,coast:true})}}
    for(let i=1;i<polygon.length-1;i++)indices.push(index(polygon[0],land),index(polygon[i],land),index(polygon[i+1],land));
   };
-  for(let y=0;y<TERRAIN_HEIGHT-1;y++)for(let x=0;x<TERRAIN_WIDTH-1;x++){const i=y*TERRAIN_WIDTH+x,a=grid[i],b=grid[i+1],c=grid[i+TERRAIN_WIDTH],d=grid[i+TERRAIN_WIDTH+1];triangle([a,c,b]);triangle([b,c,d])}
-  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setAttribute('aMountain',new THREE.Float32BufferAttribute(mountainWeights,1));geometry.setIndex(indices);geometry.computeVertexNormals();geometry.computeBoundingSphere();
+  // Mountains are meshed four times finer than rolling ground. Their relief is zero beyond the radius, so the seam with coarse cells is exact.
+  const detailed=(v:V)=>peaks.some(m=>Math.hypot(v.x-m.x,v.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS+TERRAIN_STEP*1.5),point=(x:number,y:number):V=>({x,y,inside:true});
+  for(let y=0;y<TERRAIN_HEIGHT-1;y++)for(let x=0;x<TERRAIN_WIDTH-1;x++){
+   const i=y*TERRAIN_WIDTH+x,a=grid[i],b=grid[i+1],c=grid[i+TERRAIN_WIDTH],d=grid[i+TERRAIN_WIDTH+1];
+   if(a.inside&&b.inside&&c.inside&&d.inside&&(detailed(a)||detailed(b)||detailed(c)||detailed(d))){
+    for(let sy=0;sy<TERRAIN_STEP;sy++)for(let sx=0;sx<TERRAIN_STEP;sx++){const p=point(a.x+sx,a.y+sy),q=point(a.x+sx+1,a.y+sy),r=point(a.x+sx,a.y+sy+1),t=point(a.x+sx+1,a.y+sy+1);
+     // Alternating the diagonal avoids the combed look a regular grid gives to ridges.
+     if((sx+sy)%2)indices.push(index(p,p),index(r,r),index(q,q),index(q,q),index(r,r),index(t,t));else indices.push(index(p,p),index(r,r),index(t,t),index(p,p),index(t,t),index(q,q))}
+    continue;
+   }
+   triangle([a,c,b]);triangle([b,c,d]);
+  }
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setAttribute('aMountain',new THREE.Float32BufferAttribute(mountainWeights,1));geometry.setAttribute('aSand',new THREE.Float32BufferAttribute(sandWeights,1));geometry.setIndex(indices);geometry.computeVertexNormals();geometry.computeBoundingSphere();
   const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});material.onBeforeCompile=shader=>{
-   shader.uniforms.mountainRock={value:surfaceTexture('rock')};shader.vertexShader='attribute float aMountain;varying float vMountain;varying vec3 vTerrain;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTerrain=position;vMountain=aMountain;');
-   shader.fragmentShader='uniform sampler2D mountainRock;varying float vMountain;varying vec3 vTerrain;\nfloat terrainGrain(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\n'+shader.fragmentShader;
-   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat grain=terrainGrain(floor(vTerrain.xz*4.));float fleck=terrainGrain(floor(vTerrain.xz*1.5));diffuseColor.rgb*=.955+grain*.07+fleck*.025;diffuseColor.rgb+=sin(vTerrain.y*5.+fleck*2.)*.006;vec3 rockTex=texture2D(mountainRock,vTerrain.xz*.13+vTerrain.y*.02).rgb;diffuseColor.rgb*=mix(vec3(1.),.65+rockTex*.65,vMountain);');
+   Object.assign(shader.uniforms,{mountainRock:{value:surfaceTexture('rock')},grassDetail:{value:surfaceTexture('grass')},sandDetail:{value:surfaceTexture('sand')},snowDetail:{value:surfaceTexture('snow')},...seasonUniforms});
+   shader.vertexShader='attribute float aMountain;attribute float aSand;varying float vMountain;varying float vSand;varying vec3 vTerrain;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTerrain=position;vMountain=aMountain;vSand=aSand;');
+   shader.fragmentShader=`uniform sampler2D mountainRock;uniform sampler2D grassDetail;uniform sampler2D sandDetail;uniform sampler2D snowDetail;uniform float seasonSnow;uniform vec3 seasonTint;varying float vMountain;varying float vSand;varying vec3 vTerrain;
+float terrainHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float terrainNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(terrainHash(i),terrainHash(i+vec2(1.,0.)),f.x),mix(terrainHash(i+vec2(0.,1.)),terrainHash(i+vec2(1.,1.)),f.x),f.y);}
+`+shader.fragmentShader;
+   // Surface layers are chosen per pixel once the true normal is known: textured grass and sand, rock on cliffs and mountains, then snow.
+   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{
+ vec3 terrainUp=inverseTransformDirection(normal,viewMatrix);float slope=1.-clamp(terrainUp.y,0.,1.);
+ float broad=terrainNoise(vTerrain.xz*.035),fine=terrainNoise(vTerrain.xz*.6),patchy=broad*.6+terrainNoise(vTerrain.xz*.13)*.4;
+ // Two scales of each detail texture hide its repetition; the textures are centred on mid grey, so their product is neutral.
+ vec3 grassTone=texture2D(grassDetail,vTerrain.xz*.19).rgb*texture2D(grassDetail,vTerrain.xz*.027+.37).rgb*4.;
+ vec3 sandTone=texture2D(sandDetail,vTerrain.xz*.23).rgb*texture2D(sandDetail,vTerrain.xz*.041+.11).rgb*4.;
+ float sand=smoothstep(.34,.66,vSand+(broad-.5)*.28);
+ vec3 ground=diffuseColor.rgb*mix(vec3(1.),mix(grassTone,sandTone,sand),mix(.62,.55,sand));
+ ground*=mix(seasonTint,vec3(1.),sand);
+ // Steep faces are sampled across their height as well as from above, so cliff texture does not smear.
+ vec3 rockFlat=texture2D(mountainRock,vTerrain.xz*.11).rgb,rockWall=texture2D(mountainRock,vec2(vTerrain.x+vTerrain.z,vTerrain.y*1.5)*.11).rgb,rockTone=mix(rockFlat,rockWall,smoothstep(.3,.7,slope));
+ float strata=sin(vTerrain.y*1.7+broad*5.)*.5+.5;
+ vec3 rock=mix(vec3(.2,.19,.18),vec3(.46,.43,.39),rockTone.g*.8+strata*.25)*(.8+rockTone*.45);
+ // vMountain is the height within a massif, 0 at its foot and about 1 at the summit: grass gives way to scree, then bare rock.
+ float alpine=vMountain+(patchy-.5)*.16;
+ float cliff=smoothstep(.24,.5,slope+(fine-.5)*.1),massif=step(.0005,vMountain);
+ // On a massif the foothills stay green even where they are steep; rock takes over with height.
+ float rockiness=clamp(mix(cliff,cliff*smoothstep(.1,.34,alpine)+smoothstep(.36,.62,alpine),massif),0.,1.)*(1.-sand*.85);
+ vec3 scree=mix(ground,rock,.4);
+ vec3 surface=mix(mix(ground,scree,smoothstep(.2,.4,alpine)*massif),rock,rockiness);
+ // Summits keep their snow all year; in winter it settles in patches on open ground, thinning on beaches and sliding off steep faces.
+ float summit=smoothstep(.5,.66,alpine)*smoothstep(.88,.5,slope);
+ float settled=seasonSnow*smoothstep(.7-seasonSnow*.24,.82-seasonSnow*.24,patchy+vTerrain.y*.011+vMountain*.6-sand*.4+(fine-.5)*.1)*smoothstep(.76,.34,slope);
+ float snow=clamp(max(summit,settled),0.,1.);
+ // Snow is lit as strongly as everything else, so its albedo sits well below white to keep drifts and shadows readable.
+ vec3 snowTone=vec3(.63,.66,.72)*(.84+texture2D(snowDetail,vTerrain.xz*.09).g*.34);
+ diffuseColor.rgb=mix(surface,snowTone,snow);
+}`);
   };material.customProgramCacheKey=()=>TERRAIN_REVISION;
   for(let face=0;face<indices.length;face+=3){const vs=indices.slice(face,face+3),xs=vs.map(i=>positions[i*3]),zs=vs.map(i=>positions[i*3+2]);for(let y=Math.floor(Math.min(...zs)/4);y<=Math.floor(Math.max(...zs)/4);y++)for(let x=Math.floor(Math.min(...xs)/4);x<=Math.floor(Math.max(...xs)/4);x++){const key=`${x},${y}`,list=this.surfaceCells.get(key)??[];list.push(face);this.surfaceCells.set(key,list)}}
   this.terrain=new THREE.Mesh(geometry,material);this.terrain.receiveShadow=true;this.terrain.castShadow=true;this.renderedTerrain=terrainChunks(geometry,material);
@@ -55,32 +106,68 @@ export class Landscape {
 export const SEA_LEVEL=-.55;
 export const SEA_WAVES=[{x:.065,z:.04,speed:.7,amplitude:.14},{x:-.035,z:.085,speed:1.05,amplitude:.08},{x:.11,z:-.055,speed:.8,amplitude:.045}] as const;
 export function oceanHeight(x:number,z:number,time:number){return SEA_LEVEL+SEA_WAVES.reduce((height,w)=>height+Math.sin(x*w.x+z*w.z+time*w.speed)*w.amplitude,0)}
-/** Normal-mapped swells, depth colour, restrained foam and view-dependent sky reflections. */
-export function oceanMesh(shore:THREE.Texture){
+/** Deep-water colour bands, wind chop with sharp crests, whitecaps, sun glitter and rolling surf at every coast. */
+export function oceanMesh(shore:THREE.Texture,detailed=true){
  const waveExpression=SEA_WAVES.map(w=>`sin(p.x*${w.x}+p.z*${w.z}+time*${w.speed})*${w.amplitude}`).join('+');
+ const swellSlope=(axis:'x'|'z')=>SEA_WAVES.map(w=>`cos(p.x*${w.x}+p.y*${w.z}+time*${w.speed})*${(w[axis]*w.amplitude).toFixed(6)}`).join('+');
  const shader=`uniform float time;uniform sampler2D shore;varying vec3 vWorld;
  float coastDistance(vec2 p){vec2 uv=clamp(p/vec2(${MAP_WIDTH}.,${MAP_HEIGHT}.),0.,1.);return texture2D(shore,uv*vec2(${TERRAIN_WIDTH-1}./${TERRAIN_WIDTH}.,${TERRAIN_HEIGHT-1}./${TERRAIN_HEIGHT}.)+vec2(.5/${TERRAIN_WIDTH}.,.5/${TERRAIN_HEIGHT}.)).r*128.-64.;}
  `;
- const material=new THREE.ShaderMaterial({uniforms:{time:{value:0},shore:{value:shore}},vertexShader:shader+`void main(){vec4 p=modelMatrix*vec4(position,1.);float fade=smoothstep(.5,10.,max(0.,-coastDistance(p.xz)));p.y+=(${waveExpression})*fade;vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:shader+`
+ const material=new THREE.ShaderMaterial({defines:detailed?{DETAILED_SEA:1}:{},uniforms:{time:{value:0},shore:{value:shore}},vertexShader:shader+`void main(){vec4 p=modelMatrix*vec4(position,1.);float fade=smoothstep(.5,10.,max(0.,-coastDistance(p.xz)));p.y+=(${waveExpression})*fade;vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:shader+`
+ float hash(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+ // Wind chop: directional waves with peaked crests, bent by a slow drifting warp so rows never look ruled.
+ float crest(float phase){float s=.5+.5*sin(phase);return s*s;}
+ float chop(vec2 p,float t){
+  vec2 w=p+vec2(noise(p*.021+vec2(t*.013,0.)),noise(p*.021+vec2(7.3,-t*.011)))*26.+vec2(noise(p*.13+vec2(0.,t*.05)),noise(p*.13+vec2(t*.04,3.7)))*3.4;
+  float gust=noise(p*.034+vec2(-t*.02,t*.015)),ruffle=noise(p*.09+vec2(t*.03,5.1));
+  float h=crest(dot(w,vec2(.172,.118))+t*.92)*(.30+.34*gust);
+  h+=crest(dot(w,vec2(-.094,.268))+t*1.21)*(.14+.22*ruffle);
+  h+=crest(dot(w,vec2(.39,-.21))+t*1.63)*(.07+.12*(1.-gust));
+ #ifdef DETAILED_SEA
+  h+=crest(dot(w,vec2(.61,.52))+t*2.1)*.07*ruffle;
+  h+=(noise(w*.9+vec2(t*.4,-t*.3))-.5)*.12;
+ #endif
+  return h;
+ }
  void main(){
   float depth=max(0.,-coastDistance(vWorld.xz));vec2 p=vWorld.xz;
-  float swellX=cos(p.x*.065+p.y*.04+time*.7)*.065*.14+cos(-p.x*.035+p.y*.085+time*1.05)*(-.035)*.08;
-  float swellZ=cos(p.x*.065+p.y*.04+time*.7)*.04*.14+cos(-p.x*.035+p.y*.085+time*1.05)*.085*.08;
-  vec2 ripple=vec2(sin(p.x*.7+p.y*.35+time*1.25)*.035+sin(p.y*1.6-time*1.1)*.016,cos(p.y*.85-p.x*.41+time)*.033+cos(p.x*1.9+time*.8)*.014);
-  vec3 normal=normalize(vec3(-swellX+ripple.x,1.,-swellZ+ripple.y));vec3 eye=normalize(cameraPosition-vWorld),sun=normalize(vec3(-.48,1.,.32));
-  float fresnel=.03+.5*pow(1.-max(0.,dot(normal,eye)),4.);vec3 water=mix(vec3(.25,.48,.47),vec3(.045,.17,.23),smoothstep(1.,58.,depth));
-  float caustic=pow(max(0.,sin(p.x*.42+p.y*.29+time*.5)*sin(p.y*.49-p.x*.18-time*.4)),7.);water+=vec3(.10,.13,.09)*caustic*(1.-smoothstep(1.,18.,depth));
-  float wind=sin(p.x*.78+p.y*.55+time*1.35+sin(p.y*.14)*.7),crossWind=sin(p.y*1.25-p.x*.41-time*1.1);float sparkle=pow(max(0.,wind*crossWind),8.);water*=.98+wind*.025;
-  vec3 reflection=mix(vec3(.34,.48,.57),vec3(.69,.77,.78),max(0.,normal.y));vec3 color=mix(water,reflection,fresnel);
-  vec3 halfVector=normalize(sun+eye);float glint=pow(max(0.,dot(normal,halfVector)),120.);float broad=pow(max(0.,dot(normal,halfVector)),28.);color+=(glint*.6+broad*.06)*vec3(1.,.88,.63)+sparkle*.035*vec3(.65,.82,.88);
-  float irregular=sin(p.x*.23+p.y*.31+sin(p.y*.17)*1.4)*.55+sin(p.y*.63-p.x*.47)*.22;
-  float surf=1.-smoothstep(.1,3.8,abs(depth-(1.7+sin(time*.65+irregular)*.7)));
-  float broken=smoothstep(-.2,.75,sin(p.x*.47+p.y*.61+time*.9)+irregular);float foam=surf*broken*(1.-smoothstep(3.,7.,depth))*.48;
-  color=mix(color,vec3(.78,.85,.78),foam);gl_FragColor=vec4(color,1.);
+  float open=smoothstep(1.,16.,depth);
+  float h0=chop(p,time),e=.55;
+  vec2 slope=vec2(chop(p+vec2(e,0.),time)-h0,chop(p+vec2(0.,e),time)-h0)/e;
+  float swellX=${swellSlope('x')};float swellZ=${swellSlope('z')};
+  vec3 normal=normalize(vec3(-swellX-slope.x*(.28+.5*open),1.,-swellZ-slope.y*(.28+.5*open)));
+  vec3 eye=normalize(cameraPosition-vWorld),sun=normalize(vec3(-.48,1.,.32));
+  // Water body: sand shows through the first steps, then turquoise shelf, then deep blue.
+  vec3 water=mix(vec3(.13,.60,.60),vec3(.030,.335,.46),smoothstep(.5,15.,depth));
+  water=mix(water,vec3(.012,.135,.265),smoothstep(11.,58.,depth));
+  water=mix(vec3(.66,.63,.46),water,.38+.62*smoothstep(0.,3.2,depth));
+  vec2 cp=p+vec2(noise(p*.11+time*.05),noise(p*.11+4.2-time*.04))*5.;float caustic=pow(max(0.,sin(cp.x*.42+cp.y*.29+time*.5)*sin(cp.y*.49-cp.x*.18-time*.4)),5.);water+=vec3(.09,.14,.10)*caustic*(1.-smoothstep(1.,13.,depth));
+  // Crests catch light, troughs fall into shadow.
+  water*=.86+h0*.36;water+=vec3(.02,.09,.10)*smoothstep(.55,.95,h0)*open;
+  float fresnel=.025+.55*pow(1.-max(0.,dot(normal,eye)),4.);
+  vec3 reflection=mix(vec3(.80,.74,.62),vec3(.36,.56,.74),smoothstep(0.,.9,reflect(-eye,normal).y));
+  vec3 color=mix(water,reflection,fresnel);
+  vec3 halfVector=normalize(sun+eye);float specular=max(0.,dot(normal,halfVector));
+  color+=(pow(specular,260.)*1.5+pow(specular,48.)*.11)*vec3(1.,.90,.68);
+  // Whitecaps break on the tallest open-water crests.
+  float lace=noise(p*1.7+vec2(time*.25,-time*.18));
+  float whitecap=smoothstep(.86,.99,h0+(lace-.5)*.22)*smoothstep(8.,30.,depth)*.4;
+  // Surf: three wave fronts roll in over the shelf, break, and leave lacy wash at the waterline.
+  float irregular=noise(p*.07)*2.6+noise(p*.21+3.1)*.9;
+  float front=fract(depth*.115+time*.08+irregular*.33);
+  float roller=smoothstep(0.,.05,front)*(1.-smoothstep(.05,.24,front));
+  float shelf=(1.-smoothstep(3.5,12.,depth))*smoothstep(.6,2.2,depth);
+  float surf=roller*shelf*smoothstep(.3,.72,lace);
+  float swash=.75+sin(time*.7+irregular*2.)*.4;
+  float wash=(1.-smoothstep(swash,swash+.85,depth))*(.62+.38*smoothstep(.2,.65,noise(p*2.6+vec2(time*.12,time*.09))));
+  float foam=clamp(surf*.5+wash*.92+whitecap,0.,1.);
+  color=mix(color,vec3(.93,.96,.94),foam);
+  gl_FragColor=vec4(color,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`});
- const mesh=new THREE.Mesh(new THREE.PlaneGeometry(MAP_WIDTH*2.4,MAP_HEIGHT*2.4,160,120),material);mesh.rotation.x=-Math.PI/2;mesh.position.set(MAP_WIDTH/2,SEA_LEVEL,MAP_HEIGHT/2);mesh.userData.effects=['swells','fresnel','sun_glints','caustics','broken_shore_foam'];return mesh;
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(MAP_WIDTH*2.4,MAP_HEIGHT*2.4,160,120),material);mesh.rotation.x=-Math.PI/2;mesh.position.set(MAP_WIDTH/2,SEA_LEVEL,MAP_HEIGHT/2);mesh.userData.effects=['swells','wind_chop','whitecaps','fresnel','sun_glints','caustics','rolling_surf','shore_wash'];return mesh;
 }
 function cloudTexture(){
  const size=128,bytes=new Uint8Array(size*size),hash=(x:number,y:number)=>{let n=Math.imul((x+32)%32,374761393)^Math.imul((y+32)%32,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295};

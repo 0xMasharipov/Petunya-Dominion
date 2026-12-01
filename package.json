@@ -30,7 +30,9 @@
     "test:realm-browser": "node --import tsx --test tests/realm-browser.test.mjs",
     "assets:realm": "python3 tools/prepare-realm-art.py",
     "assets:polish": "python3 tools/prepare-campaign-polish.py",
-    "test:polish-browser": "node --import tsx tests/campaign-polish-browser.test.mjs"
+    "test:polish-browser": "node --import tsx tests/campaign-polish-browser.test.mjs",
+    "test:living-world-browser": "node --import tsx tests/living-world-browser.test.mjs",
+    "test:meshy-browser": "node --import tsx tests/meshy-browser.test.mjs"
   },
   "dependencies": {
     "fastify": "^5.6.2",

@@ -1,3 +1,4 @@
+import {livingWorld,reservedShip} from './living-world.ts';
 import {PRICES,SCALE,UNITS,type Goods} from '../../content/src/index.ts';
 import {harborPoint,islandAt,seaPoint} from '../../content/src/maps.ts';
 import {add,fixed,holds,reserve,release,space,total} from './inventory.ts';
@@ -30,7 +31,7 @@ export function cancelContract(s:CampaignState,c:TradeContract,lost=false) {
 }
 export function dispatchContract(s:CampaignState,c:TradeContract,carrierId:string) {
  requireRule(c.status==='reserved','error.contract_state');const p=c.proposal,u=s.units[carrierId];
- requireRule(u&&u.nationId===(p.carrierNationId??p.from)&&!u.contractId,'error.carrier');requireRule(total(p.give)<=u.capacity&&total(p.take)<=u.capacity,'error.capacity');
+ requireRule(u&&u.nationId===(p.carrierNationId??p.from)&&!u.contractId&&!reservedShip(s,u.id),'error.carrier');requireRule(total(p.give)<=u.capacity&&total(p.take)<=u.capacity,'error.capacity');
  requireRule(total(u.cargo)===0&&!u.loadedUnitIds?.length&&!u.embarkedOn,'error.carrier');
  const a=s.settlements[p.fromSettlementId],b=s.settlements[p.toSettlementId],maritime=islandAt(s.config.map,a.x,a.y)!==islandAt(s.config.map,b.x,b.y);
  requireRule(maritime?!!UNITS[u.kind]?.ship:u.kind==='caravan','error.carrier');
@@ -68,7 +69,7 @@ export function updateContracts(s:CampaignState) {
    const dest=UNITS[u.kind]?.ship?seaPoint(s.config.map,harborPoint(s.config.map,a)):a;u.orders=[{type:'move',...dest}];u.path=[];
    if(sh){sh.leg='return';sh.cargo={...p.take}}
   } else if(c.status==='returning') {
-   add(b.inventory.outbound,p.take,-1);add(a.inventory.inbound,p.take,-1);add(a.inventory.available,p.take);u.cargo={};u.contractId=null;if(c.shipmentId)delete s.shipments[c.shipmentId];c.status='fulfilled';event(s,'event.contract_fulfilled',[p.from,p.to]);
+   add(b.inventory.outbound,p.take,-1);add(a.inventory.inbound,p.take,-1);add(a.inventory.available,p.take);u.cargo={};u.contractId=null;if(c.shipmentId)delete s.shipments[c.shipmentId];c.status='fulfilled';u.experience=(u.experience??0)+1;event(s,'event.contract_fulfilled',[p.from,p.to]);
    if(c.installment<p.repeat) {try{reserveContract(s,p,c);c.installment++}catch{c.status='expired';c.reason='error.stock'}}
   }
  }
@@ -79,13 +80,14 @@ export function activateLoan(s:CampaignState,l:LoanContract) {
  const n=s.nations[l.borrower];requireRule(l.status==='offered','error.loan_state');
  if(l.lender!=='bank') {const lender=s.nations[l.lender],settlement=s.settlements[l.settlementId];requireRule(settlement?.nationId===n.id,'error.owner');requireRule(lender.gold>=l.principal,'error.gold');requireRule(valueCollateral(l.collateral)>=Math.ceil(l.total*110/100),'error.collateral');requireRule(holds(settlement.inventory.available,l.collateral),'error.stock');add(settlement.inventory.available,l.collateral,-1);add(settlement.inventory.collateral,l.collateral);lender.gold-=l.principal}
  if(l.lender!=='bank'){const t=s.settlements[l.settlementId];l.collateralLocation=harborPoint(s.config.map,t)}
+ if(l.lender==='bank'){const bank=livingWorld(s).bank;requireRule(bank.reserve>=l.principal,'error.bank_liquidity');bank.reserve-=l.principal}
  n.gold+=l.principal;l.status='active';l.started=s.time;l.nextPayment=s.time+300;ledger(s,'ledger.loan',[l.borrower,l.lender],l.principal,l.id);
 }
 export function repay(s:CampaignState,l:LoanContract,amount:number) {
  requireRule(['active','overdue'].includes(l.status),'error.loan_state');const n=s.nations[l.borrower];
  const accrued=Math.floor(l.principal*l.interest*Math.min(l.term,s.time-l.started)/(100*l.term));
  const payoff=l.principal+accrued-l.paid,payment=Math.min(amount,Math.max(0,payoff));requireRule(n.gold>=payment,'error.gold');
- n.gold-=payment;l.paid+=payment;if(l.lender!=='bank')s.nations[l.lender].gold+=payment;ledger(s,'ledger.repayment',[l.borrower,l.lender],payment,l.id);
+ n.gold-=payment;l.paid+=payment;if(l.lender!=='bank')s.nations[l.lender].gold+=payment;else livingWorld(s).bank.reserve+=payment;ledger(s,'ledger.repayment',[l.borrower,l.lender],payment,l.id);
  if(l.paid>=l.principal+accrued){l.status='repaid';if(l.lender!=='bank'){const inv=s.settlements[l.settlementId].inventory;add(inv.collateral,l.collateral,-1);add(inv.available,l.collateral)}event(s,'event.loan_repaid',[l.borrower,l.lender])}
  else {const due=Math.min(l.total,Math.floor((s.time-l.started)/300)*Math.ceil(l.total/(l.term/300)));if(l.paid>=due){l.status='active';delete l.graceUntil;l.nextPayment=l.started+(Math.floor((s.time-l.started)/300)+1)*300}}
 }
