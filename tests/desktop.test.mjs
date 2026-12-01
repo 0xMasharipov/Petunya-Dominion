@@ -39,3 +39,24 @@ test('desktop invitations and external navigation accept only the intended proto
  const token='abcDEF1234567890_';assert.equal(invitationFromURL('petunya://join?invite='+token),token);for(const url of ['https://evil.test/?invite='+token,'petunya://other?invite='+token,'petunya://join?invite=x'])assert.equal(invitationFromURL(url),null);
  assert.equal(trustedExternal('https://github.com/0xMasharipov/Petunya-Dominion/releases/latest'),'https://github.com/0xMasharipov/Petunya-Dominion/releases/latest');for(const url of ['javascript:alert(1)','file:///etc/passwd','https://github.com.evil.test/'])assert.equal(trustedExternal(url),null);
 });
+
+test('startup retries transient network failures but preserves fatal errors and closed windows',async()=>{
+ const {loadLocalGame}=await import('../apps/desktop/src/startup.mjs');let calls=0;const waits=[],retries=[];
+ const window={isDestroyed:()=>false,loadURL:async url=>{assert.equal(url,'http://127.0.0.1:43437/');if(++calls<3)throw Object.assign(new Error('Network Service restarted'),{errno:-2})}};
+ assert.deepEqual(await loadLocalGame(window,'http://127.0.0.1:43437/',{wait:async ms=>waits.push(ms),onRetry:r=>retries.push(r)}),{attempts:3});assert.deepEqual(waits,[250,750]);assert.equal(retries.length,2);
+ const fatal=Object.assign(new Error('Access denied'),{errno:-10});await assert.rejects(loadLocalGame({isDestroyed:()=>false,loadURL:async()=>{throw fatal}},'local',{wait:async()=>assert.fail('Fatal errors must not retry')}),error=>error===fatal);
+ calls=0;const persistent=Object.assign(new Error('Persistent failure'),{errno:-2});await assert.rejects(loadLocalGame({isDestroyed:()=>false,loadURL:async()=>{calls++;throw persistent}},'local',{wait:async()=>{}}),error=>error===persistent);assert.equal(calls,4);
+ await assert.rejects(loadLocalGame({isDestroyed:()=>true,loadURL:async()=>assert.fail('Closed window must not load')},'local'),/closed during startup/);
+});
+test('Linux network compatibility preserves other features and does not disable the sandbox',async()=>{
+ const {configureNetworkCompatibility,isNetworkFailure}=await import('../apps/desktop/src/startup.mjs'),switches=new Map([['enable-features','ExistingFeature']]),commandLine={getSwitchValue:key=>switches.get(key)??'',appendSwitch:(key,value)=>switches.set(key,value)};
+ assert.equal(configureNetworkCompatibility(commandLine,{platform:'linux',argv:[]}),false);assert.equal(configureNetworkCompatibility(commandLine,{platform:'win32',argv:['--petunya-network-compatibility']}),false);
+ assert.equal(configureNetworkCompatibility(commandLine,{platform:'linux',argv:['--petunya-network-compatibility']}),true);assert.equal(switches.get('enable-features'),'ExistingFeature,NetworkServiceInProcess2');assert.equal(switches.has('no-sandbox'),false);
+ assert.equal(isNetworkFailure({type:'Utility',name:'Network Service',reason:'crashed'}),true);assert.equal(isNetworkFailure({type:'Utility',serviceName:'network.mojom.NetworkService',reason:'launch-failed'}),true);assert.equal(isNetworkFailure({type:'GPU',reason:'crashed'}),false);assert.equal(isNetworkFailure({type:'Utility',name:'Network Service',reason:'clean-exit'}),false);
+});
+
+test('a navigation left pending by a dead network helper times out and stops after bounded retries',async()=>{
+ const {loadLocalGame}=await import('../apps/desktop/src/startup.mjs');let loads=0,stops=0;
+ const window={isDestroyed:()=>false,loadURL:()=>{loads++;return new Promise(()=>{})},webContents:{stop:()=>stops++}};
+ await assert.rejects(loadLocalGame(window,'http://127.0.0.1/',{timeoutMs:2,wait:async()=>{}}),/navigation timed out/);assert.equal(loads,4);assert.equal(stops,4);
+});

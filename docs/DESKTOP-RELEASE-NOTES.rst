@@ -1,33 +1,27 @@
-Petunya Dominion 0.4.1 — The Harbor Update
-=========================================
+Petunya Dominion 0.4.2 — Desktop startup recovery
+================================================
 
-* Browse active multiplayer rooms. Create an open room or protect a private room
-  with a password; invitations to a private room also require its password.
-* Configure your nation name, colours and flag before sailing. The lobby shows
-  every nation's flag and readiness, with a new painted harbor backdrop.
-* Graphics settings include Low, Medium and High, shadows, resolution and texture
-  filtering. Low keeps the same building and character models, reduces triangles
-  and disables dynamic shadows. Surface textures are clearer.
-* New textured Meshy civic center and trading harbor, masonry quay foundations,
-  coping stones and steps down to the working piers.
-* Purchase concrete or marble courtyards beneath civic and royal buildings.
-* New Meshy citizens and infantry, with rigged walking and running assets.
-  Citizens walk through the city and stop when the campaign is paused.
-* Civic placement focuses on a legal inland district for the current player's
-  settlement. All seats are covered by placement regressions on every current map.
-* Fixed website and desktop invitation links for online-server invitation tokens.
-* Fixed local Windows campaign persistence rejecting directory flushes.
-* A quieter Windows setup: painted harbor artwork and warm native wizard colours.
+* Recover local-page navigation after Electron's Network Service crashes instead
+  of immediately closing the game. Stalled navigation also has a bounded timeout.
+* On Linux, repeated network-helper failures trigger one restart in compatibility
+  mode. Renderer sandboxing, context isolation and web security remain enabled.
+* Fix the desktop content policy blocking WebAssembly used for model polygon
+  reduction and embedded fonts. JavaScript unsafe-eval remains disallowed.
+* Test normal sandboxed startup, a deliberately terminated network helper, Linux
+  compatibility mode, and the actual AppImage launcher before publication.
+* Update the GitHub updater and release links to Petunya-Dominion. Existing links
+  to the old repository continue to redirect to the same releases.
+
+Includes the Harbor Update's graphics controls, public/password rooms, flag setup,
+new harbor and civic-center models, purchasable courtyards and animated citizens.
 
 Windows x64: run the Setup.exe. This build is not code-signed.
-Linux x64: allow the AppImage to execute in file properties and open it. If FUSE
-is unavailable, use --appimage-extract-and-run. Keep it in a writable folder for
-automatic updates. AppImage updates replace the executable in place.
+Linux x64: give the AppImage execution permission and open it. If FUSE is missing,
+use --appimage-extract-and-run. Keep the AppImage in a writable folder for updates.
 
-Windows and Linux share the same online multiplayer server. Internet is required.
-Game artwork and models are bundled. Updates download in the background; restart
-and install when ready. Existing campaigns remain saved online. Keep recovery
-codes private; they restore your seat on another machine.
+If diagnosing a persistent Linux networking problem, the compatibility mode can
+also be selected explicitly with --petunya-network-compatibility.
 
-Open an invitation on petunya.online and choose Open in game, or paste the link
-into Multiplayer in the installed game. Room passwords are shared separately.
+Windows and Linux share the online campaign service at https://petunya.online.
+Internet is required for campaigns, including solo play. Bundled artwork and
+models load locally. Keep campaign recovery codes private.

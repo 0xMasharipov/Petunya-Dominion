@@ -60,6 +60,12 @@ jobs:
           profile petunya-ci "${GITHUB_WORKSPACE}/release/linux-unpacked/petunya-dominion" flags=(unconfined) {
             userns,
           }
+          profile petunya-appimage-ci "/tmp/appimage_extracted_*/petunya-dominion" flags=(unconfined) {
+            userns,
+          }
+          profile petunya-unshare-ci "/usr/bin/unshare" flags=(unconfined) {
+            userns,
+          }
           PROFILE
           sudo apparmor_parser -r /etc/apparmor.d/petunya-ci
       - name: Test the packaged game

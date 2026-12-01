@@ -33,7 +33,7 @@ export async function startDesktopServer({assets,upstream=DEFAULT_SERVER,port=DE
    if(!extname(file))file=resolve(root,'index.html');
    const info=await stat(file);if(!info.isFile())return fail(404,'error.asset');
    res.setHeader('content-type',TYPES[extname(file)]??'application/octet-stream');res.setHeader('content-length',info.size);res.setHeader('x-content-type-options','nosniff');
-   res.setHeader('content-security-policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' ws:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'");
+   res.setHeader('content-security-policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' ws:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'");
    if(req.method==='HEAD')res.end();else createReadStream(file).on('error',()=>res.destroy()).pipe(res);
   }catch(error){if(!res.headersSent)fail(error?.code==='ENOENT'?404:502,'serverUnavailable');else res.destroy()}
  });
