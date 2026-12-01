@@ -9,7 +9,7 @@ permissions:
   attestations: write
 jobs:
   attest-source:
-    if: github.repository == '0xMasharipov/Petunya_Wars'
+    if: github.repository == '0xMasharipov/Petunya-Dominion'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

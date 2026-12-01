@@ -48,7 +48,7 @@ Updates and publication
 -----------------------
 
 ``electron-updater`` uses the public GitHub provider for
-https://github.com/0xMasharipov/Petunya_Wars. Packaged NSIS and AppImage clients
+https://github.com/0xMasharipov/Petunya-Dominion. Packaged NSIS and AppImage clients
 check on startup and every four hours. Updates download automatically, use the
 artifact-verified SHA-512 metadata, and install only after the player requests a
 restart and confirms. A network failure leaves the current game usable. Unpacked

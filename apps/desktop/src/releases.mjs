@@ -1,4 +1,4 @@
-export const REPOSITORY={owner:'0xMasharipov',repo:'Petunya_Wars'};
+export const REPOSITORY={owner:'0xMasharipov',repo:'Petunya-Dominion'};
 export const RELEASES_URL=`https://github.com/${REPOSITORY.owner}/${REPOSITORY.repo}/releases/latest`;
 export function invitationFromURL(value){
  try{const url=new URL(value);if(url.protocol!=='petunya:'||url.hostname!=='join')return null;const token=url.searchParams.get('invite');return token&&/^(?:[A-Za-z0-9_-]{16,160}|[a-f0-9-]{36}\.[A-Za-z0-9_-]{32})$/.test(token)?token:null}catch{return null}

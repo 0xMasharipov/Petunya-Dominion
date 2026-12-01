@@ -6,7 +6,7 @@ Intellectual Property and AI Usage Policy
 
 Project: Petunya Dominion
 Maintainer and project authorship claimant: ``0xMasharipov``
-Official repository: https://github.com/0xMasharipov/Petunya_Wars
+Official repository: https://github.com/0xMasharipov/Petunya-Dominion
 Policy effective date: 2026-12-01
 
 Ownership and license boundaries

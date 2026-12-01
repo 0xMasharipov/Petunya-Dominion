@@ -89,7 +89,7 @@ LIABILITY, CONSUMER PROTECTION, OR OTHER RIGHTS THAT CANNOT LAWFULLY BE EXCLUDED
 
 8. Permission requests
 
-Contact the maintainer through https://github.com/0xMasharipov/Petunya_Wars or
+Contact the maintainer through https://github.com/0xMasharipov/Petunya-Dominion or
 https://github.com/0xMasharipov. Additional permissions must identify the material,
 permitted use, and approving rights holder. This is a custom proprietary license,
 not an OSI-approved open-source license or a certification of legal ownership.

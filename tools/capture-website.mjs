@@ -3,7 +3,7 @@
 import {readFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {chromium} from '@playwright/test';
-const out=process.argv[2]??'artifacts/website',root=path.resolve('apps/web/dist-website'),repo='https://github.com/0xMasharipov/Petunya_Wars';
+const out=process.argv[2]??'artifacts/website',root=path.resolve('apps/web/dist-website'),repo='https://github.com/0xMasharipov/Petunya-Dominion';
 const release={tag_name:'v0.3.0',html_url:repo+'/releases/tag/v0.3.0',published_at:'2026-12-01T00:00:00Z',body:'',assets:['Petunya-Dominion-0.3.0-Windows-x64-Setup.exe','Petunya-Dominion-0.3.0-Linux-x86_64.AppImage'].map(name=>({name,size:3e8,browser_download_url:repo+'/releases/download/v0.3.0/'+name}))};
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json','.ico':'image/x-icon'};
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM??'/usr/bin/chromium',args:['--no-sandbox']});

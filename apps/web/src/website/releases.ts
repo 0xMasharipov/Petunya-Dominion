@@ -1,4 +1,4 @@
-export const GITHUB_REPO='0xMasharipov/Petunya_Wars';
+export const GITHUB_REPO='0xMasharipov/Petunya-Dominion';
 export const RELEASES_URL=`https://github.com/${GITHUB_REPO}/releases/latest`;
 export const RELEASE_API=`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export interface Release {tag_name:string;html_url:string;published_at:string;body:string;assets:{name:string;size:number;browser_download_url:string}[]}

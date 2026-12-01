@@ -4,7 +4,7 @@ services:
   - type: web
     name: petunya-wars-game
     runtime: docker
-    repo: https://github.com/0xMasharipov/Petunya_Wars
+    repo: https://github.com/0xMasharipov/Petunya-Dominion
     branch: main
     region: frankfurt
     plan: 1c-2g

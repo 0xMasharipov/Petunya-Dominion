@@ -8,7 +8,7 @@ Claim and evidence
 -------------------
 
 ``0xMasharipov`` is the maintainer and identified project authorship claimant.
-The official repository is https://github.com/0xMasharipov/Petunya_Wars. Other
+The official repository is https://github.com/0xMasharipov/Petunya-Dominion. Other
 contributors and independently licensed components retain their own rights.
 The policy makes no assertion that every generated asset has exclusive copyright.
 
@@ -49,13 +49,13 @@ origin; a locally generated JSON/hash alone is not a signed authorship proof.
 Verify a signed source record
 ------------------------------
 
-Choose a successful run of the `Source provenance workflow <https://github.com/0xMasharipov/Petunya_Wars/actions/workflows/provenance.yml>`_.
+Choose a successful run of the `Source provenance workflow <https://github.com/0xMasharipov/Petunya-Dominion/actions/workflows/provenance.yml>`_.
 Use GitHub CLI with your normal account authentication::
 
-   gh run list --repo 0xMasharipov/Petunya_Wars --workflow provenance.yml
-   gh run download RUN_ID --repo 0xMasharipov/Petunya_Wars --name project-provenance --dir provenance
-   gh attestation verify provenance/source-origin.json --repo 0xMasharipov/Petunya_Wars --bundle provenance/source-origin.sigstore.json --signer-workflow 0xMasharipov/Petunya_Wars/.github/workflows/provenance.yml
-   gh attestation verify provenance/source-inventory.spdx.json --repo 0xMasharipov/Petunya_Wars --bundle provenance/source-origin.sigstore.json --signer-workflow 0xMasharipov/Petunya_Wars/.github/workflows/provenance.yml
+   gh run list --repo 0xMasharipov/Petunya-Dominion --workflow provenance.yml
+   gh run download RUN_ID --repo 0xMasharipov/Petunya-Dominion --name project-provenance --dir provenance
+   gh attestation verify provenance/source-origin.json --repo 0xMasharipov/Petunya-Dominion --bundle provenance/source-origin.sigstore.json --signer-workflow 0xMasharipov/Petunya-Dominion/.github/workflows/provenance.yml
+   gh attestation verify provenance/source-inventory.spdx.json --repo 0xMasharipov/Petunya-Dominion --bundle provenance/source-origin.sigstore.json --signer-workflow 0xMasharipov/Petunya-Dominion/.github/workflows/provenance.yml
 
 Read the verified signing identity, source commit and workflow details. Compare
 ``sourceCommit`` to the intended public commit; an authentic older snapshot is
@@ -70,8 +70,8 @@ Installer provenance
 Future desktop release jobs attest the executable/AppImage **after building and
 testing it in the same native job**. Verify those downloads with::
 
-   gh attestation verify ./Petunya-Dominion-VERSION-Windows-x64-Setup.exe --repo 0xMasharipov/Petunya_Wars --signer-workflow 0xMasharipov/Petunya_Wars/.github/workflows/desktop-release.yml
-   gh attestation verify ./Petunya-Dominion-VERSION-Linux-x86_64.AppImage --repo 0xMasharipov/Petunya_Wars --signer-workflow 0xMasharipov/Petunya_Wars/.github/workflows/desktop-release.yml
+   gh attestation verify ./Petunya-Dominion-VERSION-Windows-x64-Setup.exe --repo 0xMasharipov/Petunya-Dominion --signer-workflow 0xMasharipov/Petunya-Dominion/.github/workflows/desktop-release.yml
+   gh attestation verify ./Petunya-Dominion-VERSION-Linux-x86_64.AppImage --repo 0xMasharipov/Petunya-Dominion --signer-workflow 0xMasharipov/Petunya-Dominion/.github/workflows/desktop-release.yml
 
 The existing v0.3.0 installers were built before installer attestation was added.
 Use that release's published ``SHA256SUMS.txt``; do not claim a later source-record
@@ -95,3 +95,17 @@ References
 * `GitHub artifact attestations <https://docs.github.com/en/actions/concepts/security/artifact-attestations>`_
 * `Generate and verify attestations <https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations>`_
 * `SPDX license expressions <https://spdx.github.io/spdx-spec/v2.2.2/SPDX-license-expressions/>`_
+
+Repository rename and historical attestations
+--------------------------------------------
+
+The repository was renamed from ``0xMasharipov/Petunya_Wars`` to
+``0xMasharipov/Petunya-Dominion`` on 2026-12-01. Existing source records and
+release attestations through v0.4.1 retain their original signed repository and
+workflow identity. Do not edit historical inventories or signature bundles.
+
+For those earlier attestations, use ``--repo 0xMasharipov/Petunya_Wars`` and
+``--signer-workflow 0xMasharipov/Petunya_Wars/.github/workflows/provenance.yml``
+(or ``desktop-release.yml`` for installers). The commands above use the new
+identity for attestations generated after the rename. GitHub redirects the old
+repository and release URLs to the new location.
