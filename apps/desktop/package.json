@@ -1,7 +1,7 @@
 {
   "name": "@petunya/desktop",
   "productName": "Petunya Dominion",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Build your nation and command the seas. Cross-platform island strategy.",
   "author": "Petunya Dominion",

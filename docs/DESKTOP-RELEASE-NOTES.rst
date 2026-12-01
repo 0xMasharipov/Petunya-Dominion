@@ -1,4 +1,4 @@
-Petunya Dominion 0.4.0 — The Harbor Update
+Petunya Dominion 0.4.1 — The Harbor Update
 =========================================
 
 * Browse active multiplayer rooms. Create an open room or protect a private room
@@ -16,6 +16,7 @@ Petunya Dominion 0.4.0 — The Harbor Update
 * Civic placement focuses on a legal inland district for the current player's
   settlement. All seats are covered by placement regressions on every current map.
 * Fixed website and desktop invitation links for online-server invitation tokens.
+* Fixed local Windows campaign persistence rejecting directory flushes.
 * A quieter Windows setup: painted harbor artwork and warm native wizard colours.
 
 Windows x64: run the Setup.exe. This build is not code-signed.

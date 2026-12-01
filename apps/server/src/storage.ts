@@ -9,7 +9,10 @@ export class FileRepository implements Repository {
  private tail:Promise<unknown>=Promise.resolve();private directory:string;constructor(directory:string){this.directory=directory}
  async initialize(){await mkdir(this.directory,{recursive:true})}
  private async document<T>(name:string,fallback:T):Promise<T>{try{return JSON.parse(await readFile(join(this.directory,name),'utf8'))}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return fallback;throw e}}
- private async write(name:string,data:unknown){const path=join(this.directory,name),tmp=path+'.tmp';await mkdir(dirname(path),{recursive:true});const handle=await open(tmp,'w',0o600);try{await handle.writeFile(JSON.stringify(data));await handle.sync()}finally{await handle.close()}await rename(tmp,path);const directory=await open(dirname(path),'r');try{await directory.sync()}finally{await directory.close()}}
+ private async write(name:string,data:unknown){const path=join(this.directory,name),tmp=path+'.tmp';await mkdir(dirname(path),{recursive:true});const handle=await open(tmp,'w',0o600);try{await handle.writeFile(JSON.stringify(data));await handle.sync()}finally{await handle.close()}await rename(tmp,path);
+  // Windows rejects fsync on directory handles; file data was synced before rename.
+  if(process.platform==='win32')return;
+  const directory=await open(dirname(path),'r');try{await directory.sync()}finally{await directory.close()}}
  private serial<T>(fn:()=>Promise<T>):Promise<T>{const p=this.tail.then(fn);this.tail=p.catch(()=>{});return p}
  async list(){return this.document<{id:string;name:string}[]>('index.json',[])}
  async load(id:string){return this.document<RecordState|null>(id+'.json',null)}
