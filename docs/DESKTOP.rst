@@ -5,7 +5,10 @@ The public site is an information/download page. ``npm run website:build`` emits
 ``apps/web/dist-website`` with marketing artwork only, no game GLBs. The page
 reads the latest public GitHub Release and selects its Windows x64 Setup.exe and
 Linux x64 AppImage assets by filename. On API failure it links to GitHub Releases
-without inventing an available version. English and Turkish are supported.
+without inventing an available version. English and Turkish are supported. The page preserves the Dominion navy/gold
+art direction, seal and wordmark with native CSS, self-hosted Manrope/Cinzel and
+light/dark themes. Design variance is 7, motion 3 and visual density 4. Responsive
+WebP copies keep the full-resolution game art out of the website critical path.
 
 The installed game bundles ``apps/web/dist`` in its resources/game directory.
 Three.js models, textures, fonts and sound are served from the local installation
