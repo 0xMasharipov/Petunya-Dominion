@@ -23,6 +23,26 @@
     {
       "from": "packaging/windows/assets/icon.png",
       "to": "icon.png"
+    },
+    {
+      "from": "LICENSE",
+      "to": "legal/LICENSE"
+    },
+    {
+      "from": "NOTICE",
+      "to": "legal/NOTICE"
+    },
+    {
+      "from": "INTELLECTUAL-PROPERTY.rst",
+      "to": "legal/INTELLECTUAL-PROPERTY.rst"
+    },
+    {
+      "from": "THIRD-PARTY-NOTICES.rst",
+      "to": "legal/THIRD-PARTY-NOTICES.rst"
+    },
+    {
+      "from": "docs/licenses",
+      "to": "legal/third-party"
     }
   ],
   "asar": true,
@@ -71,7 +91,8 @@
     "installerSidebar": "packaging/windows/assets/installerSidebar.bmp",
     "uninstallerSidebar": "packaging/windows/assets/uninstallerSidebar.bmp",
     "deleteAppDataOnUninstall": false,
-    "include": "packaging/windows/installer.nsh"
+    "include": "packaging/windows/installer.nsh",
+    "license": "LICENSE"
   },
   "linux": {
     "target": [

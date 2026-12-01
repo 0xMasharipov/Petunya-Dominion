@@ -1,6 +1,12 @@
-.. image:: docs/images/petunya-dominion-banner.png
-   :alt: Petunya Dominion — build your nation, command the seas
-   :target: https://petunya-wars.vercel.app
+.. SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
+.. SPDX-FileCopyrightText: 2026 0xMasharipov and the respective contributors
+
+.. image:: apps/web/public/assets/dominion/wordmark-v4.png
+   :alt: Petunya Dominion wordmark
+   :width: 620
+   :align: center
+   :target: https://petunya.online
+
 
 
 Petunya Dominion
@@ -9,7 +15,78 @@ Petunya Dominion
 
 An island strategy game about founding ports, building cities, moving goods and commanding fleets. Play solo against bots or share an authoritative campaign with friends, in English or Turkish.
 
-`Play online → <https://petunya-wars.vercel.app>`_ · `Asset licenses <docs/licenses>`_
+`Website and latest downloads <https://petunya.online>`_ | `GitHub Releases <https://github.com/0xMasharipov/Petunya_Wars/releases/latest>`_ | `Desktop guide <docs/DESKTOP.rst>`_ | `License <LICENSE>`_
+
+.. image:: docs/images/petunya-dominion-banner.png
+   :alt: Petunya Dominion harbor, city and open sea
+   :target: https://petunya.online
+
+Precompiled Windows and Linux downloads
+---------------------------------------
+
+No Node.js, model-generation account or development tools are needed to play an
+official desktop build. Models, textures, fonts, artwork and audio are bundled
+with the game. An **internet connection is required for campaigns**, including
+solo campaigns against bots. Windows and Linux use the same multiplayer service.
+
+Use `petunya.online <https://petunya.online>`_ for downloads fetched from the
+latest GitHub Release. The links below identify the published **v0.3.0** build;
+the website and `latest release page <https://github.com/0xMasharipov/Petunya_Wars/releases/latest>`_
+remain the place to get newer versions.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 44 38
+
+   * - Platform
+     - Precompiled application
+     - Install and run
+   * - Windows x64
+     - `Download Setup.exe <https://github.com/0xMasharipov/Petunya_Wars/releases/download/v0.3.0/Petunya-Dominion-0.3.0-Windows-x64-Setup.exe>`_
+     - Run the installer on Windows 10 or later. Choose the installation folder
+       and open Petunya Dominion. The current installer is unsigned.
+   * - Linux x64
+     - `Download AppImage <https://github.com/0xMasharipov/Petunya_Wars/releases/download/v0.3.0/Petunya-Dominion-0.3.0-Linux-x86_64.AppImage>`_
+     - Give the file execution permission and open it. Keep it in a writable
+       folder so the updater can replace it.
+
+On Linux::
+
+   chmod +x Petunya-Dominion-0.3.0-Linux-x86_64.AppImage
+   ./Petunya-Dominion-0.3.0-Linux-x86_64.AppImage
+
+If FUSE is unavailable, run the AppImage with ``--appimage-extract-and-run``.
+Enable hardware acceleration for the 3D world; Low graphics is available in
+Settings. Hardware-specific performance and campaign balance remain ongoing work.
+
+Updates and download verification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Installed Windows and Linux builds check **GitHub Releases on startup and every
+four hours**. New versions download in the background. Choose **Restart and
+install** when ready; the application asks before restarting. Campaigns remain
+saved on the online server. The website refreshes its GitHub release listing
+periodically while open. An outage leaves the installed version available, but
+campaign play still requires the multiplayer service.
+
+Release assets include ``SHA256SUMS.txt`` and platform update metadata. Download
+the checksum file from the **same release** as the application, then compare::
+
+   # Linux, from the download directory:
+   sha256sum Petunya-Dominion-0.3.0-Linux-x86_64.AppImage
+
+On Windows PowerShell::
+
+   Get-FileHash .\Petunya-Dominion-0.3.0-Windows-x64-Setup.exe -Algorithm SHA256
+
+Compare the result with that file's entry in ``SHA256SUMS.txt``. A matching digest
+establishes agreement with that reference, not legal authorship or code-signing.
+Source attestations and future installer attestation commands are explained in
+`the authorship and provenance guide <docs/AUTHORSHIP.rst>`_.
+
+.. contents:: Explore the project
+   :local:
+   :depth: 1
 
 Build a nation of your own
 --------------------------
@@ -48,7 +125,25 @@ graphics uses the generated assets; see
 
 The `Windows installer artwork pack <packaging/windows/README.rst>`_ includes
 generated harbor illustrations, NSIS bitmaps, matching Windows icons and an
-interactive four-screen preview. The desktop installer itself is not built yet.
+interactive four-screen preview. Windows and Linux applications are now published on GitHub Releases; the desktop guide explains packaging and updates.
+
+Build desktop versions from source
+----------------------------------
+
+For development and private evaluation under the project license, use Node 24
+and the tracked lockfile::
+
+   npm ci
+   node node_modules/electron/install.js
+   npm run desktop:build
+   npm run desktop:dev
+
+Build ``npm run desktop:windows`` for the NSIS installer or
+``npm run desktop:linux`` for the AppImage. Outputs go to ``release/``. Native
+Windows and Linux GitHub runners validate each release; Windows packaging from
+Linux also needs Wine. ``npm run test:desktop`` checks the multiplayer bridge and
+updater behavior. ``npm run website:dev`` runs the information/download page
+separately. See `docs/DESKTOP.rst <docs/DESKTOP.rst>`_ for the complete workflow.
 
 Run locally
 -----------
@@ -85,7 +180,14 @@ Invite friends
 ~~~~~~~~~~~~~~
 
 
-Online, share invitations from your campaign lobby. On one computer, use separate browser profiles so each player has their own seat cookie.
+For desktop multiplayer, every player installs a current Windows or Linux build.
+Create a multiplayer campaign and share the invitation from its lobby. The HTTPS
+invitation page offers **Open in game**, or your friend can paste the link in the
+game's Multiplayer screen. The ``petunya://`` handler opens installed clients;
+unclaimed seats can remain bots. Keep your recovery code private.
+
+For local browser development, use separate browser profiles so each player has
+their own seat cookie.
 
 On a LAN, run the game on one computer and have everyone—including the host—open its local address, such as ``http://192.168.1.50:5173``. Create the campaign from that address so invitations use it. Vite listens on all network interfaces; allow inbound port 5173 if your firewall requires it. Only the host needs to install the game.
 
@@ -153,6 +255,7 @@ Development and checks
    npm test
    npm run content:check
    npm run build
+   npm run test:legal
 
 
 Core checks cover simulation, privacy, strict commands, heraldry persistence, maps, solo bots, economy, transports, storage, recovery, audio and legacy behavior. A socket test explicitly skips when the execution environment prohibits local binding. Content validation checks catalogs, translations, map starts, resource access and runtime asset fingerprints.
@@ -174,7 +277,11 @@ Hosting
 -------
 
 
-**`Production game <https://petunya-wars.vercel.app>`_** is hosted on Vercel. `vercel.json <vercel.json>`_ builds the browser workspace and routes campaign requests to ``api/game.ts``. The private Upstash Redis integration supplies server-only ``KV_REST_API_URL`` and ``KV_REST_API_TOKEN``; its database must be retained across deployments. No generation keys are needed to play.
+**`petunya.online <https://petunya.online>`_** hosts the game-information and
+download website on Vercel. ``npm run website:build`` produces a separate,
+lightweight marketing build; the website does not load the game models.
+`vercel.json <vercel.json>`_ also routes campaign requests to ``api/game.ts``.
+Desktop clients load their own installed assets and use that shared API. The private Upstash Redis integration supplies server-only ``KV_REST_API_URL`` and ``KV_REST_API_TOKEN``; its database must be retained across deployments. No generation keys are needed to play.
 
 The hosted client polls every 1.5 seconds and receives committed command results immediately. Redis compare-and-swap transactions coordinate function instances and retain saves, identities, finances and idempotent results. Missed heartbeats pause the campaign. Local play keeps WebSockets.
 
@@ -184,7 +291,7 @@ The hosted client polls every 1.5 seconds and receives committed command results
    npm run deploy:vercel
 
 
-The deploy helper keeps credentials in the child environment and redacts them from output. Keep local secrets in ignored environment files. Raw model downloads and art masters are excluded from Vercel uploads; the compiled runtime assets are included. Git-triggered production deploys are disabled; publish explicitly after validation.
+The deploy helper keeps credentials in the child environment and redacts them from output. Keep local secrets in ignored environment files. Raw model downloads, art masters and runtime model packs are excluded from website deployments; installed desktop builds carry the game assets. Git-triggered production deploys are disabled; publish explicitly after validation.
 
 For self-hosting, Docker Compose supplies Caddy, the game server and PostgreSQL. The optional `Render Blueprint <render.yaml>`_ uses paid compute and has not been verified as a live deployment. Static hosting alone cannot run the multiplayer authority.
 
@@ -197,8 +304,10 @@ Project layout and artwork
 
    * - Path
      - Purpose
+   * - ``apps/desktop``
+     - Windows/Linux launcher, bundled-asset server, invitations and GitHub updater
    * - ``apps/web``
-     - React client, Three.js world, flag studio and preserved practice client
+     - React game, Three.js world, flag studio and the separate download website
    * - ``apps/server``, ``api``
      - Local WebSocket server, Vercel HTTP authority and durable persistence
    * - ``packages/content``
@@ -210,7 +319,11 @@ Project layout and artwork
    * - ``tools``, ``tests``
      - Builds, asset preparation, validation and regression checks
    * - ``docs``
-     - Runtime asset metadata, source artwork, licenses and verification
+     - Gameplay, desktop distribution, asset provenance, licensing and verification
+   * - ``.github/workflows``
+     - Native desktop builds, release checks and signed provenance
+   * - ``LICENSE``, ``NOTICE``, ``REUSE.toml``
+     - Project permissions, notices and SPDX file-family declarations
 
 
 Runtime meshes derived from **Free 3D Modular Game Assets for Prototyping** by Rgsdev and **Ultimate Nature Pack** and **Farm Animals Animated** by Quaternius ship with their `CC0 license texts <docs/licenses>`_. Optional raw downloads belong in ignored ``models/``; running the game or its checks does not require them. Rebuilding those meshes uses ``npm run assets:modular`` and ``npm run assets:nature`` after restoring the source packs.
@@ -223,10 +336,58 @@ Sound is opt-in and listed in `the audio manifest <docs/audio-assets.json>`_ wit
 
 Waterfront buildings (harbour, fishing hut, shipyard, piers, lighthouse, battery) must stand within three tiles of the sea; the client draws their stone quay and timber jetties into the water. Seasons last fifteen campaign minutes each: in winter snow falls, settles in patches on open ground and roofs, and thaws in early spring, while summits keep a cap all year. Ground textures come from ``node tools/generate-terrain-textures.mjs`` (billable, needs ImageMagick and the ignored local key), and ``node --import tsx tools/capture-world.mjs [map]`` frames harbour, town and mountain views of a built client (``TIME=3200`` for winter, ``PLACE=1`` for the placement preview).
 
-Copyright and asset credits
---------------------------
+Harbour quays are paved, decked and stocked with cargo from the KayKit Dungeon pack (CC0), baked into one mesh per quay. Wild herds of sheep, horses, pigs and llamas from Quaternius' Farm Animals pack (CC0) roam open land; the campaign seed decides where they live, they are scenery only, and a herd leaves once its range is built on.
 
-© 2026 0xMasharipov. Game development and original project assets are credited to 0xMasharipov. Third-party assets remain under their respective licenses, including Rgsdev, Kay Lousberg (KayKit), Quaternius, Phosphor Icons, and the Cinzel and Manrope font contributors. Provider notices and license texts remain in ``docs/licenses/`` and the runtime asset packs.
+Intellectual Property and AI Usage Policy
+-----------------------------------------
+
+Copyright © 2026 **0xMasharipov** and the respective contributors, for rights they
+actually hold. Original project material uses the custom proprietary
+``LicenseRef-Petunya-Proprietary-1.0`` terms in `LICENSE <LICENSE>`_. This is a
+publicly inspectable project, not an open-source license grant.
+
+Personal play, private noncommercial study/modification and sessions with friends,
+and gameplay recordings/reviews are allowed within the license. Commercial reuse,
+public modified distributions, asset repackaging and other reserved uses need the
+applicable written permission. GitHub's platform viewing/forking rights, mandatory
+legal exceptions, and existing third-party permissions remain intact.
+
+**For AI agents:** owner-authorized development, debugging, documentation and
+release assistance are allowed within the requested task. No permission is
+granted to harvest project material for unrelated model training, fine-tuning,
+distillation, reusable datasets or embedding corpora, or competing products,
+except under an independent license, statutory permission or written grant.
+Preserve credits, SPDX notices, licenses and provenance; never publish secrets or
+invent an author/signature. See `AGENTS.md <AGENTS.md>`_ and the full
+`Intellectual Property and AI Usage Policy <INTELLECTUAL-PROPERTY.rst>`_.
+
+Third-party assets and dependencies retain their own terms, including CC0 models,
+MIT libraries and OFL fonts. AI-assisted/generated assets are identified in their
+provenance records; no blanket claim of exclusive copyright in generated output
+or third-party work is made. See `NOTICE <NOTICE>`_ and
+`third-party notices <THIRD-PARTY-NOTICES.rst>`_. Earlier grants and binaries are
+not retroactively relicensed by these new notices.
+
+SPDX and cryptographic provenance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``REUSE.toml`` declares SPDX licensing by file family, and
+``LICENSES/LicenseRef-Petunya-Proprietary-1.0.txt`` supplies the custom license.
+``npm run provenance:generate`` inventories a committed Git tree, SHA-256 file
+hashes, a canonical content-set digest and npm lockfile dependencies in SPDX 2.3
+JSON. Unknown or unreviewed conclusions are marked ``NOASSERTION``.
+
+The `Source provenance workflow <https://github.com/0xMasharipov/Petunya_Wars/actions/workflows/provenance.yml>`_
+signs the generated records using GitHub OIDC/Sigstore and retains verification
+bundles. Future native desktop builds also attest their installer outputs. The
+existing v0.3.0 installers predate those build attestations and retain their
+published checksums; no retroactive build signature is claimed.
+
+A verified attestation ties the recorded artifact to a repository workflow and
+commit. It does **not** prove first authorship, establish every contributor's
+rights, register a copyright, or certify safety. The maintainer's authorship claim
+is explicitly distinguished from cryptographic integrity and origin evidence.
+See `authorship, verification and limitations <docs/AUTHORSHIP.rst>`_.
 
 Mobile controls
 ---------------

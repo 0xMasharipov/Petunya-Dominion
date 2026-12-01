@@ -1,0 +1,18 @@
+Petunya Dominion
+Copyright (c) 2026 0xMasharipov and the respective contributors.
+SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
+
+Original project material is governed by LICENSE. Contributors retain rights in
+their own work unless otherwise agreed. The project includes AI-assisted work
+and generated assets; no blanket claim of exclusive copyright in purely generated
+output or third-party material is made. INTELLECTUAL-PROPERTY.rst states the
+project's AI-use and ownership policy, subject to applicable law and prior grants.
+
+Third-party components retain their independent licenses, copyrights, and any
+required notices. They are not relicensed under the project's proprietary terms.
+See THIRD-PARTY-NOTICES.rst, docs/licenses/, the SPDX dependency inventory, and
+LICENSE.electron.txt / LICENSES.chromium.html in desktop distributions.
+
+Repository-origin attestations establish recorded origin and integrity, not
+legal authorship, copyright registration, safety, or a guarantee of originality.
+Existing releases are not retroactively relicensed by this notice.

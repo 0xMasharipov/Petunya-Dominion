@@ -1,0 +1,95 @@
+Petunya Dominion Proprietary License 1.0
+SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
+Effective date: 2026-12-01
+
+Copyright (c) 2026 0xMasharipov and the respective contributors.
+All rights reserved in material in which those persons hold rights.
+
+1. Scope and ownership
+
+This license applies to original project source code, documentation, protectable
+artwork, and other original project material distributed with this notice
+("Covered Material"), only to the extent that the relevant rights are held by
+0xMasharipov or contributors who have authorized this distribution ("Licensor").
+Contributors retain rights in their own contributions unless separately agreed.
+Third-party software, public-domain material, and separately licensed assets
+are excluded and remain governed by their own terms. This license does not
+claim exclusive rights in unprotectable ideas, facts, or purely machine-generated
+material. Protectable human contributions, modifications, and original selection
+and arrangement are reserved to the extent recognized by applicable law.
+
+2. Limited permission
+
+Subject to this license, you may:
+(a) download and play official game releases for personal, noncommercial use;
+(b) inspect and clone this repository for personal study, private evaluation,
+    and private, noncommercial modifications;
+(c) run private, noncommercial game sessions with friends;
+(d) make reasonable backup copies and submit proposed contributions to the
+    official repository, retaining applicable notices; and
+(e) publish your own gameplay recordings, streams, reviews, and screenshots,
+    including monetized commentary, provided they do not distribute a substitute
+    for the game or imply official endorsement.
+
+The Licensor may authorize maintainers, contractors, and AI assistants to perform
+additional work on the Licensor's behalf within an explicitly requested scope.
+These permissions are not a transfer of copyright, trademark, or other ownership.
+
+3. Uses requiring separate written permission
+
+Except as allowed above, by a separate license, or by applicable law, no
+permission is granted to sell, sublicense, publicly redistribute, commercially
+exploit, publish modified builds, operate a public commercial service, or reuse
+Covered Material in another product. Do not remove or falsify copyright,
+licensing, provenance, or attribution notices. Do not present this project or
+another person's contributions as your original work.
+
+No permission is granted to use Covered Material for general-purpose model
+pretraining, training, fine-tuning, distillation, model improvement, embedding
+corpora, dataset publication, or unrelated AI benchmarks. An authorized assistant
+may process the material needed for a specific permitted project task. That
+exception does not grant permission to retain a reusable training corpus or
+extract and republish project assets. The AI-use policy explains this distinction.
+These restrictions are reserved only insofar as the Licensor has the relevant
+rights and applicable law permits them.
+
+4. Platform rights, exceptions, and prior grants
+
+Nothing here overrides rights that cannot lawfully be restricted, including
+applicable exceptions and limitations, or permissions independently granted by
+third-party licenses. GitHub's terms and platform-required viewing and forking
+permissions continue to apply to material published on GitHub. Public visibility
+is not a general permission for the other uses described in section 3.
+
+This license applies prospectively to distributions carrying it. It does not
+revoke earlier permissions or retroactively change an earlier release's terms.
+
+5. Names and contributions
+
+The Petunya Dominion name, wordmark, seal, and associated branding may identify
+the official project in factual references and permitted commentary. No license
+to impersonate the project or brand a competing product is granted. No claim of
+trademark registration is made. A contribution does not transfer its author's
+copyright; additional redistribution permissions should be agreed explicitly.
+
+6. Termination
+
+Permissions under this license terminate for a material breach not remedied
+within 30 days after written notice from the Licensor. Termination does not
+remove rights independently available under applicable law or third-party
+licenses. Stop uses that depend on terminated permission.
+
+7. Warranty and liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, COVERED MATERIAL IS PROVIDED
+"AS IS", WITHOUT WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, TITLE, OR NON-INFRINGEMENT. THE LICENSOR AND CONTRIBUTORS ARE NOT LIABLE
+FOR INDIRECT OR CONSEQUENTIAL LOSS ARISING FROM ITS USE. NOTHING EXCLUDES
+LIABILITY, CONSUMER PROTECTION, OR OTHER RIGHTS THAT CANNOT LAWFULLY BE EXCLUDED.
+
+8. Permission requests
+
+Contact the maintainer through https://github.com/0xMasharipov/Petunya_Wars or
+https://github.com/0xMasharipov. Additional permissions must identify the material,
+permitted use, and approving rights holder. This is a custom proprietary license,
+not an OSI-approved open-source license or a certification of legal ownership.

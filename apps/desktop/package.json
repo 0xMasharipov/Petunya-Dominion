@@ -5,7 +5,7 @@
   "private": true,
   "description": "Build your nation and command the seas. Cross-platform island strategy.",
   "author": "Petunya Dominion",
-  "license": "UNLICENSED",
+  "license": "LicenseRef-Petunya-Proprietary-1.0",
   "type": "module",
   "main": "src/main.mjs",
   "dependencies": {

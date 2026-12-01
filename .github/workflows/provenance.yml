@@ -1,0 +1,36 @@
+name: Source provenance
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  attest-source:
+    if: github.repository == '0xMasharipov/Petunya_Wars'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Inventory committed source and licensing
+        run: node tools/project-provenance.mjs artifacts/provenance
+      - name: Sign source origin and SPDX inventory
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            artifacts/provenance/source-origin.json
+            artifacts/provenance/source-inventory.spdx.json
+      - name: Preserve the verification bundle
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: cp "$BUNDLE" artifacts/provenance/source-origin.sigstore.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-provenance
+          path: artifacts/provenance/
+          if-no-files-found: error

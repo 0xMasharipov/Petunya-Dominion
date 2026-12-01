@@ -6,5 +6,6 @@
   "exports": "./src/index.ts",
   "dependencies": {
     "zod": "4.6.7"
-  }
+  },
+  "license": "LicenseRef-Petunya-Proprietary-1.0"
 }

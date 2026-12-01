@@ -29,5 +29,6 @@
     "tsx": "^4.20.6",
     "typescript": "~5.9.3",
     "vite": "^7.2.2"
-  }
+  },
+  "license": "LicenseRef-Petunya-Proprietary-1.0"
 }

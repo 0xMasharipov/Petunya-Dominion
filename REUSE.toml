@@ -1,0 +1,26 @@
+version = 1
+
+# SPDX records describe the applicable file families, not an ownership adjudication.
+[[annotations]]
+path = ["apps/**/*.ts", "apps/**/*.tsx", "apps/**/*.css", "apps/**/*.mjs", "apps/**/*.cjs", "apps/**/*.html", "apps/*/package.json", "packages/**/*.ts", "packages/*/package.json", "tools/**", "tests/**", ".github/**", "docs/*.rst", "README.rst", "NOTICE", "INTELLECTUAL-PROPERTY.rst", "AGENTS.md", "package.json", "REUSE.toml", "packaging/**/*.json", "packaging/**/*.nsh", "packaging/**/*.rst"]
+SPDX-FileCopyrightText = "2026 0xMasharipov and the respective contributors"
+SPDX-License-Identifier = "LicenseRef-Petunya-Proprietary-1.0"
+
+[[annotations]]
+path = ["apps/web/public/assets/campaign/models/*.gltf", "apps/web/public/assets/campaign/models/*.bin", "apps/web/public/assets/campaign/models/*.fbx", "apps/web/public/assets/campaign/models/*.png"]
+SPDX-FileCopyrightText = "Kay Lousberg / KayKit and Quaternius; see the individual source notices"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "apps/web/src/campaign/assets/modular-pieces.json"
+SPDX-FileCopyrightText = ["Rgsdev (source geometry)", "2026 0xMasharipov and the respective contributors (original integration)"]
+SPDX-License-Identifier = "CC0-1.0 AND LicenseRef-Petunya-Proprietary-1.0"
+
+[[annotations]]
+path = "apps/web/src/campaign/assets/nature-meshes.json"
+SPDX-FileCopyrightText = ["Quaternius (source geometry)", "2026 0xMasharipov and the respective contributors (original integration)"]
+SPDX-License-Identifier = "CC0-1.0 AND LicenseRef-Petunya-Proprietary-1.0"
+
+# Raster/model/audio rights need individual provenance review; no blanket
+# exclusive copyright claim is assigned to generated outputs here.
+# Full third-party license texts retain their own original notices.

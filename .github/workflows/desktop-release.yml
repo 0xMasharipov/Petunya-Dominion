@@ -23,6 +23,10 @@ jobs:
             target: linux
           - os: windows-latest
             target: win
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +65,12 @@ jobs:
         env:
           ELECTRON_ENABLE_LOGGING: '1'
         run: node tools/smoke-desktop.mjs
+      - name: Attest the installers built and tested in this job
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            release/*.exe
+            release/*.AppImage
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.target }}
