@@ -30,3 +30,8 @@ new-updates.txt
 **/*[pP][rR][oO][mM][pP][tT]*
 docs/audio-plan.json
 tools/audio-assets.mjs
+
+release
+apps/web/public/assets/meshy
+apps/web/public/assets/imported-meshy
+apps/web/public/assets/campaign/models

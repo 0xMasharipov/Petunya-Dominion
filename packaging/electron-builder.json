@@ -1,0 +1,98 @@
+{
+  "appId": "online.petunya.dominion",
+  "productName": "Petunya Dominion",
+  "copyright": "Petunya Dominion",
+  "directories": {
+    "app": "apps/desktop",
+    "output": "release",
+    "buildResources": "packaging/windows/assets"
+  },
+  "files": [
+    "src/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "apps/web/dist",
+      "to": "game",
+      "filter": [
+        "**/*",
+        "!**/*.map"
+      ]
+    },
+    {
+      "from": "packaging/windows/assets/icon.png",
+      "to": "icon.png"
+    }
+  ],
+  "asar": true,
+  "npmRebuild": false,
+  "compression": "maximum",
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "0xMasharipov",
+      "repo": "Petunya_Wars",
+      "releaseType": "release"
+    }
+  ],
+  "protocols": [
+    {
+      "name": "Petunya multiplayer invitation",
+      "schemes": [
+        "petunya"
+      ]
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "packaging/windows/assets/icon.ico",
+    "artifactName": "Petunya-Dominion-${version}-Windows-${arch}-Setup.${ext}",
+    "signAndEditExecutable": true
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowElevation": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Petunya Dominion",
+    "installerIcon": "packaging/windows/assets/installerIcon.ico",
+    "uninstallerIcon": "packaging/windows/assets/uninstallerIcon.ico",
+    "installerHeader": "packaging/windows/assets/installerHeader.bmp",
+    "installerSidebar": "packaging/windows/assets/installerSidebar.bmp",
+    "uninstallerSidebar": "packaging/windows/assets/uninstallerSidebar.bmp",
+    "deleteAppDataOnUninstall": false,
+    "include": "packaging/windows/installer.nsh"
+  },
+  "linux": {
+    "target": [
+      {
+        "target": "AppImage",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "category": "Game",
+    "icon": "packaging/windows/assets/icon.png",
+    "artifactName": "Petunya-Dominion-${version}-Linux-${arch}.${ext}",
+    "desktop": {
+      "entry": {
+        "StartupWMClass": "petunya-dominion",
+        "Comment": "Build your nation and command the seas"
+      }
+    },
+    "executableName": "petunya-dominion",
+    "syncDesktopName": true
+  },
+  "afterAllArtifactBuild": "tools/desktop-update-metadata.cjs"
+}

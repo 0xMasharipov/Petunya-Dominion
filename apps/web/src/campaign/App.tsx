@@ -1,3 +1,4 @@
+import {DesktopUpdates} from './DesktopUpdates';
 import {CivicPanel,IntriguePanel,CommissionPanel,AdventurePanel,CharterBankPanel,RoutePanel,CaptainPanel,ProjectsPanel} from './WorldPanels';
 import {EventNotifications} from './EventNotifications';
 import {eventText} from './worldCopy';
@@ -101,7 +102,7 @@ export default function CampaignApp(){
   const en=locale==='en',saved=campaigns.filter(c=>c.compatible!==false),back=<GameButton onClick={()=>setScreen('menu')}>{tr('back')}</GameButton>;
   const resumeCampaign=(id:string)=>void action(async()=>{const selected=await api('select-campaign',{campaignId:id});setSession(selected);setView(null);setScreen('game')});
   return <main className={`mp-root mp-menu pd-menu ${screen==='menu'?'mp-home':'pd-submenu'}`}>
-   <div className="menu-seascape" aria-hidden="true"/>
+   <div className="menu-seascape" aria-hidden="true"/><DesktopUpdates locale={locale}/>
    <div className="mp-language"><AudioToggle audio={gameAudio} locale={locale} className="mp-audio-toggle"/><GameButton variant="compact" onClick={()=>setLocale(en?'tr':'en')}>{en?'Türkçe':'English'}</GameButton></div>
    <section className="mp-menu-content"><DominionBrand/>
     {error&&<p className="mp-error" role="alert">{tr(error)}</p>}

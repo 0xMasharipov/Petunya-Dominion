@@ -3,6 +3,18 @@ import {BUILDINGS} from '../../../../packages/content/src/index.ts';
 import {isLand,shoreFacing,type MapId} from '../../../../packages/content/src/maps.ts';
 import {constructionMaterial} from './materials.ts';
 import {SEA_LEVEL} from './environment.ts';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+/** KayKit Dungeon pieces (CC0) used for harbour paving, jetty decks, bollards and cargo. */
+export const HARBOR_KIT_PIECES=['floor_tile_large','floor_wood_large','floor_wood_large_dark','barrel_small_stack','box_large','keg','trunk_large_A','pillar','crates_stacked','barrel_large'] as const;
+export type HarborPiece=typeof HARBOR_KIT_PIECES[number];
+export interface HarborKit {geometry:Record<HarborPiece,THREE.BufferGeometry>;material:THREE.Material}
+/** Loads every kit piece once. The geometries stay owned by the model library; each quay bakes its own merged copy. */
+export async function loadHarborKit(load:(name:string)=>Promise<THREE.Group>):Promise<HarborKit|null>{
+ const geometry={} as Record<HarborPiece,THREE.BufferGeometry>;let material:THREE.Material|null=null;
+ for(const piece of HARBOR_KIT_PIECES){const scene=await load('prop_'+piece);let found:THREE.Mesh|null=null;scene.updateMatrixWorld(true);scene.traverse(node=>{if(!found&&node instanceof THREE.Mesh)found=node});if(!found)return null;const mesh=found as THREE.Mesh;geometry[piece]=mesh.geometry;material??=mesh.material as THREE.Material}
+ return material?{geometry,material}:null;
+}
+const CARGO:HarborPiece[]=['barrel_small_stack','box_large','keg','trunk_large_A','crates_stacked','barrel_large'];
 /** Deck height of every jetty: clear of the highest swell, low enough to read as a working quay. */
 export const PIER_DECK=.34;
 interface PierPlan {offsets:number[];width:number;reach:number;head:number;ramp?:boolean;boat?:boolean}
@@ -19,15 +31,25 @@ function beach(map:MapId,cx:number,cy:number,edge:number,dx:number,dy:number){fo
  * A stone quay under every waterfront building and timber jetties from it into open water.
  * The group is laid out in map axes around the footprint centre: x east, z south, y measured from sea level zero.
  */
-export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientation:number}):THREE.Group|null {
+export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientation:number},kit:HarborKit|null=null):THREE.Group|null {
  const definition=BUILDINGS[b.kind];if(!definition?.coastal)return null;
  const width=definition.size[b.orientation?1:0],depth=definition.size[b.orientation?0:1],facing=shoreFacing(map,b.x,b.y,width,depth,9);if(!facing)return null;
  const group=new THREE.Group(),stone=constructionMaterial('#b0ab96','stone'),timber=constructionMaterial('#a17e50','timber'),dark=constructionMaterial('#73513a','timber'),iron=constructionMaterial('#424b50','metal');group.name='waterfront';
+ // Kit pieces are baked into one mesh per quay: a harbour costs one extra draw call however richly it is dressed.
+ const baked:THREE.BufferGeometry[]=[],pose=new THREE.Object3D();
+ const piece=(name:HarborPiece,x:number,y:number,z:number,sx:number,sy:number,sz:number,yaw=0)=>{pose.position.set(x,y,z);pose.rotation.set(0,yaw,0);pose.scale.set(sx,sy,sz);pose.updateMatrix();baked.push(kit!.geometry[name].clone().applyMatrix4(pose.matrix))};
+ let pick=(Math.imul(b.x|0,73856093)^Math.imul(b.y|0,19349663))>>>0;const random=()=>{pick=(Math.imul(pick,1664525)+1013904223)>>>0;return pick/4294967296};
+ const finish=()=>{if(baked.length){const merged=mergeGeometries(baked,false);for(const geometry of baked)geometry.dispose();if(merged){const mesh=new THREE.Mesh(merged,kit!.material.clone());mesh.castShadow=mesh.receiveShadow=true;mesh.name='harbor-kit';group.add(mesh)}}return group};
  const add=(geometry:THREE.BufferGeometry,material:THREE.Material,x:number,y:number,z:number,yaw=0,pitch=0)=>{const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.set(pitch,yaw,0,'YXZ');mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);return mesh};
  // The quay is a low stone apron: it squares off the beach under the building and steps down to the waterline on the seaward side.
  const bottom=SEA_LEVEL-1.2,top=PIER_DECK-.08;add(new THREE.BoxGeometry(width+1.2,top-bottom,depth+1.2),stone,0,(top+bottom)/2,0);
- add(new THREE.BoxGeometry(width+1.5,.1,depth+1.5),stone,0,top+.03,0);
- const plan=PIERS[b.kind];if(!plan)return group;
+ const apronW=width+1.5,apronD=depth+1.5;
+ if(kit){
+  // Flagstones are stretched slightly so that whole tiles always meet the quay edge.
+  const nx=Math.max(1,Math.round(apronW/2.4)),nz=Math.max(1,Math.round(apronD/2.4)),tx=apronW/nx,tz=apronD/nz;
+  for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++)piece('floor_tile_large',-apronW/2+tx*(ix+.5),top+.05,-apronD/2+tz*(iz+.5),tx/4,.9,tz/4,Math.floor(random()*4)*Math.PI/2*(Math.abs(tx-tz)<.02?1:0));
+ }else add(new THREE.BoxGeometry(apronW,.1,apronD),stone,0,top+.03,0);
+ const plan=PIERS[b.kind];if(!plan)return finish();
  const dx=facing.x,dy=facing.y,yaw=Math.atan2(dx,dy),edge=Math.min(Math.abs(width/2/(dx||1e-9)),Math.abs(depth/2/(dy||1e-9))),sand=beach(map,b.x+width/2,b.y+depth/2,edge,dx,dy),length=sand+plan.reach,px=-dy,py=dx;
  for(const offset of plan.offsets){
   const start=edge+.3,mid=start+length/2,cx=dx*mid+px*offset,cz=dy*mid+py*offset;
@@ -36,19 +58,28 @@ export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientatio
    const drop=PIER_DECK-(SEA_LEVEL-.35),slope=Math.atan2(drop,length);add(new THREE.BoxGeometry(plan.width,.12,Math.hypot(length,drop)),timber,cx,PIER_DECK-drop/2,cz,yaw,slope);
    for(const side of [-1,1])add(new THREE.BoxGeometry(.12,.1,Math.hypot(length,drop)),iron,cx+px*side*plan.width*.3,PIER_DECK-drop/2+.1,cz+py*side*plan.width*.3,yaw,slope);continue;
   }
-  add(new THREE.BoxGeometry(plan.width,.11,length),timber,cx,PIER_DECK,cz,yaw);
+  if(kit){const boards=Math.max(1,Math.round(length/2.4)),run=length/boards;for(let i=0;i<boards;i++){const along=start+run*(i+.5);piece('floor_wood_large',dx*along+px*offset,PIER_DECK+.02,dy*along+py*offset,plan.width/4,.8,run/4,yaw)}}
+  else add(new THREE.BoxGeometry(plan.width,.11,length),timber,cx,PIER_DECK,cz,yaw);
   for(const side of [-1,1])add(new THREE.BoxGeometry(.1,.09,length),dark,cx+px*side*(plan.width/2-.05),PIER_DECK+.09,cz+py*side*(plan.width/2-.05),yaw);
   const piles=Math.max(2,Math.round(length/1.6));
   for(let i=0;i<=piles;i++){const along=start+length*i/piles;for(const side of [-1,1])add(new THREE.CylinderGeometry(.09,.11,2.1,6),dark,dx*along+px*(offset+side*plan.width/2),PIER_DECK-.85,dy*along+py*(offset+side*plan.width/2))}
-  const tip=start+length-.35;for(const side of [-1,1])add(new THREE.CylinderGeometry(.1,.13,.34,8),iron,dx*tip+px*(offset+side*(plan.width/2-.22)),PIER_DECK+.22,dy*tip+py*(offset+side*(plan.width/2-.22)));
+  const tip=start+length-.35;for(const side of [-1,1]){const bx=dx*tip+px*(offset+side*(plan.width/2-.22)),bz=dy*tip+py*(offset+side*(plan.width/2-.22));if(kit)piece('pillar',bx,PIER_DECK+.04,bz,.16,.1,.16);else add(new THREE.CylinderGeometry(.1,.13,.34,8),iron,bx,PIER_DECK+.22,bz)}
+  // Cargo waits part-way along each working jetty.
+  if(kit&&plan.width>=1.4){const along=start+length*(.35+random()*.3),name=CARGO[Math.floor(random()*CARGO.length)],side=random()<.5?-1:1;piece(name,dx*along+px*(offset+side*plan.width*.22),PIER_DECK+.05,dy*along+py*(offset+side*plan.width*.22),.26,.26,.26,random()*Math.PI)}
  }
  if(plan.head){
   // A cross jetty joins the fingers so that a merchantman can lie alongside.
-  const along=edge+.3+length-.6;add(new THREE.BoxGeometry(plan.head,.11,1.5),timber,dx*along,PIER_DECK,dy*along,yaw);
-  for(const side of [-1,1]){add(new THREE.CylinderGeometry(.1,.12,2.1,6),dark,dx*(along+.7)+px*side*plan.head*.48,PIER_DECK-.85,dy*(along+.7)+py*side*plan.head*.48);add(new THREE.BoxGeometry(.5,.42,.5),dark,dx*along+px*side*plan.head*.3,PIER_DECK+.27,dy*along+py*side*plan.head*.3,yaw+.3*side)}
+  const along=edge+.3+length-.6;if(kit){const boards=Math.max(1,Math.round(plan.head/2.4)),run=plan.head/boards;for(let i=0;i<boards;i++){const across=-plan.head/2+run*(i+.5);piece('floor_wood_large_dark',dx*along+px*across,PIER_DECK+.03,dy*along+py*across,run/4,.8,1.5/4,yaw)}}
+  else add(new THREE.BoxGeometry(plan.head,.11,1.5),timber,dx*along,PIER_DECK,dy*along,yaw);
+  for(const side of [-1,1]){add(new THREE.CylinderGeometry(.1,.12,2.1,6),dark,dx*(along+.7)+px*side*plan.head*.48,PIER_DECK-.85,dy*(along+.7)+py*side*plan.head*.48);if(kit)piece(side<0?'barrel_small_stack':'crates_stacked',dx*along+px*side*plan.head*.3,PIER_DECK+.06,dy*along+py*side*plan.head*.3,.3,.3,.3,yaw+.3*side);else add(new THREE.BoxGeometry(.5,.42,.5),dark,dx*along+px*side*plan.head*.3,PIER_DECK+.27,dy*along+py*side*plan.head*.3,yaw+.3*side)}
  }
  if(plan.boat){
   const along=edge+.3+length-1.2,side=plan.offsets[0]+plan.width/2+.7,hull=add(new THREE.SphereGeometry(.5,10,6,0,Math.PI*2,Math.PI/2,Math.PI/2),dark,dx*along+px*side,SEA_LEVEL+.42,dy*along+py*side,yaw);hull.scale.set(.75,.7,1.9);hull.name='moored-boat';
  }
- return group;
+ if(kit){
+  // Goods are stacked along the seaward edge of the quay, clear of the jetties.
+  const strip=edge+.42,span=(Math.abs(px)>.5?width:depth)/2;
+  for(let i=0;i<4;i++){const across=(i<2?-1:1)*(span*.55+random()*span*.4),name=CARGO[Math.floor(random()*CARGO.length)];if(plan.offsets.some(offset=>Math.abs(across-offset)<plan.width/2+.45))continue;piece(name,dx*strip+px*across,top+.09,dy*strip+py*across,.27,.27,.27,random()*Math.PI)}
+ }
+ return finish();
 }

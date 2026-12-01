@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build --workspace @petunya/web",
-  "outputDirectory": "apps/web/dist",
+  "buildCommand": "npm run website:build",
+  "outputDirectory": "apps/web/dist-website",
   "git": {
     "deploymentEnabled": false
   },

@@ -227,3 +227,5 @@
  .mp-root:is(#pi,.mp-game) .pd-resource-ledger .mp-pinned button{grid-template-rows:auto}
  .mp-root:is(#pi,.mp-game) .mp-drawer.pd-command-window .mp-catalog .mp-building-card{grid-template-columns:120px minmax(0,1fr) auto}
 }
+
+.desktop-updates{position:fixed;left:20px;bottom:16px;z-index:2;display:grid;gap:7px;max-width:300px;padding:14px 18px;background:#091a26ed;border:1px solid #b99b6266;border-radius:4px;color:#d8dfd8;font-size:12px}.desktop-updates small{color:#beab83}.desktop-updates button{display:flex;align-items:center;gap:8px;color:#ead0a1;background:#24343f;border:1px solid #b99b6266;border-radius:3px;padding:8px 10px;font:inherit;cursor:pointer}.desktop-updates button:disabled{opacity:.5;cursor:default}.desktop-updates button svg{width:16px;height:16px}

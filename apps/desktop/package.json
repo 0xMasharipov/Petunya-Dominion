@@ -1,0 +1,15 @@
+{
+  "name": "@petunya/desktop",
+  "productName": "Petunya Dominion",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Build your nation and command the seas. Cross-platform island strategy.",
+  "author": "Petunya Dominion",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "src/main.mjs",
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "desktopName": "petunya-dominion"
+}

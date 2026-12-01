@@ -1,6 +1,6 @@
 {
   "name": "petunya-isles-empires",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -32,7 +32,16 @@
     "assets:polish": "python3 tools/prepare-campaign-polish.py",
     "test:polish-browser": "node --import tsx tests/campaign-polish-browser.test.mjs",
     "test:living-world-browser": "node --import tsx tests/living-world-browser.test.mjs",
-    "test:meshy-browser": "node --import tsx tests/meshy-browser.test.mjs"
+    "test:meshy-browser": "node --import tsx tests/meshy-browser.test.mjs",
+    "desktop:dev": "electron apps/desktop",
+    "desktop:build": "npm run build -w @petunya/web",
+    "desktop:linux": "npm run desktop:build && electron-builder --config packaging/electron-builder.json --linux --publish never",
+    "desktop:windows": "npm run desktop:build && electron-builder --config packaging/electron-builder.json --win --publish never",
+    "desktop:pack": "electron-builder --config packaging/electron-builder.json --dir --publish never",
+    "website:build": "node tools/build-website.mjs",
+    "website:dev": "npm run dev -w @petunya/web -- --mode website",
+    "test:desktop": "node --import tsx --test tests/desktop.test.mjs",
+    "test:website": "node --import tsx tests/website-browser.test.mjs"
   },
   "dependencies": {
     "fastify": "^5.6.2",
@@ -43,7 +52,10 @@
   "devDependencies": {
     "@playwright/test": "^1.56.1",
     "@types/node": "^24.10.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
     "esbuild": "^0.25.12",
+    "meshoptimizer": "1.1.1",
     "tsx": "^4.20.6",
     "typescript": "~5.9.3"
   }

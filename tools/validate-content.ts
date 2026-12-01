@@ -115,6 +115,16 @@ for(const manifestPath of ['apps/web/public/assets/meshy/v1/manifest.json','apps
   manifest.assets.push({path:model.path,provenance:`Meshy ${model.geometryModel}; ${model.resource} task ${model.taskId}; measured ${model.triangles} triangles`});
  }catch(error){errors.push(`${model.id}: ${String(error)}`)}}
 }
+const supplied=JSON.parse(await readFile('apps/web/public/assets/imported-meshy/v1/manifest.json','utf8')) as {models:{id:string;path:string;sha256:string;bytes:number;triangles:number;triangleBudget:number;sourceSha256:string;sourceTriangles:number;originalFilename:string;provenance:string}[]};
+checkPublicMetadata(supplied,'Supplied Meshy models');
+for(const model of supplied.models){try{
+ if(!/^\/assets\/imported-meshy\/v1\/[a-z-]+\.glb$/.test(model.path))throw new Error('invalid imported model path');
+ const bytes=await readFile('apps/web/public'+model.path);if(bytes.toString('utf8',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length||bytes.length!==model.bytes||createHash('sha256').update(bytes).digest('hex')!==model.sha256)throw new Error('invalid imported GLB');
+ const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)).trim());const triangles=gltf.meshes.reduce((sum:number,mesh:{primitives:{indices:number}[]})=>sum+mesh.primitives.reduce((n:number,p:{indices:number})=>n+gltf.accessors[p.indices].count/3,0),0);
+ if(triangles!==model.triangles||triangles<=0||triangles>model.triangleBudget||!model.sourceSha256||!model.originalFilename||model.sourceTriangles<triangles)throw new Error('invalid imported geometry or provenance');
+ if(gltf.buffers.some((b:{uri?:string})=>b.uri)||gltf.images.some((image:{bufferView?:number})=>image.bufferView===undefined))throw new Error('imported model has external dependencies');
+ manifest.assets.push({path:model.path,provenance:`${model.provenance}; source ${model.originalFilename}; measured ${model.triangles} triangles`});
+}catch(error){errors.push(`${model.id}: ${String(error)}`)}}
 const rigs=JSON.parse(await readFile('apps/web/public/assets/meshy/v1/rigs-manifest.json','utf8')) as {rigs:{id:string;resource:string;taskId:string;files:Record<string,{path:string;sha256:string;bytes:number;triangles:number}>}[]};
 checkPublicMetadata(rigs,'Meshy rigs');
 for(const rig of rigs.rigs)for(const [motion,model]of Object.entries(rig.files)){try{

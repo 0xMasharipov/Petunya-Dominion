@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "buildings": {
+    "fishing_hut": "/assets/imported-meshy/v1/harbor-fish-shop.glb",
+    "trading_harbor": "/assets/imported-meshy/v1/harbor-villa.glb"
+  },
+  "world": {
+    "pirate-cove": "/assets/imported-meshy/v1/skull-harbor-tavern.glb"
+  },
+  "props": {
+    "fishing-boat": "/assets/imported-meshy/v1/fishing-boat.glb"
+  }
+}

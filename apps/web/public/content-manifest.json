@@ -1594,6 +1594,22 @@
       "provenance": "Meshy meshy-t2; image-to-3d task 01a2308f-37c2-77ed-9f59-b218de6e261f; measured 1300 triangles"
     },
     {
+      "path": "/assets/imported-meshy/v1/harbor-fish-shop.glb",
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_3D_20261019_texture.glb; measured 33436 triangles"
+    },
+    {
+      "path": "/assets/imported-meshy/v1/fishing-boat.glb",
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_Harbor_Lantern_20260911_texture.glb; measured 4854 triangles"
+    },
+    {
+      "path": "/assets/imported-meshy/v1/harbor-villa.glb",
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_Harbor_Villa_at_Sunset_20261115_texture.glb; measured 14066 triangles"
+    },
+    {
+      "path": "/assets/imported-meshy/v1/skull-harbor-tavern.glb",
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_Skull_Harbor_Tavern_20260712_texture.glb; measured 248724 triangles"
+    },
+    {
       "path": "/assets/meshy/v1/animations/line_infantry-rigged.glb",
       "provenance": "Meshy rigging task 01a23025-6828-71c8-8d8b-14957b4641ed; rigged; measured 3056 triangles"
     },

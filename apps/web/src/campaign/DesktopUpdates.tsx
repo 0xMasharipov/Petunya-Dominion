@@ -1,0 +1,10 @@
+import {useEffect,useState} from 'react';
+import {ArrowClockwise,DownloadSimple} from '@phosphor-icons/react';
+interface DesktopUpdate {status:string;version:string;nextVersion?:string;progress?:number;error?:string;platform?:string;releases?:string}
+declare global {interface Window {petunyaDesktop?:{info:()=>Promise<DesktopUpdate>;checkUpdates:()=>Promise<DesktopUpdate>;installUpdate:()=>Promise<void>;onUpdate:(callback:(state:DesktopUpdate)=>void)=>()=>void}}}
+export function DesktopUpdates({locale}:{locale:'en'|'tr'}){
+ const [update,setUpdate]=useState<DesktopUpdate|null>(null),desktop=window.petunyaDesktop,en=locale==='en';
+ useEffect(()=>{if(!desktop)return;let active=true;void desktop.info().then(next=>{if(active)setUpdate(next)});const off=desktop.onUpdate(setUpdate);return()=>{active=false;off()}},[desktop]);
+ if(!desktop||!update)return null;
+ return <aside className="desktop-updates" aria-label={en?'Game updates':'Oyun güncellemeleri'}><small>Petunya Dominion {update.version}</small><span role="status">{update.status==='downloading'?`${en?'Downloading update':'Güncelleme indiriliyor'} ${update.progress??0}%`:update.status==='ready'?`${en?'Update ready':'Güncelleme hazır'} ${update.nextVersion}`:update.status==='checking'?(en?'Checking GitHub…':'GitHub kontrol ediliyor…'):update.status==='current'?(en?'You have the latest version':'En yeni sürüm yüklü'):update.status==='error'?(en?'Update check unavailable. Try again.':'Güncelleme kontrol edilemedi. Tekrar dene.'):update.status==='manual'?(en?'Development build':'Geliştirme sürümü'):(en?'Updates from GitHub':'Güncellemeler GitHub’dan')}</span>{update.status==='ready'?<button onClick={()=>void desktop.installUpdate()}><DownloadSimple/>{en?'Restart and install':'Yeniden başlat ve yükle'}</button>:update.status!=='manual'&&<button disabled={['downloading','checking'].includes(update.status)} onClick={()=>void desktop.checkUpdates()}><ArrowClockwise/>{en?'Check for updates':'Güncellemeleri kontrol et'}</button>}</aside>
+}

@@ -26,3 +26,5 @@ import '../tests/mobile-controls.test.ts';
 import '../tests/living-world.test.ts';
 
 import '../tests/meshy-models.test.ts';
+import '../tests/imported-models.test.ts';
+import '../tests/shoreline-wildlife.test.ts';

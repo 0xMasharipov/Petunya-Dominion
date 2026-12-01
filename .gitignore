@@ -25,3 +25,7 @@ backups/
 *[pP][rR][oO][mM][pP][tT]*
 /docs/audio-plan.json
 /tools/audio-assets.mjs
+
+# Desktop packages and the separate marketing build.
+/release/
+/apps/web/dist-website/
