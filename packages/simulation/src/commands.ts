@@ -1,3 +1,4 @@
+import {CIVIC_PAVING,PAVED_CIVIC_BUILDINGS} from '../../content/src/paving.ts';
 import {worldCommand,livingWorld,reservedShip,pirateTarget,isHostile} from './living-world.ts';
 import {mountainFootprintBlocked} from '../../content/src/mountains.ts';
 import {PROMOTION_COST,REPAIR_COST} from '../../content/src/upgrades.ts';
@@ -47,6 +48,13 @@ function execute(s:CampaignState,seatId:string,p:Payload) {
  requireRule(controls.has(p.type)||s.status==='running','error.paused');
  if(worldCommand(s,n.id,p))return;
  switch(p.type) {
+ case 'civic_paving': {
+  const b=own(p.buildingId);requireRule(PAVED_CIVIC_BUILDINGS.includes(b.kind)&&!b.construction&&b.health>0&&b.paving!==p.kind,'error.construction');
+  const cost=CIVIC_PAVING[p.kind].cost,inv=s.settlements[b.settlementId].inventory,goods=fixed(cost);
+  requireRule(n.gold>=cost.gold*SCALE,'error.gold');requireRule(holds(inv.available,goods),'error.stock');
+  n.gold-=cost.gold*SCALE;add(inv.available,goods,-1);b.paving=p.kind;break;
+ }
+
  case 'road_stroke': {
   requireRule(connectedStroke(p.tiles),'error.road_stroke');
   const settlement=s.settlements[p.settlementId];requireRule(settlement?.nationId===n.id&&!settlement.occupiedBy,'error.owner');

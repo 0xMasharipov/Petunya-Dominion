@@ -1,6 +1,7 @@
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
+import {checkRoomPassword,configurePlayer,roomAccess,roomSummary} from './lobby.ts';
 import {CONTENT_VERSION} from '../../../packages/content/src/index.ts';
-import {createCampaignSchema,commandSchema} from '../../../packages/protocol/src/index.ts';
+import {createCampaignSchema,commandSchema,joinRoomSchema} from '../../../packages/protocol/src/index.ts';
 import {advanceTick,applyCommand,createCampaign,playerView,setConnected,type CampaignState} from '../../../packages/simulation/src/index.ts';
 import type {AtomicStore} from './atomic-store.ts';
 
@@ -10,6 +11,7 @@ export interface CampaignDocument {
  identities:Record<string,Identity>;
  presence:Record<string,{clientId:string;seenAt:number}>;
  clock:number;
+ listedAt?:number;
 }
 export interface ApiRequest {method:string;path:string;origin:string;headers:Record<string,string|undefined>;body?:unknown;ip?:string}
 export interface ApiResponse {status:number;data:unknown;cookies?:string[]}
@@ -48,6 +50,16 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
   }
   fail('error.storage',503);
  }
+ async function advertise(doc:CampaignDocument,now:number){
+  const summary=roomSummary(doc.state,now);if(!summary)return;
+  for(let attempt=0;attempt<12;attempt++){
+   const saved=await store.read<Record<string,NonNullable<ReturnType<typeof roomSummary>>>>('__rooms__');
+   const rows=Object.fromEntries(Object.entries(saved?.value??{}).filter(([,r])=>r.updatedAt>now-90000));
+   if(doc.state.status==='lobby'&&Object.values(doc.presence).some(p=>p.seenAt+leaseMs>now))rows[doc.state.id]=summary;else delete rows[doc.state.id];
+   if(Object.keys(rows).length>200)delete rows[Object.values(rows).sort((a,b)=>a.updatedAt-b.updatedAt)[0].id];
+   if(await store.write('__rooms__',rows,saved?.revision??0))return;
+  }
+ }
  return async function handle(req:ApiRequest):Promise<ApiResponse>{
   const now=clock(),ok=(data:unknown,status=200,cookies?:string[]):ApiResponse=>({status,data,...(cookies?{cookies}:{})});
   try{
@@ -55,6 +67,7 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
    if(method!=='GET'&&method!=='POST')fail('error.route',405);
    if(method==='POST'&&req.headers.origin!==req.origin)fail('error.origin',403);
    if(method==='POST'&&!req.headers['content-type']?.startsWith('application/json'))fail('error.command',415);
+   if(method==='POST'&&['/api/join','/api/rooms/join'].includes(path)&&store.allowJoin&&!await store.allowJoin(hash(req.ip??'unknown')))fail('error.rate',429);
    const body=(req.body??{}) as Record<string,unknown>;
    const cookies=Object.fromEntries((req.headers.cookie??'').split(';').map(s=>s.trim().split('=').slice(0,2)).filter(p=>p.length===2));
    const session=(campaignId:string,seatId:string)=>({campaignId,seatId,transport:'http'});
@@ -69,11 +82,29 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
     // Includes a real storage probe, so deployment checks cannot mistake a static shell for a working game.
     await store.read('__health__');return ok({ok:true,contentVersion:CONTENT_VERSION,transport:'http'});
    }
+   if(path==='/api/rooms'&&method==='GET'){
+    const directory=await store.read<Record<string,NonNullable<ReturnType<typeof roomSummary>>>>('__rooms__');
+    return ok(Object.values(directory?.value??{}).filter(r=>r.updatedAt>now-30000&&r.status==='lobby'&&r.players<r.maxPlayers).sort((a,b)=>b.updatedAt-a.updatedAt));
+   }
+   if(path==='/api/rooms/join'&&method==='POST'){
+    const parsed=joinRoomSchema.safeParse(body);if(!parsed.success)fail('error.command');
+    const p=parsed.data,id=p.campaignId,st=token(id),recovery=token(id);
+    const seatId=await update(id,doc=>{
+     if(doc.state.status!=='lobby'||doc.state.config.mode==='solo'||!doc.state.room||!Object.values(doc.presence).some(p=>p.seenAt+leaseMs>now))fail('error.lobby',409);
+     checkRoomPassword(doc.state.room,p.password);
+     const seat=Object.values(doc.state.seats).find(s=>!s.human);if(!seat)fail('error.lobby',409);
+     seat.human=true;configurePlayer(doc.state,seat.id,p.profile);
+     for(const i of Object.values(doc.identities))if(i.kind==='invitation'&&i.seatId===seat.id)i.used=true;
+     doc.identities[hash(st)]={kind:'session',seatId:seat.id};doc.identities[hash(recovery)]={kind:'recovery',seatId:seat.id};return seat.id;
+    });
+    return ok({...session(id,seatId),recoveryCode:recovery},200,membershipCookies(st,id));
+   }
    if(path==='/api/campaigns'&&method==='POST'){
     const parsed=createCampaignSchema.safeParse(body);if(!parsed.success)fail('error.command');
     if(Object.keys(cookies).filter(k=>k.startsWith('petunya_campaign_')).length>=24||!await store.allowCreation(hash(req.ip??'unknown')))fail('error.rate',429);
     const p=parsed.data,id=randomUUID(),sessionToken=token(id),recovery=token(id);
     const doc:CampaignDocument={state:createCampaign(id,p.name,p.map,p.seed,p.faction,p.difficulty,p.startingAge,p.startingResources,p.mode),identities:{[hash(sessionToken)]:{seatId:'seat-1',kind:'session'},[hash(recovery)]:{seatId:'seat-1',kind:'recovery'}},presence:{},clock:now};
+    if(p.mode!=='solo')doc.state.room=roomAccess(p.visibility,p.password);configurePlayer(doc.state,'seat-1',p.profile);
     if(!await store.write(id,doc,0))fail('error.storage',503);
     return ok({...session(id,'seat-1'),recoveryCode:recovery},201,membershipCookies(sessionToken,id));
    }
@@ -83,6 +114,7 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
     const seatId=await update(id,doc=>{
      const invite=identity(doc,value,'invitation',now);if(!invite)fail('error.invitation',403);
      if(doc.state.status!=='lobby'||doc.state.seats[invite.seatId].human)fail('error.lobby',409);
+     checkRoomPassword(doc.state.room,body.password);configurePlayer(doc.state,invite.seatId,body.profile);
      invite.used=true;doc.state.seats[invite.seatId].human=true;
      doc.identities[hash(st)]={kind:'session',seatId:invite.seatId};doc.identities[hash(recovery)]={kind:'recovery',seatId:invite.seatId};return invite.seatId;
     });
@@ -148,6 +180,7 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
      }
      return {revision,contentVersion:CONTENT_VERSION,view:playerView(doc.state,seatId),...(commandResult?{result:commandResult}:{})};
     });
+    const latest=await store.read<CampaignDocument>(a.id);if(latest&&(body.connect===true||path==='/api/disconnect'||path==='/api/command'&&latest.value.state.status!=='lobby'||!latest.value.listedAt||now-latest.value.listedAt>=10000)){await advertise(latest.value,now);await update(a.id,doc=>{doc.listedAt=now})}
     return ok(result);
    }
    fail('error.route',404);

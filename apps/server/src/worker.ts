@@ -1,3 +1,4 @@
+import {configurePlayer} from './lobby.ts';
 import {parentPort,workerData} from 'node:worker_threads';
 import {performance} from 'node:perf_hooks';
 import {advanceTick,applyCommand,playerView,setConnected,visible} from '../../../packages/simulation/src/index.ts';
@@ -16,7 +17,7 @@ function queue(fn:()=>Promise<void>){tail=tail.then(fn).catch(e=>{metrics.failur
 port.on('message',m=>queue(async()=>{
  if(m.type==='command'){const r=applyCommand(state,m.seatId,m.command);if(r.state!==state){state=r.state;await persist(r.result.accepted?{seatId:m.seatId,command:m.command}:undefined)}if(!r.result.accepted&&process.env.NODE_ENV==='production')console.warn(JSON.stringify({event:'command_rejected',campaignId:state.id,seatId:m.seatId,key:r.result.key,tick:state.tick}));port.postMessage({type:'result',requestId:m.requestId,result:r.result});views()}
  if(m.type==='connection'){setConnected(state,m.seatId,m.connected);await persist();views();port.postMessage({type:'reply',requestId:m.requestId})}
- if(m.type==='claim'){if(state.status!=='lobby'||state.seats[m.seatId].human)throw new Error('Seat unavailable');state.seats[m.seatId].human=true;await persist();port.postMessage({type:'reply',requestId:m.requestId});views()}
+ if(m.type==='claim'){if(state.status!=='lobby'||state.seats[m.seatId].human)throw new Error('Seat unavailable');configurePlayer(state,m.seatId,m.profile);state.seats[m.seatId].human=true;await persist();port.postMessage({type:'reply',requestId:m.requestId});views()}
  if(m.type==='inspect')port.postMessage({type:'reply',requestId:m.requestId,data:{status:state.status,seats:state.seats,mode:state.config.mode}});
  if(m.type==='shutdown'){closed=true;for(const seat of Object.values(state.seats))seat.connected=false;if(state.status!=='lobby'&&state.status!=='finished'){state.status='suspended';state.pauseReason='disconnect'}await persist();await repo.close();port.postMessage({type:'reply',requestId:m.requestId});port.close()}
 }));

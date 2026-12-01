@@ -31,7 +31,7 @@ for(const asset of art.assets){
   if(!asset.path.startsWith('apps/web/public/')||asset.path.includes('..'))throw new Error('invalid public path');
   const bytes=await readFile(asset.path);
   if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256)errors.push(`${asset.id}: asset hash mismatch`);
-  if(bytes.length<24||bytes.subarray(1,4).toString()!=='PNG'||bytes.readUInt32BE(16)!==asset.dimensions[0]||bytes.readUInt32BE(20)!==asset.dimensions[1])errors.push(`${asset.id}: invalid PNG dimensions`);
+  if(asset.path.endsWith('.webp')){if(bytes.subarray(0,4).toString()!=='RIFF'||bytes.subarray(8,12).toString()!=='WEBP')errors.push(`${asset.id}: invalid WebP`)}else if(bytes.length<24||bytes.subarray(1,4).toString()!=='PNG'||bytes.readUInt32BE(16)!==asset.dimensions[0]||bytes.readUInt32BE(20)!==asset.dimensions[1])errors.push(`${asset.id}: invalid PNG dimensions`);
   if(!asset.provenance)errors.push(`${asset.id}: missing provenance`);
  }catch(error){errors.push(`${asset.id}: ${String(error)}`)}
 }

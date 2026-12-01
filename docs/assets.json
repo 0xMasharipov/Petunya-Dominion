@@ -1370,6 +1370,142 @@
       "sha256": "03f0c6bfa087b90e68f086d0af1cb22b38796028a163d120aa2a7585c207f16f",
       "revision": 4,
       "provenance": "User-approved original circular petunia seal, including ribbons; centered and mechanically resized with original transparency."
+    },
+    {
+      "id": "harbor-lobby-v040",
+      "path": "apps/web/public/assets/campaign/lobby/harbor-room.webp",
+      "source": "docs/art-source/release-v040/harbor-lobby.png",
+      "type": "lobby-and-installer-harbor-painting",
+      "tool": "built-in image_gen.imagegen",
+      "provenance": "Generated for this release with the built-in imagegen tool. Retained master: docs/art-source/release-v040/harbor-lobby.png; prepared with tools/prepare-release-art.py.",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "df4dfb59d37e02d93b32a5840f2b0c0d59f8f90425a678fd43800cd1bdb58d9d",
+      "description": "Quiet eighteenth-century working harbor, limestone customs house, weathered piers, merchant ships; restrained oil painting with no baked text.",
+      "derived": [
+        {
+          "path": "packaging/windows/assets/installerSidebar.bmp",
+          "dimensions": [
+            164,
+            314
+          ],
+          "bytes": 154542,
+          "sha256": "0e28c12799f4bc2e4da65e00c2224ce6199efdcc381e218ed019dc7fd5d05f2a",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/installerHeader.bmp",
+          "dimensions": [
+            150,
+            57
+          ],
+          "bytes": 25818,
+          "sha256": "8749579068a2b3c05d9ee63733ce87c2059a6501b42d4e4ad4574282d4170eb3",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/installerSidebar@2x.bmp",
+          "dimensions": [
+            328,
+            628
+          ],
+          "bytes": 618006,
+          "sha256": "34202da90b58d3416cee0a1abf60fd9c76464ecc695f2b3e472d549cb10940dd",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/installerHeader@2x.bmp",
+          "dimensions": [
+            300,
+            114
+          ],
+          "bytes": 102654,
+          "sha256": "d9fdd8333a1c88cbb98d1ca28afc6bfbc1935c11db020fb58dacba7a97a78881",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/installerSidebar@3x.bmp",
+          "dimensions": [
+            492,
+            942
+          ],
+          "bytes": 1390446,
+          "sha256": "5c0f7596e5fcf61a23ea3641ba8d85bb880de23973db551cb6c1ba549985a7b1",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/installerHeader@3x.bmp",
+          "dimensions": [
+            450,
+            171
+          ],
+          "bytes": 231246,
+          "sha256": "a0a1de84562f88b4f285050e2ff53b15724a71d8cf08616033ea8171ba01dc0f",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/uninstallerSidebar.bmp",
+          "dimensions": [
+            164,
+            314
+          ],
+          "bytes": 154542,
+          "sha256": "0e28c12799f4bc2e4da65e00c2224ce6199efdcc381e218ed019dc7fd5d05f2a",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/sidebar.png",
+          "dimensions": [
+            492,
+            942
+          ],
+          "bytes": 913925,
+          "sha256": "f3c2c2b0f47996e7b8804100e2f83e466b563428cc35b6d56510ad6732c1dc1c",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/header.png",
+          "dimensions": [
+            600,
+            228
+          ],
+          "bytes": 282678,
+          "sha256": "f9c24e13833223bbf06c5ae79955eef662e6cda22bc8b173643c9c8435b2aaaa",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/background.png",
+          "dimensions": [
+            1920,
+            1080
+          ],
+          "bytes": 3683688,
+          "sha256": "5334bde090c6457ffb8879f38cba05e89c552dcd217a49b19210f0307a8df16a",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "packaging/windows/assets/splash.png",
+          "dimensions": [
+            960,
+            540
+          ],
+          "bytes": 1036516,
+          "sha256": "aa6c6e83b1e7a6b8f9703c84fd2f10ebc96fb3e815a9635c683be221386362b5",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        },
+        {
+          "path": "apps/web/public/assets/campaign/lobby/harbor-room.webp",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "bytes": 497288,
+          "sha256": "df4dfb59d37e02d93b32a5840f2b0c0d59f8f90425a678fd43800cd1bdb58d9d",
+          "source": "docs/art-source/release-v040/harbor-lobby.png"
+        }
+      ]
     }
   ],
   "pending": [

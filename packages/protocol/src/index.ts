@@ -4,6 +4,8 @@ import {MAP_IDS,MAP_WIDTH,MAP_HEIGHT} from '../../content/src/maps.ts';
 import {FLAG_PATTERNS,FLAG_EMBLEMS,FLAG_SHAPES,FLAG_BORDERS,FLAG_PLACEMENTS,FLAG_BADGES,FLAG_FINISHES} from '../../content/src/heraldry.ts';
 const color=z.string().regex(/^#[0-9a-fA-F]{6}$/);
 export const heraldrySchema=z.object({primary:color,secondary:color,accent:color,pattern:z.enum(FLAG_PATTERNS),emblem:z.enum(FLAG_EMBLEMS),shape:z.enum(FLAG_SHAPES),tertiary:color.optional(),border:z.enum(FLAG_BORDERS).optional(),placement:z.enum(FLAG_PLACEMENTS).optional(),badge:z.enum(FLAG_BADGES).optional(),finish:z.enum(FLAG_FINISHES).optional(),emblemScale:z.number().int().min(30).max(150).optional(),emblemRotation:z.number().int().min(-180).max(180).optional(),mirrored:z.boolean().optional()}).strict();
+export const profileSchema=z.object({name:z.string().trim().min(1).max(32),color,heraldry:heraldrySchema.optional()}).strict();
+export const joinRoomSchema=z.object({campaignId:z.string().uuid(),password:z.string().max(128).optional(),profile:profileSchema.optional()}).strict();
 const id=z.string().min(1).max(100);
 const amount=z.number().int().positive().max(1_000_000);
 const goods=z.partialRecord(z.enum(GOODS),z.number().int().nonnegative().max(1_000_000)).refine(g=>Object.keys(g).length<=32);
@@ -11,6 +13,7 @@ const point={x:z.number().int().min(0).max(MAP_WIDTH-1),y:z.number().int().min(0
 const term=z.union([z.literal(900),z.literal(1800),z.literal(3600)]);
 export const treatyKinds=['trade','civilian_passage','military_passage','port_access','alliance','shared_vision','non_aggression','ceasefire','embargo'] as const;
 export const payloadSchema=z.discriminatedUnion('type',[
+ z.object({type:z.literal('civic_paving'),buildingId:id,kind:z.enum(['concrete','marble'])}).strict(),
  z.object({type:z.literal('civic_action'),settlementId:id,action:z.enum(['relief','negotiate','suppress'])}).strict(),
  z.object({type:z.literal('specialize'),settlementId:id,specialization:z.enum(['balanced','agriculture','commerce','naval','scholarship'])}).strict(),
  z.object({type:z.literal('society_join'),society:z.enum(['lantern','tide','oak'])}).strict(),
@@ -68,5 +71,5 @@ export const commandSchema=z.object({id:z.string().min(8).max(80),sequence:z.num
 export type Command=z.infer<typeof commandSchema>;
 export type Payload=z.infer<typeof payloadSchema>;
 export interface CommandResult {id:string;accepted:boolean;tick:number;key:string;params?:Record<string,string|number>}
-export const createCampaignSchema=z.object({name:z.string().trim().min(1).max(48),map:z.enum(MAP_IDS),faction:z.enum(['verdant','ironridge','azure','aurelian']),seed:z.number().int().min(1).max(2147483647).default(42),difficulty:z.enum(['easy','normal','hard']).default('normal'),startingAge:z.number().int().min(1).max(4).default(1),startingResources:z.enum(['lean','standard','abundant']).default('standard'),mode:z.enum(['solo','multiplayer']).default('multiplayer')}).strict();
+export const createCampaignSchema=z.object({name:z.string().trim().min(1).max(48),map:z.enum(MAP_IDS),faction:z.enum(['verdant','ironridge','azure','aurelian']),seed:z.number().int().min(1).max(2147483647).default(42),difficulty:z.enum(['easy','normal','hard']).default('normal'),startingAge:z.number().int().min(1).max(4).default(1),startingResources:z.enum(['lean','standard','abundant']).default('standard'),mode:z.enum(['solo','multiplayer']).default('multiplayer'),visibility:z.enum(['public','private']).optional(),password:z.string().min(6).max(128).optional(),profile:profileSchema.optional()}).strict().refine(p=>p.mode==='solo'||p.visibility!=='private'||!!p.password,{message:'Private rooms need a password'});
 export const protocolHello={type:'hello',contentVersion:CONTENT_VERSION};

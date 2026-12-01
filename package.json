@@ -1,6 +1,6 @@
 {
   "name": "petunya-isles-empires",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -43,7 +43,8 @@
     "test:desktop": "node --import tsx --test tests/desktop.test.mjs",
     "test:website": "node --import tsx tests/website-browser.test.mjs",
     "provenance:generate": "node tools/project-provenance.mjs",
-    "test:legal": "node --test tests/legal-provenance.test.mjs"
+    "test:legal": "node --test tests/legal-provenance.test.mjs",
+    "test:release-browser": "node --import tsx tests/release-render-browser.test.mjs && node --import tsx tests/lobby-browser.test.mjs"
   },
   "dependencies": {
     "fastify": "^5.6.2",

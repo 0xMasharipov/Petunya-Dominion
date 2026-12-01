@@ -394,6 +394,10 @@
       "provenance": "User-approved original circular petunia seal, including ribbons; centered and mechanically resized with original transparency."
     },
     {
+      "path": "/assets/campaign/lobby/harbor-room.webp",
+      "provenance": "Generated for this release with the built-in imagegen tool. Retained master: docs/art-source/release-v040/harbor-lobby.png; prepared with tools/prepare-release-art.py."
+    },
+    {
       "path": "/assets/audio/harbor_ambience.mp3",
       "provenance": "Original audio generated via elevenlabs. No external soundtrack or cloned voice used."
     },

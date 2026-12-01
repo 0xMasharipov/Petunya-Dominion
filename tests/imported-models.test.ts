@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import {ModelLibrary,releaseModel} from '../apps/web/src/campaign/models.ts';
 import {fitImportedFishingBoat,fitImportedWaterfront} from '../apps/web/src/campaign/importedModels.ts';
 import registry from '../apps/web/src/campaign/assets/imported-meshy.json' with {type:'json'};
+import releaseAssets from '../apps/web/src/campaign/assets/release-models.json' with {type:'json'};
 
 test('supplied models have bounded self-contained geometry, valid indices and source provenance',async()=>{
  const manifest=JSON.parse(await readFile('apps/web/public/assets/imported-meshy/v1/manifest.json','utf8'));assert.equal(manifest.models.length,4);
@@ -15,9 +16,9 @@ test('supplied models have bounded self-contained geometry, valid indices and so
   assert.equal(triangles,model.triangles);assert.ok(triangles>0&&triangles<=model.triangleBudget);
  }
 });
-test('supplied fish shop, harbor, pirate tavern and fishing boat are selected and cached',async()=>{
+test('supplied scenery stays cached while the new harbor takes precedence',async()=>{
  const library=new ModelLibrary(),loaded:string[]=[];Object.assign(library,{loader:{loadAsync:async(url:string)=>{loaded.push(url);const scene=new THREE.Group();scene.add(new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial()));return {scene,animations:[]}}}});
- const [shop,a,harbor,tavern,boat]=await Promise.all([library.meshyBuilding('fishing_hut'),library.meshyBuilding('fishing_hut'),library.meshyBuilding('trading_harbor'),library.meshyWorld('pirate-cove'),library.importedProp('fishing-boat')]);assert.ok(shop&&a&&harbor&&tavern&&boat);assert.notEqual(shop,a);assert.equal(loaded.filter(url=>url===registry.buildings.fishing_hut).length,1);assert.ok(loaded.includes(registry.buildings.trading_harbor));assert.ok(loaded.includes(registry.world['pirate-cove']));assert.ok(loaded.includes(registry.props['fishing-boat']));for(const model of [shop,harbor,tavern,boat])assert.equal(model.userData.importedMeshy,true);library.dispose();
+ const [shop,a,harbor,tavern,boat]=await Promise.all([library.meshyBuilding('fishing_hut'),library.meshyBuilding('fishing_hut'),library.meshyBuilding('trading_harbor'),library.meshyWorld('pirate-cove'),library.importedProp('fishing-boat')]);assert.ok(shop&&a&&harbor&&tavern&&boat);assert.notEqual(shop,a);assert.equal(loaded.filter(url=>url===registry.buildings.fishing_hut).length,1);assert.ok(loaded.includes(releaseAssets.buildings.trading_harbor));assert.ok(loaded.includes(registry.world['pirate-cove']));assert.ok(loaded.includes(registry.props['fishing-boat']));assert.equal(harbor.userData.shoreFacing,true);assert.equal(harbor.userData.importedMeshy,false);for(const model of [shop,tavern,boat])assert.equal(model.userData.importedMeshy,true);library.dispose();
 });
 test('imported fishing boats are grounded, kept small and aligned to their mooring',()=>{
  const model=new THREE.Group();model.add(new THREE.Mesh(new THREE.BoxGeometry(8,3,2),new THREE.MeshStandardMaterial()));const boat=fitImportedFishingBoat(model),bounds=new THREE.Box3().setFromObject(boat),size=bounds.getSize(new THREE.Vector3());assert.ok(size.z>size.x);assert.ok(size.z<=3.6+1e-6&&size.x<=1.25+1e-6);assert.ok(Math.abs(bounds.min.y)<1e-6);assert.equal(boat.name,'imported-moored-boat');releaseModel(boat);

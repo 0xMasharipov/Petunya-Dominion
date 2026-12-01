@@ -1,10 +1,10 @@
 Petunya Dominion — Windows installer artwork
 ===========================================
 
-This pack supplies original generated artwork, existing Petunya branding,
-NSIS-compatible exports and an interactive visual preview. It does not contain
-a Windows game executable or a working installation pipeline. The repository
-currently contains the browser client and game server.
+The desktop release workflow builds the Windows NSIS installer with the artwork
+in this directory. Version 0.4 uses a painted working harbor, warm ivory native
+wizard pages and dark green text. See docs/RELEASE-0.4.0.rst for provenance.
+The preview below is an earlier custom-interface concept, not the shipped wizard.
 
 Open ``preview/index.html`` in a browser. The welcome, destination, installation
 and finish screens are interactive; the progress slider is a design control.
@@ -15,7 +15,7 @@ the supplied images and icons also work with that standard layout.
 Art direction
 -------------
 
-Midnight navy, warm antique gold, ivory sails, green copper roofs and teal water.
+Muted sage, weathered limestone, terracotta and calm water; restrained oil painting.
 The user-approved round petunia seal and cleaned transparent game wordmark
 connect setup to the game's main menu. The wordmark is centered on the full
 preview window. Illustrations contain no baked-in text, allowing localization.

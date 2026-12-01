@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 export type Surface='plaster'|'stone'|'brick'|'timber'|'roof'|'metal'|'rock'|'grass'|'sand'|'snow';
 const textures=new Map<Surface,THREE.Texture>();let worlds=0;let loadingManager:THREE.LoadingManager|undefined;
-/** One shared texture per surface per live world; pure simulation tests need no browser globals. */
+/** Neutral detail maps are linear: authored mid-grey must remain 0.5 in terrain and surface shaders.
+ * One shared texture per surface per live world; pure simulation tests need no browser globals. */
 export function surfaceTexture(surface:Surface){
  if(typeof document==='undefined')return null;let texture=textures.get(surface);if(texture)return texture;
- texture=new THREE.TextureLoader(loadingManager).load(`/assets/realm/v1/texture-${surface}.webp`);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;texture.name='realm-'+surface;textures.set(surface,texture);return texture;
+ texture=new THREE.TextureLoader(loadingManager).load(`/assets/realm/v1/texture-${surface}.webp`);texture.colorSpace=THREE.NoColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;texture.name='realm-'+surface;textures.set(surface,texture);return texture;
 }
 /** Seasons run on campaign time: fifteen minutes each, spring first. The same clock drives crop yields in the simulation. */
 export const SEASON_SECONDS=900;
@@ -49,5 +50,5 @@ export function surfaceUVs(geometry:THREE.BufferGeometry){
 export function constructionMaterial(color:string,surface:Surface){const emissive=color==='#ffc977'||color==='#eb8c43',texture=emissive?null:surfaceTexture(surface);const material=new THREE.MeshStandardMaterial({color,map:texture,roughness:surface==='metal'?.6:.9,metalness:surface==='metal'?.35:.02,...(emissive?{emissive:color,emissiveIntensity:.45}:{})});
  material.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
 vec4 surfaceSample=texture2D(map,vMapUv);
-diffuseColor*=vec4(mix(vec3(1.),surfaceSample.rgb,.38),surfaceSample.a);
-#endif`)};material.customProgramCacheKey=()=> 'realm-painterly-surfaces-r1';return snowCapped(material,surface==='roof'?.95:.8)}
+diffuseColor*=vec4(mix(vec3(1.),surfaceSample.rgb*2.,.72),surfaceSample.a);
+#endif`)};material.customProgramCacheKey=()=> 'realm-painterly-surfaces-r2';return snowCapped(material,surface==='roof'?.95:.8)}

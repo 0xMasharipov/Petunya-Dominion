@@ -6,4 +6,4 @@ export function releaseDownloads(release:Release){
  const valid=(asset:Release['assets'][number])=>asset.browser_download_url.startsWith(`https://github.com/${GITHUB_REPO}/releases/download/`);
  return {windows:release.assets.find(a=>valid(a)&&/Windows-x64-Setup\.exe$/i.test(a.name)),linux:release.assets.find(a=>valid(a)&&/Linux-(?:x64|x86_64)\.AppImage$/i.test(a.name))};
 }
-export function inviteLink(search:string){const token=new URLSearchParams(search).get('invite');return token&&/^[A-Za-z0-9_-]{16,160}$/.test(token)?`petunya://join?invite=${encodeURIComponent(token)}`:null}
+export function inviteLink(search:string){const token=new URLSearchParams(search).get('invite');return token&&/^(?:[A-Za-z0-9_-]{16,160}|[a-f0-9-]{36}\.[A-Za-z0-9_-]{32})$/.test(token)?`petunya://join?invite=${encodeURIComponent(token)}`:null}

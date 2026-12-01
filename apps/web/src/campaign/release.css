@@ -1,0 +1,39 @@
+.mp-root,.mp-root *{scrollbar-width:thin;scrollbar-color:#9b8159 #212821}
+.mp-root ::-webkit-scrollbar{width:10px;height:10px}
+.mp-root ::-webkit-scrollbar-track{background:#212821;border:1px solid #b6a17c22}
+.mp-root ::-webkit-scrollbar-thumb{background:#9b8159;border:2px solid #212821;border-radius:3px}
+.mp-root ::-webkit-scrollbar-thumb:hover{background:#c5aa76}
+.mp-root :focus-visible{outline:2px solid #ddc38f;outline-offset:3px}
+.mp-root .pd-graphics,.mp-root .pd-player-setup,.mp-root .pd-room-access{border:1px solid #c6ab733b;margin:18px 0;padding:18px;text-align:left;min-width:0}
+.pd-graphics legend,.pd-player-setup legend,.pd-room-access legend{font-family:var(--mp-serif,Cinzel,serif);color:#e1c99d;padding:0 8px}
+.pd-graphics>small{display:block;line-height:1.65;color:#bcb7a5;margin-top:10px}
+.mp-root .pd-check{display:flex;align-items:center;gap:10px}
+.mp-root .pd-check input{width:18px;height:18px;accent-color:#ac9262}
+.pd-player-preview{display:flex;align-items:center;gap:20px;margin-bottom:16px}
+.pd-player-preview canvas{width:120px;height:72px;object-fit:contain}
+.pd-player-preview span{max-width:28ch;color:#bfbba9;font-size:12px;line-height:1.6}
+.pd-profile-colours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mp-root .pd-profile-colours input{height:36px;min-width:0;padding:3px}
+.pd-room-browser{margin:24px 0;padding:22px 0;border-block:1px solid #b6a17c40;text-align:left}
+.pd-room-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pd-room-heading h3{margin:4px 0;font-size:23px;font-weight:500;color:#eee0c2}
+.pd-room-heading small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c4aa7a}
+.pd-room-heading>button{padding:9px;display:grid;place-items:center}
+.pd-room-browser>p{font-size:12px;color:#bbb6a4;line-height:1.7}
+.pd-rooms{display:grid;gap:8px;max-height:300px;overflow:auto}
+.mp-root .pd-rooms>button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px;background:#1c2927;border:1px solid #b7a07833;border-radius:2px}
+.mp-root .pd-rooms>button.selected{border-color:#d2b477;background:#2b3730}
+.pd-rooms>button>svg{color:#ceb88e;flex-shrink:0}
+.pd-rooms>button>span:first-of-type{flex:1;min-width:0;display:grid;gap:6px;overflow-wrap:anywhere}
+.pd-rooms small{font-size:11px;color:#b7b6a6}
+.pd-rooms>button>span:last-child{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:12px}
+.pd-room-join{margin-top:18px}
+.mp-root .mp-lobby{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 150px);overflow:auto;padding:28px;background:#172722f5;border:1px solid #ad976c70}
+.pd-lobby-scene{height:150px;margin:20px -4px;background:#263b32 url('/assets/campaign/lobby/harbor-room.webp') 60% 53%/cover;border-block:1px solid #bfa77d55}
+.mp-root .mp-lobby .mp-seats article{background:#192e28;border:1px solid #b19b6d38;border-radius:2px;margin:8px 0;padding:14px;gap:16px}
+.mp-root .pd-seat-flag{width:68px;height:43px;flex:0 0 68px;object-fit:contain}
+.pd-you{font-size:10px;color:#d3bc8b;text-transform:uppercase;letter-spacing:.1em}
+.pd-lobby-profile{border-block:1px solid #b5a07833;margin-top:18px;padding:15px 0}
+.pd-lobby-profile summary{cursor:pointer;color:#dfccaa;font-size:13px}
+.mp-root .pd-lobby-profile .pd-flag-studio{margin-top:20px}
+@media(max-width:600px){.mp-root .mp-lobby{padding:18px;max-height:calc(100dvh - 110px)}.pd-lobby-scene{height:100px}.pd-player-preview{gap:12px}.pd-player-preview canvas{width:95px}.pd-profile-colours{gap:8px}.pd-rooms>button>span:last-child>svg{display:none}}

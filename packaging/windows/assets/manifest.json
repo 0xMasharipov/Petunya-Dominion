@@ -1,173 +1,18 @@
 {
-  "version": 1,
+  "version": 2,
   "provider": "Built-in image generation",
-  "status": "Artwork delivery; desktop installer executable is not built",
+  "status": "Native NSIS release artwork; executable validation is recorded by the desktop release workflow",
   "masters": [
     {
-      "path": "docs/art-source/windows-installer/v1/sidebar.png",
+      "path": "docs/art-source/release-v040/harbor-lobby.png",
       "dimensions": [
-        887,
-        1774
+        1536,
+        1024
       ],
-      "sha256": "7f1e075ab55e813341bc712abaf5cbe534205ca4c3543faea807d4f77df07e25"
-    },
-    {
-      "path": "docs/art-source/windows-installer/v1/hero.png",
-      "dimensions": [
-        1672,
-        941
-      ],
-      "sha256": "441f6afd5eada8acfbd236584d8cd84dab767b5395fc1a7b73ecb87644af36b8"
-    },
-    {
-      "path": "docs/art-source/windows-installer/v1/header.png",
-      "dimensions": [
-        1905,
-        825
-      ],
-      "sha256": "6f8db0bd77a0b5a0fad7399e732da485c69de79433220cb1e59971f0778543a4"
+      "sha256": "b6f59845e84cb7222e19d12751a65241cd892ed768ee0afeebd301b34709d824"
     }
   ],
   "assets": [
-    {
-      "path": "packaging/windows/assets/installerSidebar.bmp",
-      "format": "bmp",
-      "dimensions": [
-        164,
-        314
-      ],
-      "bytes": 154542,
-      "sha256": "01d22a258ce38b3dca2a8f4defa9b3d0ea86331ae4bb61fcf9684dd7e214eb82",
-      "source": "docs/art-source/windows-installer/v1/sidebar.png",
-      "usage": "NSIS welcome and finish sidebar",
-      "bitsPerPixel": 24
-    },
-    {
-      "path": "packaging/windows/assets/installerHeader.bmp",
-      "format": "bmp",
-      "dimensions": [
-        150,
-        57
-      ],
-      "bytes": 25818,
-      "sha256": "678ef1bd93628677f32ce0e741c206df42f735515cd60753075754a029208ed7",
-      "source": "docs/art-source/windows-installer/v1/header.png",
-      "usage": "NSIS header",
-      "bitsPerPixel": 24
-    },
-    {
-      "path": "packaging/windows/assets/installerSidebar@2x.bmp",
-      "format": "bmp",
-      "dimensions": [
-        328,
-        628
-      ],
-      "bytes": 618006,
-      "sha256": "6a24b6d06f6331231efc236c4b4d8e6e326b201cbe62a645cf7c728a6ccead4b",
-      "source": "docs/art-source/windows-installer/v1/sidebar.png",
-      "usage": "NSIS welcome and finish sidebar",
-      "bitsPerPixel": 24
-    },
-    {
-      "path": "packaging/windows/assets/installerHeader@2x.bmp",
-      "format": "bmp",
-      "dimensions": [
-        300,
-        114
-      ],
-      "bytes": 102654,
-      "sha256": "526f0ab10ae4316d767c13052323e5e893641dce4b5712f0562e06f1f04716a9",
-      "source": "docs/art-source/windows-installer/v1/header.png",
-      "usage": "NSIS header",
-      "bitsPerPixel": 24
-    },
-    {
-      "path": "packaging/windows/assets/installerSidebar@3x.bmp",
-      "format": "bmp",
-      "dimensions": [
-        492,
-        942
-      ],
-      "bytes": 1390446,
-      "sha256": "941a2406d619b019c8565f74f7f42c0e619bca28652da251aa7c3d3b85a29867",
-      "source": "docs/art-source/windows-installer/v1/sidebar.png",
-      "usage": "NSIS welcome and finish sidebar",
-      "bitsPerPixel": 24
-    },
-    {
-      "path": "packaging/windows/assets/installerHeader@3x.bmp",
-      "format": "bmp",
-      "dimensions": [
-        450,
-        171
-      ],
-      "bytes": 231246,
-      "sha256": "63db065df01326230b9b8d507f7da4c598065235c3f3ab85e08abc2a2033fafa",
-      "source": "docs/art-source/windows-installer/v1/header.png",
-      "usage": "NSIS header",
-      "bitsPerPixel": 24
-    },
-    {
-      "path": "packaging/windows/assets/uninstallerSidebar.bmp",
-      "format": "bmp",
-      "dimensions": [
-        164,
-        314
-      ],
-      "bytes": 154542,
-      "sha256": "01d22a258ce38b3dca2a8f4defa9b3d0ea86331ae4bb61fcf9684dd7e214eb82",
-      "source": "docs/art-source/windows-installer/v1/sidebar.png",
-      "usage": "NSIS uninstall welcome and finish sidebar",
-      "bitsPerPixel": 24
-    },
-    {
-      "path": "packaging/windows/assets/sidebar.png",
-      "format": "png",
-      "dimensions": [
-        492,
-        942
-      ],
-      "bytes": 734256,
-      "sha256": "27c48af0490208ca531535eaac8af728de30b67556149220f66ac5c0decad818",
-      "source": "docs/art-source/windows-installer/v1/sidebar.png",
-      "usage": "Preview and custom-installer sidebar"
-    },
-    {
-      "path": "packaging/windows/assets/header.png",
-      "format": "png",
-      "dimensions": [
-        600,
-        228
-      ],
-      "bytes": 140846,
-      "sha256": "2aa6a2413d6b678e2bbd00dfb462912b5218fd9deda62bc7082fb771d18acb3e",
-      "source": "docs/art-source/windows-installer/v1/header.png",
-      "usage": "Preview and custom-installer header"
-    },
-    {
-      "path": "packaging/windows/assets/background.png",
-      "format": "png",
-      "dimensions": [
-        1920,
-        1080
-      ],
-      "bytes": 2625732,
-      "sha256": "698f8c78029d25710141e1afd68c12cdf25b61f3f535261741f2527194311d50",
-      "source": "docs/art-source/windows-installer/v1/hero.png",
-      "usage": "Cinematic installer background"
-    },
-    {
-      "path": "packaging/windows/assets/splash.png",
-      "format": "png",
-      "dimensions": [
-        960,
-        540
-      ],
-      "bytes": 734341,
-      "sha256": "6ee9ddb8da99f781ab121f4533716e500474dc2d751e07711385938ed5f4da79",
-      "source": "docs/art-source/windows-installer/v1/hero.png",
-      "usage": "Bootstrap or launcher splash background"
-    },
     {
       "path": "packaging/windows/assets/icon.png",
       "format": "png",
@@ -305,6 +150,126 @@
       "sha256": "51a28249cf89d4c399a01f22c677afaaa2a2030db2fca6ce1d6964c64119787f",
       "source": "apps/web/public/assets/dominion/wordmark.png",
       "usage": "Existing Petunya brand identity; reused without modification"
+    },
+    {
+      "path": "packaging/windows/assets/installerSidebar.bmp",
+      "dimensions": [
+        164,
+        314
+      ],
+      "bytes": 154542,
+      "sha256": "0e28c12799f4bc2e4da65e00c2224ce6199efdcc381e218ed019dc7fd5d05f2a",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/installerHeader.bmp",
+      "dimensions": [
+        150,
+        57
+      ],
+      "bytes": 25818,
+      "sha256": "8749579068a2b3c05d9ee63733ce87c2059a6501b42d4e4ad4574282d4170eb3",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/installerSidebar@2x.bmp",
+      "dimensions": [
+        328,
+        628
+      ],
+      "bytes": 618006,
+      "sha256": "34202da90b58d3416cee0a1abf60fd9c76464ecc695f2b3e472d549cb10940dd",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/installerHeader@2x.bmp",
+      "dimensions": [
+        300,
+        114
+      ],
+      "bytes": 102654,
+      "sha256": "d9fdd8333a1c88cbb98d1ca28afc6bfbc1935c11db020fb58dacba7a97a78881",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/installerSidebar@3x.bmp",
+      "dimensions": [
+        492,
+        942
+      ],
+      "bytes": 1390446,
+      "sha256": "5c0f7596e5fcf61a23ea3641ba8d85bb880de23973db551cb6c1ba549985a7b1",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/installerHeader@3x.bmp",
+      "dimensions": [
+        450,
+        171
+      ],
+      "bytes": 231246,
+      "sha256": "a0a1de84562f88b4f285050e2ff53b15724a71d8cf08616033ea8171ba01dc0f",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/uninstallerSidebar.bmp",
+      "dimensions": [
+        164,
+        314
+      ],
+      "bytes": 154542,
+      "sha256": "0e28c12799f4bc2e4da65e00c2224ce6199efdcc381e218ed019dc7fd5d05f2a",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/sidebar.png",
+      "dimensions": [
+        492,
+        942
+      ],
+      "bytes": 913925,
+      "sha256": "f3c2c2b0f47996e7b8804100e2f83e466b563428cc35b6d56510ad6732c1dc1c",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/header.png",
+      "dimensions": [
+        600,
+        228
+      ],
+      "bytes": 282678,
+      "sha256": "f9c24e13833223bbf06c5ae79955eef662e6cda22bc8b173643c9c8435b2aaaa",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/background.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 3683688,
+      "sha256": "5334bde090c6457ffb8879f38cba05e89c552dcd217a49b19210f0307a8df16a",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "packaging/windows/assets/splash.png",
+      "dimensions": [
+        960,
+        540
+      ],
+      "bytes": 1036516,
+      "sha256": "aa6c6e83b1e7a6b8f9703c84fd2f10ebc96fb3e815a9635c683be221386362b5",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
+    },
+    {
+      "path": "apps/web/public/assets/campaign/lobby/harbor-room.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 497288,
+      "sha256": "df4dfb59d37e02d93b32a5840f2b0c0d59f8f90425a678fd43800cd1bdb58d9d",
+      "source": "docs/art-source/release-v040/harbor-lobby.png"
     }
   ],
   "specifications": [

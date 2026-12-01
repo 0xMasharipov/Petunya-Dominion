@@ -4,6 +4,7 @@ export interface AtomicStore {
  read<T>(key:string):Promise<{value:T;revision:number}|null>;
  write<T>(key:string,value:T,revision:number):Promise<boolean>;
  allowCreation(ip:string):Promise<boolean>;
+ allowJoin?(ip:string):Promise<boolean>;
 }
 
 const compareAndSet=`local v=tonumber(redis.call('HGET',KEYS[1],'revision') or '0')
@@ -29,6 +30,9 @@ export class RedisStore implements AtomicStore {
  async write<T>(key:string,value:T,revision:number){
   const data=gzipSync(JSON.stringify(value)).toString('base64');
   return await this.command(['EVAL',compareAndSet,1,'petunya:v1:'+key,revision,data])===1;
+ }
+ async allowJoin(ip:string){
+  const result=await this.command(['EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],60) end; return n",1,'petunya:join:'+ip]);return Number(result)<=20;
  }
  async allowCreation(ip:string){
   const result=await this.command(['EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],3600) end; return n",1,'petunya:create:'+ip]);

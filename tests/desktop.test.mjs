@@ -35,6 +35,7 @@ test('GitHub updates download in the background and only install after an explic
  updater.emit('error',new Error('secret network diagnostic'));assert.equal(updates.state().status,'error');assert.ok(!updates.state().error.includes('secret'));
 });
 test('desktop invitations and external navigation accept only the intended protocols and hosts',()=>{
+ const httpToken=randomUUID()+'.'+'x'.repeat(32);assert.equal(invitationFromURL('petunya://join?invite='+httpToken),httpToken);
  const token='abcDEF1234567890_';assert.equal(invitationFromURL('petunya://join?invite='+token),token);for(const url of ['https://evil.test/?invite='+token,'petunya://other?invite='+token,'petunya://join?invite=x'])assert.equal(invitationFromURL(url),null);
  assert.equal(trustedExternal('https://github.com/0xMasharipov/Petunya_Wars/releases/latest'),'https://github.com/0xMasharipov/Petunya_Wars/releases/latest');for(const url of ['javascript:alert(1)','file:///etc/passwd','https://github.com.evil.test/'])assert.equal(trustedExternal(url),null);
 });

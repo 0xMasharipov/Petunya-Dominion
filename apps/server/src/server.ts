@@ -1,3 +1,4 @@
+import {checkRoomPassword,configurePlayer,roomAccess,roomSummary} from './lobby.ts';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import type {Server,IncomingMessage,ServerResponse} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
@@ -5,7 +6,7 @@ import {resolve,extname,sep} from 'node:path';
 import {Worker} from 'node:worker_threads';
 import {createCampaign} from '../../../packages/simulation/src/state.ts';
 import {CONTENT_VERSION} from '../../../packages/content/src/index.ts';
-import {createCampaignSchema} from '../../../packages/protocol/src/index.ts';
+import {createCampaignSchema,joinRoomSchema} from '../../../packages/protocol/src/index.ts';
 import {encode,decode} from '../../../packages/protocol/src/msgpack.ts';
 import {diffView} from '../../../packages/protocol/src/view-delta.ts';
 import type {PlayerView} from '../../../packages/simulation/src/types.ts';
@@ -40,7 +41,7 @@ export async function createGameServer(repo?:Repository) {
  async function getRoom(campaignId:string) {
   const saved=await repo!.load(campaignId);if(!saved)throw Object.assign(new Error('error.route'),{status:404});if(saved.snapshot.config.contentVersion!==CONTENT_VERSION)throw Object.assign(new Error('error.campaign_version'),{status:409});
   const existing=rooms.get(campaignId);if(existing){await existing.ready;return existing}
-  if([...rooms.values()].filter(r=>r.sockets.size>0&&!r.failed).length>=Number(process.env.MAX_ACTIVE_CAMPAIGNS??1)||rooms.size>=32)throw Object.assign(new Error('error.capacity'),{status:503});
+  if([...rooms.values()].filter(r=>r.sockets.size>0&&!r.failed).length>=Number(process.env.MAX_ACTIVE_CAMPAIGNS??16)||rooms.size>=32)throw Object.assign(new Error('error.capacity'),{status:503});
   const workerPath=new URL(import.meta.url.endsWith('.ts')?'./worker.ts':'./worker.js',import.meta.url),worker=new Worker(workerPath,{workerData:{campaignId}});
   let readyResolve:()=>void,readyReject:(e:Error)=>void;const ready=new Promise<void>((resolve,reject)=>{readyResolve=resolve;readyReject=reject});
   const room:Room={worker,pending:new Map(),ready,sockets:new Map(),metrics:{},failed:false};rooms.set(campaignId,room);
@@ -57,11 +58,25 @@ export async function createGameServer(repo?:Repository) {
    if(path==='/api/health')return send(res,200,{ok:!closing,contentVersion:CONTENT_VERSION,campaigns:rooms.size});
    if(path==='/api/campaigns'&&method==='POST') {
     const parsed=createCampaignSchema.safeParse(await body(req));if(!parsed.success)return send(res,400,{key:'error.command'});const p=parsed.data,id=randomUUID(),state=createCampaign(id,p.name,p.map,p.seed,p.faction,p.difficulty,p.startingAge,p.startingResources,p.mode);
+    if(p.mode!=='solo')state.room=roomAccess(p.visibility,p.password);configurePlayer(state,'seat-1',p.profile);
     await repo!.save(state,0);const token=secret(),recovery=secret();await repo!.addIdentity(identity(token,id,'seat-1','session'));await repo!.addIdentity(identity(recovery,id,'seat-1','recovery'));
     return send(res,201,{campaignId:id,seatId:'seat-1',recoveryCode:recovery},{'set-cookie':campaignCookies(token,id)});
    }
+   if(path==='/api/rooms'&&method==='GET'){
+    const listed=[];for(const [id,room]of rooms){if(room.failed||!room.sockets.size)continue;const stored=await repo!.load(id);if(!stored)continue;const info=roomSummary(stored.snapshot,Date.now());if(info&&info.status==='lobby'&&info.players<info.maxPlayers)listed.push(info)}return send(res,200,listed);
+   }
+   if(path==='/api/rooms/join'&&method==='POST'){
+    const parsed=joinRoomSchema.safeParse(await body(req));if(!parsed.success)return send(res,400,{key:'error.command'});
+    const p=parsed.data,stored=await repo!.load(p.campaignId);if(!stored?.snapshot.room||stored.snapshot.config.mode==='solo')return send(res,409,{key:'error.lobby'});
+    checkRoomPassword(stored.snapshot.room,p.password);
+    const room=await getRoom(p.campaignId),info=await call(room,'inspect');if(!room.sockets.size||info.status!=='lobby')return send(res,409,{key:'error.lobby'});
+    const seat=Object.values(info.seats as Record<string,{id:string;human:boolean}>).find(s=>!s.human);if(!seat)return send(res,409,{key:'error.lobby'});
+    const invitation=secret(),token=secret(),recovery=secret();await repo!.addIdentity(identity(invitation,p.campaignId,seat.id,'invitation',Date.now()+60000));
+    if(!await repo!.claimInvitation(hash(invitation),identity(token,p.campaignId,seat.id,'session'),identity(recovery,p.campaignId,seat.id,'recovery')))return send(res,409,{key:'error.lobby'});
+    await call(room,'claim',{seatId:seat.id,profile:p.profile});return send(res,200,{campaignId:p.campaignId,seatId:seat.id,recoveryCode:recovery},{'set-cookie':campaignCookies(token,p.campaignId)});
+   }
    if(path==='/api/recover'&&method==='POST'){const p=await body(req);if(typeof p.code!=='string'||p.code.length>100)return send(res,400,{key:'error.recovery'});const i=await repo!.identity(hash(p.code));if(!i||i.kind!=='recovery')return send(res,403,{key:'error.recovery'});const saved=await repo!.load(i.campaignId);if(saved?.snapshot.config.contentVersion!==CONTENT_VERSION)return send(res,409,{key:'error.campaign_version'});const token=secret();await repo!.addIdentity(identity(token,i.campaignId,i.seatId,'session'));return send(res,200,{campaignId:i.campaignId,seatId:i.seatId},{'set-cookie':campaignCookies(token,i.campaignId)})}
-   if(path==='/api/join'&&method==='POST'){const p=await body(req);if(typeof p.token!=='string'||p.token.length>100)return send(res,400,{key:'error.invitation'});const i=await repo!.identity(hash(p.token));if(!i||i.kind!=='invitation'||i.used)return send(res,403,{key:'error.invitation'});const room=await getRoom(i.campaignId),info=await call(room,'inspect');if(info.status!=='lobby'||info.seats[i.seatId].human)return send(res,409,{key:'error.lobby'});const token=secret(),recovery=secret();if(!await repo!.claimInvitation(i.hash,identity(token,i.campaignId,i.seatId,'session'),identity(recovery,i.campaignId,i.seatId,'recovery')))return send(res,409,{key:'error.invitation'});await call(room,'claim',{seatId:i.seatId});return send(res,200,{campaignId:i.campaignId,seatId:i.seatId,recoveryCode:recovery},{'set-cookie':campaignCookies(token,i.campaignId)})}
+   if(path==='/api/join'&&method==='POST'){const p=await body(req);if(typeof p.token!=='string'||p.token.length>100)return send(res,400,{key:'error.invitation'});const i=await repo!.identity(hash(p.token));if(!i||i.kind!=='invitation'||i.used)return send(res,403,{key:'error.invitation'});const stored=await repo!.load(i.campaignId);checkRoomPassword(stored?.snapshot.room,p.password);const profile=p.profile;if(profile!==undefined&&!joinRoomSchema.shape.profile.safeParse(profile).success)return send(res,400,{key:'error.command'});const room=await getRoom(i.campaignId),info=await call(room,'inspect');if(info.status!=='lobby'||info.seats[i.seatId].human)return send(res,409,{key:'error.lobby'});const token=secret(),recovery=secret();if(!await repo!.claimInvitation(i.hash,identity(token,i.campaignId,i.seatId,'session'),identity(recovery,i.campaignId,i.seatId,'recovery')))return send(res,409,{key:'error.invitation'});await call(room,'claim',{seatId:i.seatId,profile});return send(res,200,{campaignId:i.campaignId,seatId:i.seatId,recoveryCode:recovery},{'set-cookie':campaignCookies(token,i.campaignId)})}
    const auth=await authenticate(req);
    if(path==='/api/campaigns'&&method==='GET'){const campaigns=[];for(const cookie of (req.headers.cookie??'').split(';').map(v=>v.trim()).filter(v=>v.startsWith('petunya_campaign_')).slice(0,32)){const token=cookie.slice(cookie.indexOf('=')+1),membership=await repo!.identity(hash(token));if(membership?.kind!=='session'||membership.used)continue;const stored=await repo!.load(membership.campaignId);if(stored)campaigns.push({id:stored.snapshot.id,name:stored.snapshot.name,map:stored.snapshot.config.map,status:stored.snapshot.status,seatId:membership.seatId,compatible:stored.snapshot.config.contentVersion===CONTENT_VERSION})}return send(res,200,campaigns)}
    if(path==='/api/select-campaign'&&method==='POST'){const p=await body(req);if(typeof p.campaignId!=='string'||!/^[-a-f0-9]{36}$/.test(p.campaignId))return send(res,400,{key:'error.command'});const name=`petunya_campaign_${p.campaignId}=`,token=(req.headers.cookie??'').split(';').map(v=>v.trim()).find(v=>v.startsWith(name))?.slice(name.length),membership=token?await repo!.identity(hash(token)):null;if(!membership||membership.kind!=='session'||membership.campaignId!==p.campaignId||membership.used)return send(res,403,{key:'error.owner'});const saved=await repo!.load(membership.campaignId);if(saved?.snapshot.config.contentVersion!==CONTENT_VERSION)return send(res,409,{key:'error.campaign_version'});return send(res,200,{campaignId:membership.campaignId,seatId:membership.seatId},{'set-cookie':sessionCookie(token!)})}
@@ -79,7 +94,7 @@ export async function createGameServer(repo?:Repository) {
  let server:Server,fastify:any;
  {const name='fastify';const {default:Fastify}=await import(name);fastify=Fastify({logger:process.env.NODE_ENV==='production',bodyLimit:32768});fastify.removeAllContentTypeParsers();fastify.addContentTypeParser('*',(_req:any,_payload:any,done:any)=>done(null));fastify.all('/*',async(request:any,reply:any)=>{reply.hijack();await handler(request.raw,reply.raw)});await fastify.ready();server=fastify.server}
  const wsPackage='ws';const {WebSocketServer}=await import(wsPackage);const wss=new WebSocketServer({noServer:true,maxPayload:32768});
- server.on('upgrade',(req,socket,head)=>{void(async()=>{const path=new URL(req.url??'/',origin(req));const auth=await authenticate(req);if(closing||path.pathname!=='/ws'||req.headers.origin!==origin(req)||!auth){socket.end('HTTP/1.1 403 Forbidden\r\n\r\n');return}const room=await getRoom(auth.campaignId);if(room.sockets.size===0&&[...rooms.values()].filter(r=>r.sockets.size>0&&!r.failed).length>=Number(process.env.MAX_ACTIVE_CAMPAIGNS??1)){socket.end('HTTP/1.1 503 Service Unavailable\r\n\r\n');return}wss.handleUpgrade(req,socket,head,(ws:Socket)=>{
+ server.on('upgrade',(req,socket,head)=>{void(async()=>{const path=new URL(req.url??'/',origin(req));const auth=await authenticate(req);if(closing||path.pathname!=='/ws'||req.headers.origin!==origin(req)||!auth){socket.end('HTTP/1.1 403 Forbidden\r\n\r\n');return}const room=await getRoom(auth.campaignId);if(room.sockets.size===0&&[...rooms.values()].filter(r=>r.sockets.size>0&&!r.failed).length>=Number(process.env.MAX_ACTIVE_CAMPAIGNS??16)){socket.end('HTTP/1.1 503 Service Unavailable\r\n\r\n');return}wss.handleUpgrade(req,socket,head,(ws:Socket)=>{
    const previous=room.sockets.get(auth.seatId);if(previous)previous.close(4001,'Seat handed over');room.sockets.set(auth.seatId,ws);let alive=true;
    ws.on('pong',()=>{alive=true});const heartbeat=setInterval(()=>{if(!alive){ws.terminate();return}alive=false;ws.ping()},15000);
    ws.on('message',(data:Buffer,isBinary:boolean)=>{if(room.sockets.get(auth.seatId)!==ws)return;if(!rateCheck(auth.hash,20)){ws.send(encode({type:'error',key:'error.rate'}));return}try{if(!isBinary)throw new Error('Binary required');const command=decode(new Uint8Array(data));void call(room,'command',{seatId:auth.seatId,command}).then(result=>{if(ws.readyState===1)ws.send(encode({type:'result',result}))}).catch(()=>{if(ws.readyState===1)ws.send(encode({type:'error',key:'error.storage'}))})}catch{ws.send(encode({type:'error',key:'error.command'}))}});

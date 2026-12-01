@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag, matching apps/desktop/package.json (for example v0.3.0)'
+        description: 'Release tag, matching apps/desktop/package.json (for example v0.4.0)'
         required: true
         type: string
 permissions:
@@ -43,6 +43,7 @@ jobs:
         run: node tools/check-release-version.mjs
       - run: npm run typecheck
       - run: npm run content:check
+      - run: npm test
       - run: npm run test:desktop
       - run: npm run desktop:build
       - name: Build platform installer and GitHub update metadata

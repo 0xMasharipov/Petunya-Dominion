@@ -1,0 +1,311 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "id": "town_hall",
+      "provider": "Meshy",
+      "resource": "text-to-3d",
+      "previewTaskId": "01a231e4-836f-7131-a856-d96dc420b095",
+      "textureTaskId": "01a231e6-d4ef-7507-b853-4a5ad19c5a87",
+      "previewConsumedCredits": null,
+      "textureConsumedCredits": 10,
+      "previewInspected": true,
+      "rights": "Generated output; provider provenance retained, no independent authorship or exclusive copyright determination.",
+      "files": [
+        {
+          "path": "/assets/meshy/v2/town_hall-preview.png",
+          "bytes": 277387,
+          "sha256": "cd6c90cb21a45aa10b16ee17fb00d0c18ebfb7c49e1696474075722716eab67f"
+        },
+        {
+          "path": "/assets/meshy/v2/town_hall.glb",
+          "bytes": 12244208,
+          "sha256": "39f8391dca2eebc3191ae69097544222c703eb6c7faf948621566dd7f3982aba",
+          "triangles": 12577,
+          "textured": true,
+          "skins": 0,
+          "animations": []
+        }
+      ]
+    },
+    {
+      "id": "harbor",
+      "provider": "Meshy",
+      "resource": "text-to-3d",
+      "previewTaskId": "01a231e2-9e3e-70fe-88fc-d37583d6fd29",
+      "textureTaskId": "01a231e6-d1d5-743b-baa2-660b67ebe046",
+      "previewConsumedCredits": 5,
+      "textureConsumedCredits": 10,
+      "previewInspected": true,
+      "rights": "Generated output; provider provenance retained, no independent authorship or exclusive copyright determination.",
+      "files": [
+        {
+          "path": "/assets/meshy/v2/harbor-preview.png",
+          "bytes": 257252,
+          "sha256": "1c08b9e83c954fbbeeb44517367d94b06aef15b8ea68e5beb11b018439b3a193"
+        },
+        {
+          "path": "/assets/meshy/v2/harbor.glb",
+          "bytes": 8701148,
+          "sha256": "04bc5f026abdfcdf340d4b7a01112fefb501c46279eccc6e0e9d508d3ea53d91",
+          "triangles": 10925,
+          "textured": true,
+          "skins": 0,
+          "animations": []
+        }
+      ]
+    },
+    {
+      "id": "citizen_man",
+      "provider": "Meshy",
+      "resource": "text-to-3d",
+      "previewTaskId": "01a231e4-92c1-744d-b7a5-861458ad328b",
+      "textureTaskId": "01a231e6-d7a5-743b-b47a-65805b54daab",
+      "previewConsumedCredits": null,
+      "textureConsumedCredits": 10,
+      "rigResource": "rigging",
+      "rigTaskId": "01a231f2-a9fa-7318-aded-2d2413d75581",
+      "rigConsumedCredits": 5,
+      "previewInspected": true,
+      "rights": "Generated output; provider provenance retained, no independent authorship or exclusive copyright determination.",
+      "files": [
+        {
+          "path": "/assets/meshy/v2/citizen_man-preview.png",
+          "bytes": 127413,
+          "sha256": "1b729310d921deb25de66e4286f0c1b375c0d60c25a233bf4fab58288c7f1045"
+        },
+        {
+          "path": "/assets/meshy/v2/citizen_man-rigged.glb",
+          "bytes": 9049040,
+          "sha256": "6f644dfbe7db3448ecfa5aa3ae7db67c1ec58b44e30cd5510d0d9510b934b19b",
+          "triangles": 4204,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|clip0|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/citizen_man-running.glb",
+          "bytes": 9018768,
+          "sha256": "919746f52a7b995caf210fa5513e47d16d3fe6002d9534ee792dd4bacc3a92d5",
+          "triangles": 4204,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|running|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/citizen_man-walking.glb",
+          "bytes": 9029380,
+          "sha256": "226b14f10ace30e104484883f90ccf3374e40075c84fc2402e77ae8b13201e3f",
+          "triangles": 4204,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|walking_man|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/citizen_man.glb",
+          "bytes": 8876744,
+          "sha256": "2a02f5fa0637fe2ab365e1bb32d34d16f7a270747c9a46d99c8535cd287f0832",
+          "triangles": 4204,
+          "textured": true,
+          "skins": 0,
+          "animations": []
+        }
+      ]
+    },
+    {
+      "id": "citizen_woman",
+      "provider": "Meshy",
+      "resource": "text-to-3d",
+      "previewTaskId": "01a231e4-a9ca-7421-9252-d1fcd954350a",
+      "textureTaskId": "01a231e6-da5e-7559-b9e8-394493d74fb1",
+      "previewConsumedCredits": null,
+      "textureConsumedCredits": 10,
+      "rigResource": "rigging",
+      "rigTaskId": "01a231f2-c06c-7754-bfda-c029b95e5c24",
+      "rigConsumedCredits": 5,
+      "previewInspected": true,
+      "rights": "Generated output; provider provenance retained, no independent authorship or exclusive copyright determination.",
+      "files": [
+        {
+          "path": "/assets/meshy/v2/citizen_woman-preview.png",
+          "bytes": 129612,
+          "sha256": "36202bca995b0be7877470df8a4e8061b89ae80cb70c77200c241e73b2b47717"
+        },
+        {
+          "path": "/assets/meshy/v2/citizen_woman-rigged.glb",
+          "bytes": 6992740,
+          "sha256": "d3ae73aa042157f3fa9b56116ae53e5e65c0e81f65cd1a7d376e9e9fb642dc40",
+          "triangles": 3962,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|clip0|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/citizen_woman-running.glb",
+          "bytes": 6962444,
+          "sha256": "7d08e116abc55ffce297c434eee25bdef1882cbad0df4134acc154e92d490a12",
+          "triangles": 3962,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|running|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/citizen_woman-walking.glb",
+          "bytes": 6973076,
+          "sha256": "960c8a4ce37cbe423609bdfa8128f4743afc7960831f02db864c56fa3e7c261f",
+          "triangles": 3962,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|walking_man|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/citizen_woman.glb",
+          "bytes": 6825540,
+          "sha256": "4e8a3447e380438cdc0d7531dc77cefff2ae72f553ad656c0e8f2e3fd5e08ad4",
+          "triangles": 3962,
+          "textured": true,
+          "skins": 0,
+          "animations": []
+        }
+      ]
+    },
+    {
+      "id": "line_infantry",
+      "provider": "Meshy",
+      "resource": "text-to-3d",
+      "previewTaskId": "01a231e4-d3e7-71c6-bc98-6d4c73d1630e",
+      "textureTaskId": "01a231e6-dd26-7590-b40d-0c59103c508f",
+      "previewConsumedCredits": null,
+      "textureConsumedCredits": 10,
+      "rigResource": "rigging",
+      "rigTaskId": "01a231f2-d6a2-713b-b4f4-625d991a35ab",
+      "rigConsumedCredits": 5,
+      "previewInspected": true,
+      "rights": "Generated output; provider provenance retained, no independent authorship or exclusive copyright determination.",
+      "files": [
+        {
+          "path": "/assets/meshy/v2/line_infantry-preview.png",
+          "bytes": 134949,
+          "sha256": "6e56645cc198886491738b2508a3afb32624402901f0c9ea09cf4fee30bb38d0"
+        },
+        {
+          "path": "/assets/meshy/v2/line_infantry-rigged.glb",
+          "bytes": 7448552,
+          "sha256": "a8331640e562b1e8b195a995ad434ce690cd3ba90d1bc7968c473ef94758fadd",
+          "triangles": 4788,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|clip0|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/line_infantry-running.glb",
+          "bytes": 7418324,
+          "sha256": "e88c9442c4b42ae0f16588c0526c332c9f8683926a2870f7c98bae7b3611149a",
+          "triangles": 4788,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|running|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/line_infantry-walking.glb",
+          "bytes": 7428944,
+          "sha256": "0d44ad9c9b72db755ced4ccc652384a9e5949acf96935cc4166458d525246649",
+          "triangles": 4788,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|walking_man|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/line_infantry.glb",
+          "bytes": 7255884,
+          "sha256": "eb1d5f2f58772a8a92e8b5c2a4f33a305d4c7f6e4a2fbc1f2e62753282c93277",
+          "triangles": 4788,
+          "textured": true,
+          "skins": 0,
+          "animations": []
+        }
+      ]
+    },
+    {
+      "id": "officer",
+      "provider": "Meshy",
+      "resource": "text-to-3d",
+      "previewTaskId": "01a231e4-e6c9-70ee-9784-430a674b5eae",
+      "textureTaskId": "01a231e6-dfe4-746d-9118-610e0faf3d72",
+      "previewConsumedCredits": null,
+      "textureConsumedCredits": 10,
+      "rigResource": "rigging",
+      "rigTaskId": "01a231f2-eec9-7784-89b0-4b6719d3a578",
+      "rigConsumedCredits": 5,
+      "previewInspected": true,
+      "rights": "Generated output; provider provenance retained, no independent authorship or exclusive copyright determination.",
+      "files": [
+        {
+          "path": "/assets/meshy/v2/officer-preview.png",
+          "bytes": 137594,
+          "sha256": "b8d2f305594eb7ccc901d2442bdb2fec8edf3c8ca7996d5880bba8794ed7a3f4"
+        },
+        {
+          "path": "/assets/meshy/v2/officer-rigged.glb",
+          "bytes": 7784584,
+          "sha256": "9efd4bb125fecfc2ab32b13dee61aa8a11d0b9c1b4784f6eff3e3369507ca05e",
+          "triangles": 4840,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|clip0|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/officer-running.glb",
+          "bytes": 7754196,
+          "sha256": "c6041553243bbb77abc1242672520f7fd3a70e8c1d386e164827600ff6c0b06a",
+          "triangles": 4840,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|running|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/officer-walking.glb",
+          "bytes": 7764820,
+          "sha256": "b5d6848d1a5e272e0fe50413e3ae0355deb5f13d0df87cad2bd7f9cc60f41b2f",
+          "triangles": 4840,
+          "textured": true,
+          "skins": 1,
+          "animations": [
+            "Armature|walking_man|baselayer"
+          ]
+        },
+        {
+          "path": "/assets/meshy/v2/officer.glb",
+          "bytes": 7593800,
+          "sha256": "964cbdf5f08396756a82355a039f9fb68090523bd09a155dc346df976653929c",
+          "triangles": 4840,
+          "textured": true,
+          "skins": 0,
+          "animations": []
+        }
+      ]
+    }
+  ]
+}

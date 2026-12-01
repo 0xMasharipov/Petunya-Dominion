@@ -41,7 +41,7 @@ export function jettyPath(map:MapId,b:{kind:string;x:number;y:number;orientation
  return tiles;
 }
 /** jetties:false keeps the quay but leaves out jetties, for a building whose way to the water is taken. */
-export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientation:number},kit:HarborKit|null=null,jetties=true):THREE.Group|null {
+export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientation:number},kit:HarborKit|null=null,jetties=true,foundationHeight=PIER_DECK):THREE.Group|null {
  const definition=BUILDINGS[b.kind];if(!definition?.coastal)return null;
  const width=definition.size[b.orientation?1:0],depth=definition.size[b.orientation?0:1],facing=shoreFacing(map,b.x,b.y,width,depth,9);if(!facing)return null;
  const group=new THREE.Group(),stone=constructionMaterial('#b0ab96','stone'),timber=constructionMaterial('#a17e50','timber'),dark=constructionMaterial('#73513a','timber'),iron=constructionMaterial('#424b50','metal');group.name='waterfront';
@@ -52,7 +52,18 @@ export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientatio
  const finish=()=>{if(baked.length){const merged=mergeGeometries(baked,false);for(const geometry of baked)geometry.dispose();if(merged){const mesh=new THREE.Mesh(merged,kit!.material.clone());mesh.castShadow=mesh.receiveShadow=true;mesh.name='harbor-kit';group.add(mesh)}}return group};
  const add=(geometry:THREE.BufferGeometry,material:THREE.Material,x:number,y:number,z:number,yaw=0,pitch=0)=>{const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.set(pitch,yaw,0,'YXZ');mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);return mesh};
  // The quay is a low stone apron: it squares off the beach under the building and steps down to the waterline on the seaward side.
- const bottom=SEA_LEVEL-1.2,top=PIER_DECK-.08;add(new THREE.BoxGeometry(width+1.2,top-bottom,depth+1.2),stone,0,(top+bottom)/2,0);
+ const bottom=SEA_LEVEL-1.2,top=Math.max(PIER_DECK,foundationHeight)-.08;
+ const retaining=add(new THREE.BoxGeometry(width+1.2,top-bottom,depth+1.2),stone,0,(top+bottom)/2,0);retaining.name='quay-foundation';
+ // Projected stone joints and a pale coping course make the quay read as masonry.
+ const seam=new THREE.MeshStandardMaterial({color:'#696e61',roughness:1});
+ for(let y=bottom+.38;y<top-.08;y+=.38)for(const side of [-1,1]){
+  add(new THREE.BoxGeometry(width+1.23,.018,.015),seam,0,y,side*(depth+1.21)/2);
+  add(new THREE.BoxGeometry(.015,.018,depth+1.23),seam,side*(width+1.21)/2,y,0);
+ }
+ for(const side of [-1,1]){
+  add(new THREE.BoxGeometry(width+1.42,.13,.2),stone,0,top+.06,side*(depth+1.2)/2);
+  add(new THREE.BoxGeometry(.2,.13,depth+1.42),stone,side*(width+1.2)/2,top+.06,0);
+ }
  const apronW=width+1.5,apronD=depth+1.5;
  if(kit){
   // Flagstones are stretched slightly so that whole tiles always meet the quay edge.
@@ -61,6 +72,9 @@ export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientatio
  }else add(new THREE.BoxGeometry(apronW,.1,apronD),stone,0,top+.03,0);
  const plan=PIERS[b.kind];if(!plan||!jetties)return finish();
  const dx=facing.x,dy=facing.y,yaw=Math.atan2(dx,dy),edge=Math.min(Math.abs(width/2/(dx||1e-9)),Math.abs(depth/2/(dy||1e-9))),sand=beach(map,b.x+width/2,b.y+depth/2,edge,dx,dy),length=sand+plan.reach,px=-dy,py=dx;
+ // Broad stone steps join the land-height apron to the tidal working deck.
+ const drop=top+.08-PIER_DECK,steps=Math.ceil(drop/.18);
+ for(let i=0;i<steps;i++){const along=edge+.65+(i+.5)*.23,y=top+.08-(i+1)*drop/steps;add(new THREE.BoxGeometry(Math.min(width,depth)*.65,.12,.25),stone,dx*along,y,dy*along,yaw)}
  for(const offset of plan.offsets){
   const start=edge+.3,mid=start+length/2,cx=dx*mid+px*offset,cz=dy*mid+py*offset;
   if(plan.ramp){

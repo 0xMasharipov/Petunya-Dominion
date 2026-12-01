@@ -1,20 +1,32 @@
-Petunya Dominion for Windows and Linux
-======================================
+Petunya Dominion 0.4.0 — The Harbor Update
+=========================================
 
-* Bundled game artwork and 3D models; no model downloads during play.
-* Windows x64 installer and Linux x64 AppImage.
-* Shared online multiplayer between Windows and Linux. Internet is required.
-* GitHub Releases update checks on startup and every four hours. Updates download
-  in the background. Restart and install when ready; campaigns stay saved online.
-* Shore-facing fish-shop awnings, harbor boats, working quays and moored rowboats.
-* Imported harbor villa, fish shop and pirate tavern, plus animated windmills,
-  national flags, wildlife and the living-world campaign systems.
+* Browse active multiplayer rooms. Create an open room or protect a private room
+  with a password; invitations to a private room also require its password.
+* Configure your nation name, colours and flag before sailing. The lobby shows
+  every nation's flag and readiness, with a new painted harbor backdrop.
+* Graphics settings include Low, Medium and High, shadows, resolution and texture
+  filtering. Low keeps the same building and character models, reduces triangles
+  and disables dynamic shadows. Surface textures are clearer.
+* New textured Meshy civic center and trading harbor, masonry quay foundations,
+  coping stones and steps down to the working piers.
+* Purchase concrete or marble courtyards beneath civic and royal buildings.
+* New Meshy citizens and infantry, with rigged walking and running assets.
+  Citizens walk through the city and stop when the campaign is paused.
+* Civic placement focuses on a legal inland district for the current player's
+  settlement. All seats are covered by placement regressions on every current map.
+* Fixed website and desktop invitation links for online-server invitation tokens.
+* A quieter Windows setup: painted harbor artwork and warm native wizard colours.
 
-Windows: run the Setup.exe. This build is not code-signed.
-Linux: allow the AppImage to execute in file properties and open it. If FUSE is
-unavailable, launch with --appimage-extract-and-run. Keep the AppImage in a writable
-folder for automatic updates. AppImage updates replace the executable in place.
+Windows x64: run the Setup.exe. This build is not code-signed.
+Linux x64: allow the AppImage to execute in file properties and open it. If FUSE
+is unavailable, use --appimage-extract-and-run. Keep it in a writable folder for
+automatic updates. AppImage updates replace the executable in place.
 
-Invitations: open an invitation on petunya.online and choose Open in game.
-You can also paste the invitation link in Multiplayer inside the installed game.
-Keep your private campaign recovery code to regain your seat on another machine.
+Windows and Linux share the same online multiplayer server. Internet is required.
+Game artwork and models are bundled. Updates download in the background; restart
+and install when ready. Existing campaigns remain saved online. Keep recovery
+codes private; they restore your seat on another machine.
+
+Open an invitation on petunya.online and choose Open in game, or paste the link
+into Multiplayer in the installed game. Room passwords are shared separately.

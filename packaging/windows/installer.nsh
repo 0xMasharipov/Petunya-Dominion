@@ -3,13 +3,13 @@
     !define MUI_HEADERIMAGE_RIGHT
   !endif
   !ifndef MUI_BGCOLOR
-    !define MUI_BGCOLOR "0B1828"
+    !define MUI_BGCOLOR "F4F0E5"
   !endif
   !ifndef MUI_TEXTCOLOR
-    !define MUI_TEXTCOLOR "EEE0C2"
+    !define MUI_TEXTCOLOR "293A32"
   !endif
   !ifndef MUI_INSTFILESPAGE_COLORS
-    !define MUI_INSTFILESPAGE_COLORS "EEE0C2 0B1828"
+    !define MUI_INSTFILESPAGE_COLORS "293A32 F4F0E5"
   !endif
 !macroend
 !macro customInstall
