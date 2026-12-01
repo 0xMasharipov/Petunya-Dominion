@@ -16,6 +16,8 @@ test-results
 /models/
 new_assets
 docs/art-source
+packaging
+new-updates.txt
 .openai
 .codex
 .agents

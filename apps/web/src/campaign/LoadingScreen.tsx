@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import type {Locale} from '../../../../packages/content/src/index.ts';
 import {initialLoad,loadPercent,type LoadProgress} from './loading';
 import './polish.css';
-import {GAME_ICON} from './branding';
+import {GAME_ICON,GAME_WORDMARK} from './branding';
 const backgrounds=['/assets/campaign-polish/v1/loading-harbor.webp','/assets/campaign-polish/v1/loading-countryside.webp','/assets/dominion/harbor-1920.webp'];
 const tips=[
  ['Connect production to a warehouse with roads so goods can reach your town.','Ürünlerin kasabaya ulaşması için üretimi depoya yollarla bağlayın.'],
@@ -22,7 +22,7 @@ export function LoadingScreen({progress=initialLoad,locale='en',onExit,onFinishe
  useEffect(()=>{if(progress.stage!=='ready')return;const timer=setTimeout(()=>finished.current?.(),matchMedia('(prefers-reduced-motion: reduce)').matches?0:360);return()=>clearTimeout(timer)},[progress.stage]);
  return <section className={`pd-loading-screen ${progress.stage==='ready'?'is-finished':''}`} onAnimationEnd={e=>{if(e.target===e.currentTarget&&progress.stage==='ready')onFinished?.()}} role="status" aria-live="polite" aria-label={tr?'Sefer yükleniyor':'Loading campaign'}>
   <div className="pd-loading-environment" aria-hidden="true">{backgrounds.map((src,i)=><img key={src} src={failed.has(src)?'/assets/dominion/harbor-1280.webp':src} alt="" className={scene===i?'is-active':''} onError={()=>setFailed(old=>new Set(old).add(src))}/>)}</div><div className="pd-loading-vignette"/>
-  <div className="pd-loading-content"><img src={GAME_ICON} className="pd-loading-seal" width={150} height={80} alt=""/><img src="/assets/dominion/wordmark.png" className="pd-loading-wordmark" width={600} height={180} alt="Petunya Dominion"/>
+  <div className="pd-loading-content"><img src={GAME_ICON} className="pd-loading-seal" width={150} height={80} alt=""/><img src={GAME_WORDMARK} className="pd-loading-wordmark" width={600} height={180} alt="Petunya Dominion"/>
    <small>{tr?'ULUSUNUZUN YOLCULUĞU':'THE VOYAGE OF YOUR NATION'}</small><h1>{stages[progress.stage][tr?1:0]}</h1>
    {progress.stage==='error'&&<p>{tr?'Donanım hızlandırmayı açmayı veya Ayarlar’dan düşük grafik kalitesini seçmeyi deneyin.':'Try enabling hardware acceleration or choosing lower graphics quality in Settings.'}</p>}{progress.stage!=='error'&&<><div className="pd-loading-progress"><progress max={100} value={percent} aria-label={tr?'Yükleme ilerlemesi':'Loading progress'}/><span>{Math.round(percent)}%</span></div><p className="pd-loading-detail">{progress.stage==='assets'&&progress.total?`${progress.loaded} / ${progress.total}`:tr?'Dünya bilgisayarınızda hazırlanıyor.':'Preparing the world on your computer.'}</p></>}
    {progress.failed.length>0&&<p>{tr?'Bazı görseller yüklenemedi. Yedek görünümler kullanılıyor.':'Some artwork was unavailable. Using fallback visuals.'}</p>}

@@ -516,5 +516,35 @@
     "anchor": "center",
     "version": 1,
     "source": "Built-in imagegen; clean environment derived from new_assets/new_menu_look_reference/Petunya 1801_ Harbor of Progress.png"
+  },
+  {
+    "id": "wordmark-v4",
+    "path": "/assets/dominion/wordmark-v4.png",
+    "canvas": [
+      1200,
+      303
+    ],
+    "format": "png",
+    "runtime": [
+      1200,
+      303
+    ],
+    "usage": "Cache-safe current game wordmark",
+    "alpha": true,
+    "anchor": "center",
+    "nineSlice": null,
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "pressed",
+      "selected",
+      "disabled",
+      "loading",
+      "locked"
+    ],
+    "version": 4,
+    "source": "docs/art-source/branding/v4/wordmark.png",
+    "sha256": "51a28249cf89d4c399a01f22c677afaaa2a2030db2fca6ce1d6964c64119787f"
   }
 ]

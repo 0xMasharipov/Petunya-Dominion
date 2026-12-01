@@ -678,6 +678,10 @@
       "provenance": "Built-in imagegen; clean environment derived from new_assets/new_menu_look_reference/Petunya 1801_ Harbor of Progress.png"
     },
     {
+      "path": "/assets/dominion/wordmark-v4.png",
+      "provenance": "docs/art-source/branding/v4/wordmark.png"
+    },
+    {
       "path": "/assets/heraldry/imperial-eagle.png",
       "provenance": "Built-in imagegen; preserved original in docs/art-source/heraldry/imperial-eagle.png"
     },

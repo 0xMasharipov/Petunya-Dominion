@@ -1,8 +1,8 @@
 import type {ButtonHTMLAttributes,ReactNode} from 'react';
 import {CircleNotch,LockKey} from '@phosphor-icons/react';
 import './dominion.css';
-import {GAME_ICON} from './branding';
-export const DOMINION_ASSETS={icon:GAME_ICON,wordmark:'/assets/dominion/wordmark.png',seal:'/assets/dominion/seal.png',harbor:'/assets/dominion/harbor-1920.webp',manifest:'/assets/dominion/manifest.json'} as const;
+import {GAME_ICON,GAME_WORDMARK} from './branding';
+export const DOMINION_ASSETS={icon:GAME_ICON,wordmark:GAME_WORDMARK,seal:'/assets/dominion/seal.png',harbor:'/assets/dominion/harbor-1920.webp',manifest:'/assets/dominion/manifest.json'} as const;
 export interface GameButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>{variant?:'primary'|'secondary'|'compact'|'icon'|'danger';icon?:ReactNode;selected?:boolean;loading?:boolean;locked?:boolean;fullWidth?:boolean}
 export function GameButton({variant='secondary',icon,selected,loading=false,locked=false,fullWidth=false,disabled,children,className='',type='button',...props}:GameButtonProps){
  return <button {...props} type={type} className={`pd-button pd-button-${variant} ${selected?'is-selected':''} ${fullWidth?'pd-full':''} ${className}`} disabled={disabled||loading||locked} aria-busy={loading||undefined} aria-pressed={selected}>
