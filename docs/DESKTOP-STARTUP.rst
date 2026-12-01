@@ -23,14 +23,31 @@ initialization and embedded data fonts. The policy now allows
 ``'wasm-unsafe-eval'`` and data fonts while keeping JavaScript ``'unsafe-eval'``
 disallowed. The smoke test explicitly compiles a minimal WebAssembly module.
 
+Embedded model textures
+-----------------------
+
+Version 0.4.3 fixes a second content-policy issue affecting Meshy textures.
+GLTFLoader creates blob URLs for images embedded in GLB files, and its
+ImageBitmapLoader uses fetch to read them. Allowing blobs in img-src alone was
+insufficient: connect-src blocked those reads, leaving successfully downloaded
+models without their texture maps. The desktop policy now allows blob fetches.
+No external texture hosts, JavaScript unsafe-eval or sandbox bypass is needed.
+
+The regression failed on the original policy with the fishing boat's missing
+color map. With the corrected policy it verifies decoded images and GPU upload
+for seven representative models, including supplied boats/buildings and generated
+v1/v2 assets, on high and low quality. Low quality retains the same texture maps.
+Every platform's packaged smoke check runs the same renderer probe, including
+the actual Linux AppImage. The probe is bundled only into desktop builds.
+
 Verification
 ------------
 
 The desktop regressions exercise transient failures, persistent errors, pending
 navigation timeouts, closed windows, feature merging and platform limits.
 
-The packaged smoke runner checks the menu, a bundled GLB, the live service,
-WebAssembly, and renderer sandbox preferences. On Linux it also terminates only
+The packaged smoke runner checks the menu, bundled textured models, the live
+service, WebAssembly, and renderer sandbox preferences. On Linux it also terminates only
 the test game's Network Service during first navigation, then requires a retry
 and a successfully rendered menu. Compatibility mode must have no separate
 network utility. The actual AppImage is run through its AppRun launcher using

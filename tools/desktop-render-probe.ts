@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
+// SPDX-FileCopyrightText: 2026 0xMasharipov
+import * as THREE from 'three';
+import {ModelLibrary} from '../apps/web/src/campaign/models.ts';
+
+/** Exercise the actual model loader, embedded image decoding and GPU upload under desktop CSP. */
+export async function verifyModelTextures(quality:'high'|'low'='high'){
+ const library=new ModelLibrary(undefined,quality),renderer=new THREE.WebGLRenderer({antialias:false});
+ renderer.setSize(96,96);
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,1,.01,100);
+ camera.position.set(6,5,8);camera.lookAt(0,1,0);scene.add(new THREE.HemisphereLight(0xffffff,0x555555,3));
+ const entries:[string,()=>Promise<THREE.Group|null>][]=[
+  ['fishing-boat',()=>library.importedProp('fishing-boat')],
+  ['fishing-hut',()=>library.meshyBuilding('fishing_hut')],
+  ['harbor',()=>library.meshyBuilding('trading_harbor')],
+  ['civic-center',()=>library.meshyBuilding('town_hall')],
+  ['bank',()=>library.meshyBuilding('bank')],
+  ['frigate',async()=>((await library.meshyUnit('frigate'))?.model??null)],
+  ['citizen',async()=>((await library.citizen('citizen_man'))?.model??null)]
+ ];
+ const reports=[];
+ try{
+  for(const [id,load]of entries){
+   const model=await load();if(!model)throw new Error(id+': model missing');
+   const root=library.normalize(model,3,3);scene.add(root);
+   let meshes=0,triangles=0;const maps=new Set<THREE.Texture>(),textures=new Set<THREE.Texture>();
+   model.traverse(node=>{if(node instanceof THREE.Mesh){meshes++;triangles+=(node.geometry.index?.count??node.geometry.attributes.position.count)/3;
+    for(const material of Array.isArray(node.material)?node.material:[node.material]){
+     if(material instanceof THREE.MeshStandardMaterial&&material.map)maps.add(material.map);
+     for(const value of Object.values(material))if(value instanceof THREE.Texture)textures.add(value);
+    }
+   }});
+   if(!meshes||!maps.size)throw new Error(id+': embedded color textures failed to load');
+   for(const texture of textures){const image=texture.image as ImageBitmap|undefined;if(!(image&&image.width>0&&image.height>0))throw new Error(id+': texture image did not decode')}
+   renderer.render(scene,camera);
+   for(const texture of textures)if(!(renderer.properties.get(texture) as {__webglTexture?:WebGLTexture}).__webglTexture)throw new Error(id+': texture did not upload to GPU');
+   reports.push({id,meshes,triangles,colorMaps:maps.size,textures:textures.size,decoded:true,uploaded:true});
+   scene.remove(root);
+  }
+  return {quality,models:reports};
+ }finally{library.dispose();renderer.dispose()}
+}

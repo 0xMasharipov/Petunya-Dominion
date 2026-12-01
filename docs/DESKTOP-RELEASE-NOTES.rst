@@ -1,5 +1,16 @@
-Petunya Dominion 0.4.2 — Desktop startup recovery
-================================================
+Petunya Dominion 0.4.3 — Meshy texture recovery
+==============================================
+
+* Fix missing textures on Meshy boats, buildings and citizens in desktop builds.
+  The local security policy now permits the blob fetches used to decode images
+  embedded in GLB models. Renderer sandboxing and web security remain enabled.
+* Verify actual image decoding and GPU texture upload for the fishing boat,
+  frigate, fish shop, harbor, civic center, bank and citizen. High and low graphics
+  retain their texture maps; low continues reducing only model polygons.
+* Windows and Linux packaged release tests now load and render these models under
+  the real desktop security policy, rather than only downloading a GLB file.
+
+Includes the 0.4.2 startup recovery:
 
 * Recover local-page navigation after Electron's Network Service crashes instead
   of immediately closing the game. Stalled navigation also has a bounded timeout.

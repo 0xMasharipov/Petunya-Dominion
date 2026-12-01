@@ -10,6 +10,11 @@ async function check(executable,mode,flags=[]){
  const exit=await new Promise((done,reject)=>{child.once('error',reject);child.once('close',done)});clearTimeout(timeout);if(exit!==0)console.error(stderr.slice(-5000));assert.equal(exit,0,'Packaged game must start successfully: '+mode);
  const record=stdout.match(/DESKTOP_SMOKE (\{[^\r\n]*\})/)?.[1];if(!record)console.error(JSON.stringify({mode,stdoutTail:stdout.slice(-2000),stderrTail:stderr.slice(-2000)}));assert.ok(record,'Packaged game must return its smoke result: '+mode);const result=JSON.parse(record);
  assert.equal(result.menu,true);assert.equal(result.asset.ok,true);assert.equal(result.health.ok,true);assert.equal(result.wasm,true);assert.equal(result.desktop.platform,platform);assert.equal(result.startup.rendererSandbox,true);assert.equal(result.startup.noSandbox,false,'Do not silently bypass production sandboxing');
+ for(const quality of ['high','low']){
+  assert.equal(result.render[quality].models.length,7,'Decode and render boats, buildings and citizens under packaged CSP');
+  for(const model of result.render[quality].models){assert.ok(model.colorMaps>0,model.id);assert.equal(model.decoded,true);assert.equal(model.uploaded,true)}
+ }
+ for(const high of result.render.high.models){const low=result.render.low.models.find(m=>m.id===high.id);assert.equal(low.colorMaps,high.colorMaps);assert.equal(low.textures,high.textures);assert.ok(low.triangles<=high.triangles)}
  if(mode==='network-crash'){assert.ok(result.startup.networkFailures>0,'Crash injection must really terminate the network utility');assert.ok(result.startup.attempts>1,'The initial navigation must exercise recovery')}
  if(mode==='network-compatibility'){assert.equal(result.startup.networkCompatibility,true);assert.equal(result.startup.networkUtilityPresent,false)}
  await writeFile(path.join(out,'verification-'+platform+'-'+mode+'.json'),JSON.stringify({ok:true,...result},null,2)+'\n');console.log(mode+' '+JSON.stringify(result));

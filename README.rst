@@ -32,7 +32,7 @@ with the game. An **internet connection is required for campaigns**, including
 solo campaigns against bots. Windows and Linux use the same multiplayer service.
 
 Use `petunya.online <https://petunya.online>`_ for downloads fetched from the
-latest GitHub Release. The links below identify the published **v0.4.2** build;
+latest GitHub Release. The links below identify the published **v0.4.3** build;
 the website and `latest release page <https://github.com/0xMasharipov/Petunya-Dominion/releases/latest>`_
 remain the place to get newer versions.
 
@@ -44,18 +44,18 @@ remain the place to get newer versions.
      - Precompiled application
      - Install and run
    * - Windows x64
-     - `Download Setup.exe <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.2/Petunya-Dominion-0.4.2-Windows-x64-Setup.exe>`_
+     - `Download Setup.exe <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.3/Petunya-Dominion-0.4.3-Windows-x64-Setup.exe>`_
      - Run the installer on Windows 10 or later. Choose the installation folder
        and open Petunya Dominion. The current installer is unsigned.
    * - Linux x64
-     - `Download AppImage <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.2/Petunya-Dominion-0.4.2-Linux-x86_64.AppImage>`_
+     - `Download AppImage <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.3/Petunya-Dominion-0.4.3-Linux-x86_64.AppImage>`_
      - Give the file execution permission and open it. Keep it in a writable
        folder so the updater can replace it.
 
 On Linux::
 
-   chmod +x Petunya-Dominion-0.4.2-Linux-x86_64.AppImage
-   ./Petunya-Dominion-0.4.2-Linux-x86_64.AppImage
+   chmod +x Petunya-Dominion-0.4.3-Linux-x86_64.AppImage
+   ./Petunya-Dominion-0.4.3-Linux-x86_64.AppImage
 
 If FUSE is unavailable, run the AppImage with ``--appimage-extract-and-run``.
 Enable hardware acceleration for the 3D world; Low graphics is available in
@@ -75,11 +75,11 @@ Release assets include ``SHA256SUMS.txt`` and platform update metadata. Download
 the checksum file from the **same release** as the application, then compare::
 
    # Linux, from the download directory:
-   sha256sum Petunya-Dominion-0.4.2-Linux-x86_64.AppImage
+   sha256sum Petunya-Dominion-0.4.3-Linux-x86_64.AppImage
 
 On Windows PowerShell::
 
-   Get-FileHash .\Petunya-Dominion-0.4.2-Windows-x64-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Petunya-Dominion-0.4.3-Windows-x64-Setup.exe -Algorithm SHA256
 
 Compare the result with that file's entry in ``SHA256SUMS.txt``. A matching digest
 establishes agreement with that reference, not legal authorship or code-signing.
