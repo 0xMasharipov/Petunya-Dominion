@@ -23,6 +23,6 @@ for record in sorted((author/'results').glob('*.json')):
  target=(out/'construction' if kind=='building' else out)/(name+'.webp');im.save(target,'WEBP',quality=86,method=6)
  path='/assets/campaign-polish/v1/'+('construction/' if kind=='building' else '')+target.name
  if kind=='building':portraits[name]=path
- assets.append(dict(id=name,kind=kind,path=path,canvas=list(im.size),format='webp',alpha=im.mode=='RGBA',sha256=hashlib.sha256(target.read_bytes()).hexdigest(),source='Original built-in image generation; authoring records remain private'))
+ assets.append(dict(id=name,kind=kind,path=path,canvas=list(im.size),format='webp',alpha=im.mode=='RGBA',sha256=hashlib.sha256(target.read_bytes()).hexdigest(),source=entry.get('source','Original built-in image generation; authoring records remain private')))
 (out/'manifest.json').write_text(json.dumps(assets,indent=2)+'\n');(root/'apps/web/src/campaign/assets/construction-art.json').write_text(json.dumps(portraits,indent=2)+'\n')
 print('Prepared',len(assets),'runtime illustrations, including',len(portraits),'distinct construction portraits')

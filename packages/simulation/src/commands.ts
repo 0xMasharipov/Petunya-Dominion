@@ -1,3 +1,4 @@
+import {campaignLakes,lakeFootprintBlocked} from '../../content/src/lakes.ts';
 import {CIVIC_PAVING,PAVED_CIVIC_BUILDINGS} from '../../content/src/paving.ts';
 import {worldCommand,livingWorld,reservedShip,pirateTarget,isHostile} from './living-world.ts';
 import {mountainFootprintBlocked} from '../../content/src/mountains.ts';
@@ -32,6 +33,7 @@ export function placementError(s:CampaignState,nationId:string,settlementId:stri
  for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)if(!isLand(s.config.map,x+dx,y+dy))return 'error.terrain';
  // The initial harbor is a server-authored exception; player expansion follows claims.
  if(mountainFootprintBlocked(s.config.map,{x,y},w,h))return 'error.mountain';
+ if(lakeFootprintBlocked(campaignLakes(s.config),{x,y},w,h))return 'error.lake';
  const inClaim=constructionAccess(s.config.map,nationId,t,Object.values(s.buildings),{x:x+w/2,y:y+h/2});
  const portDistrict=d.coastal&&Object.values(s.buildings).some(b=>b.settlementId===t.id&&b.kind==='trading_harbor'&&Math.hypot(x-b.x,y-b.y)<=20);
  if(!inClaim&&!portDistrict)return 'error.territory';

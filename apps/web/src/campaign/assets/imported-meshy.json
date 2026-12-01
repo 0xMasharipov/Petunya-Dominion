@@ -2,12 +2,16 @@
   "version": 1,
   "buildings": {
     "fishing_hut": "/assets/imported-meshy/v1/harbor-fish-shop.glb",
-    "trading_harbor": "/assets/imported-meshy/v1/harbor-villa.glb"
+    "trading_harbor": "/assets/imported-meshy/v1/harbor-villa.glb",
+    "palace": "/assets/imported-meshy/v1/lioncrest-manor.glb",
+    "marketplace": "/assets/imported-meshy/v1/market-square.glb",
+    "general_store": "/assets/imported-meshy/v1/market-arcade.glb"
   },
   "world": {
     "pirate-cove": "/assets/imported-meshy/v1/skull-harbor-tavern.glb"
   },
   "props": {
-    "fishing-boat": "/assets/imported-meshy/v1/fishing-boat.glb"
+    "fishing-boat": "/assets/imported-meshy/v1/fishing-boat.glb",
+    "pirate-ship": "/assets/imported-meshy/v1/pirate-ship.glb"
   }
 }

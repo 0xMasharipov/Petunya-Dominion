@@ -1,0 +1,497 @@
+{
+  "version": 1,
+  "created": "2026-12-01",
+  "purpose": "Army and fleet management artwork and rendered unit asset portraits",
+  "art": [
+    {
+      "id": "army-header",
+      "path": "/assets/military/v1/art/army-header.png",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "sha256": "2175d1f6849834deab356a40280773c23d5994af3c65bc4315e18af882c47022",
+      "bytes": 2665977,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "rights": "Generated artwork; provider provenance retained. No independent human authorship or exclusive copyright determination."
+    },
+    {
+      "id": "fleet-header",
+      "path": "/assets/military/v1/art/fleet-header.png",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "sha256": "751a4de693e39be98534b577a489210c647704b0eb1b46b2a93a7efe391d7d41",
+      "bytes": 2767958,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "rights": "Generated artwork; provider provenance retained. No independent human authorship or exclusive copyright determination."
+    },
+    {
+      "id": "navigator",
+      "path": "/assets/military/v1/art/navigator.png",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "sha256": "6e87907f9df3a2926fcefbabed5105f25fc8c9e84f080b0e432a7f490b472ffb",
+      "bytes": 2565056,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "rights": "Generated artwork; provider provenance retained. No independent human authorship or exclusive copyright determination."
+    },
+    {
+      "id": "gunner",
+      "path": "/assets/military/v1/art/gunner.png",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "sha256": "c76136ca873e17f5245478e064a6eaf34ea7e266c55456f806eae33068b9554a",
+      "bytes": 2595891,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "rights": "Generated artwork; provider provenance retained. No independent human authorship or exclusive copyright determination."
+    },
+    {
+      "id": "quartermaster",
+      "path": "/assets/military/v1/art/quartermaster.png",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "sha256": "4ec428eb4627a3de8ce0df591c13326b43b63cd5507a9c9d3eac408bd9b7a656",
+      "bytes": 2493457,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "rights": "Generated artwork; provider provenance retained. No independent human authorship or exclusive copyright determination."
+    }
+  ],
+  "units": [
+    {
+      "id": "line_infantry",
+      "path": "/assets/military/v1/units/line_infantry.webp",
+      "sha256": "bf14b29eae6e27c82fc205d55689cb8c447261acc9163116fa7b58ba543a87eb",
+      "bytes": 8464,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v2/line_infantry-walking.glb",
+      "sourceModelSha256": "0d44ad9c9b72db755ced4ccc652384a9e5949acf96935cc4166458d525246649",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v2/manifest.json",
+      "rigProvenance": "/assets/meshy/v2/manifest.json",
+      "triangles": 4788,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": true
+    },
+    {
+      "id": "militia",
+      "path": "/assets/military/v1/units/militia.webp",
+      "sha256": "4402741e448697a67052ae25ba7304ec5569ed12326441ae715f608f6990ccb4",
+      "bytes": 8412,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/animations/militia-walking.glb",
+      "sourceModelSha256": "ee3109f00c4f3c10aa4c4f7847cfba9db8e2418b04788e4583116283f1019c22",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": "/assets/meshy/v1/rigs-manifest.json",
+      "triangles": 3160,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": true
+    },
+    {
+      "id": "rifle_company",
+      "path": "/assets/military/v1/units/rifle_company.webp",
+      "sha256": "e9355963fc8b2af1d9e697a5636185a86f65614c7b20643ac52e2ae053a4d5ff",
+      "bytes": 7024,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/animations/rifle_company-walking.glb",
+      "sourceModelSha256": "a3a2f97b8ea222be821723733f3596bf1ac1480e5d387dc96f692f1c9658ceff",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": "/assets/meshy/v1/rigs-manifest.json",
+      "triangles": 3158,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": true
+    },
+    {
+      "id": "skirmishers",
+      "path": "/assets/military/v1/units/skirmishers.webp",
+      "sha256": "383309ee84ca0291bbbcf9900d839723583853adf8a98dc46714f8bd36aeccfa",
+      "bytes": 8432,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/animations/skirmishers-walking.glb",
+      "sourceModelSha256": "98e14df76185ce5803dbe2893c066e10cf192aa4c41e7dd13f7516cae0b0c956",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": "/assets/meshy/v1/rigs-manifest.json",
+      "triangles": 2916,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": true
+    },
+    {
+      "id": "dragoons",
+      "path": "/assets/military/v1/units/dragoons.webp",
+      "sha256": "8dfb0ab59c0ade1fa2ba4dcb405b7f4fe5cb943dc8eab02774f2bfb8adb58567",
+      "bytes": 11630,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/dragoons.glb",
+      "sourceModelSha256": "984e47a05ea1c834461167c7301beeb41803c120f8f1625d855d024d43fb7c1f",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 3132,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "field_guns",
+      "path": "/assets/military/v1/units/field_guns.webp",
+      "sha256": "a6c218879b19b5c47e08ffb2f261be08afb78e8af206724682ef4656a756f8ae",
+      "bytes": 7530,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/field_guns.glb",
+      "sourceModelSha256": "e0c827c88510ff36cba1b9c9bbf15c212fbbbcbaa32c1ef24144aea9897f3053",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 3059,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "siege_battery",
+      "path": "/assets/military/v1/units/siege_battery.webp",
+      "sha256": "54bd9a7bb9601f02f86caf0935a9e5c2b1a6e23528e05516b91256df06b24415",
+      "bytes": 6334,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/siege_battery.glb",
+      "sourceModelSha256": "1ff5ba6e6e9dccee555b613996878691270e83af1078e9eb62b1199fd03f804f",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 2993,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "merchant_schooner",
+      "path": "/assets/military/v1/units/merchant_schooner.webp",
+      "sha256": "b633c23895771cef01cfd2acbdef9b6fe170dd3209319876a7446d494cb182e1",
+      "bytes": 14112,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/merchant_schooner.glb",
+      "sourceModelSha256": "fed866a7b094df52b95f2600f7a7f24986e69a04c4abfe5660ed4bb42a17246c",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 4821,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "merchant_clipper",
+      "path": "/assets/military/v1/units/merchant_clipper.webp",
+      "sha256": "c1e4cd37362914a556a5335a21cf8eaa16b56d84bdf2a13a27cc5ebf35875e58",
+      "bytes": 12136,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/merchant_clipper.glb",
+      "sourceModelSha256": "a67f3c0b2014f861944212b92afaa664a4b17462a3645c46a6dce5b5e755ab63",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 4753,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "engineers",
+      "path": "/assets/military/v1/units/engineers.webp",
+      "sha256": "4294fead556bb44907248d5a4656c7179c120f7ea841500decde67c220563ad8",
+      "bytes": 7912,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/animations/engineers-walking.glb",
+      "sourceModelSha256": "a59327a3c732e8eb0a78c2bf665da6cb8ec6a06d7904766fd8278e8323cb9a4e",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": "/assets/meshy/v1/rigs-manifest.json",
+      "triangles": 2937,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": true
+    },
+    {
+      "id": "transport_barge",
+      "path": "/assets/military/v1/units/transport_barge.webp",
+      "sha256": "8297424e5e92468d412e0d9c6d7bd2c88c231fa730a6dbff52cf4de1f56cf06d",
+      "bytes": 10354,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/transport_barge.glb",
+      "sourceModelSha256": "2c3d4bf3810b7d9f8d61df259f0a96111013f52011d0dd372cefbd563fcde5d4",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 4904,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "patrol_cutter",
+      "path": "/assets/military/v1/units/patrol_cutter.webp",
+      "sha256": "ff8235955dd71d9671392b7df4999ad7cd99a540944939f32990f8a1c66e528c",
+      "bytes": 11300,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/patrol_cutter.glb",
+      "sourceModelSha256": "44b90ae3ca556b1cfd077ddf4080aac182d12895e2f5ea78f36cd721dd7cac27",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 4685,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "frigate",
+      "path": "/assets/military/v1/units/frigate.webp",
+      "sha256": "279c1142e023849d35bdc49fad482014b209239e4ebd140fcfd6d9f67b1ce0a2",
+      "bytes": 14670,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/frigate.glb",
+      "sourceModelSha256": "49461486f935b9ce0564d16e1d0db05fb215b9f9fe12e21df1375e2fd858e9db",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 4634,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "steam_freighter",
+      "path": "/assets/military/v1/units/steam_freighter.webp",
+      "sha256": "bbc700e43470729d4f79bf4b0b17fba20289c91332e15db78b75dfc3be708376",
+      "bytes": 10666,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/steam_freighter.glb",
+      "sourceModelSha256": "46a42fb54f49fbadc9f5d1be5e4fdad6625dffb567385fa255a5ddf5654895ca",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 4840,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "ironclad",
+      "path": "/assets/military/v1/units/ironclad.webp",
+      "sha256": "b79fab661b5aa170729773e2f98cc65dca8de0a40c47b62c87e1368ab440dee2",
+      "bytes": 9080,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/ironclad.glb",
+      "sourceModelSha256": "d5a6e50cfbb6323e96d5655a3742a3c35457b5043f5edb4f7ea616445a2e2586",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 4568,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "forester_rifles",
+      "path": "/assets/military/v1/units/forester_rifles.webp",
+      "sha256": "293fa415e3caec8d16f267052a157d1df715e6b1fb6034bf057f50e2c1c17855",
+      "bytes": 8386,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/animations/forester_rifles-walking.glb",
+      "sourceModelSha256": "79c33c82e43ea67325f9945972f2ab5998d4d12c942f0d75f6cc8f2444817795",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": "/assets/meshy/v1/rigs-manifest.json",
+      "triangles": 3141,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": true
+    },
+    {
+      "id": "armored_howitzer",
+      "path": "/assets/military/v1/units/armored_howitzer.webp",
+      "sha256": "129d8d3abf622758590321b67a30861edd97c7bbce49acb12ea9e68c8fef65dd",
+      "bytes": 8030,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/armored_howitzer.glb",
+      "sourceModelSha256": "0866c830d600c5131c25c9f232cfe42fbc5048557d651b0b5dec70b04554482a",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 2953,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "fast_clipper",
+      "path": "/assets/military/v1/units/fast_clipper.webp",
+      "sha256": "727d2eb0ed09aef8e6efe4ad6726559e67820ec3ad063b0903fcb15091d0e700",
+      "bytes": 13762,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/fast_clipper.glb",
+      "sourceModelSha256": "2f8a5498957fbab863f19f1ffabb790649866c1b74c9b466d0f4d31b6706ede4",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 4568,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "mounted_guard",
+      "path": "/assets/military/v1/units/mounted_guard.webp",
+      "sha256": "c47bd107c0bd61b500ec4ae47766e0a575330f7e4398616a343b787b57d6584d",
+      "bytes": 13028,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/mounted_guard.glb",
+      "sourceModelSha256": "aece632d33406df85faa8512167b49585573c6ddea07ac724eabb2bab7da3c63",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 3040,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    },
+    {
+      "id": "caravan",
+      "path": "/assets/military/v1/units/caravan.webp",
+      "sha256": "f7e3571bb86af4755db29711df4fa05ed02b92c5a8606ea9668f7532f7bbc50f",
+      "bytes": 10188,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sourceModel": "/assets/meshy/v1/units/caravan.glb",
+      "sourceModelSha256": "4cf6a1598ed452c8e7392687e26738e55da3088d434e5348e31f15681a77459e",
+      "provider": "Local render of existing Meshy game asset",
+      "sourceProvenance": "/assets/meshy/v1/units-manifest.json",
+      "rigProvenance": null,
+      "triangles": 2756,
+      "textures": 1,
+      "decoded": true,
+      "uploaded": true,
+      "animated": false
+    }
+  ],
+  "newMeshyGenerationCredits": 0,
+  "unitCount": 20,
+  "rendererVerification": {
+    "desktopCSP": true,
+    "errors": []
+  },
+  "integration": {
+    "recruitmentCards": true,
+    "ownedForceLists": true,
+    "unitInspector": true,
+    "captainSpecializations": true,
+    "armyFleetFilters": true,
+    "search": true,
+    "locales": [
+      "en",
+      "tr"
+    ],
+    "uiVerification": {
+      "recruitment": true,
+      "selection": true,
+      "captainAppointment": true,
+      "ageAndFactionRestrictions": true,
+      "mobile": true,
+      "turkish": true
+    },
+    "browserErrors": [],
+    "missingAssets": []
+  }
+}

@@ -11,6 +11,7 @@ import meshyRegistry from './assets/meshy-models.json' with {type:'json'};
 import importedMeshy from './assets/imported-meshy.json' with {type:'json'};
 import releaseAssets from './assets/release-models.json' with {type:'json'};
 import {inPlaceClip} from './meshyRendering.ts';
+import {walkCycle} from './animalGait.ts';
 import {buildingModel} from '../game/world.ts';
 import type {BuildingKind} from '../game/data.ts';
 const path='/assets/campaign/models/';
@@ -38,6 +39,7 @@ export class ModelLibrary {
  hasMeshyBuilding(kind:string){return !!((importedMeshy.buildings as Record<string,string>)[kind]||(meshyRegistry.buildings as Record<string,string>)[kind])}
  hasMeshyUnit(kind:string){return !!(meshyRegistry.units as Record<string,string>)[kind]}
  hasMeshyWorld(kind:string){return !!((importedMeshy.world as Record<string,string>)[kind]||(meshyRegistry.world as Record<string,string>)[kind])}
+ hasImportedProp(kind:string){return !!(importedMeshy.props as Record<string,string>)[kind]}
  hasMeshyPart(kind:string){return !!(meshyRegistry.parts as Record<string,string>)[kind]}
  private async meshyTemplate(key:string,url:string|undefined){
   if(!url||this.disposed)return null;let template=this.loaded.get(key);
@@ -54,10 +56,14 @@ export class ModelLibrary {
   const key='animal_'+kind;let template=this.loaded.get(key);
   if(!template){let job=this.pending.get(key);if(!job){job=import('three/addons/loaders/FBXLoader.js').then(({FBXLoader})=>new FBXLoader(this.manager).loadAsync(path+key+'.fbx')).then(model=>{model.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=o.receiveShadow=true;o.userData.sharedResource=true;
    // The source files carry a transparency factor that the loader reads as fully see-through; these animals are opaque.
-   for(const m of Array.isArray(o.material)?o.material:[o.material]){m.transparent=false;m.opacity=1;m.depthWrite=true}}});if(this.disposed){releaseModel(model,true);return model}this.loaded.set(key,model);return model});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job;}
+   for(const m of Array.isArray(o.material)?o.material:[o.material]){m.transparent=false;m.opacity=1;m.depthWrite=true}}});
+   // The exported walk and run clips only slide the hooves; every species gets a walk baked from its own rig instead.
+   const gait=walkCycle(model);model.animations=model.animations.filter(clip=>!/walk|run/i.test(clip.name));if(gait){model.animations.push(gait.clip);model.userData.stride=gait.stride}
+   if(this.disposed){releaseModel(model,true);return model}this.loaded.set(key,model);return model});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job;}
   if(this.disposed)return null;
   const model=cloneSkinned(template) as THREE.Group,mixer=new THREE.AnimationMixer(model),idle=template.animations.find(a=>/Idle/.test(a.name))??template.animations[0];if(idle)mixer.clipAction(idle).play();
-  return {model:this.normalize(model,ANIMAL_BOUNDS[kind].width,ANIMAL_BOUNDS[kind].depth),mixer,clips:template.animations};
+  const fitted=this.normalize(model,ANIMAL_BOUNDS[kind].width,ANIMAL_BOUNDS[kind].depth);
+  return {model:fitted,mixer,clips:template.animations,stride:(template.userData.stride??0)*fitted.scale.x};
  }
  async building(kind:string,variant:number){const name=kind==='residence'?(variant%2?'home_A':'home_B'):imported[kind];if(!name)return null;const template=await this.load('building_'+name+'_green');if(this.disposed)return null;return template.clone(true)}
  fallback(kind:string){if(kind==='trading_harbor')return harbor();const model=buildingModel(fallbacks[kind]??(BUILDINGS[kind].recipe?.crop?'farm':BUILDINGS[kind].category==='production'?'smithy':'townhall'),9,1),copies=new Map<THREE.Material,THREE.Material>();const owned=(m:THREE.Material)=>{let copy=copies.get(m);if(!copy){copy=m.clone();copies.set(m,copy)}return copy};model.traverse(o=>{if(o instanceof THREE.Mesh)o.material=Array.isArray(o.material)?o.material.map(owned):owned(o.material)});return model}

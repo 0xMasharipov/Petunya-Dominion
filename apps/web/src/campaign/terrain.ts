@@ -39,6 +39,8 @@ export class TerrainProfile {
  }
  private sample(data:Float32Array,x:number,y:number){const fx=Math.max(0,Math.min(TERRAIN_WIDTH-1,x/TERRAIN_STEP)),fy=Math.max(0,Math.min(TERRAIN_HEIGHT-1,y/TERRAIN_STEP)),ix=Math.min(TERRAIN_WIDTH-2,Math.floor(fx)),iy=Math.min(TERRAIN_HEIGHT-2,Math.floor(fy)),tx=fx-ix,ty=fy-iy,a=iy*TERRAIN_WIDTH+ix;return (data[a]*(1-tx)+data[a+1]*tx)*(1-ty)+(data[a+TERRAIN_WIDTH]*(1-tx)+data[a+TERRAIN_WIDTH+1]*tx)*ty}
  distance(x:number,y:number){return this.sample(this.shore,x,y)}
+ /** Beach colour of this chart, shared by sea coasts and lake shores. */
+ get sand():RGB{return palettes[this.map].sand as unknown as RGB}
  /** Rolling ground is interpolated from the coarse grid; mountain relief is evaluated exactly, so finer mountain meshes gain real detail. */
  height(x:number,y:number){return isLand(this.map,x,y)?Math.max(.08,this.sample(this.base,x,y)+mountainRelief(this.map,x,y)):0}
  /** How much of the ground here is beach sand rather than soil, from 0 to 1. */

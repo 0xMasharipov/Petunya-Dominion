@@ -1,3 +1,4 @@
+import {lakeFootprintBlocked,type Lake} from '../../content/src/lakes.ts';
 import {mountainFootprintBlocked} from '../../content/src/mountains.ts';
 import {BUILDINGS,SCALE} from '../../content/src/index.ts';
 import {allocated,isShore,isLand,islandAt,PIRATE_ISLAND_ID,resourceIslands,settlementAnchor,type MapId,type Point} from '../../content/src/maps.ts';
@@ -42,13 +43,14 @@ export function foundingSiteError(map:MapId,ship:Point,point:Point,settlements:S
 export function armyCommandCapacity(buildings:BuildingState[],nationId:string) {
  return Math.min(240,Math.floor(buildings.filter(b=>b.nationId===nationId&&b.kind==='residence'&&!b.construction&&b.enabled&&b.health>0).reduce((sum,b)=>sum+b.residents,0)/10));
 }
-export function previewPlacementError(view:{nation:{id:string;age:number;gold:number;faction:string};settlements:SettlementState[];buildings:BuildingState[]},settlementId:string,kind:string,point:Point,orientation:number,map:MapId,seed=0) {
+export function previewPlacementError(view:{nation:{id:string;age:number;gold:number;faction:string};settlements:SettlementState[];buildings:BuildingState[]},settlementId:string,kind:string,point:Point,orientation:number,map:MapId,seed=0,lakes:Lake[]=[]) {
  const definition=BUILDINGS[kind],settlement=view.settlements.find(t=>t.id===settlementId);if(!definition||!settlement||settlement.nationId!==view.nation.id||settlement.occupiedBy)return 'error.owner';
  if(definition.age>view.nation.age)return 'error.age';
  if(definition.faction&&definition.faction!==view.nation.faction)return 'error.faction';
  const [w,h]=orientation?[definition.size[1],definition.size[0]]:definition.size;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!isLand(map,point.x+x,point.y+y))return 'error.terrain';
  if(mountainFootprintBlocked(map,point,w,h))return 'error.mountain';
+ if(lakeFootprintBlocked(lakes,point,w,h))return 'error.lake';
  const inClaim=constructionAccess(map,view.nation.id,settlement,view.buildings,{x:point.x+w/2,y:point.y+h/2});const portDistrict=definition.coastal&&view.buildings.some(b=>b.settlementId===settlementId&&b.kind==='trading_harbor'&&Math.hypot(point.x-b.x,point.y-b.y)<=20);if(!inClaim&&!portDistrict)return 'error.territory';
  if(view.buildings.some(b=>{const d=BUILDINGS[b.kind].size,bw=d[b.orientation?1:0],bh=d[b.orientation?0:1];return point.x<b.x+bw&&point.x+w>b.x&&point.y<b.y+bh&&point.y+h>b.y}))return 'error.occupied';
  if(definition.coastal&&!isShore(map,point.x,point.y,w,h))return 'error.coast';

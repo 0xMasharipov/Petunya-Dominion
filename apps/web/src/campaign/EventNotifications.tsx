@@ -4,7 +4,7 @@ import type {GameEvent,PlayerView} from '../../../../packages/simulation/src/typ
 import {EventInbox} from './eventInbox';
 import {eventText} from './worldCopy';
 import {t} from './i18n';
-const urgent=(event:GameEvent)=>/rebellion|pirate_attack|ship_captured|ship_sunk|loan_overdue/.test(event.key);
+const urgent=(event:GameEvent)=>/rebellion|pirate_attack|pirate_fort_fire|ship_captured|ship_sunk|loan_overdue/.test(event.key);
 export function EventNotifications({view,locale,onOpen}:{view:PlayerView;locale:Locale;onOpen:()=>void}){
  const inbox=useRef(new EventInbox()),[items,setItems]=useState<GameEvent[]>([]),session=useRef('');
  useEffect(()=>{const key=view.id+':'+view.seatId,newEvents=inbox.current.update(view);if(session.current!==key){session.current=key;setItems([])}if(newEvents.length)setItems(old=>[...newEvents.reverse(),...old].sort((a,b)=>Number(urgent(b))-Number(urgent(a))).slice(0,20))},[view]);

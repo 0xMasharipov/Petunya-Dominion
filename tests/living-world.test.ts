@@ -74,7 +74,7 @@ test('a captured return carrier removes destination outbound stock and origin in
 });
 test('pirate raids warn players, protect founders and can be ended by attacking the cove',()=>{
  const s=fixture(),p=s.world!.pirates;s.time=900;p.nextRaid=900;const u=ship(s),position=seaPoint(s.config.map,p);u.x=position.x;u.y=position.y;u.health=60;updateWorld(s);assert.ok(p.revealed);assert.equal(Object.keys(p.ships).length,1);assert.ok(s.events.some(e=>e.key==='event.pirate_attack'));
- u.founder=true;const health=u.health;seconds(s,5);assert.equal(u.health,health);damagePirate(s,p.id,600,'nation-1');assert.ok(p.defeated);const count=Object.keys(p.ships).length;s.time+=1000;updateWorld(s);assert.equal(Object.keys(p.ships).length,count);
+ u.founder=true;const health=u.health;seconds(s,5);assert.equal(u.health,health);damagePirate(s,p.id,p.maxHealth!,'nation-1');assert.ok(p.defeated);const count=Object.keys(p.ships).length;s.time+=1000;updateWorld(s);assert.equal(Object.keys(p.ships).length,count);
 });
 test('expedition supplies and reward are committed only once and rewards require a physical return',()=>{
  let s=fixture(),u=ship(s);const origin=portPosition(s,s.settlements['settlement-1']);u.x=origin.x;u.y=origin.y;u.cargo={};const site=s.world!.sites[0],before=s.nations['nation-1'].gold;

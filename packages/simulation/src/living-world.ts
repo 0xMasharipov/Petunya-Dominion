@@ -1,5 +1,5 @@
 import {BUILDINGS,PRICES,SCALE,UNITS,type Good,type Goods} from '../../content/src/index.ts';
-import {harborPoint,isLand,pirateIsland,seaPoint,type Point} from '../../content/src/maps.ts';
+import {harborPoint,isLand,pirateIsland,resourceIslands,seaPoint,type Point} from '../../content/src/maps.ts';
 import type {Payload} from '../../protocol/src/index.ts';
 import {cancelContract,requireRule} from './commerce.ts';
 import {add,fixed,holds,space,total} from './inventory.ts';
@@ -8,15 +8,24 @@ import {residenceCapacity} from './citizens.ts';
 import {event,random,uid} from './state.ts';
 import {visible} from './visibility.ts';
 import type {CampaignState,CompanyState,SettlementState} from './types.ts';
-import type {Intrigue,WorldState,WorldView,Unrest,TradeRoute} from './world-types.ts';
+import {pirateGunSites,PIRATE_GUNS,type Intrigue,type WorldState,type WorldView,type Unrest,type TradeRoute,type PirateCamp,type Shot} from './world-types.ts';
+export {pirateGunSites,PIRATE_GUNS};
 
 const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y);
 const operational=(b:{enabled:boolean;health:number;construction:unknown})=>b.enabled&&b.health>0&&!b.construction;
+/** The fortified island: eight gun emplacements ring the hideout and a standing bounty is paid to whoever destroys it. */
+export const PIRATE_STRENGTH=1600,PIRATE_BOUNTY=10000,PIRATE_GUN_RANGE=46,PIRATE_GUN_DAMAGE=4,PIRATE_GUN_RELOAD=5;
+/** Emplacements still firing. They fall silent one by one as the hideout is battered; older hideouts have none. */
+export function pirateGuns(p:PirateCamp):Point[]{
+ if(p.defeated||!p.maxHealth)return [];return pirateGunSites(p).slice(0,Math.ceil(PIRATE_GUNS*p.health/p.maxHealth));
+}
+/** Records a round for presentation only; rules never read it back. */
+export function recordShot(s:CampaignState,from:Point,to:Point,by:Shot['by']){const shots=livingWorld(s).shots??=[];if(shots.length<96)shots.push({id:`${s.tick}-${shots.length}`,x:from.x,y:from.y,tx:to.x,ty:to.y,time:s.time,by})}
 const intrigue=():Intrigue=>({society:null,counterspyUntil:0,reports:[]});
 export function createWorld(s:CampaignState):WorldState {
  const camp=pirateIsland(s.config.map);
  const sites=['wreck','ruins','outpost'].map((kind,i)=>({id:`discovery-${i+1}`,kind:kind as 'wreck'|'ruins'|'outpost',...seaPoint(s.config.map,{x:camp.x+(i-1)*70,y:camp.y+90}),claimedBy:null}));
- return {unrest:{},intrigue:{},missions:{},expeditions:{},sites,objectives:[],incidents:[],routes:{},projects:{},pirates:{id:'pirate-cove',...camp,health:600,defeated:false,revealed:false,nextRaid:900,ships:{},plunder:{},captures:0,lastWarning:{}},bank:{reserve:12000*SCALE,deposits:{},charters:{}},nextIncident:420,nextObjective:300};
+ return {unrest:{},intrigue:{},missions:{},expeditions:{},sites,objectives:[],incidents:[],routes:{},projects:{},pirates:{id:'pirate-cove',...camp,health:PIRATE_STRENGTH,maxHealth:PIRATE_STRENGTH,bounty:PIRATE_BOUNTY,patrols:{},defeated:false,revealed:false,nextRaid:900,ships:{},plunder:{},captures:0,lastWarning:{}},bank:{reserve:12000*SCALE,deposits:{},charters:{}},nextIncident:420,nextObjective:300};
 }
 export function livingWorld(s:CampaignState){return s.world??=createWorld(s)}
 export function unrestFor(s:CampaignState,t:SettlementState):Unrest {return livingWorld(s).unrest[t.id]??={settlementId:t.id,value:0,pressure:0,phase:'calm',concessionsUntil:0,reliefUntil:0,specialization:'balanced',specializedAt:-600}}
@@ -47,9 +56,9 @@ export function loseShip(s:CampaignState,u:CompanyState,captured=false){
 }
 export function damagePirate(s:CampaignState,id:string,damage:number,nationId:string){
  const p=livingWorld(s).pirates,ship=p.ships[id];
- if(ship){ship.health-=damage;if(ship.health<=0){delete p.ships[id];s.nations[nationId].tradePrestige=Math.min(2500,s.nations[nationId].tradePrestige+30);event(s,'event.pirate_sunk',[nationId]);return true}return false}
+ if(ship){ship.health-=damage;if(ship.health<=0){delete p.ships[id];if(p.patrols)delete p.patrols[id];s.nations[nationId].tradePrestige=Math.min(2500,s.nations[nationId].tradePrestige+30);event(s,'event.pirate_sunk',[nationId]);return true}return false}
  if(id!==p.id||p.defeated)return;p.health=Math.max(0,p.health-damage);
- if(p.health===0){p.defeated=true;s.nations[nationId].gold+=600*SCALE;s.nations[nationId].tradePrestige=Math.min(2500,s.nations[nationId].tradePrestige+300);event(s,'event.pirate_defeated',[],{nation:s.nations[nationId].name});return true}
+ if(p.health===0){const bounty=p.bounty??600;p.defeated=true;s.nations[nationId].gold+=bounty*SCALE;s.nations[nationId].tradePrestige=Math.min(2500,s.nations[nationId].tradePrestige+300);event(s,'event.pirate_defeated',[],{nation:s.nations[nationId].name,bounty:bounty.toLocaleString('en-US')});return true}
 }
 function ownedSettlement(s:CampaignState,nationId:string,id:string){const t=s.settlements[id];requireRule(t?.nationId===nationId&&!t.occupiedBy,'error.owner');return t}
 function spend(s:CampaignState,nationId:string,amount:number){requireRule(s.nations[nationId].gold>=amount*SCALE,'error.gold');s.nations[nationId].gold-=amount*SCALE}
@@ -182,28 +191,64 @@ function updateRoutes(s:CampaignState){
   }else if(route.leg==='returning'&&distance(ship,origin)<15){route.leg='loading';ship.orders=[];ship.path=[]}
  }
 }
+const patrolCache=new Map<string,Point[]>();
+/**
+ * Waters the pirates watch: the approaches to their own island, the resource islands, every harbour mouth and the middle of each trade lane.
+ * The round follows the compass about the hideout, so ships that start at different stations spread out along it.
+ */
+export function pirateStations(s:CampaignState):Point[]{
+ const w=livingWorld(s),p=w.pirates,map=s.config.map,ports=Object.values(s.buildings).filter(b=>b.kind==='trading_harbor'&&operational(b)),lanes=Object.values(w.routes).filter(r=>r.active);
+ const key=`${map}:${s.config.seed}:${ports.map(b=>b.id).join(',')}:${lanes.map(r=>r.id).join(',')}`,cached=patrolCache.get(key);if(cached)return cached;
+ const wanted:Point[]=[];
+ for(let i=0;i<4;i++)wanted.push({x:p.x+Math.cos(i*Math.PI/2+.4)*70,y:p.y+Math.sin(i*Math.PI/2+.4)*70});
+ for(const island of resourceIslands(map,s.config.seed)){const bearing=Math.atan2(p.y-island.y,p.x-island.x);wanted.push({x:island.x+Math.cos(bearing)*95,y:island.y+Math.sin(bearing)*95})}
+ // Harbour mouths are watched from well offshore, on the side facing the hideout.
+ for(const port of ports){const bearing=Math.atan2(p.y-port.y,p.x-port.x);wanted.push({x:port.x+Math.cos(bearing)*60,y:port.y+Math.sin(bearing)*60})}
+ for(const route of lanes){const from=ports.find(b=>b.settlementId===route.fromId),to=ports.find(b=>b.settlementId===route.toId);if(from&&to)wanted.push({x:(from.x+to.x)/2,y:(from.y+to.y)/2})}
+ const stations:Point[]=[];
+ for(const point of wanted){try{const station=seaPoint(map,point);if(stations.every(other=>distance(other,station)>40))stations.push(station)}catch{/* No open water near this point. */}}
+ stations.sort((a,b)=>Math.atan2(a.y-p.y,a.x-p.x)-Math.atan2(b.y-p.y,b.x-p.x));
+ if(patrolCache.size>=32)patrolCache.clear();patrolCache.set(key,stations);return stations;
+}
 function updatePirates(s:CampaignState){
- const w=livingWorld(s),p=w.pirates;
+ const w=livingWorld(s),p=w.pirates,second=Math.floor(s.time);
+ if(w.shots?.length)w.shots=w.shots.filter(shot=>s.time-shot.time<4);
  if(!p.defeated&&s.time>=p.nextRaid){
-  if(!p.revealed){p.revealed=true;event(s,'event.pirates_arrived')}
+  if(!p.revealed){p.revealed=true;event(s,'event.pirates_arrived',[],{bounty:(p.bounty??600).toLocaleString('en-US')})}
   p.nextRaid=s.time+300;
   if(Object.keys(p.ships).length<5){const id=uid(s,'pirate');p.ships[id]={id,nationId:'pirates',settlementId:'',kind:'patrol_cutter',...seaPoint(s.config.map,p),health:90,morale:100,supply:100,orders:[],path:[],cargo:{},capacity:60*SCALE,contractId:null,cooldown:0}}
  }
+ const prey=Object.values(s.units).filter(u=>UNITS[u.kind]?.ship&&!u.founder&&!u.embarkedOn),stations=Object.keys(p.ships).length?pirateStations(s):[],patrols=p.patrols??={};
  let pathBudget=1;
- for(const pirate of Object.values(p.ships)){
-  const targets=Object.values(s.units).filter(u=>UNITS[u.kind]?.ship&&!u.founder&&distance(u,p)<360);targets.sort((a,b)=>distance(a,pirate)-distance(b,pirate));const target=targets[0];
-  const destination=target??seaPoint(s.config.map,p);
+ for(const [index,pirate]of Object.values(p.ships).entries()){
+  // A raider gives chase to whatever sails near it or near the hideout; otherwise it keeps to its round.
+  const target=prey.filter(u=>s.units[u.id]&&(distance(u,pirate)<95||distance(u,p)<140)).sort((a,b)=>distance(a,pirate)-distance(b,pirate))[0];
+  let destination:Point;
+  if(target)destination=target;
+  else if(stations.length){let station=patrols[pirate.id]??=index*2%stations.length;if(distance(pirate,stations[station%stations.length])<24){station=patrols[pirate.id]=(station+1)%stations.length;pirate.path=[]}destination=stations[station%stations.length]}
+  else destination=seaPoint(s.config.map,p);
+  // A course laid for somewhere else is abandoned as soon as the quarry changes.
+  const heading=pirate.path[pirate.path.length-1];if(heading&&distance(heading,destination)>(target?30:12))pirate.path=[];
   if(!pirate.path.length&&distance(pirate,destination)>20&&pathBudget>0){pathBudget--;pirate.path=pathfind(s.config.map,pirate,destination,true)??[]}
   let travel=5;while(pirate.path.length&&travel>0){const next=pirate.path[0],d=distance(pirate,next);if(d<=travel){pirate.x=next.x;pirate.y=next.y;pirate.path.shift();travel-=d}else{pirate.x+=(next.x-pirate.x)/d*travel;pirate.y+=(next.y-pirate.y)/d*travel;travel=0}}
   if(target&&distance(target,pirate)<35){
    const last=p.lastWarning[target.id]??-Infinity;if(s.time-last>=60){p.lastWarning[target.id]=s.time;event(s,'event.pirate_attack',[target.nationId],{ship:target.name??target.id})}
-   if(distance(target,pirate)<26){target.health-=5;if(target.health<=20&&!target.loadedUnitIds?.length&&random(s)<.35&&Object.keys(p.ships).length<6)loseShip(s,target,true);else if(target.health<=0)loseShip(s,target)}
+   if(distance(target,pirate)<26){if((second+index)%2===0)recordShot(s,pirate,target,'pirate');target.health-=5;if(target.health<=20&&!target.loadedUnitIds?.length&&random(s)<.35&&Object.keys(p.ships).length<6)loseShip(s,target,true);else if(target.health<=0)loseShip(s,target)}
   }
   // Armed ships automatically protect nearby merchants, even without a player war declaration.
   for(const escort of Object.values(s.units))if(UNITS[escort.kind]?.ship&&(UNITS[escort.kind]?.attack??0)>0&&!escort.founder&&distance(escort,pirate)<(UNITS[escort.kind]?.range??20)){
+   if(second%2===0)recordShot(s,escort,pirate,'ship');
    damagePirate(s,pirate.id,Math.max(1,(UNITS[escort.kind].attack)*(escort.captain==='gunner'?1.2:1)),escort.nationId);if(!p.ships[pirate.id]){escort.experience=(escort.experience??0)+1;break}
   }
-  if(p.ships[pirate.id])for(const battery of Object.values(s.buildings))if(battery.kind==='coastal_battery'&&operational(battery)&&distance(battery,pirate)<65){damagePirate(s,pirate.id,18,battery.nationId);if(!p.ships[pirate.id])break}
+  if(p.ships[pirate.id])for(const battery of Object.values(s.buildings))if(battery.kind==='coastal_battery'&&operational(battery)&&distance(battery,pirate)<65){if(second%2===0)recordShot(s,battery,pirate,'battery');damagePirate(s,pirate.id,18,battery.nationId);if(!p.ships[pirate.id])break}
+ }
+ // The island defends itself: each emplacement in turn fires on the nearest ship inside its arc.
+ if(p.revealed)for(const [index,gun]of pirateGuns(p).entries()){
+  if((second+index)%PIRATE_GUN_RELOAD)continue;
+  const target=prey.filter(u=>s.units[u.id]&&distance(u,gun)<PIRATE_GUN_RANGE).sort((a,b)=>distance(a,gun)-distance(b,gun))[0];if(!target)continue;
+  recordShot(s,gun,target,'fort');target.health-=PIRATE_GUN_DAMAGE;
+  const last=p.lastWarning[target.id]??-Infinity;if(s.time-last>=60){p.lastWarning[target.id]=s.time;event(s,'event.pirate_fort_fire',[target.nationId],{ship:target.name??target.id})}
+  if(target.health<=0)loseShip(s,target);
  }
 }
 function updateOpportunities(s:CampaignState){
@@ -232,5 +277,5 @@ export function updateWorld(s:CampaignState){
 
 export function worldView(s:CampaignState,nationId:string):WorldView {
  const w=livingWorld(s),p=w.pirates;
- return {unrest:Object.values(w.unrest).filter(u=>s.settlements[u.settlementId]?.nationId===nationId),intrigue:w.intrigue[nationId]??intrigue(),missions:Object.values(w.missions).filter(m=>m.nationId===nationId),expeditions:Object.values(w.expeditions).filter(e=>e.nationId===nationId),sites:w.sites,objectives:w.objectives.filter(o=>o.expires>s.time),incidents:w.incidents.filter(i=>i.nationId===nationId&&i.status==='open'),routes:Object.values(w.routes).filter(r=>r.nationId===nationId),projects:Object.values(w.projects),pirates:{id:p.id,x:p.x,y:p.y,health:p.revealed?p.health:600,defeated:p.defeated,revealed:p.revealed,captures:p.revealed?p.captures:0,ships:Object.values(p.ships).filter(ship=>visible(s,nationId,ship)).map(ship=>({...ship,cargo:{},orders:[],path:[]}))},bank:{reserve:w.bank.reserve,deposit:w.bank.deposits[nationId]??0,charter:w.bank.charters[nationId]??null}};
+ return {unrest:Object.values(w.unrest).filter(u=>s.settlements[u.settlementId]?.nationId===nationId),intrigue:w.intrigue[nationId]??intrigue(),missions:Object.values(w.missions).filter(m=>m.nationId===nationId),expeditions:Object.values(w.expeditions).filter(e=>e.nationId===nationId),sites:w.sites,objectives:w.objectives.filter(o=>o.expires>s.time),incidents:w.incidents.filter(i=>i.nationId===nationId&&i.status==='open'),routes:Object.values(w.routes).filter(r=>r.nationId===nationId),projects:Object.values(w.projects),pirates:{id:p.id,x:p.x,y:p.y,maxHealth:p.maxHealth??600,bounty:p.bounty??600,guns:p.revealed?pirateGuns(p):[],health:p.revealed?p.health:p.maxHealth??600,defeated:p.defeated,revealed:p.revealed,captures:p.revealed?p.captures:0,ships:Object.values(p.ships).filter(ship=>visible(s,nationId,ship)).map(ship=>({...ship,cargo:{},orders:[],path:[]}))},shots:(w.shots??[]).filter(shot=>visible(s,nationId,shot)||visible(s,nationId,{x:shot.tx,y:shot.ty})),bank:{reserve:w.bank.reserve,deposit:w.bank.deposits[nationId]??0,charter:w.bank.charters[nationId]??null}};
 }

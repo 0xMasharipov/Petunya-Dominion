@@ -1,4 +1,4 @@
-import {updateWorld,settlementYield,taxYield,researchYield,pirateTarget,isHostile,damagePirate,reservedShip} from './living-world.ts';
+import {updateWorld,settlementYield,taxYield,researchYield,pirateTarget,isHostile,damagePirate,reservedShip,recordShot} from './living-world.ts';
 import {isFreightHub,storageBonus,providesService,BUILDINGS,CAPACITY,GOODS,SCALE,TECHNOLOGIES,UNITS,type Good,type Goods} from '../../content/src/index.ts';
 import {isLand,seaPoint} from '../../content/src/maps.ts';
 import {applyCommand} from './commands.ts';
@@ -125,7 +125,7 @@ function moveUnits(s:CampaignState) {
   }
   if(order.type==='attack') {
    const target=(s.units[order.targetId??'']??s.buildings[order.targetId??'']??pirateTarget(s,order.targetId??'')) as CompanyState|BuildingState|undefined;if(!target||!isHostile(s,n.id,target.nationId)||!(visible(s,n.id,target)||target.nationId==='pirates'&&target.id==='pirate-cove'&&s.world?.pirates.revealed)){u.orders.shift();u.path=[];continue}
-   if(distance(u,target)<(d?.range??3)+(target.id==='pirate-cove'?20:0)){if(!u.cooldown&&(s.time>=1800||target.nationId==='pirates')){const damage=(d?.attack??1)*(u.captain==='gunner'?1.2:1)*(u.supply<20?.5:1)*(u.morale<30?.5:1)*('morale' in target?combatMultiplier(u.kind,target.kind):d?.points>=4?2:.5);if(target.nationId==='pirates'){if(damagePirate(s,target.id,damage,n.id))u.experience=(u.experience??0)+1;u.cooldown=20;continue}target.health-=damage;u.cooldown=20;u.morale=Math.max(0,u.morale-.2);if('morale' in target){target.morale=Math.max(0,target.morale-damage);if(target.health<=0)removeUnit(s,target)}else if(target.health<=0){target.health=0;target.operating='ruined'}updateVision(s)}continue}
+   if(distance(u,target)<(d?.range??3)+(target.id==='pirate-cove'?20:0)){if(!u.cooldown&&(s.time>=1800||target.nationId==='pirates')){const damage=(d?.attack??1)*(u.captain==='gunner'?1.2:1)*(u.supply<20?.5:1)*(u.morale<30?.5:1)*('morale' in target?combatMultiplier(u.kind,target.kind):d?.points>=4?2:.5);recordShot(s,u,target,d?.ship?'ship':'land');if(target.nationId==='pirates'){if(damagePirate(s,target.id,damage,n.id))u.experience=(u.experience??0)+1;u.cooldown=20;continue}target.health-=damage;u.cooldown=20;u.morale=Math.max(0,u.morale-.2);if('morale' in target){target.morale=Math.max(0,target.morale-damage);if(target.health<=0)removeUnit(s,target)}else if(target.health<=0){target.health=0;target.operating='ruined'}updateVision(s)}continue}
    const destination=target.id==='pirate-cove'?seaPoint(s.config.map,target):target;order.x=destination.x;order.y=destination.y;
   }
   if(['escort','garrison','repair','load','unload'].includes(order.type)&&distance(u,order)<8){if(order.type==='repair'&&d)u.health=Math.min(d.hp,u.health+.05);if(order.type==='escort')continue;u.orders.shift();continue}

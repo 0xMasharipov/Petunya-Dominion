@@ -13,7 +13,7 @@ function checkPublicMetadata(value:unknown,label:string){
   else checkPublicMetadata(child,label);
  }
 }
-for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,85],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
+for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,89],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
 for(const good of GOODS)if(!GOOD_NAMES[good]?.en||!GOOD_NAMES[good]?.tr||!Number.isFinite(PRICES[good])||PRICES[good]<=0)errors.push(`${good}: missing localized name or trade price`);
 for(const b of Object.values(BUILDINGS)){
  if(!b.name.en||!b.name.tr)errors.push(`${b.id}: missing localization`);
@@ -85,8 +85,8 @@ manifest.assets.push(...realm.map(asset=>({path:asset.path,provenance:asset.sour
 const polish=JSON.parse(await readFile('apps/web/public/assets/campaign-polish/v1/manifest.json','utf8')) as {id:string;kind:string;path:string;canvas:number[];sha256:string;source:string}[];
 checkPublicMetadata(polish,'Campaign artwork');
 const construction=JSON.parse(await readFile('apps/web/src/campaign/assets/construction-art.json','utf8')) as Record<string,string>;
-if(polish.length!==90||new Set(polish.map(a=>a.id)).size!==90)errors.push('Campaign artwork must contain 90 distinct illustrations');
-if(JSON.stringify(Object.keys(construction).sort())!==JSON.stringify(Object.keys(BUILDINGS).sort())||new Set(Object.values(construction)).size!==85)errors.push('Every construction kind requires a distinct portrait');
+if(polish.length!==94||new Set(polish.map(a=>a.id)).size!==94)errors.push('Campaign artwork must contain 94 distinct illustrations');
+if(JSON.stringify(Object.keys(construction).sort())!==JSON.stringify(Object.keys(BUILDINGS).sort())||new Set(Object.values(construction)).size!==89)errors.push('Every construction kind requires a distinct portrait');
 for(const asset of polish){try{
  if(!/^\/assets\/campaign-polish\/v1\/(construction\/)?[a-z_-]+\.webp$/.test(asset.path))throw new Error('invalid campaign illustration path');
  const bytes=await readFile('apps/web/public'+asset.path);

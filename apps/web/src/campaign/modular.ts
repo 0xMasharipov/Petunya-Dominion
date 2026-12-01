@@ -170,6 +170,37 @@ export function modularBuilding(kind:string,level:number,residenceClass:number,f
   }break;
  }
  case 'garden':{
+  const BRONZE='#8c7442',WATER='#7cb4b7',HEDGE='#55803f',PAVING='#8f8b7f',FLAGSTONE='#a9a391',COBBLE='#7f7a6e';
+  // A figure with a raised standard on a stepped plinth; a column lifts it above the roofs of a square.
+  const monument=(x:number,z:number,s:number,column=0)=>{
+   box(x,.12,z,1.5*s,.14,1.5*s,COBBLE);box(x,.26,z,1.14*s,.14,1.14*s,FLAGSTONE);box(x,.4,z,.66*s,.7*s,.66*s,STONE);box(x,.4+.7*s,z,.82*s,.09,.82*s,FLAGSTONE);
+   let top=.49+.7*s;if(column){cylinder(x,top,z,.36*s,column,STONE);cylinder(x,top+column,z,.56*s,.1,STONE);top+=column+.1}
+   for(const side of [-1,1])cylinder(x+side*.075*s,top,z,.1*s,.32*s,BRONZE);
+   cylinder(x,top+.3*s,z,.27*s,.36*s,BRONZE);a.piece('cone',x,top+.2*s,z-.03*s,.36*s,.48*s,.3*s,BRONZE);a.piece('sphere',x,top+.66*s,z,.16*s,.17*s,.16*s,BRONZE);
+   beam(x+.1*s,top+.58*s,z,x+.26*s,top+.78*s,z+.05*s,.07*s,BRONZE);post(x+.26*s,top+.02,z+.05*s,1.05*s,.035*s,GOLD);a.piece('sphere',x+.26*s,top+1.07*s,z+.05*s,.09*s,.09*s,.09*s,GOLD);
+   a.tags.add('monument');
+  };
+  // Two tiers of water: a wide basin and a raised bowl fed from a gilded finial.
+  const basin=(x:number,z:number,size:number)=>{
+   cylinder(x,.12,z,size,.24,FLAGSTONE);cylinder(x,.34,z,size*.86,.035,WATER);cylinder(x,.34,z,size*.17,.5,STONE);cylinder(x,.82,z,size*.46,.09,FLAGSTONE);cylinder(x,.9,z,size*.38,.025,WATER);cylinder(x,.9,z,size*.09,.22,STONE);a.piece('sphere',x,1.1,z,size*.13,size*.13,size*.13,GOLD);
+   a.tags.add('tiered_fountain');
+  };
+  const shrub=(x:number,z:number,size:number)=>{a.piece('sphere',x,.1,z,size,size*.92,size,HEDGE)};
+  if(feature==='statue'){monument(0,0,1);break}
+  if(feature==='basin'){box(0,.08,0,fw*.94,.06,fd*.94,PAVING);basin(0,0,fw*.8);break}
+  if(feature==='hedge'){box(0,.08,0,fw*.9,.07,fd*.9,'#8a7a5c');shrub(0,0,fw*.84);a.tags.add('clipped_hedge');break}
+  if(feature==='square'){
+   // Paved in rings around the middle, as a town's meeting place: monument at the head, the great fountain before it.
+   box(0,.08,0,fw*.97,.08,fd*.97,PAVING);cylinder(0,.16,0,fw*.86,.025,FLAGSTONE);cylinder(0,.185,0,fw*.6,.02,COBBLE);cylinder(0,.205,0,fw*.34,.02,FLAGSTONE);
+   monument(0,-fd*.27,1.05,1.5);basin(0,fd*.1,fw*.33);for(const side of [-1,1])basin(side*fw*.3,-fd*.07,fw*.15);
+   for(const side of [-1,1]){
+    for(let i=0;i<5;i++)shrub(side*fw*.44,-fd*.36+i*fd*.18,.4);
+    // Benches face the fountain and lamps mark the corners of the paving.
+    box(side*fw*.24,.16,fd*.4,.8,.08,.26,WOOD);for(const leg of [-1,1])box(side*fw*.24+leg*.32,.1,fd*.4,.07,.08,.22,IRON);
+    for(const z of [-fd*.44,fd*.44]){post(side*fw*.3,.14,z,1.15,.05,IRON);a.piece('sphere',side*fw*.3,1.27,z,.16,.16,.16,LIGHT)}
+   }
+   a.tags.add('town_square');break;
+  }
   if(feature==='fountain'){cylinder(0,.12,0,w*.7,.2,STONE);cylinder(0,.32,0,w*.61,.035,'#7cb4b7');cylinder(0,.33,0,.17,.75,STONE);a.piece('sphere',0,1.08,0,.35,.35,.35,GOLD)}
   for(const side of [-1,1])for(const z of [-d*.27,d*.27]){box(side*w*.28,.13,z,w*.22,.18,.4,STONE);for(let i=0;i<4;i++)a.piece('sphere',side*w*.28+(i-1.5)*.1,.31,z,.15,.2,.16,i%2?'#cb8293':'#d6bd6c')}
   const tree=natureObject('oak',1.7);tree.position.set(-w*.28,.14,-d*.2);a.group.add(tree);a.tags.add('landscaped_garden');break;
@@ -183,6 +214,8 @@ export function modularBuilding(kind:string,level:number,residenceClass:number,f
   else{for(let i=0;i<6;i++)box(0,.16,-fd*.42+i*fd*.17,fw,.06,fd*.15,WOOD);for(const side of [-1,1])a.piece('railing',side*fw*.4,.22,0,fd,.35,.06,WOOD,0,Math.PI/2)}break;
  }
  }
- const group=a.finish();if(typeof document!=='undefined'&&['town_hall','palace','parliament','admiralty_exchange','military_academy','barracks','frontier_outpost'].includes(kind)){const banner=animatedFlag(flag,Math.min(3.2,h*1.7+level*.2),true);banner.position.set(-fw*.3,.14,fd*.28);group.add(banner)}fitBuilding(group,fw,fd);group.userData={...group.userData,styled:true,visualLevel:tier,structureKind:kind,source:KIT_SOURCE,modular:true,architectureRevision:ARCHITECTURE_VISUAL_REVISION,family:design.family,feature,warmWindowCount:panes,doorHeight:h*.83*(group.userData.fit??1)};return group;
+ const group=a.finish();if(typeof document!=='undefined'&&['town_hall','palace','parliament','admiralty_exchange','military_academy','barracks','frontier_outpost'].includes(kind)){const banner=animatedFlag(flag,Math.min(3.2,h*1.7+level*.2),true);banner.position.set(-fw*.3,.14,fd*.28);group.add(banner)}
+ // The nation's banners fly in pairs beside the monument and at the entrance of its square.
+ if(typeof document!=='undefined'&&kind==='town_square')for(const side of [-1,1])for(const z of [-fd*.3,fd*.3]){const banner=animatedFlag(flag,2.7,true);banner.position.set(side*fw*.36,.14,z);group.add(banner)}fitBuilding(group,fw,fd);group.userData={...group.userData,styled:true,visualLevel:tier,structureKind:kind,source:KIT_SOURCE,modular:true,architectureRevision:ARCHITECTURE_VISUAL_REVISION,family:design.family,feature,warmWindowCount:panes,doorHeight:h*.83*(group.userData.fit??1)};return group;
 }
 export function modularFence(width:number,depth:number){const a=new Assembly();for(const side of [-1,1]){a.piece('fence wood',0,0,side*depth/2,width,.5,.08,WOOD);a.piece('fence wood',side*width/2,0,0,depth,.5,.08,WOOD,0,Math.PI/2)}return a.finish()}

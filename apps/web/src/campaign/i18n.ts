@@ -1,6 +1,7 @@
 import {worldCopy} from './worldCopy.ts';
 import type {Locale} from '../../../../packages/content/src/index.ts';
 const dictionary={
+ 'error.lake':['Keep the whole building off the lake and its beach.','Binanın tamamını gölün ve kumsalının dışında tutun.'],
  'error.mountain':['Keep the entire building at least eight tiles from the mountain. Mines belong on marked foothill seams.','Binanın tamamını dağdan en az sekiz kare uzakta tutun. Madenler işaretli etek damarlarına kurulur.'],
  warehouseExpansion:['Completed warehouses extend your construction area by 32 tiles on the same island.','Tamamlanmış depolar aynı adadaki inşa alanınızı 32 kare genişletir.'],
  cameraControls:['Camera rotation','Kamera dönüşü'],cameraLeft:['Rotate camera left','Kamerayı sola döndür'],cameraRight:['Rotate camera right','Kamerayı sağa döndür'],cameraReset:['Reset camera direction','Kamera yönünü sıfırla'],

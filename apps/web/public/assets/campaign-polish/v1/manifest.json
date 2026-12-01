@@ -351,6 +351,19 @@
     "source": "Original built-in image generation; authoring records remain private"
   },
   {
+    "id": "fountain",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/fountain.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "dc18a960078736450a87833288edf61e11c8e6853dd0e869b3fcf1e330689302",
+    "source": "Rendered in the game engine from the project's own modular building kit"
+  },
+  {
     "id": "freight_depot",
     "kind": "building",
     "path": "/assets/campaign-polish/v1/construction/freight_depot.webp",
@@ -492,6 +505,19 @@
     "alpha": true,
     "sha256": "0eb9ad17f2e0121badc3e697ea19689ad312dfeb12f2b8fff5e5e0f6a38f8f14",
     "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "hedge",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/hedge.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "c51ee7709c4c39f0ffe09599ecaadff76cc2489065a168b071a689c57c6e21bc",
+    "source": "Rendered in the game engine from the project's own modular building kit"
   },
   {
     "id": "herb_garden",
@@ -988,6 +1014,19 @@
     "source": "Original built-in image generation; authoring records remain private"
   },
   {
+    "id": "statue",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/statue.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "43e75ca6014b096f021a5f203eee334598cc802b6a4b20d17b950b74749f2546",
+    "source": "Rendered in the game engine from the project's own modular building kit"
+  },
+  {
     "id": "steelworks",
     "kind": "building",
     "path": "/assets/campaign-polish/v1/construction/steelworks.webp",
@@ -1077,6 +1116,19 @@
     "alpha": true,
     "sha256": "a1afa32c9176528de78e767a78e64641780a2151fd746495525c9049e0b14206",
     "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "town_square",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/town_square.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "format": "webp",
+    "alpha": true,
+    "sha256": "647431621502bfbc331de8cc6dc2dedbe132ef59f38472db52a67391b3c5dc0a",
+    "source": "Rendered in the game engine from the project's own modular building kit"
   },
   {
     "id": "trading_harbor",

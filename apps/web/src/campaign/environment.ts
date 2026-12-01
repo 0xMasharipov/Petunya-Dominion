@@ -7,13 +7,19 @@ import {FOG_WIDTH,FOG_HEIGHT,type FogMemory} from './fog.ts';
 import {BUILDINGS} from '../../../../packages/content/src/index.ts';
 import type {BuildingState} from '../../../../packages/simulation/src/types.ts';
 import {isRoad} from '../../../../packages/simulation/src/roads.ts';
-import {terrainFor,TERRAIN_WIDTH,TERRAIN_HEIGHT,TERRAIN_STEP,TERRAIN_REVISION,type TerrainProfile} from './terrain.ts';
+import {lakeDistance,type Lake} from '../../../../packages/content/src/lakes.ts';
+import {smooth,terrainFor,TERRAIN_WIDTH,TERRAIN_HEIGHT,TERRAIN_STEP,TERRAIN_REVISION,type TerrainProfile} from './terrain.ts';
 interface Foundation {x:number;y:number;w:number;d:number;height:number}
+/** Width of the bank over which the land eases down to a lake's beach. */
+export const LAKE_BANK=9;
 /** Terrain and all grounded objects share one elevation sampler, including building foundations. */
 export class Landscape {
  readonly shore:THREE.DataTexture;readonly terrain:THREE.Mesh;readonly renderedTerrain:THREE.Group;readonly profile:TerrainProfile;private foundations=new Map<string,Foundation[]>();private topology='';revision=0;private surfaceCells=new Map<string,number[]>();
- constructor(readonly map:MapId,readonly seed=0){
+ private levels=new Map<string,number>();
+ constructor(readonly map:MapId,readonly seed=0,readonly lakes:Lake[]=[]){
   this.profile=terrainFor(map);
+  // Still water lies just below the lowest ground around the lake, so it never spills over its own bank.
+  for(const lake of lakes){let lowest=Infinity;for(let i=0;i<48;i++){const a=i*Math.PI/24;for(const reach of [1,1.25,1.5]){const r=lake.radius*reach;lowest=Math.min(lowest,this.profile.height(lake.x+Math.cos(a)*r,lake.y+Math.sin(a)*r))}}this.levels.set(lake.id,Math.max(.5,lowest-.3))}
   // Water shading needs a smoother coastline than the terrain grid: boundary cells measure the true shore by bisection.
   const w=TERRAIN_WIDTH,h=TERRAIN_HEIGHT,landCell=new Uint8Array(w*h),coast=new Float32Array(w*h).fill(1e4);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)landCell[y*w+x]=isLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)?1:0;
@@ -26,14 +32,17 @@ export class Landscape {
   const positions:number[]=[],colors:number[]=[],mountainWeights:number[]=[],sandWeights:number[]=[],indices:number[]=[],peaks=mountains(map),vertices=new Map<string,number>(),linear=new THREE.Color();
   type V={x:number;y:number;inside:boolean;coast?:boolean};
   const grid:V[]=[];for(let y=0;y<TERRAIN_HEIGHT;y++)for(let x=0;x<TERRAIN_WIDTH;x++)grid.push({x:x*TERRAIN_STEP,y:y*TERRAIN_STEP,inside:isLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)});
-  const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);const peak=peaks.find(m=>Math.hypot(p.x-m.x,p.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS);mountainWeights.push(peak?mountainRelief(map,p.x,p.y)/peak.height:0);sandWeights.push(this.profile.sandiness(p.coast?land.x:p.x,p.coast?land.y:p.y));positions.push(p.x,p.coast?.08:this.profile.height(p.x,p.y),p.y);const c=this.profile.colour(p.coast?land.x:p.x,p.coast?land.y:p.y);linear.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);colors.push(linear.r,linear.g,linear.b);return i};
+  const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);const peak=peaks.find(m=>Math.hypot(p.x-m.x,p.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS);mountainWeights.push(peak?mountainRelief(map,p.x,p.y)/peak.height:0);
+   // A lake has a sand beach of its own, and its bed darkens from wet sand to silt as it deepens.
+   const lakeside=this.lakeside(p.x,p.y),beach=1-smooth(1.5,6,lakeside),silt=smooth(0,4.5,-lakeside),sand=this.profile.sand;
+   sandWeights.push(Math.max(beach,this.profile.sandiness(p.coast?land.x:p.x,p.coast?land.y:p.y)));positions.push(p.x,p.coast?.08:this.ground(p.x,p.y),p.y);const base=this.profile.colour(p.coast?land.x:p.x,p.coast?land.y:p.y),c=[0,1,2].map(i=>{const dry=base[i]+(sand[i]-base[i])*beach;return dry+([.33,.4,.34][i]-dry)*silt});linear.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);colors.push(linear.r,linear.g,linear.b);return i};
   const triangle=(vs:V[])=>{
    const land=vs.find(v=>v.inside);if(!land)return;const polygon:V[]=[];
    for(let i=0;i<3;i++){const a=vs[i],b=vs[(i+1)%3];if(a.inside)polygon.push(a);if(a.inside!==b.inside){let lo=0,hi=1;for(let step=0;step<9;step++){const t=(lo+hi)/2;if(isLand(map,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)===a.inside)lo=t;else hi=t}const t=(lo+hi)/2;polygon.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,inside:true,coast:true})}}
    for(let i=1;i<polygon.length-1;i++)indices.push(index(polygon[0],land),index(polygon[i],land),index(polygon[i+1],land));
   };
   // Mountains are meshed four times finer than rolling ground. Their relief is zero beyond the radius, so the seam with coarse cells is exact.
-  const detailed=(v:V)=>peaks.some(m=>Math.hypot(v.x-m.x,v.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS+TERRAIN_STEP*1.5),point=(x:number,y:number):V=>({x,y,inside:true});
+  const detailed=(v:V)=>peaks.some(m=>Math.hypot(v.x-m.x,v.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS+TERRAIN_STEP*1.5)||lakes.some(lake=>Math.hypot(v.x-lake.x,v.y-lake.y)<lake.radius*1.4+LAKE_BANK+TERRAIN_STEP*1.5),point=(x:number,y:number):V=>({x,y,inside:true});
   for(let y=0;y<TERRAIN_HEIGHT-1;y++)for(let x=0;x<TERRAIN_WIDTH-1;x++){
    const i=y*TERRAIN_WIDTH+x,a=grid[i],b=grid[i+1],c=grid[i+TERRAIN_WIDTH],d=grid[i+TERRAIN_WIDTH+1];
    if(a.inside&&b.inside&&c.inside&&d.inside&&(detailed(a)||detailed(b)||detailed(c)||detailed(d))){
@@ -87,7 +96,22 @@ float terrainNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix
   this.terrain=new THREE.Mesh(geometry,material);this.terrain.receiveShadow=true;this.terrain.castShadow=true;this.renderedTerrain=terrainChunks(geometry,material);
  }
  distance(x:number,y:number){return this.profile.distance(x,y)}
- height(x:number,y:number){const base=this.profile.height(x,y);if(!isLand(this.map,x,y))return 0;let weight=0,target=base;for(const f of this.foundations.get(`${Math.floor(x/32)},${Math.floor(y/32)}`)??[]){const distance=Math.hypot(Math.max(0,Math.abs(x-f.x)-f.w/2),Math.max(0,Math.abs(y-f.y)-f.d/2));const blend=1-THREE.MathUtils.smoothstep(distance,0,2.5);if(blend>weight){weight=blend;target=f.height;if(weight===1)break}}return base+(target-base)*weight}
+ /** Still water level of a lake. */
+ waterLevel(lake:Lake){return this.levels.get(lake.id)??0}
+ /** Tiles to the nearest lake's waterline, negative over water; Infinity away from every lake. */
+ lakeside(x:number,y:number){let nearest=Infinity;for(const lake of this.lakes){const reach=lake.radius*1.4+LAKE_BANK;if(Math.abs(x-lake.x)<reach&&Math.abs(y-lake.y)<reach)nearest=Math.min(nearest,lakeDistance(lake,x,y))}return nearest}
+ /** Natural ground: rolling relief and mountains, with each lake's basin and beach cut into it. */
+ private ground(x:number,y:number){
+  const base=this.profile.height(x,y);
+  for(const lake of this.lakes){
+   const reach=lake.radius*1.4+LAKE_BANK;if(Math.abs(x-lake.x)>=reach||Math.abs(y-lake.y)>=reach)continue;
+   const d=lakeDistance(lake,x,y);if(d>=LAKE_BANK)continue;const beach=this.levels.get(lake.id)!+.14;
+   // The bed shelves away from the waterline and levels out; the beach rises gently and merges with the land.
+   if(d<0)return Math.max(.1,beach-Math.min(1.7,-d*.3));const t=smooth(0,LAKE_BANK,d);return (beach+d*.05)*(1-t)+base*t;
+  }
+  return base;
+ }
+ height(x:number,y:number){const base=this.ground(x,y);if(!isLand(this.map,x,y))return 0;let weight=0,target=base;for(const f of this.foundations.get(`${Math.floor(x/32)},${Math.floor(y/32)}`)??[]){const distance=Math.hypot(Math.max(0,Math.abs(x-f.x)-f.w/2),Math.max(0,Math.abs(y-f.y)-f.d/2));const blend=1-THREE.MathUtils.smoothstep(distance,0,2.5);if(blend>weight){weight=blend;target=f.height;if(weight===1)break}}return base+(target-base)*weight}
  /** Interpolate the actual rendered triangles, including foundation changes, rather than bilinear relief. */
  surfaceHeight(x:number,y:number){
   const position=this.terrain.geometry.attributes.position,index=this.terrain.geometry.index!;
@@ -99,7 +123,7 @@ float terrainNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix
  }
  setBuildings(buildings:BuildingState[]){
   const relevant=buildings.filter(b=>!isRoad(b.kind)),topology=relevant.map(b=>`${b.id}:${b.x}:${b.y}:${b.orientation}`).join('|');if(topology===this.topology)return;this.topology=topology;this.revision++;this.foundations.clear();
-  for(const b of relevant){const size=BUILDINGS[b.kind].size,w=size[b.orientation?1:0],d=size[b.orientation?0:1],f={x:b.x+w/2,y:b.y+d/2,w,d,height:this.profile.height(b.x+w/2,b.y+d/2)};for(let y=Math.floor((b.y-3)/32);y<=Math.floor((b.y+d+3)/32);y++)for(let x=Math.floor((b.x-3)/32);x<=Math.floor((b.x+w+3)/32);x++){const key=`${x},${y}`,list=this.foundations.get(key)??[];list.push(f);this.foundations.set(key,list)}}
+  for(const b of relevant){const size=BUILDINGS[b.kind].size,w=size[b.orientation?1:0],d=size[b.orientation?0:1],f={x:b.x+w/2,y:b.y+d/2,w,d,height:this.ground(b.x+w/2,b.y+d/2)};for(let y=Math.floor((b.y-3)/32);y<=Math.floor((b.y+d+3)/32);y++)for(let x=Math.floor((b.x-3)/32);x<=Math.floor((b.x+w+3)/32);x++){const key=`${x},${y}`,list=this.foundations.get(key)??[];list.push(f);this.foundations.set(key,list)}}
   const positions=this.terrain.geometry.attributes.position;for(let i=0;i<positions.count;i++)positions.setY(i,Math.max(.08,this.height(positions.getX(i),positions.getZ(i))));positions.needsUpdate=true;this.terrain.geometry.computeVertexNormals();this.terrain.geometry.computeBoundingSphere();refreshTerrainBounds(this.renderedTerrain);
  }
 }

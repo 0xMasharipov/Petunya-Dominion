@@ -5,3 +5,5 @@
 .mp-root .lw-notifications{top:auto;bottom:24px;right:auto;left:280px;max-height:220px}
 @media(max-width:1100px) and (min-width:761px){.mp-root .lw-notifications{left:20px;bottom:220px;width:240px}}
 @media(max-width:760px){.mp-root .lw-notifications{left:12px;right:12px;bottom:146px;top:auto;width:auto;max-height:180px}.lw-notification p{font-size:12px;margin-bottom:6px}.lw-notification{padding:9px 12px}}
+
+.lw-bounty{display:grid;gap:4px;margin-block:10px;padding:10px 12px;border:1px solid #d9b96a88;border-radius:8px;background:#2a2117aa}.lw-bounty strong{color:#f0d79a}.lw-bounty span{font-weight:600;color:#e9cb7c}.lw-strength{height:12px;border-radius:6px;background:#3a1d1b;border:1px solid #b7a07155;overflow:hidden;margin-bottom:12px}.lw-strength>i{display:block;height:100%;background:linear-gradient(90deg,#e0b13a,#c9483b);transition:width .4s}

@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "created": "2026-12-01",
+  "purpose": "Delivered civic reference images and textured Meshy game assets",
+  "assets": [
+    {
+      "id": "town_square",
+      "name": "Town square",
+      "image": "/assets/civic/v1/images/town_square.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2231994,
+      "sha256": "04f27973f09cfa6f4b7c78a68f3123e77aa5e7f623b7a81ee99f9f005b2d9b89",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "referenceInspected": true,
+      "referenceApproved": false,
+      "modelStatus": "reference-only-superseded-by-town_square_complete",
+      "intendedFootprint": [
+        6,
+        6
+      ],
+      "targetTriangles": 7000,
+      "plannedGeometryModel": "meshy-t2",
+      "plannedTextureModel": "meshy-n1",
+      "plannedTextureResolution": "2k",
+      "estimatedMeshyCredits": 15,
+      "rights": "Generated output; provider provenance retained. No independent authorship or exclusive copyright determination."
+    },
+    {
+      "id": "monument",
+      "name": "Civic monument",
+      "image": "/assets/civic/v1/images/monument.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 1723390,
+      "sha256": "b4c4f4cc31858fc8faa5cbfd01ce585e5386da9c788768ef33ea2e76ab55d1e1",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "referenceInspected": true,
+      "referenceApproved": true,
+      "modelStatus": "delivered",
+      "intendedFootprint": [
+        2,
+        2
+      ],
+      "targetTriangles": 4500,
+      "plannedGeometryModel": "meshy-t2",
+      "plannedTextureModel": "meshy-n1",
+      "plannedTextureResolution": "2k",
+      "estimatedMeshyCredits": 15,
+      "rights": "Generated output; provider provenance retained. No independent authorship or exclusive copyright determination.",
+      "referenceApproval": "Owner requested Meshy generation after reference review on 2026-12-01",
+      "modelResource": "image-to-3d",
+      "modelTaskId": "01a232ed-6498-743c-8df2-94e39d77b8b9",
+      "model": {
+        "path": "/assets/civic/v1/models/monument.glb",
+        "bytes": 3738972,
+        "sha256": "4128621d5d37e7f814877d1fc4ced213b2b435eaade83e4e70565262e7ee171a",
+        "triangles": 4691,
+        "embeddedImages": 1,
+        "selfContained": true,
+        "provider": "Meshy",
+        "resource": "image-to-3d",
+        "taskId": "01a232ed-6498-743c-8df2-94e39d77b8b9",
+        "consumedCredits": 15,
+        "sourceSha256": "4128621d5d37e7f814877d1fc4ced213b2b435eaade83e4e70565262e7ee171a",
+        "preview": "/assets/civic/v1/previews/monument-rendered.png",
+        "previewDescribes": "Delivered model rendered after local processing",
+        "processing": null,
+        "previewSha256": "f8b3f638631f38d5662c1eaae8e9931f9402fc7140993034956e435c0d6ab476",
+        "previewDimensions": [
+          960,
+          960
+        ],
+        "rendererVerified": true,
+        "lowTriangles": 1969,
+        "renderedDimensions": [
+          0.5122670233249664,
+          1,
+          0.4928340017795563
+        ]
+      },
+      "modelReviewNotes": [],
+      "renderVerification": {
+        "high": {
+          "id": "monument",
+          "quality": "high",
+          "triangles": 4691,
+          "textures": 1,
+          "decoded": true,
+          "uploaded": true,
+          "dimensions": [
+            0.5122670233249664,
+            1,
+            0.4928340017795563
+          ],
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ]
+          ]
+        },
+        "low": {
+          "id": "monument",
+          "quality": "low",
+          "triangles": 1969,
+          "textures": 1,
+          "decoded": true,
+          "uploaded": true,
+          "dimensions": [
+            0.5122670233249664,
+            1,
+            0.4928340017795563
+          ],
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ]
+          ]
+        },
+        "browserErrors": []
+      }
+    },
+    {
+      "id": "fountain",
+      "name": "Civic fountain",
+      "image": "/assets/civic/v1/images/fountain.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2057127,
+      "sha256": "239af972706b02d7975e29a309dc84675b7dc4a6f077dc85b9697990b7543595",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "referenceInspected": true,
+      "referenceApproved": true,
+      "modelStatus": "delivered",
+      "intendedFootprint": [
+        2,
+        2
+      ],
+      "targetTriangles": 4000,
+      "plannedGeometryModel": "meshy-t2",
+      "plannedTextureModel": "meshy-n1",
+      "plannedTextureResolution": "2k",
+      "estimatedMeshyCredits": 15,
+      "rights": "Generated output; provider provenance retained. No independent authorship or exclusive copyright determination.",
+      "referenceApproval": "Owner requested Meshy generation after reference review on 2026-12-01",
+      "modelResource": "image-to-3d",
+      "modelTaskId": "01a232ee-12f2-73e5-b6e5-a3a1f478ec86",
+      "model": {
+        "path": "/assets/civic/v1/models/fountain.glb",
+        "bytes": 3913076,
+        "sha256": "d1e2821ba3ced60f1781fe176b365da3f7ec897745146b9912bc2c0e5ae86940",
+        "triangles": 3831,
+        "embeddedImages": 1,
+        "selfContained": true,
+        "provider": "Meshy",
+        "resource": "image-to-3d",
+        "taskId": "01a232ee-12f2-73e5-b6e5-a3a1f478ec86",
+        "consumedCredits": 15,
+        "sourceSha256": "d1e2821ba3ced60f1781fe176b365da3f7ec897745146b9912bc2c0e5ae86940",
+        "preview": "/assets/civic/v1/previews/fountain-rendered.png",
+        "previewDescribes": "Delivered model rendered after local processing",
+        "processing": null,
+        "previewSha256": "a1b7720f740ab1e03c7b67298fa67a59f24cd2f8d8f736dcc858155f85c166d3",
+        "previewDimensions": [
+          960,
+          960
+        ],
+        "rendererVerified": true,
+        "lowTriangles": 1609,
+        "renderedDimensions": [
+          1,
+          0.7887049913406372,
+          1
+        ]
+      },
+      "modelReviewNotes": [],
+      "renderVerification": {
+        "high": {
+          "id": "fountain",
+          "quality": "high",
+          "triangles": 3831,
+          "textures": 1,
+          "decoded": true,
+          "uploaded": true,
+          "dimensions": [
+            1,
+            0.7887049913406372,
+            1
+          ],
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ]
+          ]
+        },
+        "low": {
+          "id": "fountain",
+          "quality": "low",
+          "triangles": 1609,
+          "textures": 1,
+          "decoded": true,
+          "uploaded": true,
+          "dimensions": [
+            1,
+            0.7887049913406372,
+            1
+          ],
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ]
+          ]
+        },
+        "browserErrors": []
+      }
+    },
+    {
+      "id": "planter",
+      "name": "Flowering hedge planter",
+      "image": "/assets/civic/v1/images/planter.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2383156,
+      "sha256": "db304fb423639363e699a30d1c87384066322e24824ce874369757c26bca0fd0",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "referenceInspected": true,
+      "referenceApproved": true,
+      "modelStatus": "delivered",
+      "intendedFootprint": [
+        1,
+        1
+      ],
+      "targetTriangles": 1800,
+      "plannedGeometryModel": "meshy-t2",
+      "plannedTextureModel": "meshy-n1",
+      "plannedTextureResolution": "2k",
+      "estimatedMeshyCredits": 15,
+      "rights": "Generated output; provider provenance retained. No independent authorship or exclusive copyright determination.",
+      "referenceApproval": "Owner requested Meshy generation after reference review on 2026-12-01",
+      "modelResource": "image-to-3d",
+      "modelTaskId": "01a232ee-b55f-70b0-ba68-54877cd71563",
+      "model": {
+        "path": "/assets/civic/v1/models/planter.glb",
+        "bytes": 4832200,
+        "sha256": "c5a622590ba56d684c84aa4d59c35c7ef9d3ec03856e7b0ba65f7b3684ecacd8",
+        "triangles": 1323,
+        "embeddedImages": 1,
+        "selfContained": true,
+        "provider": "Meshy",
+        "resource": "image-to-3d",
+        "taskId": "01a232ee-b55f-70b0-ba68-54877cd71563",
+        "consumedCredits": 15,
+        "sourceSha256": "c5a622590ba56d684c84aa4d59c35c7ef9d3ec03856e7b0ba65f7b3684ecacd8",
+        "preview": "/assets/civic/v1/previews/planter-rendered.png",
+        "previewDescribes": "Delivered model rendered after local processing",
+        "processing": null,
+        "previewSha256": "093cc7439262951cf28e3904248919480e13975854db5274f67eab4dc03bfbdb",
+        "previewDimensions": [
+          960,
+          960
+        ],
+        "rendererVerified": true,
+        "lowTriangles": 1081,
+        "renderedDimensions": [
+          1,
+          0.9168779850006104,
+          0.9919399917125702
+        ]
+      },
+      "modelReviewNotes": [
+        "Foliage is coarser and more angular than the reference image"
+      ],
+      "renderVerification": {
+        "high": {
+          "id": "planter",
+          "quality": "high",
+          "triangles": 1323,
+          "textures": 1,
+          "decoded": true,
+          "uploaded": true,
+          "dimensions": [
+            1,
+            0.9168779850006104,
+            0.9919399917125702
+          ],
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ]
+          ]
+        },
+        "low": {
+          "id": "planter",
+          "quality": "low",
+          "triangles": 1081,
+          "textures": 1,
+          "decoded": true,
+          "uploaded": true,
+          "dimensions": [
+            1,
+            0.9168779850006104,
+            0.9919399917125702
+          ],
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ]
+          ]
+        },
+        "browserErrors": []
+      }
+    },
+    {
+      "id": "town_square_complete",
+      "name": "Town square \u2014 complete 6\u00d76 composition",
+      "variantOf": "town_square",
+      "image": "/assets/civic/v1/images/town_square_complete.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2787858,
+      "sha256": "0d7f634c9c117207031306dccb89d8b36517a54c28d8c39bf536db4618cd1e34",
+      "provider": "OpenAI built-in image_gen.imagegen",
+      "referenceInspected": true,
+      "referenceApproved": true,
+      "modelStatus": "delivered",
+      "intendedFootprint": [
+        6,
+        6
+      ],
+      "composition": {
+        "statues": 1,
+        "statueSupport": "central classical column on stepped pedestal",
+        "fountains": 3,
+        "benches": 4,
+        "lamps": 4,
+        "nationBanners": 4,
+        "bannerColors": [
+          "green",
+          "rust-red",
+          "blue",
+          "ochre-gold"
+        ],
+        "hedges": "low perimeter planting beds",
+        "paths": "open entrances on all four sides"
+      },
+      "inspectedVisibleCounts": {
+        "statues": 1,
+        "columns": 1,
+        "fountains": 3,
+        "benches": 4,
+        "lamps": 4,
+        "nationBanners": 4
+      },
+      "modelStrategy": "Delivered deterministic assembly; original complete-square generation retained privately",
+      "rights": "Generated output; provider provenance retained. No independent authorship or exclusive copyright determination.",
+      "referenceApproval": "Owner requested Meshy generation after reference review on 2026-12-01",
+      "modelResource": "image-to-3d",
+      "modelTaskId": "01a232ed-0767-7474-a579-3ce856ed8267",
+      "targetTriangles": 14000,
+      "plannedGeometryModel": "meshy-t2",
+      "plannedTextureModel": "meshy-n1",
+      "plannedTextureResolution": "2k",
+      "estimatedMeshyCredits": 15,
+      "model": {
+        "path": "/assets/civic/v1/models/town_square_complete.glb",
+        "bytes": 17208304,
+        "sha256": "1ac9065cc0da3dd147392bbd52df7c4972dd46da8c758681575b63efa38d1531",
+        "triangles": 24593,
+        "embeddedImages": 7,
+        "selfContained": true,
+        "provider": "Meshy generated components with local assembly",
+        "resource": "image-to-3d",
+        "taskId": "01a232ed-0767-7474-a579-3ce856ed8267",
+        "consumedCredits": 15,
+        "sourceSha256": "7230e371ec65197a72e811ce61d25263bf05a9128f61d643270f2b767e0f95ed",
+        "preview": "/assets/civic/v1/previews/town_square_complete-rendered.png",
+        "previewDescribes": "Delivered model rendered after local processing",
+        "processing": {
+          "operation": "Assemble generated components with a clean 6x6 paved base and deterministic furnishing layout",
+          "generatedParts": [
+            "column and hedge beds from complete-square generation",
+            "bronze figure from monument generation",
+            "three instances of generated fountain"
+          ],
+          "localParts": [
+            "paving",
+            "benches",
+            "lamps",
+            "flag hardware",
+            "banner cloth using existing game heraldry renderer"
+          ],
+          "sourceTasks": [
+            {
+              "resource": "image-to-3d",
+              "taskId": "01a232ed-0767-7474-a579-3ce856ed8267"
+            },
+            {
+              "resource": "image-to-3d",
+              "taskId": "01a232ed-6498-743c-8df2-94e39d77b8b9"
+            },
+            {
+              "resource": "image-to-3d",
+              "taskId": "01a232ee-12f2-73e5-b6e5-a3a1f478ec86"
+            }
+          ],
+          "extraGenerationCredits": 0
+        },
+        "previewSha256": "04224c02b391ec4c9811e7d3411c25cfb8483744dd7adff637ca2f33a6fb5cda",
+        "previewDimensions": [
+          960,
+          960
+        ],
+        "rendererVerified": true,
+        "lowTriangles": 12977,
+        "renderedDimensions": [
+          6,
+          3.446740518372949,
+          6
+        ]
+      },
+      "modelReviewNotes": [
+        "The GLB contains static cloth, without runtime nation-heraldry updates or flag animation",
+        "Final layout is a local assembly of Meshy-generated components and locally authored furnishings"
+      ],
+      "renderVerification": {
+        "high": {
+          "id": "town_square_complete",
+          "quality": "high",
+          "triangles": 24593,
+          "textures": 7,
+          "decoded": true,
+          "uploaded": true,
+          "dimensions": [
+            6,
+            3.446740518372949,
+            6
+          ],
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ],
+            [
+              2048,
+              2048
+            ],
+            [
+              2048,
+              2048
+            ],
+            [
+              320,
+              200
+            ],
+            [
+              320,
+              200
+            ],
+            [
+              320,
+              200
+            ],
+            [
+              320,
+              320
+            ]
+          ]
+        },
+        "low": {
+          "id": "town_square_complete",
+          "quality": "low",
+          "triangles": 12977,
+          "textures": 7,
+          "decoded": true,
+          "uploaded": true,
+          "dimensions": [
+            6,
+            3.446740518372949,
+            6
+          ],
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ],
+            [
+              2048,
+              2048
+            ],
+            [
+              2048,
+              2048
+            ],
+            [
+              320,
+              200
+            ],
+            [
+              320,
+              200
+            ],
+            [
+              320,
+              200
+            ],
+            [
+              320,
+              320
+            ]
+          ]
+        },
+        "browserErrors": []
+      },
+      "verifiedModelCounts": {
+        "statue": 1,
+        "column": 1,
+        "fountains": 3,
+        "benches": 4,
+        "lamps": 4,
+        "nationBanners": 4,
+        "hedgeBeds": 8
+      },
+      "targetNotes": "Original generation target; final assembly combines separate generated ornaments and measures 24593 triangles, reduced to 12977 on low."
+    }
+  ],
+  "estimatedMeshyCredits": 60,
+  "meshGenerationSubmitted": true,
+  "meshGenerationConsumedCredits": 60,
+  "pricingSource": "https://docs.meshy.ai/api/pricing",
+  "pricingChecked": "2026-12-01",
+  "approvedModelIds": [
+    "town_square_complete",
+    "monument",
+    "fountain",
+    "planter"
+  ],
+  "balanceBefore": 1139,
+  "balanceAfter": 1079,
+  "deliveryVerified": true,
+  "runtimeIntegration": "Asset delivery only; model-selection registry and releases unchanged"
+}

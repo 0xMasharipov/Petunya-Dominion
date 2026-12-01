@@ -95,7 +95,7 @@ Build a nation of your own
 
 
 - **Seven large maps:** three for four nations and four for five nations, each spanning 1536 × 1152 tiles. Unclaimed nations are run by bots; solo campaigns use the same game systems and saves.
-- **A growing economy:** 33 goods, 85 buildings, 32 discoveries, physical freight, production chains, trade, finance and diplomacy. Upgrade panels show the resources and requirements before you commit.
+- **A growing economy:** 33 goods, 89 buildings, 32 discoveries, physical freight, production chains, trade, finance and diplomacy. Upgrade panels show the resources and requirements before you commit.
 - **Mountain industry:** each current island has one rocky mountain with marked stone, coal, iron, gold and gemstone seams. Buildings and roads must clear the mountain by eight tiles. Mines work on the foothills; gold mines pay the national treasury and gemstones can be traded.
 - **Warehouse expansion:** a completed, enabled warehouse extends construction by 32 tiles on its island. Enemy territory, deposits, road access and resource costs still apply.
 - **Distinct settlements and armies:** modular homes, civic buildings and industry; eleven military appearances, eight ship classes, generated plaster, masonry, timber, roof and metal textures; richer vegetation and rocks; animated seas and cloud-like fog of war.

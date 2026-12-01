@@ -26,7 +26,7 @@ test('wild herds are seeded, stay on open land and differ between campaigns',()=
  const landscape=new Landscape('crown_seas'),first=herds(landscape,42,20),again=herds(landscape,42,20),other=herds(landscape,43,20);
  assert.ok(first.length>=10,'a campaign has plenty of herds');assert.deepEqual(first,again);assert.notDeepEqual(first.map(h=>[h.x,h.y]),other.map(h=>[h.x,h.y]));
  assert.ok(new Set(first.map(h=>h.kind)).size>=3,'several species');
- for(const herd of first){assert.ok(isLand('crown_seas',herd.x,herd.y));assert.ok(landscape.distance(herd.x,herd.y)>=16);assert.equal(mountainAt('crown_seas',herd,2),undefined);assert.ok(herd.count>=2&&herd.count<=4);assert.ok(landscape.profile.centers.every(p=>Math.hypot(p.x-herd.x,p.y-herd.y)>=46),'herds keep clear of starting towns')}
+ for(const herd of first){assert.ok(isLand('crown_seas',herd.x,herd.y));assert.ok(landscape.distance(herd.x,herd.y)>=16);assert.equal(mountainAt('crown_seas',herd,2),undefined);assert.ok(herd.count>=3&&herd.count<=6);assert.ok(landscape.profile.centers.every(p=>Math.hypot(p.x-herd.x,p.y-herd.y)>=46),'herds keep clear of starting towns')}
  landscape.terrain.geometry.dispose();landscape.shore.dispose();
 });
 test('snow settles only in winter and thaws in early spring',()=>{
