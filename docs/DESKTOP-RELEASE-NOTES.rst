@@ -1,5 +1,23 @@
-Petunya Dominion 0.4.3 — Meshy texture recovery
-==============================================
+Petunya Dominion 0.4.4 — Armies, lakes and pirate islands
+=======================================================
+
+* Add an illustrated army and fleet catalog with separate filters, unit search,
+  recruitment cards, collapsible owned-force lists and matching selection images.
+  All 20 unit types have portraits rendered from their existing Meshy models.
+* Add army/fleet panoramas and navigator, gunner and quartermaster portraits.
+  Captain appointment preserves vessel names and shows its experience and gold
+  requirements. English, Turkish and narrow-screen layouts are supported.
+* Add four placeable civic decorations: monument, fountain, clipped hedge and
+  a 6 by 6 town square. Bundle the generated civic reference/model library.
+* Add inland lakes with shoreline terrain, vegetation and wildlife placement;
+  improve animated farm-animal walking cycles and movement.
+* Add supplied manor and marketplace models and a pirate ship model, with their
+  source fingerprints and provider records retained.
+* Fortify new pirate islands with eight gun emplacements, patrol routes, visible
+  cannon fire and a 10,000-gold bounty. Earlier hideouts keep their saved strength
+  and rewards. Improve warnings, health presentation and naval battle effects.
+
+Includes the 0.4.3 texture recovery and 0.4.2 startup recovery:
 
 * Fix missing textures on Meshy boats, buildings and citizens in desktop builds.
   The local security policy now permits the blob fetches used to decode images
@@ -9,8 +27,6 @@ Petunya Dominion 0.4.3 — Meshy texture recovery
   retain their texture maps; low continues reducing only model polygons.
 * Windows and Linux packaged release tests now load and render these models under
   the real desktop security policy, rather than only downloading a GLB file.
-
-Includes the 0.4.2 startup recovery:
 
 * Recover local-page navigation after Electron's Network Service crashes instead
   of immediately closing the game. Stalled navigation also has a bounded timeout.
