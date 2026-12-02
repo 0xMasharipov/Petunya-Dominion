@@ -15,6 +15,11 @@ export async function verifyModelTextures(quality:'high'|'low'='high'){
   ['harbor',()=>library.meshyBuilding('trading_harbor')],
   ['civic-center',()=>library.meshyBuilding('town_hall')],
   ['bank',()=>library.meshyBuilding('bank')],
+  ['monument',()=>library.meshyBuilding('statue')],
+  ['fountain',()=>library.meshyBuilding('fountain')],
+  ['town-square',()=>library.meshyBuilding('town_square')],
+  ['flowering-bush',()=>library.meshyBuilding('flowering_bush')],
+  ['arcade-plaza',()=>library.meshyBuilding('arcade_plaza')],
   ['frigate',async()=>((await library.meshyUnit('frigate'))?.model??null)],
   ['citizen',async()=>((await library.citizen('citizen_man'))?.model??null)]
  ];

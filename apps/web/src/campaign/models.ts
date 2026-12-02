@@ -36,7 +36,7 @@ export class ModelLibrary {
   if(this.loaded.has(name))return this.loaded.get(name)!;
   let job=this.pending.get(name);if(!job){job=this.loader.loadAsync(path+name+'.gltf').then(async({scene})=>{await reduceModelPolygons(scene,this.quality);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;o.userData.sharedResource=true}});if(!this.disposed)this.loaded.set(name,scene);else releaseModel(scene,true);return scene});this.pending.set(name,job);job.catch(()=>this.pending.delete(name))}return job;
  }
- hasMeshyBuilding(kind:string){return !!((importedMeshy.buildings as Record<string,string>)[kind]||(meshyRegistry.buildings as Record<string,string>)[kind])}
+ hasMeshyBuilding(kind:string){return !!((releaseAssets.buildings as Record<string,string>)[kind]||(importedMeshy.buildings as Record<string,string>)[kind]||(meshyRegistry.buildings as Record<string,string>)[kind])}
  hasMeshyUnit(kind:string){return !!(meshyRegistry.units as Record<string,string>)[kind]}
  hasMeshyWorld(kind:string){return !!((importedMeshy.world as Record<string,string>)[kind]||(meshyRegistry.world as Record<string,string>)[kind])}
  hasImportedProp(kind:string){return !!(importedMeshy.props as Record<string,string>)[kind]}

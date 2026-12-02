@@ -10,7 +10,7 @@ const STONE='#c5b99d',PLASTER='#e1d0ad',WOOD='#73513a',DARK='#403e36',IRON='#424
 export const ARCHITECTURE_VISUAL_REVISION='dominion-working-buildings-r5';
 /** All permanent buildings use the supplied modular meshes, with equipment appropriate to their purpose. */
 export function modularBuilding(kind:string,level:number,residenceClass:number,flag:Heraldry):THREE.Group|null{
- const def=BUILDINGS[kind],design=BUILDING_DESIGNS[kind];if(!def||!design||['dirt_road','paved_road','flagpole'].includes(kind))return null;
+ const def=BUILDINGS[kind],design=BUILDING_DESIGNS[kind];if(!def||!design||['dirt_road','paved_road','concrete_road','flagpole'].includes(kind))return null;
  const a=new Assembly(),[fw,fd]=def.size,home=kind==='residence',tier=home?Math.min(4,Math.max(level,residenceClass+1)):level,w=home?1.5:fw*.74,d=home?1.38:fd*.66,h=home?.82+(tier-1)*.06:1.05+level*.14,feature=design.feature,accent=design.accent??flag.primary;
  let panes=0;
  const box=(x:number,y:number,z:number,ww:number,hh:number,dd:number,color=WOOD)=>a.box(x,y,z,ww,hh,dd,color);
@@ -189,6 +189,8 @@ export function modularBuilding(kind:string,level:number,residenceClass:number,f
   if(feature==='statue'){monument(0,0,1);break}
   if(feature==='basin'){box(0,.08,0,fw*.94,.06,fd*.94,PAVING);basin(0,0,fw*.8);break}
   if(feature==='hedge'){box(0,.08,0,fw*.9,.07,fd*.9,'#8a7a5c');shrub(0,0,fw*.84);a.tags.add('clipped_hedge');break}
+  if(feature==='flowering'){box(0,.08,0,fw*.9,.28,fd*.9,STONE);shrub(0,0,fw*.8);for(const side of [-1,1])for(const z of [-.22,.22])a.piece('sphere',side*.24,.32,z,.24,.17,.24,side<0?'#e5d9a8':'#cb8293');a.tags.add('flowering_bush');break}
+  if(feature==='arcade'){box(0,.08,0,fw*.97,.12,fd*.97,FLAGSTONE);basin(0,0,fw*.4);monument(0,0,.7,.5);for(const side of [-1,1]){for(const x of [.14,.4]){post(side*fw*x,.12,-fd*.36,1.9,.18,STONE);shrub(side*fw*x,fd*.3,.5)}beam(side*fw*.14,2,-fd*.36,side*fw*.4,2,-fd*.36,.24,STONE)}post(-.8,.12,-fd*.36,2.8,.2,STONE);post(.8,.12,-fd*.36,2.8,.2,STONE);beam(-.8,2.9,-fd*.36,.8,2.9,-fd*.36,.3,STONE);a.tags.add('arcade_plaza');break}
   if(feature==='square'){
    // Paved in rings around the middle, as a town's meeting place: monument at the head, the great fountain before it.
    box(0,.08,0,fw*.97,.08,fd*.97,PAVING);cylinder(0,.16,0,fw*.86,.025,FLAGSTONE);cylinder(0,.185,0,fw*.6,.02,COBBLE);cylinder(0,.205,0,fw*.34,.02,FLAGSTONE);

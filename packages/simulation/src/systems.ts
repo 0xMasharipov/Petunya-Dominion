@@ -16,7 +16,7 @@ export const TICKS_PER_SECOND=20;
 function distance(a:{x:number;y:number},b:{x:number;y:number}) {return Math.hypot(a.x-b.x,a.y-b.y)}
 function working(b:BuildingState) {return !b.construction&&b.enabled&&b.health>0}
 function roadNetwork(s:CampaignState,t:SettlementState) {
- const roads=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&['dirt_road','paved_road','railway','bridge'].includes(b.kind)&&working(b));
+ const roads=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&['dirt_road','paved_road','concrete_road','railway','bridge'].includes(b.kind)&&working(b));
  const warehouses=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&isFreightHub(b.kind)&&working(b));
  const atPoint=new Map(roads.map(r=>[`${r.x},${r.y}`,r]));
  const queue=roads.filter(r=>warehouses.some(w=>touching(r,w,3))),connected=new Set(queue.map(r=>r.id));
@@ -52,7 +52,7 @@ export function economy(s:CampaignState) {
    // Buffer transfers reserve a cart job. Distance and road surface determine its travel time.
    const cycleInput=fixed(r.input),nearest=roads.filter(road=>touching(road,b)).sort((a,c)=>distance(a,b)-distance(c,b))[0];
    const warehouse=buildings.filter(w=>isFreightHub(w.kind)&&working(w)).sort((a,c)=>distance(a,b)-distance(c,b))[0];
-   const travel=Math.max(1,Math.ceil((warehouse?distance(warehouse,b):8)/(nearest?.kind==='railway'?16:nearest?.kind==='paved_road'?10:8)));
+   const travel=Math.max(1,Math.ceil((warehouse?distance(warehouse,b):8)/(nearest?.kind==='railway'?16:nearest?.kind==='concrete_road'?12:nearest?.kind==='paved_road'?10:8)));
    if(!b.freightJob&&total(b.outputBuffer)>0&&space(i)>=total(b.outputBuffer)&&handling>=total(b.outputBuffer)){
     const cargo={...b.outputBuffer};b.outputBuffer={};add(i.inbound,cargo);handling-=total(cargo);b.freightJob={goods:cargo,direction:'output',remaining:travel,total:travel};
    }

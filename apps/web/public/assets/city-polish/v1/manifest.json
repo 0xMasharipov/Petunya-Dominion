@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "assets": [
+    {
+      "id": "dirt",
+      "kind": "texture",
+      "path": "/assets/city-polish/v1/textures/dirt.webp",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "sha256": "a0cd424b349b70f8199b955da0970a20b89f5bc4305da542d8aa320d7e4606d4",
+      "sourceSha256": "f52fade9ba5da60693e685746e484f9dbc5cdb981c9bf561436af9c80e703173",
+      "source": "Built-in OpenAI image generation, 2026-12-02; resized to WebP for runtime use."
+    },
+    {
+      "id": "stone",
+      "kind": "texture",
+      "path": "/assets/city-polish/v1/textures/stone.webp",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "sha256": "105b5751e867f496c2c2daf953f10ab59ad1b5d29751b3626f4227e9d9089584",
+      "sourceSha256": "05cca4d6574a57607b9349c2156d774358776b6f79b80fe1422354b480547493",
+      "source": "Built-in OpenAI image generation, 2026-12-02; resized to WebP for runtime use."
+    },
+    {
+      "id": "concrete",
+      "kind": "texture",
+      "path": "/assets/city-polish/v1/textures/concrete.webp",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "sha256": "248c50714a496ce34197c985247203bded7cd1a1f13fb7ad16e585591e972bb9",
+      "sourceSha256": "745fc3065d7e064bae4b9a5d3673e007613759a0444af3c37edd4af675d626ae",
+      "source": "Built-in OpenAI image generation, 2026-12-02; resized to WebP for runtime use."
+    },
+    {
+      "id": "arcade-plaza",
+      "kind": "model",
+      "path": "/assets/city-polish/v1/models/arcade-plaza.glb",
+      "sha256": "7ad1a9fbe6b86bfd7977d936faa17777480b6676e16a6d2c2a9b5b8816ea1025",
+      "bytes": 5616716,
+      "triangles": 14522,
+      "triangleBudget": 15000,
+      "resource": "image-to-3d",
+      "taskId": "01a23776-13eb-773e-8027-1231723474cb",
+      "consumedCredits": 15,
+      "geometryModel": "meshy-t2",
+      "textureModel": "meshy-n1",
+      "textureResolution": "2k",
+      "referenceSha256": "45943f7a4640e9927b6cd128cf9f85f4421388027789b687011d36ddcf3578b8",
+      "source": "Meshy AI generation from user-supplied plaza reference; input rights not independently verified."
+    },
+    {
+      "id": "flowering-bush",
+      "kind": "model",
+      "path": "/assets/city-polish/v1/models/flowering-bush.glb",
+      "sha256": "60c31a06d14fcd24fb84094a11f8cb6d2eb077e96c8c5c5b1c7aaf7c641e1b16",
+      "bytes": 5058756,
+      "triangles": 3832,
+      "triangleBudget": 5000,
+      "resource": "image-to-3d",
+      "taskId": "01a23776-9300-74ae-98e5-5dae643ec60d",
+      "consumedCredits": 15,
+      "geometryModel": "meshy-t2",
+      "textureModel": "meshy-n1",
+      "textureResolution": "2k",
+      "referenceSha256": "db304fb423639363e699a30d1c87384066322e24824ce874369757c26bca0fd0",
+      "source": "Meshy AI generation from the earlier generated flowering-planter reference."
+    },
+    {
+      "id": "bank",
+      "kind": "image",
+      "path": "/assets/city-polish/v1/images/bank.png",
+      "sha256": "d7da35fe050dbad0bed4e676ed1b5c7b33b25b0d8cbbcc69801db192e5f9f31e",
+      "bytes": 2692805,
+      "source": "Built-in OpenAI image generation, 2026-12-02; supporting reference was the earlier generated bank portrait."
+    },
+    {
+      "id": "arcade-plaza-preview",
+      "kind": "preview",
+      "path": "/assets/city-polish/v1/previews/arcade-plaza.png",
+      "sha256": "71211e5be613a62dbd55e82e83cd5db5f75015b1d5fc0072b8a43511344ebdd3",
+      "bytes": 267116,
+      "source": "Meshy rendered preview for image-to-3d task 01a23776-13eb-773e-8027-1231723474cb."
+    },
+    {
+      "id": "flowering-bush-preview",
+      "kind": "preview",
+      "path": "/assets/city-polish/v1/previews/flowering-bush.png",
+      "sha256": "97e55eeb982747bcd03a84ce27c16a68e1044d461a2577c4ea9d7fa30130136f",
+      "bytes": 335582,
+      "source": "Meshy rendered preview for image-to-3d task 01a23776-9300-74ae-98e5-5dae643ec60d."
+    }
+  ]
+}

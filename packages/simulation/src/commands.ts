@@ -64,8 +64,9 @@ function execute(s:CampaignState,seatId:string,p:Payload) {
    const old=Object.values(s.buildings).find(b=>b.x===point.x&&b.y===point.y&&isRoad(b.kind));
    if(old){
     requireRule(old.nationId===n.id&&old.settlementId===settlement.id,'error.owner');
-    if(old.kind===p.kind||p.kind==='dirt_road')continue;
-    requireRule(old.kind==='dirt_road'&&!old.construction,'error.construction');
+    const rank:Record<string,number>={dirt_road:0,paved_road:1,concrete_road:2};
+    if(old.kind===p.kind||p.kind==='dirt_road'||(rank[old.kind]!==undefined&&rank[p.kind]<rank[old.kind]))continue;
+    requireRule(rank[old.kind]!==undefined&&rank[p.kind]>rank[old.kind]&&!old.construction,'error.construction');
     delete s.buildings[old.id];
    }
    // New road tiles invalidate the placement spatial index within this same atomic stroke.

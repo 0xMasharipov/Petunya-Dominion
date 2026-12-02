@@ -232,17 +232,13 @@ export class FogLayer {
  camera(camera:THREE.Camera){camera.updateMatrixWorld();const uniforms=(this.mesh.material as THREE.ShaderMaterial).uniforms;uniforms.inverseProjection.value.copy((camera as THREE.PerspectiveCamera).projectionMatrixInverse);uniforms.cameraWorld.value.copy(camera.matrixWorld);camera.getWorldPosition(uniforms.eye.value)}
 }
 
-export function roadTexture(stone:boolean){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const ctx=canvas.getContext('2d')!;let seed=18261;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
- ctx.fillStyle=stone?'#756c5c':'#a08053';ctx.fillRect(0,0,128,128);
- if(stone){for(let row=0;row<9;row++)for(let col=-1;col<8;col++){const x=col*19+(row%2)*9,y=row*15;ctx.fillStyle=['#b7ae97','#c9c0ac','#a59c86','#beb7a1'][Math.floor(random()*4)];ctx.beginPath();ctx.roundRect(x+1,y+1,17,13,3);ctx.fill();ctx.fillStyle='#e0d5bc55';ctx.fillRect(x+4,y+2,10,1)}}
- else{for(let i=0;i<1600;i++){const shade=Math.floor(110+random()*65);ctx.fillStyle=`rgba(${shade+35},${shade+8},${shade-30},.32)`;ctx.fillRect(random()*128,random()*128,1+random()*3,1+random()*2)}ctx.strokeStyle='#79613e55';ctx.lineWidth=3;for(const x of [31,94]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+2,128);ctx.stroke()}}
- const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
+export function roadTexture(surface:'dirt'|'stone'|'concrete',manager?:THREE.LoadingManager){
+ const texture=new THREE.TextureLoader(manager).load(`/assets/city-polish/v1/textures/${surface}.webp`);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.name='road-'+surface;return texture;
 }
 
 /** Local road coordinates share the exact triangle sampler used by the visible landscape. */
 export function roadSurfaceGeometry(landscape:Landscape,x:number,y:number,width=1,depth=1){
  const geometry=new THREE.PlaneGeometry(width,depth,4,4),base=landscape.surfaceHeight(x,y),p=geometry.attributes.position;
  for(let i=0;i<p.count;i++)p.setZ(i,landscape.surfaceHeight(x+p.getX(i),y-p.getY(i))-base);
- geometry.computeVertexNormals();return geometry;
+ const uv=geometry.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(x+p.getX(i))/3,(y-p.getY(i))/3);geometry.computeVertexNormals();return geometry;
 }

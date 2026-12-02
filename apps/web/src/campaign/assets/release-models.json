@@ -1,8 +1,13 @@
 {
-  "version": 2,
+  "version": 3,
   "buildings": {
     "town_hall": "/assets/meshy/v2/town_hall.glb",
-    "trading_harbor": "/assets/meshy/v2/harbor.glb"
+    "trading_harbor": "/assets/meshy/v2/harbor.glb",
+    "statue": "/assets/civic/v1/models/monument.glb",
+    "fountain": "/assets/civic/v1/models/fountain.glb",
+    "town_square": "/assets/civic/v1/models/town_square_complete.glb",
+    "flowering_bush": "/assets/city-polish/v1/models/flowering-bush.glb",
+    "arcade_plaza": "/assets/city-polish/v1/models/arcade-plaza.glb"
   },
   "units": {
     "line_infantry": "/assets/meshy/v2/line_infantry-walking.glb",

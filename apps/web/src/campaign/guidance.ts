@@ -3,6 +3,7 @@ const names:Record<string,[string,string]>={forest:['forest','orman'],stone:['st
 export function resourceName(kind:string,locale:Locale){return names[kind]?.[locale==='tr'?1:0]??kind}
 export function placementHint(kind:string,locale:Locale){
  const d=BUILDINGS[kind],tr=locale==='tr';
+ if(kind==='concrete_road')return tr?'Dayanıklı beton yol çizmek için sürükleyin. Taş yoldan daha hızlı yük taşır; taş harcar.':'Drag to lay durable concrete paving. It carries freight faster than stone roads and costs stone.';
  if(kind==='dirt_road'||kind==='paved_road')return tr?'Yolu çizmek için sürükleyin. Depo veya limandan başlayıp üreticiye kadar kesintisiz bağlayın. Taş yol yükü daha hızlı taşır; taş harcar.':'Drag to draw a connected road. Start at a warehouse or port and connect it to your producer. Stone roads move freight faster and cost stone.';
  const prefix=d.recipe?.allocation?(tr?`Vurgulanan ${resourceName(d.recipe.allocation,locale)} alanına yerleştirin. `:`Place inside a highlighted ${resourceName(d.recipe.allocation,locale)} area. `):'';
  if(d.recipe)return prefix+(tr?`${d.workers} çalışan için konut ve depoya bağlı bir yol gerekir. Girdiler depoda bulunmalı.`:`Needs ${d.workers} residents available for work and a road connected to a warehouse. Keep its input goods in storage.`);

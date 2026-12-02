@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-export type Surface='plaster'|'stone'|'brick'|'timber'|'roof'|'metal'|'rock'|'grass'|'sand'|'snow';
+export type Surface='plaster'|'stone'|'brick'|'timber'|'roof'|'metal'|'rock'|'grass'|'sand'|'snow'|'paving';
 const textures=new Map<Surface,THREE.Texture>();let worlds=0;let loadingManager:THREE.LoadingManager|undefined;
 /** Neutral detail maps are linear: authored mid-grey must remain 0.5 in terrain and surface shaders.
  * One shared texture per surface per live world; pure simulation tests need no browser globals. */
 export function surfaceTexture(surface:Surface){
  if(typeof document==='undefined')return null;let texture=textures.get(surface);if(texture)return texture;
- texture=new THREE.TextureLoader(loadingManager).load(`/assets/realm/v1/texture-${surface}.webp`);texture.colorSpace=THREE.NoColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;texture.name='realm-'+surface;textures.set(surface,texture);return texture;
+ texture=new THREE.TextureLoader(loadingManager).load(surface==='paving'?'/assets/city-polish/v1/textures/stone.webp':`/assets/realm/v1/texture-${surface}.webp`);texture.colorSpace=surface==='paving'?THREE.SRGBColorSpace:THREE.NoColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;texture.name='realm-'+surface;textures.set(surface,texture);return texture;
 }
 /** Seasons run on campaign time: fifteen minutes each, spring first. The same clock drives crop yields in the simulation. */
 export const SEASON_SECONDS=900;

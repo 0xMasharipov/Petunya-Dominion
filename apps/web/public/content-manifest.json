@@ -1,6 +1,6 @@
 {
-  "version": "petunya-0.7.0",
-  "rulesVersion": 5,
+  "version": "petunya-0.8.0",
+  "rulesVersion": 6,
   "maps": [
     {
       "id": "verdant_strait",
@@ -60,10 +60,10 @@
     }
   ],
   "goods": 33,
-  "buildings": 89,
+  "buildings": 92,
   "technologies": 32,
   "units": 20,
-  "hash": "a9ff6a9afaef697b140e1b31ef5a3e6e95af540ec178192033563e9c48b556b2",
+  "hash": "6b915571882f259e9d3e52ce6bdf2959015c1984a9cbe84eff9e60a0a65bbe79",
   "assets": [
     {
       "path": "/assets/campaign/harbor-style-v1.png",
@@ -842,8 +842,8 @@
       "provenance": "Original built-in image generation; authoring records remain private"
     },
     {
-      "path": "/assets/campaign-polish/v1/construction/bank.webp",
-      "provenance": "Original built-in image generation; authoring records remain private"
+      "path": "/assets/campaign-polish/v1/construction/bank-refined.webp",
+      "provenance": "Built-in OpenAI image generation, 2026-12-02; refined bank portrait based on the earlier generated bank artwork."
     },
     {
       "path": "/assets/campaign-polish/v1/construction/barracks.webp",
@@ -907,7 +907,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/dirt_road.webp",
-      "provenance": "Original built-in image generation; authoring records remain private"
+      "provenance": "Road portrait derived from built-in image generation; /assets/city-polish/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/fire_station.webp",
@@ -927,7 +927,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/fountain.webp",
-      "provenance": "Rendered in the game engine from the project's own modular building kit"
+      "provenance": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/civic/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/freight_depot.webp",
@@ -1055,7 +1055,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/paved_road.webp",
-      "provenance": "Original built-in image generation; authoring records remain private"
+      "provenance": "Road portrait derived from built-in image generation; /assets/city-polish/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/plaza.webp",
@@ -1131,7 +1131,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/statue.webp",
-      "provenance": "Rendered in the game engine from the project's own modular building kit"
+      "provenance": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/civic/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/steelworks.webp",
@@ -1163,7 +1163,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/town_square.webp",
-      "provenance": "Rendered in the game engine from the project's own modular building kit"
+      "provenance": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/civic/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/trading_harbor.webp",
@@ -1192,6 +1192,50 @@
     {
       "path": "/assets/campaign-polish/v1/construction/world_fair.webp",
       "provenance": "Original built-in image generation; authoring records remain private"
+    },
+    {
+      "path": "/assets/campaign-polish/v1/construction/flowering_bush.webp",
+      "provenance": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/city-polish/v1/manifest.json"
+    },
+    {
+      "path": "/assets/campaign-polish/v1/construction/arcade_plaza.webp",
+      "provenance": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/city-polish/v1/manifest.json"
+    },
+    {
+      "path": "/assets/campaign-polish/v1/construction/concrete_road.webp",
+      "provenance": "Concrete road portrait derived from built-in image generation; /assets/city-polish/v1/manifest.json"
+    },
+    {
+      "path": "/assets/city-polish/v1/textures/dirt.webp",
+      "provenance": "Built-in OpenAI image generation, 2026-12-02; resized to WebP for runtime use."
+    },
+    {
+      "path": "/assets/city-polish/v1/textures/stone.webp",
+      "provenance": "Built-in OpenAI image generation, 2026-12-02; resized to WebP for runtime use."
+    },
+    {
+      "path": "/assets/city-polish/v1/textures/concrete.webp",
+      "provenance": "Built-in OpenAI image generation, 2026-12-02; resized to WebP for runtime use."
+    },
+    {
+      "path": "/assets/city-polish/v1/models/arcade-plaza.glb",
+      "provenance": "Meshy AI generation from user-supplied plaza reference; input rights not independently verified."
+    },
+    {
+      "path": "/assets/city-polish/v1/models/flowering-bush.glb",
+      "provenance": "Meshy AI generation from the earlier generated flowering-planter reference."
+    },
+    {
+      "path": "/assets/city-polish/v1/images/bank.png",
+      "provenance": "Built-in OpenAI image generation, 2026-12-02; supporting reference was the earlier generated bank portrait."
+    },
+    {
+      "path": "/assets/city-polish/v1/previews/arcade-plaza.png",
+      "provenance": "Meshy rendered preview for image-to-3d task 01a23776-13eb-773e-8027-1231723474cb."
+    },
+    {
+      "path": "/assets/city-polish/v1/previews/flowering-bush.png",
+      "provenance": "Meshy rendered preview for image-to-3d task 01a23776-9300-74ae-98e5-5dae643ec60d."
     },
     {
       "path": "/assets/living-world/v1/charter-bank.png",

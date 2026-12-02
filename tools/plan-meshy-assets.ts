@@ -5,7 +5,7 @@ import {BUILDINGS,UNITS} from '../packages/content/src/index.ts';
 // Plans are authoring metadata, never a runtime asset manifest or a paid submission.
 const root=process.cwd(),output=path.join(root,'.local-authoring/meshy');
 const portraits=JSON.parse(await readFile('apps/web/src/campaign/assets/construction-art.json','utf8')) as Record<string,string>;
-const codeNative=new Set(['dirt_road','paved_road','bridge','railway','flagpole','statue','fountain','hedge','town_square']);
+const codeNative=new Set(['dirt_road','paved_road','concrete_road','bridge','railway','flagpole','statue','fountain','hedge','town_square','flowering_bush','arcade_plaza']);
 const cleanReferences:Record<string,string>={
  bank:'apps/web/public/assets/living-world/v1/charter-bank.png',
  residence:'docs/art-source/buildings/white-background-v1/residence.png',

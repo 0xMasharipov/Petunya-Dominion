@@ -13,7 +13,7 @@ function checkPublicMetadata(value:unknown,label:string){
   else checkPublicMetadata(child,label);
  }
 }
-for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,89],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
+for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,92],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
 for(const good of GOODS)if(!GOOD_NAMES[good]?.en||!GOOD_NAMES[good]?.tr||!Number.isFinite(PRICES[good])||PRICES[good]<=0)errors.push(`${good}: missing localized name or trade price`);
 for(const b of Object.values(BUILDINGS)){
  if(!b.name.en||!b.name.tr)errors.push(`${b.id}: missing localization`);
@@ -85,8 +85,8 @@ manifest.assets.push(...realm.map(asset=>({path:asset.path,provenance:asset.sour
 const polish=JSON.parse(await readFile('apps/web/public/assets/campaign-polish/v1/manifest.json','utf8')) as {id:string;kind:string;path:string;canvas:number[];sha256:string;source:string}[];
 checkPublicMetadata(polish,'Campaign artwork');
 const construction=JSON.parse(await readFile('apps/web/src/campaign/assets/construction-art.json','utf8')) as Record<string,string>;
-if(polish.length!==94||new Set(polish.map(a=>a.id)).size!==94)errors.push('Campaign artwork must contain 94 distinct illustrations');
-if(JSON.stringify(Object.keys(construction).sort())!==JSON.stringify(Object.keys(BUILDINGS).sort())||new Set(Object.values(construction)).size!==89)errors.push('Every construction kind requires a distinct portrait');
+if(polish.length!==97||new Set(polish.map(a=>a.id)).size!==97)errors.push('Campaign artwork must contain 97 distinct illustrations');
+if(JSON.stringify(Object.keys(construction).sort())!==JSON.stringify(Object.keys(BUILDINGS).sort())||new Set(Object.values(construction)).size!==Object.keys(BUILDINGS).length)errors.push('Every construction kind requires a distinct portrait');
 for(const asset of polish){try{
  if(!/^\/assets\/campaign-polish\/v1\/(construction\/)?[a-z_-]+\.webp$/.test(asset.path))throw new Error('invalid campaign illustration path');
  const bytes=await readFile('apps/web/public'+asset.path);
@@ -94,6 +94,22 @@ for(const asset of polish){try{
  if(asset.kind==='building'&&(construction[asset.id]!==asset.path||asset.canvas[0]!==384||asset.canvas[1]!==384))throw new Error('invalid construction portrait');
 }catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
 manifest.assets.push(...polish.map(asset=>({path:asset.path,provenance:asset.source})));
+
+const city=JSON.parse(await readFile('apps/web/public/assets/city-polish/v1/manifest.json','utf8')) as {assets:{id:string;kind:string;path:string;sha256:string;source:string;triangles?:number;triangleBudget?:number;resource?:string;taskId?:string;consumedCredits?:number}[]};
+checkPublicMetadata(city,'City artwork and models');
+for(const asset of city.assets){try{
+ if(!/^\/assets\/city-polish\/v1\/(models|textures|images|previews)\/[a-z-]+\.(glb|webp|png)$/.test(asset.path))throw new Error('invalid city asset path');
+ const bytes=await readFile('apps/web/public'+asset.path);
+ if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256||!asset.source)throw new Error('city asset fingerprint or provenance missing');
+ if(asset.kind==='model'){
+  if(bytes.toString('utf8',0,4)!=='glTF'||bytes.readUInt32LE(8)!==bytes.length)throw new Error('invalid city GLB');
+  const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)).trim());
+  if(!gltf.images?.length||gltf.images.some((i:{uri?:string;bufferView?:number})=>i.uri||i.bufferView===undefined)||gltf.buffers.some((b:{uri?:string})=>b.uri))throw new Error('city model textures must be embedded');
+  const triangles=gltf.meshes.reduce((sum:number,m:{primitives:{indices?:number;attributes:{POSITION:number}}[]})=>sum+m.primitives.reduce((n,p)=>n+gltf.accessors[p.indices??p.attributes.POSITION].count/3,0),0);
+  if(triangles!==asset.triangles||triangles>asset.triangleBudget!||!asset.resource||!asset.taskId||!Number.isFinite(asset.consumedCredits))throw new Error('invalid city model geometry or task record');
+ }
+}catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
+manifest.assets.push(...city.assets.map(asset=>({path:asset.path,provenance:asset.source})));
 
 const worldArt=JSON.parse(await readFile('apps/web/public/assets/living-world/v1/manifest.json','utf8')) as {id:string;path:string;sha256:string;canvas:number[];source:string}[];
 checkPublicMetadata(worldArt,'Living world artwork');

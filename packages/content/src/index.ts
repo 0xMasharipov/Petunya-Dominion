@@ -1,5 +1,5 @@
-export const CONTENT_VERSION = 'petunya-0.7.0';
-export const RULES_VERSION = 5;
+export const CONTENT_VERSION = 'petunya-0.8.0';
+export const RULES_VERSION = 6;
 export const SCALE = 1000;
 export type Locale = 'en' | 'tr';
 export type Text = Record<Locale, string>;
@@ -32,7 +32,12 @@ buildingRows.push({id:'flagpole',name:{en:'Ceremonial flag',tr:'Tören bayrağı
 // Town dressing: separate ornaments that can be arranged freely, and a complete square for the middle of a town.
 buildingRows.push({id:'statue',name:{en:'Monument',tr:'Anıt'},category:'civic',age:1,size:[2,2],workers:0},{id:'fountain',name:{en:'Fountain',tr:'Süs havuzu'},category:'civic',age:1,size:[2,2],workers:0},{id:'hedge',name:{en:'Clipped hedge',tr:'Budanmış çit'},category:'civic',age:1,size:[1,1],workers:0},{id:'town_square',name:{en:'Town square',tr:'Kent meydanı'},category:'civic',age:1,size:[6,6],workers:0});
 buildingRows.push({id:'general_store',name:{en:'General store',tr:'Bakkal'},category:'civic',age:1,size:[3,3],workers:0,service:'general_store'});
-export const BUILDINGS: Record<string, BuildingDef> = Object.fromEntries(buildingRows.map(b=>[b.id,{...b, size:b.size as [number,number], category:b.category as Category, cost:({flagpole:{gold:15,planks:2},hedge:{gold:6},statue:{gold:220,stone:16},fountain:{gold:160,stone:12},town_square:{gold:700,stone:48,planks:12},dirt_road:{gold:1},paved_road:{gold:2,stone:1},railway:{gold:4,steel:1},stone_wall:{gold:5,stone:2}} as Record<string,Cost>)[b.id] ?? constructionCost(b.size as [number,number],b.age), seconds:Math.max(20,b.size[0]*b.size[1]*b.age*2),upkeep:b.workers} as BuildingDef]));
+buildingRows.push(
+ {id:'concrete_road',name:{en:'Concrete road',tr:'Beton yol'},category:'logistics',age:2,size:[1,1],workers:0},
+ {id:'arcade_plaza',name:{en:'Arcade plaza',tr:'Revaklı meydan'},category:'civic',age:1,size:[6,6],workers:0},
+ {id:'flowering_bush',name:{en:'Flowering bush',tr:'Çiçekli çalı'},category:'civic',age:1,size:[1,1],workers:0}
+);
+export const BUILDINGS: Record<string, BuildingDef> = Object.fromEntries(buildingRows.map(b=>[b.id,{...b, size:b.size as [number,number], category:b.category as Category, cost:({flagpole:{gold:15,planks:2},hedge:{gold:6},statue:{gold:220,stone:16},fountain:{gold:160,stone:12},town_square:{gold:700,stone:48,planks:12},concrete_road:{gold:4,stone:2},arcade_plaza:{gold:850,stone:60,planks:8},flowering_bush:{gold:25,stone:1},dirt_road:{gold:1},paved_road:{gold:2,stone:1},railway:{gold:4,steel:1},stone_wall:{gold:5,stone:2}} as Record<string,Cost>)[b.id] ?? constructionCost(b.size as [number,number],b.age), seconds:Math.max(20,b.size[0]*b.size[1]*b.age*2),upkeep:b.workers} as BuildingDef]));
 /** Additional buildable infrastructure uses the same authoritative construction and economy rules. */
 export const NEW_BUILDING_IDS=['lighthouse','granary','carpentry_workshop','charcoal_kiln','observatory','public_bathhouse','gold_mine','gem_mine'] as const;
 const additions:BuildingDef[]=[

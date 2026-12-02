@@ -28,7 +28,7 @@ test('every chart has seeded inland lakes clear of towns, harbours, mines and de
   }
  }
  assert.notDeepEqual(lakes('crown_seas',42).map(l=>[l.x,l.y]),lakes('crown_seas',43).map(l=>[l.x,l.y]));
- assert.equal(RULES_VERSION,LAKE_RULES_VERSION);assert.deepEqual(campaignLakes({map:'crown_seas',seed:42,rulesVersion:LAKE_RULES_VERSION-1}),[],'earlier campaigns keep dry land');assert.deepEqual(lakes('verdant_strait',42),[]);
+ assert.ok(RULES_VERSION>=LAKE_RULES_VERSION);assert.deepEqual(campaignLakes({map:'crown_seas',seed:42,rulesVersion:LAKE_RULES_VERSION-1}),[],'earlier campaigns keep dry land');assert.deepEqual(lakes('verdant_strait',42),[]);
 });
 test('nothing is built on a lake and land companies march around it',()=>{
  const state=developedCampaign('lakes','Lakes','crown_seas',42,'verdant'),t=state.settlements['settlement-1'],nation=state.nations['nation-1'];state.status='running';nation.age=4;nation.gold=100000*SCALE;t.claimRadius=400;

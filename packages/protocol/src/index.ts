@@ -29,7 +29,7 @@ export const payloadSchema=z.discriminatedUnion('type',[
  z.object({type:z.literal('captain'),shipId:id,specialization:z.enum(['navigator','gunner','quartermaster']),name:z.string().trim().min(1).max(32)}).strict(),
  z.object({type:z.literal('public_project'),settlementId:id,kind:z.enum(['observatory','harbor','exhibition'])}).strict(),
 
- z.object({type:z.literal('road_stroke'),settlementId:id,kind:z.enum(['dirt_road','paved_road']),tiles:z.array(z.object(point).strict()).min(1).max(192)}).strict(),
+ z.object({type:z.literal('road_stroke'),settlementId:id,kind:z.enum(['dirt_road','paved_road','concrete_road']),tiles:z.array(z.object(point).strict()).min(1).max(192)}).strict(),
  z.object({type:z.literal('found_port'),shipId:id,...point,orientation:z.union([z.literal(0),z.literal(1)]).default(0)}).strict(),
  z.object({type:z.literal('build'),settlementId:id,kind:id,...point,orientation:z.union([z.literal(0),z.literal(1)]).default(0)}).strict(),
  ...(['upgrade','cancel','demolish','toggle','promote','repair'] as const).map(type=>z.object({type:z.literal(type),buildingId:id}).strict()),

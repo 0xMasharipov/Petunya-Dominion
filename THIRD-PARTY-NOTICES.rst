@@ -56,6 +56,11 @@ manifests, ``docs/MESHY.rst`` and ``docs/IMPORTED-MESHY.rst``. Supplied Meshy fi
 retain source fingerprints and known provenance. Those records are not proof of
 exclusive copyright, provider-plan ownership, or third-party clearance.
 
+The December 2026 streetscape additions are documented in
+``docs/CITY-POLISH.rst`` and ``assets/city-polish/v1/manifest.json``. The new
+plaza was generated from an owner-supplied reference whose source rights have
+not been independently verified; its fingerprint and Meshy task are retained.
+
 Rgsdev/Quaternius geometry baked into project data files retains its source
 license even when the containing code also has original project contributions.
 File-family SPDX declarations distinguish those mixed files. In uncertain cases,

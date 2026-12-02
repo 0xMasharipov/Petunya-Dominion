@@ -11,7 +11,7 @@ async function check(executable,mode,flags=[]){
  const record=stdout.match(/DESKTOP_SMOKE (\{[^\r\n]*\})/)?.[1];if(!record)console.error(JSON.stringify({mode,stdoutTail:stdout.slice(-2000),stderrTail:stderr.slice(-2000)}));assert.ok(record,'Packaged game must return its smoke result: '+mode);const result=JSON.parse(record);
  assert.equal(result.menu,true);assert.equal(result.asset.ok,true);assert.equal(result.health.ok,true);assert.equal(result.wasm,true);assert.equal(result.desktop.platform,platform);assert.equal(result.startup.rendererSandbox,true);assert.equal(result.startup.noSandbox,false,'Do not silently bypass production sandboxing');
  for(const quality of ['high','low']){
-  assert.equal(result.render[quality].models.length,7,'Decode and render boats, buildings and citizens under packaged CSP');
+  assert.equal(result.render[quality].models.length,12,'Decode and render boats, buildings, civic decorations and citizens under packaged CSP');
   for(const model of result.render[quality].models){assert.ok(model.colorMaps>0,model.id);assert.equal(model.decoded,true);assert.equal(model.uploaded,true)}
  }
  for(const high of result.render.high.models){const low=result.render.low.models.find(m=>m.id===high.id);assert.equal(low.colorMaps,high.colorMaps);assert.equal(low.textures,high.textures);assert.ok(low.triangles<=high.triangles)}

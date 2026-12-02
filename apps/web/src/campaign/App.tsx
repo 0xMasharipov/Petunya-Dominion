@@ -116,7 +116,7 @@ export default function CampaignApp(){
   const en=locale==='en',saved=campaigns.filter(c=>c.compatible!==false),back=<GameButton onClick={()=>setScreen('menu')}>{tr('back')}</GameButton>;
   const resumeCampaign=(id:string)=>void action(async()=>{const selected=await api('select-campaign',{campaignId:id});enterSession(selected)});
   return <main className={`mp-root mp-menu pd-menu ${screen==='menu'?'mp-home':'pd-submenu'}`}>
-   <div className="menu-seascape" aria-hidden="true"/><DesktopUpdates locale={locale}/>
+   <div className="menu-seascape" aria-hidden="true"/>
    <div className="mp-language"><AudioToggle audio={gameAudio} locale={locale} className="mp-audio-toggle"/><GameButton variant="compact" onClick={()=>setLocale(en?'tr':'en')}>{en?'Türkçe':'English'}</GameButton></div>
    <section className="mp-menu-content"><DominionBrand/>
     {error&&<p className="mp-error" role="alert">{tr(error)}</p>}
@@ -148,7 +148,7 @@ export default function CampaignApp(){
     :screen==='credits'?<GamePanel className="mp-create"><h2>{en?'Credits':'Emeği geçenler'}</h2><ProjectCredits locale={locale}/>{back}</GamePanel>
     :screen==='showcase'?<><UIShowcase/>{back}</>
     :<GamePanel className="mp-create"><form onSubmit={screen==='join'?join:recover}><h2>{tr(screen==='join'?'join':'recover')}</h2>{screen==='join'&&<><GameButton fullWidth variant="primary" onClick={()=>{setMode('multiplayer');setScreen('create')}}>{tr('newCampaign')}</GameButton><RoomBrowser locale={locale} busy={busy} onJoin={(id,password)=>void joinRoom(id,password)}/><PlayerSetup value={playerProfile} onChange={setPlayerProfile} locale={locale}/><label>{en?'Private room password (if required)':'Özel oda şifresi (gerekiyorsa)'}<input type="password" autoComplete="off" value={roomPassword} maxLength={128} onChange={e=>setRoomPassword(e.target.value)}/></label><p>{en?'Or join a friend using an invitation link.':'Veya davet bağlantısıyla bir arkadaşınıza katılın.'}</p></>}<label>{tr(screen==='join'?'invitation':'recovery')}<input value={screen==='join'?token:recovery} onChange={e=>screen==='join'?setToken(e.target.value):setRecovery(e.target.value)} required autoComplete="off"/></label><div className="mp-button-row">{back}<GameButton type="submit" loading={busy}>{tr('connect')}</GameButton></div></form></GamePanel>}
-   </section><footer className="pd-menu-footer"><span>Petunya Dominion · {CONTENT_VERSION}</span><span>{COPYRIGHT} · {en?'Asset providers credited':'Varlık sağlayıcılarına atıf'}</span></footer>
+   </section><DesktopUpdates locale={locale}/><footer className="pd-menu-footer"><span>Petunya Dominion · {CONTENT_VERSION}</span><span>{COPYRIGHT} · {en?'Asset providers credited':'Varlık sağlayıcılarına atıf'}</span></footer>
   </main>;
  }
 

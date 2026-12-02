@@ -1,54 +1,36 @@
-Petunya Dominion 0.4.4 — Armies, lakes and pirate islands
-=======================================================
+Petunya Dominion 0.4.5
+======================
 
-* Add an illustrated army and fleet catalog with separate filters, unit search,
-  recruitment cards, collapsible owned-force lists and matching selection images.
-  All 20 unit types have portraits rendered from their existing Meshy models.
-* Add army/fleet panoramas and navigator, gunner and quartermaster portraits.
-  Captain appointment preserves vessel names and shows its experience and gold
-  requirements. English, Turkish and narrow-screen layouts are supported.
-* Add four placeable civic decorations: monument, fountain, clipped hedge and
-  a 6 by 6 town square. Bundle the generated civic reference/model library.
-* Add inland lakes with shoreline terrain, vegetation and wildlife placement;
-  improve animated farm-animal walking cycles and movement.
-* Add supplied manor and marketplace models and a pirate ship model, with their
-  source fingerprints and provider records retained.
-* Fortify new pirate islands with eight gun emplacements, patrol routes, visible
-  cannon fire and a 10,000-gold bounty. Earlier hideouts keep their saved strength
-  and rewards. Improve warnings, health presentation and naval battle effects.
+City streets and civic decoration
+---------------------------------
 
-Includes the 0.4.3 texture recovery and 0.4.2 startup recovery:
+* New generated dirt and limestone road textures, with continuous texture
+  coordinates across neighboring tiles.
+* Concrete roads in age two, including drag-to-build and upgrades from dirt
+  or stone roads. Concrete carries freight faster than stone paving.
+* Consistent stone foundations under land buildings and a timber apron under
+  the first trading harbor, matching its wooden jetty surface.
+* A ten-percent larger civic center visual, retaining its six-by-six footprint.
+* A new six-by-six Meshy arcade plaza based on the supplied references, and a
+  flowering bush in a carved planter.
+* Integrated Meshy monument, fountain and complete town square, with portraits
+  rendered from the actual models. Low quality reduces their polygons while
+  retaining their shapes and textures.
+* New bank artwork in construction and finance.
+* A refined desktop update card with download progress, clear install status
+  and a mobile layout below the menu.
 
-* Fix missing textures on Meshy boats, buildings and citizens in desktop builds.
-  The local security policy now permits the blob fetches used to decode images
-  embedded in GLB models. Renderer sandboxing and web security remain enabled.
-* Verify actual image decoding and GPU texture upload for the fishing boat,
-  frigate, fish shop, harbor, civic center, bank and citizen. High and low graphics
-  retain their texture maps; low continues reducing only model polygons.
-* Windows and Linux packaged release tests now load and render these models under
-  the real desktop security policy, rather than only downloading a GLB file.
+Delivery and validation
+-----------------------
 
-* Recover local-page navigation after Electron's Network Service crashes instead
-  of immediately closing the game. Stalled navigation also has a bounded timeout.
-* On Linux, repeated network-helper failures trigger one restart in compatibility
-  mode. Renderer sandboxing, context isolation and web security remain enabled.
-* Fix the desktop content policy blocking WebAssembly used for model polygon
-  reduction and embedded fonts. JavaScript unsafe-eval remains disallowed.
-* Test normal sandboxed startup, a deliberately terminated network helper, Linux
-  compatibility mode, and the actual AppImage launcher before publication.
-* Update the GitHub updater and release links to Petunya-Dominion. Existing links
-  to the old repository continue to redirect to the same releases.
+Windows x64 Setup and Linux x86-64 AppImage builds are produced by the native
+GitHub Actions release workflow. The workflow runs content validation, the
+simulation and desktop tests, then packaged application checks before publishing.
+It also publishes updater metadata and SHA-256 sums for both installers.
 
-Includes the Harbor Update's graphics controls, public/password rooms, flag setup,
-new harbor and civic-center models, purchasable courtyards and animated citizens.
+The content catalog is ``petunya-0.8.0`` with rules version 6. The online service
+must deploy the matching catalog for concrete roads and the new decorations.
+Generated asset sources and task records are documented in ``CITY-POLISH.rst``.
 
-Windows x64: run the Setup.exe. This build is not code-signed.
-Linux x64: give the AppImage execution permission and open it. If FUSE is missing,
-use --appimage-extract-and-run. Keep the AppImage in a writable folder for updates.
-
-If diagnosing a persistent Linux networking problem, the compatibility mode can
-also be selected explicitly with --petunya-network-compatibility.
-
-Windows and Linux share the online campaign service at https://petunya.online.
-Internet is required for campaigns, including solo play. Bundled artwork and
-models load locally. Keep campaign recovery codes private.
+Retains the Linux startup recovery and self-contained GLB texture loading from
+0.4.2–0.4.4, with the renderer sandbox enabled.

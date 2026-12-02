@@ -1,5 +1,5 @@
 import type {Point} from '../../content/src/maps.ts';
-export const ROAD_KINDS=['dirt_road','paved_road','railway','bridge'];
+export const ROAD_KINDS=['dirt_road','paved_road','concrete_road','railway','bridge'];
 export const isRoad=(kind:string)=>ROAD_KINDS.includes(kind);
 /** A connected, orthogonal stroke; each preview tile is exactly one server tile. */
 export function roadLine(from:Point,to:Point,limit=192):Point[]{

@@ -80,15 +80,15 @@
   {
     "id": "bank",
     "kind": "building",
-    "path": "/assets/campaign-polish/v1/construction/bank.webp",
+    "path": "/assets/campaign-polish/v1/construction/bank-refined.webp",
     "canvas": [
       384,
       384
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "9047868c7def7d6ef13471883cad4aaa190e5e60c7ff95ae564438107ce9d5b7",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "7603986b7511a72d5a51ca81854845dbddfaa97c9f09a9c039d0362b2bb56411",
+    "source": "Built-in OpenAI image generation, 2026-12-02; refined bank portrait based on the earlier generated bank artwork."
   },
   {
     "id": "barracks",
@@ -295,8 +295,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "33d5fe1978835480f8ac14f440b307ed4cf143d9313e4ea908dfb0f195b4d23d",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "5eba81c05b5e68d5b9df45b3b2844bd77f7fcb828a67140698aae6ae93cb8aea",
+    "source": "Road portrait derived from built-in image generation; /assets/city-polish/v1/manifest.json"
   },
   {
     "id": "fire_station",
@@ -360,8 +360,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "dc18a960078736450a87833288edf61e11c8e6853dd0e869b3fcf1e330689302",
-    "source": "Rendered in the game engine from the project's own modular building kit"
+    "sha256": "c602b1494245a8f9f7c9340a213cc9036c9768939731169f6d2eb24d3a416ea6",
+    "source": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/civic/v1/manifest.json"
   },
   {
     "id": "freight_depot",
@@ -776,8 +776,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "f5b93f5f333dd05f9591177987d7cc90375afe198b227b4046dbbb54b28b1d84",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "a8dac6daaf079e31425eb97bec486077be0b3b0c590f8944be5acdf6ca58ca02",
+    "source": "Road portrait derived from built-in image generation; /assets/city-polish/v1/manifest.json"
   },
   {
     "id": "plaza",
@@ -1023,8 +1023,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "43e75ca6014b096f021a5f203eee334598cc802b6a4b20d17b950b74749f2546",
-    "source": "Rendered in the game engine from the project's own modular building kit"
+    "sha256": "0443fb71cd82dde0016e06a2d2031ff88f83eb91caf4799f6ccddbdae4ed136d",
+    "source": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/civic/v1/manifest.json"
   },
   {
     "id": "steelworks",
@@ -1127,8 +1127,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "647431621502bfbc331de8cc6dc2dedbe132ef59f38472db52a67391b3c5dc0a",
-    "source": "Rendered in the game engine from the project's own modular building kit"
+    "sha256": "0890692a2cd61f42e988cd5f0cb1576679edc2222b9700f5dd9417d6a8e6359f",
+    "source": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/civic/v1/manifest.json"
   },
   {
     "id": "trading_harbor",
@@ -1220,5 +1220,38 @@
     "alpha": true,
     "sha256": "f59c5d691c873595aa13912ed51ce8f95e3c85d76652cc191ac35b4e03bb61e7",
     "source": "Original built-in image generation; authoring records remain private"
+  },
+  {
+    "id": "flowering_bush",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/flowering_bush.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "0b92b1654e4d5ce3924d7cd383418e366a7fdfbf2462b2c8f84793ff8a684276",
+    "source": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/city-polish/v1/manifest.json"
+  },
+  {
+    "id": "arcade_plaza",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/arcade_plaza.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "2b5cc3513ed406a115448e925f685dca8d37148f57345f2339607cb4a9a66c8d",
+    "source": "Local Three.js render of the textured runtime GLB; Meshy provenance: /assets/city-polish/v1/manifest.json"
+  },
+  {
+    "id": "concrete_road",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/concrete_road.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "50497aadf59f1dbd33c05855b4c3dfcb4c7684374b3ee1e0d61c93e81aec5c08",
+    "source": "Concrete road portrait derived from built-in image generation; /assets/city-polish/v1/manifest.json"
   }
 ]

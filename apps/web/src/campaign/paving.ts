@@ -1,5 +1,11 @@
 import * as THREE from 'three';
 import type {CivicPaving} from '../../../../packages/content/src/paving.ts';
+import {surfaceTexture,surfaceUVs} from './materials.ts';
+/** Each footprint gets a thin stone apron, with joints at the same physical scale. */
+export function buildingFoundation(width:number,depth:number){
+ const source=new THREE.BoxGeometry(width-.02,.12,depth-.02),geometry=source.toNonIndexed();source.dispose();surfaceUVs(geometry);
+ const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:surfaceTexture('paving'),color:'#ece5d6',roughness:.95}));mesh.name='stone-foundation';mesh.position.y=.035;mesh.receiveShadow=true;return mesh;
+}
 /** Small independent slabs give civic forecourts joints, worn edges and a grounded base. */
 export function civicCourtyard(width:number,depth:number,kind:CivicPaving){
  const group=new THREE.Group();group.name='civic-courtyard-'+kind;
