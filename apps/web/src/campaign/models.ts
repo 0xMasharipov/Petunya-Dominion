@@ -1,3 +1,5 @@
+import {dominionBuildingAsset,dominionModelPath,hasDominionBuilding,dominionLampPath} from './dominionAssets.ts';
+import {bazaarSquare} from './dominionScenes.ts';
 import {reduceModelPolygons,type Quality} from './graphics.ts';
 import {ANIMAL_BOUNDS,type AnimalKind} from './farmAnimals.ts';
 import {releaseModel} from './resources.ts';
@@ -36,7 +38,8 @@ export class ModelLibrary {
   if(this.loaded.has(name))return this.loaded.get(name)!;
   let job=this.pending.get(name);if(!job){job=this.loader.loadAsync(path+name+'.gltf').then(async({scene})=>{await reduceModelPolygons(scene,this.quality);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;o.userData.sharedResource=true}});if(!this.disposed)this.loaded.set(name,scene);else releaseModel(scene,true);return scene});this.pending.set(name,job);job.catch(()=>this.pending.delete(name))}return job;
  }
- hasMeshyBuilding(kind:string){return !!((releaseAssets.buildings as Record<string,string>)[kind]||(importedMeshy.buildings as Record<string,string>)[kind]||(meshyRegistry.buildings as Record<string,string>)[kind])}
+ hasDominionBuilding(kind:string,level=1,residenceClass=0){return hasDominionBuilding(kind,level,residenceClass)}
+ hasMeshyBuilding(kind:string){return hasDominionBuilding(kind)||!!((releaseAssets.buildings as Record<string,string>)[kind]||(importedMeshy.buildings as Record<string,string>)[kind]||(meshyRegistry.buildings as Record<string,string>)[kind])}
  hasMeshyUnit(kind:string){return !!(meshyRegistry.units as Record<string,string>)[kind]}
  hasMeshyWorld(kind:string){return !!((importedMeshy.world as Record<string,string>)[kind]||(meshyRegistry.world as Record<string,string>)[kind])}
  hasImportedProp(kind:string){return !!(importedMeshy.props as Record<string,string>)[kind]}
@@ -46,7 +49,18 @@ export class ModelLibrary {
   if(!template){let job=this.pending.get(key);if(!job){job=this.loader.loadAsync(url).then(async({scene,animations})=>{await reduceModelPolygons(scene,this.quality);scene.animations=(animations??[]).map(inPlaceClip);scene.traverse(node=>{if(node instanceof THREE.Mesh){node.castShadow=node.receiveShadow=true;node.userData.sharedResource=true;for(const material of Array.isArray(node.material)?node.material:[node.material])for(const value of Object.values(material))if(value instanceof THREE.Texture)value.anisotropy=this.textureDetail==='high'?8:2}});if(this.disposed){releaseModel(scene,true);return scene}this.loaded.set(key,scene);return scene});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job}
   return this.disposed?null:template;
  }
- async meshyBuilding(kind:string){const current=(releaseAssets.buildings as Record<string,string>)[kind],supplied=(importedMeshy.buildings as Record<string,string>)[kind],template=await this.meshyTemplate('meshy:'+kind,current??supplied??(meshyRegistry.buildings as Record<string,string>)[kind]);if(!template)return null;const model=template.clone(true);model.userData.meshy=true;model.userData.importedMeshy=!current&&!!supplied;model.userData.shoreFacing=!!BUILDINGS[kind]?.coastal;return model}
+ async roadLantern(){const template=await this.meshyTemplate('dominion-lantern',dominionLampPath);return template?.clone(true)??null}
+ async dominionPart(id:string){const template=await this.meshyTemplate('dominion-part:'+id,dominionModelPath(id));return template?.clone(true)??null}
+ private bazaarJob?:Promise<THREE.Group>;
+ async meshyBuilding(kind:string,level=1,residenceClass=0,variation=0){
+  if(kind==='bazaar_square'){
+   this.bazaarJob??=bazaarSquare(async id=>{const template=await this.meshyTemplate('dominion-part:'+id,dominionModelPath(id));return template?.clone(true)??null}).then(scene=>{scene.traverse(n=>{if(n instanceof THREE.Mesh)n.userData.sharedResource=true});if(!this.disposed)this.loaded.set('dominion-bazaar',scene);else releaseModel(scene,true);return scene});
+   const template=await this.bazaarJob;if(this.disposed)return null;const model=template.clone(true);model.userData.meshy=true;model.userData.bazaarStalls=[...template.userData.bazaarStalls];return model;
+  }
+  const selected=dominionBuildingAsset(kind,level,residenceClass,variation),current=(releaseAssets.buildings as Record<string,string>)[kind],supplied=(importedMeshy.buildings as Record<string,string>)[kind],url=selected?.path??current??supplied??(meshyRegistry.buildings as Record<string,string>)[kind],template=await this.meshyTemplate('meshy:'+kind+':'+url,url);
+  if(!template)return null;const model=template.clone(true);model.userData.meshy=true;model.userData.dominionModel=selected?.id;model.userData.fitScale=selected?.fitScale??1;model.userData.importedMeshy=!selected&&!current&&!!supplied;model.userData.shoreFacing=!!BUILDINGS[kind]?.coastal;return model;
+ }
+
  async meshyWorld(kind:string){const supplied=(importedMeshy.world as Record<string,string>)[kind],template=await this.meshyTemplate('meshy-world:'+kind,supplied??(meshyRegistry.world as Record<string,string>)[kind]);if(!template)return null;const model=template.clone(true);model.userData.importedMeshy=!!supplied;return model}
  async importedProp(kind:string){const template=await this.meshyTemplate('imported-prop:'+kind,(importedMeshy.props as Record<string,string>)[kind]);if(!template)return null;const model=template.clone(true);model.userData.importedMeshy=true;return model}
  async meshyPart(kind:string){const template=await this.meshyTemplate('meshy-part:'+kind,(meshyRegistry.parts as Record<string,string>)[kind]);return template?.clone(true)??null}

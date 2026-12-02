@@ -1,3 +1,4 @@
+import {compatibleCampaign} from './campaign-compatibility.ts';
 import {mkdir,readFile,rename,open} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
 import type {CampaignState} from '../../../packages/simulation/src/types.ts';
@@ -15,7 +16,7 @@ export class FileRepository implements Repository {
   const directory=await open(dirname(path),'r');try{await directory.sync()}finally{await directory.close()}}
  private serial<T>(fn:()=>Promise<T>):Promise<T>{const p=this.tail.then(fn);this.tail=p.catch(()=>{});return p}
  async list(){return this.document<{id:string;name:string}[]>('index.json',[])}
- async load(id:string){return this.document<RecordState|null>(id+'.json',null)}
+ async load(id:string){const record=await this.document<RecordState|null>(id+'.json',null);if(record)compatibleCampaign(record.snapshot);return record}
  async save(state:CampaignState,revision:number,entry?:{command:unknown;seatId:string}) {return this.serial(async()=>{const old=await this.load(state.id);if((old?.revision??0)!==revision)throw new Error('Persistence revision conflict');const journal=old?.journal??[];if(entry)journal.push({ordinal:journal.length+1,tick:state.tick,...entry});await this.write(state.id+'.json',{snapshot:state,revision:revision+1,journal});const index=await this.list();if(!index.some(c=>c.id===state.id)){index.push({id:state.id,name:state.name});await this.write('index.json',index)}return revision+1})}
  async addIdentity(identity:Identity){return this.serial(async()=>{const all=await this.document<Record<string,Identity>>('identities.json',{});all[identity.hash]=identity;await this.write('identities.json',all)})}
  async identity(hash:string){return (await this.document<Record<string,Identity>>('identities.json',{}))[hash]??null}
@@ -30,7 +31,7 @@ export class PostgresRepository implements Repository {
  constructor(pool:PoolLike){this.pool=pool}
  async initialize(){await this.pool.query(`CREATE TABLE IF NOT EXISTS campaigns (id text PRIMARY KEY,name text NOT NULL,revision bigint NOT NULL,snapshot jsonb NOT NULL,updated_at timestamptz NOT NULL DEFAULT now()); CREATE TABLE IF NOT EXISTS command_journal (campaign_id text NOT NULL REFERENCES campaigns(id),ordinal bigint NOT NULL,tick bigint NOT NULL,seat_id text NOT NULL,command jsonb NOT NULL,PRIMARY KEY(campaign_id,ordinal)); CREATE TABLE IF NOT EXISTS identities(hash text PRIMARY KEY,campaign_id text NOT NULL REFERENCES campaigns(id),seat_id text NOT NULL,kind text NOT NULL,expires bigint,used boolean NOT NULL DEFAULT false); CREATE TABLE IF NOT EXISTS financial_ledger(campaign_id text NOT NULL REFERENCES campaigns(id),id text NOT NULL,entry jsonb NOT NULL,PRIMARY KEY(campaign_id,id));`)}
  async list(){return (await this.pool.query('SELECT id,name FROM campaigns ORDER BY updated_at DESC')).rows}
- async load(id:string):Promise<RecordState|null>{const r=(await this.pool.query('SELECT snapshot,revision FROM campaigns WHERE id=$1',[id])).rows[0];return r?{snapshot:r.snapshot,revision:Number(r.revision),journal:[]}:null}
+ async load(id:string):Promise<RecordState|null>{const r=(await this.pool.query('SELECT snapshot,revision FROM campaigns WHERE id=$1',[id])).rows[0];if(r)compatibleCampaign(r.snapshot);return r?{snapshot:r.snapshot,revision:Number(r.revision),journal:[]}:null}
  async save(state:CampaignState,revision:number,entry?:{command:unknown;seatId:string}) {const client=await this.pool.connect();try{await client.query('BEGIN');if(revision===0)await client.query('INSERT INTO campaigns(id,name,revision,snapshot) VALUES($1,$2,1,$3)',[state.id,state.name,JSON.stringify(state)]);else{const updated=await client.query('UPDATE campaigns SET revision=revision+1,snapshot=$1,updated_at=now() WHERE id=$2 AND revision=$3',[JSON.stringify(state),state.id,revision]);if(updated.rowCount!==1)throw new Error('Persistence revision conflict')}
  if(entry)await client.query('INSERT INTO command_journal(campaign_id,ordinal,tick,seat_id,command) VALUES($1,$2,$3,$4,$5)',[state.id,revision+1,state.tick,entry.seatId,JSON.stringify(entry.command)]);
  for(const e of state.ledger)await client.query('INSERT INTO financial_ledger(campaign_id,id,entry) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[state.id,e.id,JSON.stringify(e)]);

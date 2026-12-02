@@ -21,6 +21,13 @@ export async function verifyModelTextures(quality:'high'|'low'='high'){
   ['flowering-bush',()=>library.meshyBuilding('flowering_bush')],
   ['arcade-plaza',()=>library.meshyBuilding('arcade_plaza')],
   ['frigate',async()=>((await library.meshyUnit('frigate'))?.model??null)],
+  ['university',()=>library.meshyBuilding('university')],
+  ['cathedral',()=>library.meshyBuilding('church')],
+  ['mosque',()=>library.meshyBuilding('mosque')],
+  ['bazaar',()=>library.meshyBuilding('bazaar_square')],
+  ['house-level-2',()=>library.meshyBuilding('residence',2)],
+  ['house-level-3',()=>library.meshyBuilding('residence',3)],
+  ['road-lantern',()=>library.roadLantern()],
   ['citizen',async()=>((await library.citizen('citizen_man'))?.model??null)]
  ];
  const reports=[];

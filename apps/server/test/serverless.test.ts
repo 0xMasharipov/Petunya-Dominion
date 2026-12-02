@@ -19,6 +19,18 @@ function setup(){
  const create=()=>request('campaigns',{name:'Serverless friends',map:'verdant_strait',faction:'verdant',startingAge:3,startingResources:'abundant'});
  return {store,request,cookies,create,advance:(ms:number)=>{now+=ms}};
 }
+test('0.4.5 campaigns resume with the additive catalog upgrade, while older rules stay blocked',async()=>{
+ const {store,request,cookies,create}=setup(),created=await create(),host=cookies(created),id=(created.data as any).campaignId;
+ const saved=(await store.read<CampaignDocument>(id))!;
+ saved.value.state.config.contentVersion='petunya-0.8.0';saved.value.state.config.rulesVersion=6;
+ await store.write(id,saved.value,saved.revision);
+ const listed=await request('campaigns',undefined,host);assert.equal((listed.data as any[])[0].compatible,true);
+ const live=await request('live',{clientId:randomUUID(),connect:true},host);assert.equal(live.status,200);
+ const upgraded=(await store.read<CampaignDocument>(id))!;assert.equal(upgraded.value.state.config.contentVersion,CONTENT_VERSION);assert.equal(upgraded.value.state.config.rulesVersion,7);
+ upgraded.value.state.config.contentVersion='petunya-0.7.0';upgraded.value.state.config.rulesVersion=5;
+ await store.write(id,upgraded.value,upgraded.revision);
+ assert.equal((await request('live',{clientId:randomUUID(),connect:true},host)).status,409);
+});
 test('serverless campaigns share four private seats across instances, commit commands once, persist and recover',async()=>{
  const {store,request,cookies,create,advance}=setup();
  const created=await create();assert.equal(created.status,201);const host=cookies(created),data=created.data as any,id=data.campaignId,players=[host];

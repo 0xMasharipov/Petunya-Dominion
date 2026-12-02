@@ -1,3 +1,4 @@
+import {compatibleCampaign} from './campaign-compatibility.ts';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {checkRoomPassword,configurePlayer,roomAccess,roomSummary} from './lobby.ts';
 import {CONTENT_VERSION} from '../../../packages/content/src/index.ts';
@@ -20,7 +21,7 @@ const token=(id:string)=>id+'.'+randomBytes(24).toString('base64url');
 const tokenCampaign=(value:string)=>/^([a-f0-9-]{36})\.[A-Za-z0-9_-]{32}$/.exec(value)?.[1];
 function fail(key:string,status=400):never{throw Object.assign(new Error(key),{status})}
 const leaseMs=15000;
-function compatible(doc:CampaignDocument){if(doc.state.config.contentVersion!==CONTENT_VERSION)fail('error.campaign_version',409)}
+function compatible(doc:CampaignDocument){if(!compatibleCampaign(doc.state))fail('error.campaign_version',409)}
 function identity(doc:CampaignDocument,value:string,kind:Identity['kind'],now:number){const i=doc.identities[hash(value)];return i?.kind===kind&&!i.used&&(!i.expires||i.expires>now)?i:null}
 
 /** Advance only while a human lease was valid. Requests after everyone left cannot farm offline time. */
@@ -132,7 +133,7 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
    }
    if(path==='/api/campaigns'&&method==='GET'){
     const memberships=await Promise.all(Object.entries(cookies).filter(([k])=>k.startsWith('petunya_campaign_')).slice(0,24).map(([,value])=>auth(value)));
-    return ok(memberships.filter(m=>m!==null).map(m=>({id:m.id,name:m.doc.state.name,map:m.doc.state.config.map,status:m.doc.state.status,seatId:m.member.seatId,compatible:m.doc.state.config.contentVersion===CONTENT_VERSION})));
+    return ok(memberships.filter(m=>m!==null).map(m=>({id:m.id,name:m.doc.state.name,map:m.doc.state.config.map,status:m.doc.state.status,seatId:m.member.seatId,compatible:compatibleCampaign(m.doc.state)})));
    }
    if(path==='/api/select-campaign'&&method==='POST'){
     if(typeof body.campaignId!=='string'||!/^[-a-f0-9]{36}$/.test(body.campaignId))fail('error.command');

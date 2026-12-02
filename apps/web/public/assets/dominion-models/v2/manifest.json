@@ -1,0 +1,1453 @@
+{
+  "version": 2,
+  "provider": "User-supplied Meshy-labeled exports; task provenance not independently verified",
+  "models": [
+    {
+      "id": "rustic-market-stall",
+      "number": "01",
+      "sourceSha256": "80a48fee72b5958395fe579d03f88e9e479fc204f9d9ec5ca0d0edc82ba4e8c9",
+      "sourceBytes": 83699664,
+      "sourceTriangles": 1374510,
+      "sha256": "72643327aca976e903cfec4bc62057430b9ef8c2259f35a17e4706fb78cf78d6",
+      "bytes": 1026604,
+      "triangles": 8998,
+      "simplificationError": 0.008050707168877125,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_A_rustic_medieval_fantasy_market_stall_20260721_texture.glb",
+      "localFilename": "rustic-market-stall.glb",
+      "path": "/assets/dominion-models/v2/rustic-market-stall.glb",
+      "targetTriangles": 9000,
+      "triangleBudget": 10800,
+      "processingCredits": 0
+    },
+    {
+      "id": "ivory-and-gold-temple",
+      "number": "02",
+      "sourceSha256": "ee503c4a33e000a5015566ea03d01593f5eacda0121be83747f54b16f75330f3",
+      "sourceBytes": 48780408,
+      "sourceTriangles": 728418,
+      "sha256": "48b228a156fabc9ec6b28ed5f5643f007eb8a6e8704429e83f74ae150eb483c8",
+      "bytes": 3391512,
+      "triangles": 39998,
+      "simplificationError": 0.0009762122062966228,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1536,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Ancient_Temple_Model_20261115_texture.glb",
+      "localFilename": "ivory-and-gold-temple.glb",
+      "path": "/assets/dominion-models/v2/ivory-and-gold-temple.glb",
+      "targetTriangles": 40000,
+      "triangleBudget": 48000,
+      "processingCredits": 0
+    },
+    {
+      "id": "carpet-market-stall",
+      "number": "04",
+      "sourceSha256": "d32b10245a5a6509758393d7b2c8b6039a35459591809a1a8105a6b2a8a882a9",
+      "sourceBytes": 311889504,
+      "sourceTriangles": 7738962,
+      "sha256": "7dd6d9326953946503f40ae9e151387065ce760790269586235f09bbf497154e",
+      "bytes": 1957696,
+      "triangles": 29704,
+      "simplificationError": 0.0061762044206261635,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_Carpet_Market_Stall_20261113_image-to-3d-texture.glb",
+      "localFilename": "carpet-market-stall.glb",
+      "path": "/assets/dominion-models/v2/carpet-market-stall.glb",
+      "targetTriangles": 10000,
+      "triangleBudget": 29705,
+      "processingCredits": 0
+    },
+    {
+      "id": "cologne-cathedral",
+      "number": "06",
+      "sourceSha256": "b8dacd66e0c0df1a11bed999c9da69c6af97266b97cd3853d4806e5552fd8adc",
+      "sourceBytes": 113844704,
+      "sourceTriangles": 1968172,
+      "sha256": "7c0c7df71f889eff604aa7553863e8ff6929344dcd4a7372d6f21c48fe9e7e20",
+      "bytes": 4762468,
+      "triangles": 59979,
+      "simplificationError": 0.0023220598232001066,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 1536,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_Cologne_Cathedral_20260803_texture.glb",
+      "localFilename": "cologne-cathedral.glb",
+      "path": "/assets/dominion-models/v2/cologne-cathedral.glb",
+      "targetTriangles": 60000,
+      "triangleBudget": 72000,
+      "processingCredits": 0
+    },
+    {
+      "id": "coral-townhouse",
+      "number": "07",
+      "sourceSha256": "a40b20bd35cfbe99d58fd7d5bc8582dfbaea51601cd71ee0e44a04f4140d61ea",
+      "sourceBytes": 65298664,
+      "sourceTriangles": 1910582,
+      "sha256": "70cd93463e8e8c1fc5ad14c7750d45b26a0ee5a24cfe68bf8c019a618feeb7e7",
+      "bytes": 1964792,
+      "triangles": 18685,
+      "simplificationError": 0.024423502385616302,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Coral_Corner_Palace_20260910_texture.glb",
+      "localFilename": "coral-townhouse.glb",
+      "path": "/assets/dominion-models/v2/coral-townhouse.glb",
+      "targetTriangles": 18000,
+      "triangleBudget": 21600,
+      "processingCredits": 0
+    },
+    {
+      "id": "pottery-market-stall",
+      "number": "09",
+      "sourceSha256": "a60a4b9c6e2a4c32794e69c8f11d91f8928af7092ecc25ac08bd713c8b0c74b7",
+      "sourceBytes": 90054340,
+      "sourceTriangles": 2196640,
+      "sha256": "05876b485d8089030bb72652bd4d174939c155c35935b29b8557d2b2ee3d6ed5",
+      "bytes": 1933456,
+      "triangles": 29962,
+      "simplificationError": 0.0019521972863003612,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_Earthenware_Market_Stall_20261114_texture.glb",
+      "localFilename": "pottery-market-stall.glb",
+      "path": "/assets/dominion-models/v2/pottery-market-stall.glb",
+      "targetTriangles": 9000,
+      "triangleBudget": 29963,
+      "processingCredits": 0
+    },
+    {
+      "id": "fishing-dock-house",
+      "number": "10",
+      "sourceSha256": "8acb4e002578a82a744918acc19f7343a5c21915be59abd7396834112545eea5",
+      "sourceBytes": 126661832,
+      "sourceTriangles": 3257344,
+      "sha256": "a934812673ad730ca36e8bf60f8376ac0310255a5f8f276bc858e4f5e2fd78f2",
+      "bytes": 2263840,
+      "triangles": 24000,
+      "simplificationError": 0.020594721660017967,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Fisherman_Dock_House_No_Water_20260927_image-to-3d-texture.glb",
+      "localFilename": "fishing-dock-house.glb",
+      "path": "/assets/dominion-models/v2/fishing-dock-house.glb",
+      "targetTriangles": 24000,
+      "triangleBudget": 28800,
+      "processingCredits": 0
+    },
+    {
+      "id": "blue-and-gold-domed-pavilion",
+      "number": "13",
+      "sourceSha256": "12ff76f937a039f6312d0543392d26ab797d6fc6035dceba8a13af8a60b9fca0",
+      "sourceBytes": 6685176,
+      "sourceTriangles": 3549,
+      "sha256": "08f02032614358b5a10d53b629e8687fefc8292c52b73fd82c357d8ca3ac8645",
+      "bytes": 988204,
+      "triangles": 3549,
+      "simplificationError": 0,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Golden_Dome_on_a_Blue_and_White_Building_20260805_texture.glb",
+      "localFilename": "blue-and-gold-domed-pavilion.glb",
+      "path": "/assets/dominion-models/v2/blue-and-gold-domed-pavilion.glb",
+      "targetTriangles": 6000,
+      "triangleBudget": 7200,
+      "processingCredits": 0
+    },
+    {
+      "id": "ornate-gothic-cathedral",
+      "number": "14",
+      "sourceSha256": "f6f4a19b8a1f9d11e8d68dace9e3cb2d71cd49ab8f8e28d781711364ea6f8caf",
+      "sourceBytes": 201511068,
+      "sourceTriangles": 4073240,
+      "sha256": "72c1448fc0ca3a085de63f13b13f46085a99868a8b7449feb7ddc8ab591a6179",
+      "bytes": 4054980,
+      "triangles": 39786,
+      "simplificationError": 0.003009653417393565,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 1536,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_Gothic_Cathedral_Model_20261017_texture.glb",
+      "localFilename": "ornate-gothic-cathedral.glb",
+      "path": "/assets/dominion-models/v2/ornate-gothic-cathedral.glb",
+      "targetTriangles": 40000,
+      "triangleBudget": 48000,
+      "processingCredits": 0
+    },
+    {
+      "id": "wooden-lantern-post",
+      "number": "16",
+      "sourceSha256": "694613f64122dd5ba152de77861e9d55973ca9ab72c75080f08dff594c25b184",
+      "sourceBytes": 36835280,
+      "sourceTriangles": 246410,
+      "sha256": "0d4d7bf65c0b6f076b12b036307c8b19d71c49fab1b2aff01c7dc2bbb3b12187",
+      "bytes": 390316,
+      "triangles": 3000,
+      "simplificationError": 0.0018577920272946358,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 512,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_Graveyard_Lantern_Pole_20261103_image-to-3d-texture.glb",
+      "localFilename": "wooden-lantern-post.glb",
+      "path": "/assets/dominion-models/v2/wooden-lantern-post.glb",
+      "targetTriangles": 1800,
+      "triangleBudget": 3000,
+      "processingCredits": 0
+    },
+    {
+      "id": "tall-half-timbered-house",
+      "number": "20",
+      "sourceSha256": "01398f0b04db59886136c1d735115f84e18519748ea1d1ed11d5db907a49abf7",
+      "sourceBytes": 109275812,
+      "sourceTriangles": 3393818,
+      "sha256": "32e6ed5d02a15c995a7ea1d34da35934be0c5315ea07d26308267549e5432c53",
+      "bytes": 2019396,
+      "triangles": 29842,
+      "simplificationError": 0.0027121666353195906,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_Hearthstone_Haven_20261015_texture.glb",
+      "localFilename": "tall-half-timbered-house.glb",
+      "path": "/assets/dominion-models/v2/tall-half-timbered-house.glb",
+      "targetTriangles": 18000,
+      "triangleBudget": 29843,
+      "processingCredits": 0
+    },
+    {
+      "id": "alpine-tavern-inn",
+      "number": "24",
+      "sourceSha256": "cac39329f68b8fa6b75d8866611188a38c9c41bdec47873414056032ed10a02d",
+      "sourceBytes": 62581436,
+      "sourceTriangles": 194746,
+      "sha256": "77305212058fe23fbee19dd15f735ad6c2ab8c0aa2bedc07271ef9d047ee1710",
+      "bytes": 2370268,
+      "triangles": 29999,
+      "simplificationError": 0.0015440424904227257,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_Medieval_Alpine_Tavern_Inn_20260731_image-to-3d-texture_remesh_quad.glb",
+      "localFilename": "alpine-tavern-inn.glb",
+      "path": "/assets/dominion-models/v2/alpine-tavern-inn.glb",
+      "targetTriangles": 14000,
+      "triangleBudget": 30000,
+      "processingCredits": 0
+    },
+    {
+      "id": "half-timbered-townhouse",
+      "number": "26",
+      "sourceSha256": "d00464e2c9477c917c8879006d498acdbb9752d55f96f95ab97c23cd2f1fa85c",
+      "sourceBytes": 86896116,
+      "sourceTriangles": 1478358,
+      "sha256": "3f584e8b52b3b6f1cff76fe79664733aacf1ccac40a8289a341542d6fb733202",
+      "bytes": 1345604,
+      "triangles": 13998,
+      "simplificationError": 0.0035188000183552504,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Ornate_Medieval_Buildings_20260715_texture.glb",
+      "localFilename": "half-timbered-townhouse.glb",
+      "path": "/assets/dominion-models/v2/half-timbered-townhouse.glb",
+      "targetTriangles": 14000,
+      "triangleBudget": 16800,
+      "processingCredits": 0
+    },
+    {
+      "id": "ottoman-mosque",
+      "number": "27",
+      "sourceSha256": "82b68c8bacd69527c7000768cf32ce60fb89fe8d7adb46f48c6328fa4f9f559d",
+      "sourceBytes": 89632752,
+      "sourceTriangles": 2052670,
+      "sha256": "ee3d763d44abd4b35072cb2a928e6f4591e207db82a8f3f27bfa4b3e31d07e5e",
+      "bytes": 3659420,
+      "triangles": 44994,
+      "simplificationError": 0.0015820827102288604,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1536,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Ottoman_Mosque_3D_20261116_image-to-3d-texture.glb",
+      "localFilename": "ottoman-mosque.glb",
+      "path": "/assets/dominion-models/v2/ottoman-mosque.glb",
+      "targetTriangles": 45000,
+      "triangleBudget": 54000,
+      "processingCredits": 0
+    },
+    {
+      "id": "butchers-market-stall",
+      "number": "28",
+      "sourceSha256": "badcd5e817038abf63a1d3523b83a35486b26367ba8e470360d6751ad8f525bd",
+      "sourceBytes": 23801612,
+      "sourceTriangles": 388784,
+      "sha256": "92d6c73d8407880a88c2349659370e1d0a2e4503f07dcc6ab9c53895951ed43a",
+      "bytes": 1326808,
+      "triangles": 8984,
+      "simplificationError": 0.006164381746202707,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Rustic_Butcher_Stall_20260829_texture.glb",
+      "localFilename": "butchers-market-stall.glb",
+      "path": "/assets/dominion-models/v2/butchers-market-stall.glb",
+      "targetTriangles": 9000,
+      "triangleBudget": 10800,
+      "processingCredits": 0
+    },
+    {
+      "id": "white-clocktower-town-hall",
+      "number": "30",
+      "sourceSha256": "d985b00d7d4638ae12f835ac2b172db396c1435b684d194cd283c5c28469622e",
+      "sourceBytes": 133577156,
+      "sourceTriangles": 3392886,
+      "sha256": "a1f37a0881a91b6c54b401f00071617f6c8c08f7ca3a3382923e1302b58a0050",
+      "bytes": 1894924,
+      "triangles": 24000,
+      "simplificationError": 0.002484117168933153,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Shepherd_University_Town_Hall_20261128_texture.glb",
+      "localFilename": "white-clocktower-town-hall.glb",
+      "path": "/assets/dominion-models/v2/white-clocktower-town-hall.glb",
+      "targetTriangles": 24000,
+      "triangleBudget": 28800,
+      "processingCredits": 0
+    },
+    {
+      "id": "stonekeep-castle",
+      "number": "34",
+      "sourceSha256": "f40d17a516cc5d436f5a1aee98f45edf4857c7b3f797e5a58513dce28b37cbec",
+      "sourceBytes": 89556220,
+      "sourceTriangles": 2691968,
+      "sha256": "1d54faaeb85fc0f67cb8735a58992489c700d86e4b05e979a9d084dde7e82388",
+      "bytes": 2350032,
+      "triangles": 29996,
+      "simplificationError": 0.003900943323969841,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Stonekeep_Castle_20261009_texture.glb",
+      "localFilename": "stonekeep-castle.glb",
+      "path": "/assets/dominion-models/v2/stonekeep-castle.glb",
+      "targetTriangles": 30000,
+      "triangleBudget": 36000,
+      "processingCredits": 0
+    },
+    {
+      "id": "domed-gothic-cathedral",
+      "number": "35",
+      "sourceSha256": "c05a0fbd5b984b789611d2cf1ef6c6b4f22890e1e6c41e4080833a71be22254b",
+      "sourceBytes": 85658928,
+      "sourceTriangles": 1936728,
+      "sha256": "9ec41d7c2568e029bd054a2fbbe80354b7b3b3f31a4bbb4bc2829ab89f660d8b",
+      "bytes": 4735392,
+      "triangles": 44924,
+      "simplificationError": 0.004142165649682283,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1536,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_Sunlit_Gothic_Cathedral_20260904_texture.glb",
+      "localFilename": "domed-gothic-cathedral.glb",
+      "path": "/assets/dominion-models/v2/domed-gothic-cathedral.glb",
+      "targetTriangles": 45000,
+      "triangleBudget": 54000,
+      "processingCredits": 0
+    },
+    {
+      "id": "thatched-livestock-pen",
+      "number": "36",
+      "sourceSha256": "4683c218fe06594725c06ecb5dd355b3841a5e437b2e3cef5faabe946244a5b0",
+      "sourceBytes": 109900632,
+      "sourceTriangles": 1470878,
+      "sha256": "0fbec075c489469b6ed666084620cacf9b5597f37ffea7bfe1bf1aa3102d455e",
+      "bytes": 2082384,
+      "triangles": 29990,
+      "simplificationError": 0.002164423931390047,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_Thatched_Farm_Pen_20260802_texture.glb",
+      "localFilename": "thatched-livestock-pen.glb",
+      "path": "/assets/dominion-models/v2/thatched-livestock-pen.glb",
+      "targetTriangles": 10000,
+      "triangleBudget": 29991,
+      "processingCredits": 0
+    },
+    {
+      "id": "village-forge",
+      "number": "38",
+      "sourceSha256": "ca44cb8f0da65b5e5421172a021cffe9dde784bf2a530e164a7976ba2d899fc9",
+      "sourceBytes": 141794880,
+      "sourceTriangles": 3869380,
+      "sha256": "38f2904c0bc4a3efa92d6de3dc82491e4877386cd53eb94fb9b71eb37a82ebd9",
+      "bytes": 1548612,
+      "triangles": 18000,
+      "simplificationError": 0.002845446579158306,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_The_Village_Forge_20261201_texture.glb",
+      "localFilename": "village-forge.glb",
+      "path": "/assets/dominion-models/v2/village-forge.glb",
+      "targetTriangles": 18000,
+      "triangleBudget": 21600,
+      "processingCredits": 0
+    },
+    {
+      "id": "historic-town-hall",
+      "number": "43",
+      "sourceSha256": "ec26ef91b7e78778dc9aa4dc1e606b579ea803b73d3cd3e1f192e302ab2e125b",
+      "sourceBytes": 84180588,
+      "sourceTriangles": 1712120,
+      "sha256": "6f28783c0af53c3dc1f84ca3823ee62fc19bec27892f29a8df96f900df16c2a7",
+      "bytes": 4111200,
+      "triangles": 34996,
+      "simplificationError": 0.002535865642130375,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1536,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_historic_town_hall_20261113_image-to-3d-texture.glb",
+      "localFilename": "historic-town-hall.glb",
+      "path": "/assets/dominion-models/v2/historic-town-hall.glb",
+      "targetTriangles": 35000,
+      "triangleBudget": 42000,
+      "processingCredits": 0
+    },
+    {
+      "id": "clocktower-courtyard-academy",
+      "number": "44",
+      "sourceSha256": "412315358bb47768496c068e243bece43eb49f8e7560e7dcdfb6b49687661165",
+      "sourceBytes": 141414912,
+      "sourceTriangles": 2615610,
+      "sha256": "414d687971e391374ce3f0f7d2b583ca3724bab4d05a4268795a50d7cc139659",
+      "bytes": 3930628,
+      "triangles": 44996,
+      "simplificationError": 0.0026258917059749365,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1536,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_model_generate(1).glb",
+      "localFilename": "clocktower-courtyard-academy.glb",
+      "path": "/assets/dominion-models/v2/clocktower-courtyard-academy.glb",
+      "targetTriangles": 45000,
+      "triangleBudget": 54000,
+      "processingCredits": 0
+    },
+    {
+      "id": "spice-market-stall",
+      "number": "46",
+      "sourceSha256": "ea112fe82364a733948b77f33d93834c24de747bd647b9a196cb1d17dbf0d9d2",
+      "sourceBytes": 32644412,
+      "sourceTriangles": 101173,
+      "sha256": "9579c5d6f00e985dd2d1d65f7cbf20350150c2942f083a0e311a10dabad3f245",
+      "bytes": 3544272,
+      "triangles": 29878,
+      "simplificationError": 0.0033828718587756157,
+      "errorMetric": "Relative geometry and weighted UV error; normals rebuilt for welded topology; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "UV-preserving welded topology",
+      "originalFilename": "Meshy_AI_model_generate.glb",
+      "localFilename": "spice-market-stall.glb",
+      "path": "/assets/dominion-models/v2/spice-market-stall.glb",
+      "targetTriangles": 12000,
+      "triangleBudget": 29879,
+      "processingCredits": 0
+    },
+    {
+      "id": "cobblestone-street-with-sidewalks",
+      "number": "47",
+      "sourceSha256": "f7b863050b66d4ee89274a4d7a7de8b54ca174f109a418f45fe57d384c9c5bc3",
+      "sourceBytes": 47369368,
+      "sourceTriangles": 545370,
+      "sha256": "7dd097f594950d47c5daa938cca1fea91638d7d06729cc12ac2be98cf46236e3",
+      "bytes": 1152080,
+      "triangles": 8000,
+      "simplificationError": 0.003003300167620182,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 1024,
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation",
+      "method": "standard",
+      "originalFilename": "Meshy_AI_straight_street_two_sidewalks_20260922_image-to-3d-texture.glb",
+      "localFilename": "cobblestone-street-with-sidewalks.glb",
+      "path": "/assets/dominion-models/v2/cobblestone-street-with-sidewalks.glb",
+      "targetTriangles": 8000,
+      "triangleBudget": 9600,
+      "processingCredits": 0
+    }
+  ],
+  "images": [
+    {
+      "id": "rustic-market-stall-portrait",
+      "path": "/assets/dominion-models/v2/portraits/rustic-market-stall.webp",
+      "sha256": "a7729bfe31752c8fb37c7a35ee85b3ea8572d2907af8287d15e5365319fe684d",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model rustic-market-stall; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "ivory-and-gold-temple-portrait",
+      "path": "/assets/dominion-models/v2/portraits/ivory-and-gold-temple.webp",
+      "sha256": "71ff82e9d6080fe1490b589b8b42ac449f3dca8dd926a212c6046d309a1b48a6",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model ivory-and-gold-temple; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "carpet-market-stall-portrait",
+      "path": "/assets/dominion-models/v2/portraits/carpet-market-stall.webp",
+      "sha256": "4a4a792a101d16e304d9880bc3366fe8552c625e88739784c83865d0b3a7eae1",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model carpet-market-stall; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "cologne-cathedral-portrait",
+      "path": "/assets/dominion-models/v2/portraits/cologne-cathedral.webp",
+      "sha256": "10a8dfe50d78c84a30784fdb1ca1c4ef41ef6569f0aba149a9216d68e16eba5d",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model cologne-cathedral; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "coral-townhouse-portrait",
+      "path": "/assets/dominion-models/v2/portraits/coral-townhouse.webp",
+      "sha256": "1c2f4941aa5f4e1bdedbe2e3569714ca137ce482a91b9a282d68e3d8ab535570",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model coral-townhouse; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "pottery-market-stall-portrait",
+      "path": "/assets/dominion-models/v2/portraits/pottery-market-stall.webp",
+      "sha256": "02510c6cc9eccefdf3acb8cb1805566200e18075341c83142779c992d4afed75",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model pottery-market-stall; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "fishing-dock-house-portrait",
+      "path": "/assets/dominion-models/v2/portraits/fishing-dock-house.webp",
+      "sha256": "3fce96d2f7ccb29729c93bf61d20e713e3173ae54dc079eb84088498e4b8d23a",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model fishing-dock-house; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "blue-and-gold-domed-pavilion-portrait",
+      "path": "/assets/dominion-models/v2/portraits/blue-and-gold-domed-pavilion.webp",
+      "sha256": "509dd1e51b08e552c1f9066bde115b81ee2e0e559e6ff27f94b444f2e43d03b1",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model blue-and-gold-domed-pavilion; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "ornate-gothic-cathedral-portrait",
+      "path": "/assets/dominion-models/v2/portraits/ornate-gothic-cathedral.webp",
+      "sha256": "2901e28a791a8145327fb24cf8788735cb38ed2a8ba1737a24d18ccd53d7f427",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model ornate-gothic-cathedral; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "wooden-lantern-post-portrait",
+      "path": "/assets/dominion-models/v2/portraits/wooden-lantern-post.webp",
+      "sha256": "60f5df2cf3796a2d6db9e82c2af21865d7c6069e8f3a216311356951b0b82e0e",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model wooden-lantern-post; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "tall-half-timbered-house-portrait",
+      "path": "/assets/dominion-models/v2/portraits/tall-half-timbered-house.webp",
+      "sha256": "a7167a2b0479b154efae6980b4fd2ec83a0e344e52f8d69dcf8149825cc8a8e3",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model tall-half-timbered-house; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "alpine-tavern-inn-portrait",
+      "path": "/assets/dominion-models/v2/portraits/alpine-tavern-inn.webp",
+      "sha256": "52305f3f68323daf79fe41ba623101554da173e0dbac73aee216b83bf3462d2d",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model alpine-tavern-inn; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "half-timbered-townhouse-portrait",
+      "path": "/assets/dominion-models/v2/portraits/half-timbered-townhouse.webp",
+      "sha256": "ca687538026baee3a8c8dd1d15a3b4106fee1540e8753796421bd22515aae954",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model half-timbered-townhouse; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "ottoman-mosque-portrait",
+      "path": "/assets/dominion-models/v2/portraits/ottoman-mosque.webp",
+      "sha256": "e911fe5c8667e559242a48b626232c5448cb860e8ed182b9eec07f171b31d822",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model ottoman-mosque; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "butchers-market-stall-portrait",
+      "path": "/assets/dominion-models/v2/portraits/butchers-market-stall.webp",
+      "sha256": "ac40354696fcae5fcd8fded97999e60e422e07e1eafde52df00270f0b593fd8b",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model butchers-market-stall; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "white-clocktower-town-hall-portrait",
+      "path": "/assets/dominion-models/v2/portraits/white-clocktower-town-hall.webp",
+      "sha256": "7dda5702c299cb826faeabc315d2ef7ccac1feb78057f542bc26baca4d1434f6",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model white-clocktower-town-hall; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "stonekeep-castle-portrait",
+      "path": "/assets/dominion-models/v2/portraits/stonekeep-castle.webp",
+      "sha256": "be46ca71a08886ac8650782b816a3799fa494d86ed8ff4b093e64b8ef8802d6b",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model stonekeep-castle; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "domed-gothic-cathedral-portrait",
+      "path": "/assets/dominion-models/v2/portraits/domed-gothic-cathedral.webp",
+      "sha256": "176367d77a1d11f41507bd51f6dc2e09574ac44bff5226c27f1ae452edc3544e",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model domed-gothic-cathedral; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "thatched-livestock-pen-portrait",
+      "path": "/assets/dominion-models/v2/portraits/thatched-livestock-pen.webp",
+      "sha256": "0fcd7addd8c6ab9f32b367223e750bf331e1bc2c873fb8265837a766794e04ef",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model thatched-livestock-pen; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "village-forge-portrait",
+      "path": "/assets/dominion-models/v2/portraits/village-forge.webp",
+      "sha256": "e08e6619273f37b1eac1234818ef489ff3c7182c1f4ad3e889d5183894f343d5",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model village-forge; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "historic-town-hall-portrait",
+      "path": "/assets/dominion-models/v2/portraits/historic-town-hall.webp",
+      "sha256": "b99f47a7b6967882525cb6fc93a1243a2f4f34b363eb38960214ede70cbe0b53",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model historic-town-hall; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "clocktower-courtyard-academy-portrait",
+      "path": "/assets/dominion-models/v2/portraits/clocktower-courtyard-academy.webp",
+      "sha256": "dfb5e43776eaabe378a58f0f61ebe5292595262a089fe41839653a2d7a670c28",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model clocktower-courtyard-academy; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "spice-market-stall-portrait",
+      "path": "/assets/dominion-models/v2/portraits/spice-market-stall.webp",
+      "sha256": "297ea0b5e7c8bad22481bd45ab8ebf51d56501c592f0efcf74400cec4ad216e0",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model spice-market-stall; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "cobblestone-street-with-sidewalks-portrait",
+      "path": "/assets/dominion-models/v2/portraits/cobblestone-street-with-sidewalks.webp",
+      "sha256": "89f0b8463b5b9a83ed9b61cc4028431b783f3f60b2e5cb514ccb1a51053caaf2",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model cobblestone-street-with-sidewalks; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "bazaar-square-portrait",
+      "path": "/assets/dominion-models/v2/portraits/bazaar-square.webp",
+      "sha256": "cca9bbe498bc9953a69836426607cb0cc9c812a49b79ebb4d49bc3ac668e2bc9",
+      "canvas": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "source": "Local render of supplied runtime model bazaar-square; model fingerprints in /assets/dominion-models/v2/manifest.json"
+    },
+    {
+      "id": "cobblestone-albedo",
+      "path": "/assets/dominion-models/v2/textures/cobblestone.webp",
+      "sha256": "1b98ffe92ee8e33d11b2034cf19bc7eb3fb560d7b3a5f012493a5c8ccf5d6dc4",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "source": "Orthographic albedo render of the central cobblestones of supplied model #47."
+    }
+  ],
+  "rendererVerification": {
+    "reports": [
+      {
+        "id": "rustic-market-stall",
+        "quality": "high",
+        "triangles": 8998,
+        "textures": 1,
+        "dimensions": [
+          1.8943960070610046,
+          1.2388290166854858,
+          1.3392580151557922
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "rustic-market-stall",
+        "quality": "low",
+        "triangles": 6476,
+        "textures": 1,
+        "dimensions": [
+          1.8943960070610046,
+          1.2388290166854858,
+          1.3392580151557922
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "ivory-and-gold-temple",
+        "quality": "high",
+        "triangles": 39998,
+        "textures": 1,
+        "dimensions": [
+          1.2044810056686401,
+          0.6449539959430695,
+          1.9201989769935608
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "ivory-and-gold-temple",
+        "quality": "low",
+        "triangles": 16798,
+        "textures": 1,
+        "dimensions": [
+          1.2044810056686401,
+          0.6449539959430695,
+          1.9201989769935608
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "carpet-market-stall",
+        "quality": "high",
+        "triangles": 29704,
+        "textures": 1,
+        "dimensions": [
+          1.8074830174446106,
+          1.7265329957008362,
+          1.8992350101470947
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "carpet-market-stall",
+        "quality": "low",
+        "triangles": 18506,
+        "textures": 1,
+        "dimensions": [
+          1.8074830174446106,
+          1.7265329957008362,
+          1.8992350101470947
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "cologne-cathedral",
+        "quality": "high",
+        "triangles": 59979,
+        "textures": 1,
+        "dimensions": [
+          0.95243901014328,
+          1.9029499888420105,
+          1.887745976448059
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "cologne-cathedral",
+        "quality": "low",
+        "triangles": 33103,
+        "textures": 1,
+        "dimensions": [
+          0.95243901014328,
+          1.9029499888420105,
+          1.887745976448059
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "coral-townhouse",
+        "quality": "high",
+        "triangles": 18685,
+        "textures": 1,
+        "dimensions": [
+          1.3907899856567383,
+          1.8954730033874512,
+          1.3001440167427063
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "coral-townhouse",
+        "quality": "low",
+        "triangles": 17775,
+        "textures": 1,
+        "dimensions": [
+          1.3907899856567383,
+          1.8954730033874512,
+          1.3001440167427063
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "pottery-market-stall",
+        "quality": "high",
+        "triangles": 29962,
+        "textures": 1,
+        "dimensions": [
+          1.9033170342445374,
+          1.2588430047035217,
+          1.2675189971923828
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "pottery-market-stall",
+        "quality": "low",
+        "triangles": 12574,
+        "textures": 1,
+        "dimensions": [
+          1.9033170342445374,
+          1.2588430047035217,
+          1.2675189971923828
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "fishing-dock-house",
+        "quality": "high",
+        "triangles": 24000,
+        "textures": 1,
+        "dimensions": [
+          1.8825500011444092,
+          0.9115049839019775,
+          1.3384650349617004
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "fishing-dock-house",
+        "quality": "low",
+        "triangles": 22506,
+        "textures": 1,
+        "dimensions": [
+          1.8825500011444092,
+          0.9115049839019775,
+          1.3384650349617004
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "blue-and-gold-domed-pavilion",
+        "quality": "high",
+        "triangles": 3549,
+        "textures": 1,
+        "dimensions": [
+          1,
+          0.9550779759883881,
+          1
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "blue-and-gold-domed-pavilion",
+        "quality": "low",
+        "triangles": 1537,
+        "textures": 1,
+        "dimensions": [
+          1,
+          0.9550779759883881,
+          1
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "ornate-gothic-cathedral",
+        "quality": "high",
+        "triangles": 39786,
+        "textures": 1,
+        "dimensions": [
+          1.7199900150299072,
+          1.9007239937782288,
+          1.5295490026474
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "ornate-gothic-cathedral",
+        "quality": "low",
+        "triangles": 23016,
+        "textures": 1,
+        "dimensions": [
+          1.7199900150299072,
+          1.9007239937782288,
+          1.5295490026474
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "wooden-lantern-post",
+        "quality": "high",
+        "triangles": 3000,
+        "textures": 1,
+        "dimensions": [
+          0.7323780059814453,
+          1.9026359915733337,
+          0.22554100304841995
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "wooden-lantern-post",
+        "quality": "low",
+        "triangles": 1524,
+        "textures": 1,
+        "dimensions": [
+          0.7323780059814453,
+          1.9026359915733337,
+          0.22554100304841995
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "tall-half-timbered-house",
+        "quality": "high",
+        "triangles": 29842,
+        "textures": 1,
+        "dimensions": [
+          1.6551350355148315,
+          1.889041006565094,
+          1.6374229788780212
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "tall-half-timbered-house",
+        "quality": "low",
+        "triangles": 12530,
+        "textures": 1,
+        "dimensions": [
+          1.6551350355148315,
+          1.889041006565094,
+          1.6374229788780212
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "alpine-tavern-inn",
+        "quality": "high",
+        "triangles": 29999,
+        "textures": 1,
+        "dimensions": [
+          1.2327719926834106,
+          1.8996240496635437,
+          1.7427390813827515
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "alpine-tavern-inn",
+        "quality": "low",
+        "triangles": 12597,
+        "textures": 1,
+        "dimensions": [
+          1.2327719926834106,
+          1.8996240496635437,
+          1.7427390813827515
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "half-timbered-townhouse",
+        "quality": "high",
+        "triangles": 13998,
+        "textures": 1,
+        "dimensions": [
+          1.8996590375900269,
+          1.43538898229599,
+          1.8989120125770569
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "half-timbered-townhouse",
+        "quality": "low",
+        "triangles": 5876,
+        "textures": 1,
+        "dimensions": [
+          1.8996590375900269,
+          1.43538898229599,
+          1.8989120125770569
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "ottoman-mosque",
+        "quality": "high",
+        "triangles": 44994,
+        "textures": 1,
+        "dimensions": [
+          1.804947018623352,
+          1.9009010195732117,
+          1.8630880117416382
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "ottoman-mosque",
+        "quality": "low",
+        "triangles": 18896,
+        "textures": 1,
+        "dimensions": [
+          1.804947018623352,
+          1.9009010195732117,
+          1.8630880117416382
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "butchers-market-stall",
+        "quality": "high",
+        "triangles": 8984,
+        "textures": 1,
+        "dimensions": [
+          1.8925270438194275,
+          1.7266419529914856,
+          1.148584008216858
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "butchers-market-stall",
+        "quality": "low",
+        "triangles": 5284,
+        "textures": 1,
+        "dimensions": [
+          1.8925270438194275,
+          1.7266419529914856,
+          1.148584008216858
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "white-clocktower-town-hall",
+        "quality": "high",
+        "triangles": 24000,
+        "textures": 1,
+        "dimensions": [
+          1.6015819907188416,
+          1.7451719641685486,
+          1.8942800164222717
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "white-clocktower-town-hall",
+        "quality": "low",
+        "triangles": 13654,
+        "textures": 1,
+        "dimensions": [
+          1.6015819907188416,
+          1.7451719641685486,
+          1.8942800164222717
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "stonekeep-castle",
+        "quality": "high",
+        "triangles": 29996,
+        "textures": 1,
+        "dimensions": [
+          1.865261971950531,
+          1.165116012096405,
+          1.8994669914245605
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "stonekeep-castle",
+        "quality": "low",
+        "triangles": 17124,
+        "textures": 1,
+        "dimensions": [
+          1.865261971950531,
+          1.165116012096405,
+          1.8994669914245605
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "domed-gothic-cathedral",
+        "quality": "high",
+        "triangles": 44924,
+        "textures": 1,
+        "dimensions": [
+          1.8059149980545044,
+          1.2896659970283508,
+          1.903279960155487
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "domed-gothic-cathedral",
+        "quality": "low",
+        "triangles": 25128,
+        "textures": 1,
+        "dimensions": [
+          1.8059149980545044,
+          1.2896659970283508,
+          1.903279960155487
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "thatched-livestock-pen",
+        "quality": "high",
+        "triangles": 29990,
+        "textures": 1,
+        "dimensions": [
+          1.725612998008728,
+          0.7065200209617615,
+          1.8978189826011658
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "thatched-livestock-pen",
+        "quality": "low",
+        "triangles": 18038,
+        "textures": 1,
+        "dimensions": [
+          1.725612998008728,
+          0.7065200209617615,
+          1.8978189826011658
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "village-forge",
+        "quality": "high",
+        "triangles": 18000,
+        "textures": 1,
+        "dimensions": [
+          1.5174539685249329,
+          0.9736050069332123,
+          1.9014930129051208
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "village-forge",
+        "quality": "low",
+        "triangles": 13832,
+        "textures": 1,
+        "dimensions": [
+          1.5174539685249329,
+          0.9736050069332123,
+          1.9014930129051208
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "historic-town-hall",
+        "quality": "high",
+        "triangles": 34996,
+        "textures": 1,
+        "dimensions": [
+          1.4160709977149963,
+          1.9024110436439514,
+          1.354491949081421
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "historic-town-hall",
+        "quality": "low",
+        "triangles": 16412,
+        "textures": 1,
+        "dimensions": [
+          1.4160709977149963,
+          1.9024110436439514,
+          1.354491949081421
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "clocktower-courtyard-academy",
+        "quality": "high",
+        "triangles": 44996,
+        "textures": 1,
+        "dimensions": [
+          1.8959550261497498,
+          1.046167016029358,
+          1.1407970190048218
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "clocktower-courtyard-academy",
+        "quality": "low",
+        "triangles": 24776,
+        "textures": 1,
+        "dimensions": [
+          1.8959550261497498,
+          1.046167016029358,
+          1.1407970190048218
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "spice-market-stall",
+        "quality": "high",
+        "triangles": 29878,
+        "textures": 1,
+        "dimensions": [
+          1.883877158164978,
+          1.9020591974258423,
+          0.9424701035022736
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "spice-market-stall",
+        "quality": "low",
+        "triangles": 26806,
+        "textures": 1,
+        "dimensions": [
+          1.883877158164978,
+          1.9020591974258423,
+          0.9424701035022736
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "cobblestone-street-with-sidewalks",
+        "quality": "high",
+        "triangles": 8000,
+        "textures": 1,
+        "dimensions": [
+          1.9028100371360779,
+          0.09419200196862221,
+          1.7013390064239502
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "cobblestone-street-with-sidewalks",
+        "quality": "low",
+        "triangles": 3360,
+        "textures": 1,
+        "dimensions": [
+          1.9028100371360779,
+          0.09419200196862221,
+          1.7013390064239502
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "bazaar-square",
+        "quality": "high",
+        "triangles": 107538,
+        "textures": 6,
+        "dimensions": [
+          6,
+          1.7054422282827626,
+          6
+        ],
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "bazaar-square",
+        "quality": "low",
+        "triangles": 69658,
+        "textures": 6,
+        "dimensions": [
+          6,
+          1.7054422282827626,
+          6
+        ],
+        "decoded": true,
+        "uploaded": true
+      }
+    ],
+    "errors": [],
+    "desktopCSP": true
+  }
+}

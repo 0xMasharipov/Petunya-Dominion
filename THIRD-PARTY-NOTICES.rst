@@ -61,6 +61,12 @@ The December 2026 streetscape additions are documented in
 plaza was generated from an owner-supplied reference whose source rights have
 not been independently verified; its fingerprint and Meshy task are retained.
 
+The owner-supplied Dominion building imports are documented in
+``docs/DOMINION-MODELS.rst`` and ``assets/dominion-models/v2/manifest.json``.
+Original filenames, source hashes and offline processing records are retained.
+Provider task ownership and source license details have not been independently
+verified. No new generation was performed for this import.
+
 Rgsdev/Quaternius geometry baked into project data files retains its source
 license even when the containing code also has original project contributions.
 File-family SPDX declarations distinguish those mixed files. In uncertain cases,

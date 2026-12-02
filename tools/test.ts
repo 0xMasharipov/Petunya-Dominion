@@ -35,3 +35,4 @@ import '../tests/pirate-island.test.ts';
 import '../tests/release-upgrade.test.ts';
 import '../tests/military-assets.test.ts';
 import '../tests/city-polish.test.ts';
+import '../tests/dominion-integration.test.ts';

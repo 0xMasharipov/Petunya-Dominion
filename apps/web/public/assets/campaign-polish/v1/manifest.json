@@ -100,8 +100,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "f2343fcae0f0e908c8fb8de1bb49b1e9141cf33769300461f1c87b4bb0b37585",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "be46ca71a08886ac8650782b816a3799fa494d86ed8ff4b093e64b8ef8802d6b",
+    "source": "Rendered from supplied model stonekeep-castle; provenance in /assets/dominion-models/v2/manifest.json"
   },
   {
     "id": "brewery",
@@ -165,8 +165,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "c7379e981dd22b57fd686017f5bafc4bddb86ee856096bd48cc0c53bad4e4b1b",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "0fcd7addd8c6ab9f32b367223e750bf331e1bc2c873fb8265837a766794e04ef",
+    "source": "Rendered from supplied model thatched-livestock-pen; provenance in /assets/dominion-models/v2/manifest.json"
   },
   {
     "id": "central_foundry",
@@ -646,8 +646,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "cd5daf0653f6b443326f5b06f1dcd584cefc892391111ae8d6f15e5a182550df",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "e08e6619273f37b1eac1234818ef489ff3c7182c1f4ad3e889d5183894f343d5",
+    "source": "Rendered from supplied model village-forge; provenance in /assets/dominion-models/v2/manifest.json"
   },
   {
     "id": "machine_works",
@@ -763,8 +763,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "7c65088e735dc7c9bda6c02aa7c254d0238e008b323d79d0f5c2f5124446ac85",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "176367d77a1d11f41507bd51f6dc2e09574ac44bff5226c27f1ae452edc3544e",
+    "source": "Rendered from supplied model domed-gothic-cathedral; provenance in /assets/dominion-models/v2/manifest.json"
   },
   {
     "id": "paved_road",
@@ -919,8 +919,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "37da0dd4eda3676ce0bb3849884b7556ccf13cd6c6c08cd2f42c6c7d8b9ecaa1",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "ca687538026baee3a8c8dd1d15a3b4106fee1540e8753796421bd22515aae954",
+    "source": "Rendered from supplied model half-timbered-townhouse; provenance in /assets/dominion-models/v2/manifest.json"
   },
   {
     "id": "rifle_range",
@@ -984,8 +984,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "7258b81345b83283779cbe37aa514557d43086f724a9f820c328bdb02ffd0b88",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "0fcd7addd8c6ab9f32b367223e750bf331e1bc2c873fb8265837a766794e04ef",
+    "source": "Rendered from supplied model thatched-livestock-pen; provenance in /assets/dominion-models/v2/manifest.json"
   },
   {
     "id": "shipyard",
@@ -1140,8 +1140,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "6c1d84dcfa73db17ffec500fa7b105d40a810674610f74440ed3a2dd6d1aecde",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "3fce96d2f7ccb29729c93bf61d20e713e3173ae54dc079eb84088498e4b8d23a",
+    "source": "Rendered from supplied model fishing-dock-house; provenance in /assets/dominion-models/v2/manifest.json"
   },
   {
     "id": "university",
@@ -1153,8 +1153,8 @@
     ],
     "format": "webp",
     "alpha": true,
-    "sha256": "f4f4eec415371cbc1b0e4ba8dbd3277d058c93b9ad1a9f049d1e17a201567fde",
-    "source": "Original built-in image generation; authoring records remain private"
+    "sha256": "dfb5e43776eaabe378a58f0f61ebe5292595262a089fe41839653a2d7a670c28",
+    "source": "Rendered from supplied model clocktower-courtyard-academy; provenance in /assets/dominion-models/v2/manifest.json"
   },
   {
     "id": "warehouse",
@@ -1253,5 +1253,93 @@
     ],
     "sha256": "50497aadf59f1dbd33c05855b4c3dfcb4c7684374b3ee1e0d61c93e81aec5c08",
     "source": "Concrete road portrait derived from built-in image generation; /assets/city-polish/v1/manifest.json"
+  },
+  {
+    "id": "church",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/church.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "10a8dfe50d78c84a30784fdb1ca1c4ef41ef6569f0aba149a9216d68e16eba5d",
+    "source": "Rendered from supplied model cologne-cathedral; provenance in /assets/dominion-models/v2/manifest.json"
+  },
+  {
+    "id": "small_church",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/small_church.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "2901e28a791a8145327fb24cf8788735cb38ed2a8ba1737a24d18ccd53d7f427",
+    "source": "Rendered from supplied model ornate-gothic-cathedral; provenance in /assets/dominion-models/v2/manifest.json"
+  },
+  {
+    "id": "chapel",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/chapel.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "7dda5702c299cb826faeabc315d2ef7ccac1feb78057f542bc26baca4d1434f6",
+    "source": "Rendered from supplied model white-clocktower-town-hall; provenance in /assets/dominion-models/v2/manifest.json"
+  },
+  {
+    "id": "mosque",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/mosque.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "e911fe5c8667e559242a48b626232c5448cb860e8ed182b9eec07f171b31d822",
+    "source": "Rendered from supplied model ottoman-mosque; provenance in /assets/dominion-models/v2/manifest.json"
+  },
+  {
+    "id": "ancient_temple",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/ancient_temple.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "71ff82e9d6080fe1490b589b8b42ac449f3dca8dd926a212c6046d309a1b48a6",
+    "source": "Rendered from supplied model ivory-and-gold-temple; provenance in /assets/dominion-models/v2/manifest.json"
+  },
+  {
+    "id": "royal_pavilion",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/royal_pavilion.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "509dd1e51b08e552c1f9066bde115b81ee2e0e559e6ff27f94b444f2e43d03b1",
+    "source": "Rendered from supplied model blue-and-gold-domed-pavilion; provenance in /assets/dominion-models/v2/manifest.json"
+  },
+  {
+    "id": "bazaar_square",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/bazaar_square.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "cca9bbe498bc9953a69836426607cb0cc9c812a49b79ebb4d49bc3ac668e2bc9",
+    "source": "Rendered from supplied model bazaar-square; provenance in /assets/dominion-models/v2/manifest.json"
+  },
+  {
+    "id": "cobblestone_road",
+    "kind": "building",
+    "path": "/assets/campaign-polish/v1/construction/cobblestone_road.webp",
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "89f0b8463b5b9a83ed9b61cc4028431b783f3f60b2e5cb514ccb1a51053caaf2",
+    "source": "Rendered from supplied model cobblestone-street-with-sidewalks; provenance in /assets/dominion-models/v2/manifest.json"
   }
 ]

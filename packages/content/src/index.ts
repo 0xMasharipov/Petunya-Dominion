@@ -1,5 +1,5 @@
-export const CONTENT_VERSION = 'petunya-0.8.0';
-export const RULES_VERSION = 6;
+export const CONTENT_VERSION = 'petunya-0.9.0';
+export const RULES_VERSION = 7;
 export const SCALE = 1000;
 export type Locale = 'en' | 'tr';
 export type Text = Record<Locale, string>;
@@ -9,7 +9,7 @@ export type Goods = Partial<Record<Good, number>>;
 export type Cost = Goods & {gold?: number};
 export interface Recipe {input: Goods; output: Goods; crop?: boolean; allocation?: string; electricity?: boolean; treasury?:number}
 export type Category = 'production' | 'civic' | 'logistics' | 'military' | 'faction';
-export interface BuildingDef {id: string; name: Text; category: Category; age: number; size: [number, number]; cost: Cost; seconds: number; workers: number; upkeep: number; recipe?: Recipe; coastal?: boolean; faction?: string; service?: string; description?:Text; storage?:number; researchRate?:number; visionRadius?:number; logisticsHub?:boolean;}
+export interface BuildingDef {id: string; name: Text; category: Category; age: number; size: [number, number]; cost: Cost; seconds: number; workers: number; upkeep: number; recipe?: Recipe; coastal?: boolean; faction?: string; service?: string; description?:Text; storage?:number; researchRate?:number; visionRadius?:number; logisticsHub?:boolean;happinessBonus?:number;amenityRadius?:number;}
 export const GOOD_NAMES: Record<Good, Text> = Object.fromEntries(GOODS.map((id,i)=>[id,{en:['Logs','Planks','Stone','Clay','Bricks','Coal','Iron ore','Iron','Steel','Copper ore','Copper','Sand','Grain','Flour','Bread','Fish','Meat','Wool','Hops','Herbs','Cloth','Garments','Beer','Medicine','Glass','Paper','Newspapers','Tools','Weapons','Machinery','Crude oil','Fuel','Gemstones'][i],tr:['Kütük','Tahta','Taş','Kil','Tuğla','Kömür','Demir cevheri','Demir','Çelik','Bakır cevheri','Bakır','Kum','Tahıl','Un','Ekmek','Balık','Et','Yün','Şerbetçiotu','Otlar','Kumaş','Giysi','Bira','İlaç','Cam','Kâğıt','Gazete','Alet','Silah','Makine','Ham petrol','Yakıt','Değerli taşlar'][i]}])) as Record<Good,Text>;
 export const FACTIONS = [
  {id:'verdant',name:{en:'Verdant Commonwealth',tr:'Yeşil Milletler Topluluğu'},color:'#547b55',roof:'#397355',bonus:{en:'Agricultural output +10%',tr:'Tarım üretimi +%10'},exclusive:'agricultural_institute',unit:'forester_rifles'},
@@ -33,11 +33,12 @@ buildingRows.push({id:'flagpole',name:{en:'Ceremonial flag',tr:'Tören bayrağı
 buildingRows.push({id:'statue',name:{en:'Monument',tr:'Anıt'},category:'civic',age:1,size:[2,2],workers:0},{id:'fountain',name:{en:'Fountain',tr:'Süs havuzu'},category:'civic',age:1,size:[2,2],workers:0},{id:'hedge',name:{en:'Clipped hedge',tr:'Budanmış çit'},category:'civic',age:1,size:[1,1],workers:0},{id:'town_square',name:{en:'Town square',tr:'Kent meydanı'},category:'civic',age:1,size:[6,6],workers:0});
 buildingRows.push({id:'general_store',name:{en:'General store',tr:'Bakkal'},category:'civic',age:1,size:[3,3],workers:0,service:'general_store'});
 buildingRows.push(
+ {id:'cobblestone_road',name:{en:'Cobblestone road',tr:'Arnavut kaldırımı'},category:'logistics',age:1,size:[1,1],workers:0},
  {id:'concrete_road',name:{en:'Concrete road',tr:'Beton yol'},category:'logistics',age:2,size:[1,1],workers:0},
  {id:'arcade_plaza',name:{en:'Arcade plaza',tr:'Revaklı meydan'},category:'civic',age:1,size:[6,6],workers:0},
  {id:'flowering_bush',name:{en:'Flowering bush',tr:'Çiçekli çalı'},category:'civic',age:1,size:[1,1],workers:0}
 );
-export const BUILDINGS: Record<string, BuildingDef> = Object.fromEntries(buildingRows.map(b=>[b.id,{...b, size:b.size as [number,number], category:b.category as Category, cost:({flagpole:{gold:15,planks:2},hedge:{gold:6},statue:{gold:220,stone:16},fountain:{gold:160,stone:12},town_square:{gold:700,stone:48,planks:12},concrete_road:{gold:4,stone:2},arcade_plaza:{gold:850,stone:60,planks:8},flowering_bush:{gold:25,stone:1},dirt_road:{gold:1},paved_road:{gold:2,stone:1},railway:{gold:4,steel:1},stone_wall:{gold:5,stone:2}} as Record<string,Cost>)[b.id] ?? constructionCost(b.size as [number,number],b.age), seconds:Math.max(20,b.size[0]*b.size[1]*b.age*2),upkeep:b.workers} as BuildingDef]));
+export const BUILDINGS: Record<string, BuildingDef> = Object.fromEntries(buildingRows.map(b=>[b.id,{...b, size:b.size as [number,number], category:b.category as Category, cost:({flagpole:{gold:15,planks:2},hedge:{gold:6},statue:{gold:220,stone:16},fountain:{gold:160,stone:12},town_square:{gold:700,stone:48,planks:12},cobblestone_road:{gold:3,stone:1},concrete_road:{gold:4,stone:2},arcade_plaza:{gold:850,stone:60,planks:8},flowering_bush:{gold:25,stone:1},dirt_road:{gold:1},paved_road:{gold:2,stone:1},railway:{gold:4,steel:1},stone_wall:{gold:5,stone:2}} as Record<string,Cost>)[b.id] ?? constructionCost(b.size as [number,number],b.age), seconds:Math.max(20,b.size[0]*b.size[1]*b.age*2),upkeep:b.workers} as BuildingDef]));
 /** Additional buildable infrastructure uses the same authoritative construction and economy rules. */
 export const NEW_BUILDING_IDS=['lighthouse','granary','carpentry_workshop','charcoal_kiln','observatory','public_bathhouse','gold_mine','gem_mine'] as const;
 const additions:BuildingDef[]=[
@@ -50,6 +51,15 @@ const additions:BuildingDef[]=[
  {id:'gem_mine',name:{en:'Gemstone mine',tr:'Değerli taş madeni'},description:{en:'Extracts two tradable gemstones per 30-second cycle at a marked mountain seam.',tr:'İşaretli dağ damarından 30 saniyede iki ticari değerli taş çıkarır.'},category:'production',age:3,size:[4,4],workers:6,upkeep:5,cost:{gold:1000,bricks:24,steel:8,tools:10},seconds:90,recipe:{input:{tools:1},output:{gems:2},allocation:'gems'}},
  {id:'public_bathhouse',name:{en:'Public bathhouse',tr:'Halk hamamı'},description:{en:'Provides the water and sanitation service of a well to homes within 40 tiles.',tr:'40 kare içindeki konutlara kuyu yerine su ve temizlik hizmeti sağlar.'},category:'civic',age:2,size:[4,4],workers:2,upkeep:3,cost:{gold:450,bricks:20,stone:20,tools:4},seconds:70,service:'well'}
 ];
+additions.push(
+ {id:'chapel',name:{en:'Village church',tr:'Köy kilisesi'},category:'civic',age:1,size:[4,4],workers:1,upkeep:1,cost:{gold:180,planks:18,stone:8},seconds:45,happinessBonus:3,amenityRadius:30,description:{en:'An age-one place of worship. Gives nearby homes +3 satisfaction within 30 tiles.',tr:'Birinci çağ ibadethanesi. 30 kare içindeki konutlara +3 memnuniyet verir.'}},
+ {id:'small_church',name:{en:'Parish church',tr:'Mahalle kilisesi'},category:'civic',age:2,size:[4,4],workers:2,upkeep:2,cost:{gold:500,stone:30,planks:20},seconds:70,happinessBonus:5,amenityRadius:40,description:{en:'A compact, affordable church. Nearby homes gain +5 satisfaction within 40 tiles.',tr:'Küçük ve ekonomik kilise. 40 kare içindeki konutlara +5 memnuniyet verir.'}},
+ {id:'church',name:{en:'Grand cathedral',tr:'Büyük katedral'},category:'civic',age:3,size:[6,8],workers:3,upkeep:5,cost:{gold:1800,stone:100,planks:40,tools:8},seconds:130,happinessBonus:8,amenityRadius:60,description:{en:'A monumental cathedral. Gives homes +8 satisfaction within 60 tiles. Worship bonuses use the strongest nearby building.',tr:'Anıtsal katedral. 60 kare içindeki konutlara +8 memnuniyet verir. Yakındaki en güçlü ibadethane bonusu kullanılır.'}},
+ {id:'mosque',name:{en:'Mosque',tr:'Cami'},category:'civic',age:2,size:[6,6],workers:2,upkeep:3,cost:{gold:950,stone:60,planks:30},seconds:100,happinessBonus:6,amenityRadius:45,description:{en:'A domed place of worship. Nearby homes gain +6 satisfaction within 45 tiles.',tr:'Kubbeli ibadethane. 45 kare içindeki konutlara +6 memnuniyet verir.'}},
+ {id:'ancient_temple',name:{en:'Ancient temple',tr:'Antik tapınak'},category:'civic',age:2,size:[6,6],workers:2,upkeep:3,cost:{gold:1200,stone:80,tools:6},seconds:100,happinessBonus:6,amenityRadius:45,researchRate:.15,description:{en:'A cultural landmark: +6 nearby home satisfaction and 0.15 research per second.',tr:'Kültürel anıt: yakındaki konutlara +6 memnuniyet ve saniyede 0,15 araştırma.'}},
+ {id:'royal_pavilion',name:{en:'Golden pavilion',tr:'Altın köşk'},category:'civic',age:2,size:[3,3],workers:1,upkeep:2,cost:{gold:600,stone:30,gems:2},seconds:65,happinessBonus:4,amenityRadius:35,researchRate:.1,description:{en:'A civic landmark: +4 nearby home satisfaction and 0.1 research per second.',tr:'Kent anıtı: yakındaki konutlara +4 memnuniyet ve saniyede 0,1 araştırma.'}},
+ {id:'bazaar_square',name:{en:'Bazaar square',tr:'Pazar meydanı'},category:'civic',age:1,size:[6,6],workers:4,upkeep:3,cost:{gold:650,planks:48,stone:24},seconds:75,service:'marketplace',description:{en:'An open market square with butcher, spice, pottery, carpet and general stalls. Provides bazaar service within 40 tiles.',tr:'Kasap, baharat, çömlek, halı ve genel tezgâhları bulunan açık pazar. 40 kare içinde pazar hizmeti verir.'}}
+);
 for(const building of additions)BUILDINGS[building.id]=building;
 export function isFreightHub(kind:string){return ['warehouse','freight_depot','trading_harbor'].includes(kind)||!!BUILDINGS[kind]?.logisticsHub}
 export function storageBonus(kind:string){return BUILDINGS[kind]?.storage??(['warehouse','freight_depot'].includes(kind)?1000:0)}

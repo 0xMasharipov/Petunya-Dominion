@@ -35,3 +35,6 @@ backups/
 
 # Website generation briefs remain private; prepared runtime art is tracked.
 /tools/generate-website-art.mjs
+
+# Full-detail supplied model sources and the local review gallery.
+/dominion-v2/

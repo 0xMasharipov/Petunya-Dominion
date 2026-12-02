@@ -46,3 +46,5 @@
 
 @media(max-width:760px),(max-height:850px){.mp-root.pd-menu{flex-wrap:wrap}.mp-root .desktop-updates{position:relative;inset:auto;align-self:flex-start;margin:24px 0 42px;flex:0 0 308px}.mp-root .pd-menu-footer{position:relative;inset:auto;width:100%;margin-top:16px}.mp-root.mp-home .mp-menu-content{margin-block:0}}
 @media(max-width:760px){.mp-root .desktop-updates{margin:24px auto 28px;flex-basis:100%;width:min(100%,360px)}.mp-root.pd-menu{flex-direction:column}.mp-root .pd-menu-footer{margin-top:0}}
+
+.mp-root .pd-road-lighting{display:flex;align-items:center;gap:7px;font-size:11px;line-height:1.4;max-width:210px;color:#d9c592}.mp-root .pd-road-lighting input{accent-color:#c8a767;flex-shrink:0}

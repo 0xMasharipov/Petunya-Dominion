@@ -10,7 +10,7 @@ const STONE='#c5b99d',PLASTER='#e1d0ad',WOOD='#73513a',DARK='#403e36',IRON='#424
 export const ARCHITECTURE_VISUAL_REVISION='dominion-working-buildings-r5';
 /** All permanent buildings use the supplied modular meshes, with equipment appropriate to their purpose. */
 export function modularBuilding(kind:string,level:number,residenceClass:number,flag:Heraldry):THREE.Group|null{
- const def=BUILDINGS[kind],design=BUILDING_DESIGNS[kind];if(!def||!design||['dirt_road','paved_road','concrete_road','flagpole'].includes(kind))return null;
+ const def=BUILDINGS[kind],design=BUILDING_DESIGNS[kind];if(!def||!design||['dirt_road','paved_road','cobblestone_road','concrete_road','flagpole'].includes(kind))return null;
  const a=new Assembly(),[fw,fd]=def.size,home=kind==='residence',tier=home?Math.min(4,Math.max(level,residenceClass+1)):level,w=home?1.5:fw*.74,d=home?1.38:fd*.66,h=home?.82+(tier-1)*.06:1.05+level*.14,feature=design.feature,accent=design.accent??flag.primary;
  let panes=0;
  const box=(x:number,y:number,z:number,ww:number,hh:number,dd:number,color=WOOD)=>a.box(x,y,z,ww,hh,dd,color);

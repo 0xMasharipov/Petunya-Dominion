@@ -232,8 +232,8 @@ export class FogLayer {
  camera(camera:THREE.Camera){camera.updateMatrixWorld();const uniforms=(this.mesh.material as THREE.ShaderMaterial).uniforms;uniforms.inverseProjection.value.copy((camera as THREE.PerspectiveCamera).projectionMatrixInverse);uniforms.cameraWorld.value.copy(camera.matrixWorld);camera.getWorldPosition(uniforms.eye.value)}
 }
 
-export function roadTexture(surface:'dirt'|'stone'|'concrete',manager?:THREE.LoadingManager){
- const texture=new THREE.TextureLoader(manager).load(`/assets/city-polish/v1/textures/${surface}.webp`);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.name='road-'+surface;return texture;
+export function roadTexture(surface:'dirt'|'stone'|'concrete'|'cobblestone',manager?:THREE.LoadingManager){
+ const texture=new THREE.TextureLoader(manager).load(surface==='cobblestone'?'/assets/dominion-models/v2/textures/cobblestone.webp':`/assets/city-polish/v1/textures/${surface}.webp`);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.name='road-'+surface;if(surface==='cobblestone')texture.repeat.set(2,2);return texture;
 }
 
 /** Local road coordinates share the exact triangle sampler used by the visible landscape. */

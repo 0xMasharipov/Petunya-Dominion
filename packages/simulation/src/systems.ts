@@ -16,7 +16,7 @@ export const TICKS_PER_SECOND=20;
 function distance(a:{x:number;y:number},b:{x:number;y:number}) {return Math.hypot(a.x-b.x,a.y-b.y)}
 function working(b:BuildingState) {return !b.construction&&b.enabled&&b.health>0}
 function roadNetwork(s:CampaignState,t:SettlementState) {
- const roads=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&['dirt_road','paved_road','concrete_road','railway','bridge'].includes(b.kind)&&working(b));
+ const roads=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&['dirt_road','paved_road','cobblestone_road','concrete_road','railway','bridge'].includes(b.kind)&&working(b));
  const warehouses=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&isFreightHub(b.kind)&&working(b));
  const atPoint=new Map(roads.map(r=>[`${r.x},${r.y}`,r]));
  const queue=roads.filter(r=>warehouses.some(w=>touching(r,w,3))),connected=new Set(queue.map(r=>r.id));
@@ -52,7 +52,7 @@ export function economy(s:CampaignState) {
    // Buffer transfers reserve a cart job. Distance and road surface determine its travel time.
    const cycleInput=fixed(r.input),nearest=roads.filter(road=>touching(road,b)).sort((a,c)=>distance(a,b)-distance(c,b))[0];
    const warehouse=buildings.filter(w=>isFreightHub(w.kind)&&working(w)).sort((a,c)=>distance(a,b)-distance(c,b))[0];
-   const travel=Math.max(1,Math.ceil((warehouse?distance(warehouse,b):8)/(nearest?.kind==='railway'?16:nearest?.kind==='concrete_road'?12:nearest?.kind==='paved_road'?10:8)));
+   const travel=Math.max(1,Math.ceil((warehouse?distance(warehouse,b):8)/(nearest?.kind==='railway'?16:nearest?.kind==='concrete_road'?12:nearest?.kind==='cobblestone_road'?11:nearest?.kind==='paved_road'?10:8)));
    if(!b.freightJob&&total(b.outputBuffer)>0&&space(i)>=total(b.outputBuffer)&&handling>=total(b.outputBuffer)){
     const cargo={...b.outputBuffer};b.outputBuffer={};add(i.inbound,cargo);handling-=total(cargo);b.freightJob={goods:cargo,direction:'output',remaining:travel,total:travel};
    }
@@ -86,7 +86,8 @@ export function economy(s:CampaignState) {
    let supplied=0;
    for(const good of requiredGoods){const g=good as Good,q=Math.ceil(home.residents*SCALE/3600);if(i.available[g]>=q){i.available[g]-=q;supplied++}}
    const requiresPower=home.residenceClass===3,powered=t.electricityUntil>=s.time;
-   home.satisfaction=satisfactionScore(healthy,covered,services.length,supplied+(requiresPower&&powered?1:0),requiredGoods.length+(requiresPower?1:0),n.tax);
+   const amenity=Math.max(0,...buildings.filter(b=>working(b)&&b.operating==='working'&&distance(b,home)<(BUILDINGS[b.kind].amenityRadius??40)).map(b=>BUILDINGS[b.kind].happinessBonus??0));
+   home.satisfaction=Math.min(100,amenity+satisfactionScore(healthy,covered,services.length,supplied+(requiresPower&&powered?1:0),requiredGoods.length+(requiresPower?1:0),n.tax));
    const met=healthy&&covered===services.length&&supplied===requiredGoods.length&&(!requiresPower||powered);
    if(met)satisfied++;
    if(Math.floor(s.time)%30===0){if(met&&home.satisfaction>=60&&home.residents<residenceCapacity(home))home.residents++;else if(t.shortageSeconds>120&&home.residents>0)home.residents--}

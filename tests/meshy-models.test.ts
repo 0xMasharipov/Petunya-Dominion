@@ -18,7 +18,7 @@ test('generated bank is a verified textured GLB with bounded geometry and no ext
  const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)).trim());assert.ok(gltf.meshes.length>0);assert.ok(gltf.materials.some((m:{pbrMetallicRoughness?:{baseColorTexture?:unknown}})=>m.pbrMetallicRoughness?.baseColorTexture));assert.ok(gltf.buffers.every((b:{uri?:string})=>!b.uri));assert.ok(gltf.images.every((i:{bufferView?:number;uri?:string})=>i.bufferView!==undefined||i.uri?.startsWith('data:')));assert.ok(bank.triangles>0&&bank.triangles<=3450);assert.equal(bank.consumedCredits,15);
 });
 test('the generated library covers every building and unit and all delivered GLBs are self-contained',async()=>{
- const native=new Set(['dirt_road','paved_road','concrete_road','bridge','railway','flagpole','statue','fountain','hedge','town_square','flowering_bush','arcade_plaza']);
+ const native=new Set(['dirt_road','paved_road','cobblestone_road','concrete_road','bridge','railway','flagpole','statue','fountain','hedge','town_square','flowering_bush','arcade_plaza','chapel','small_church','church','mosque','ancient_temple','royal_pavilion','bazaar_square']);
  assert.deepEqual(Object.keys(registry.buildings).sort(),Object.keys(BUILDINGS).filter(id=>!native.has(id)).sort());assert.deepEqual(Object.keys(registry.units).sort(),Object.keys(UNITS).sort());assert.ok(registry.world['pirate-cove']);assert.equal(Object.keys(registry.rigs).length,6);
  let models=0;
  for(const file of ['manifest.json','units-manifest.json','parts-manifest.json','rigs-manifest.json']){

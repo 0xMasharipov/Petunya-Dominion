@@ -10,7 +10,7 @@ import {encode} from '../packages/protocol/src/msgpack.ts';
 test('city decorations load in the game, the concrete road tool activates, and desktop updates show real progress',{timeout:240000},async()=>{
  const state=developedCampaign('city-polish','Civic quarter','crown_seas',42,'verdant');state.status='running';state.time=1100;state.config.mode='solo';state.seats['seat-1'].connected=true;state.nations['nation-1'].age=2;
  const t=state.settlements['settlement-1'];
- for(const [kind,dx,dy]of [['town_square',-9,13],['arcade_plaza',0,13],['statue',-4,10],['fountain',-8,10],['flowering_bush',-5,10],['concrete_road',0,8],['paved_road',1,8]]){const b=makeBuilding(state,t.id,kind,t.x+dx,t.y+dy);state.buildings[b.id]=b}
+ for(const [kind,dx,dy]of [['town_square',-9,13],['arcade_plaza',0,13],['statue',-4,10],['fountain',-8,10],['flowering_bush',-5,10],['concrete_road',0,8],['paved_road',1,8],['cobblestone_road',2,8]]){const b=makeBuilding(state,t.id,kind,t.x+dx,t.y+dy);state.buildings[b.id]=b}
  const view=playerView(state,'seat-1'),root=path.resolve('apps/web/dist');await mkdir('artifacts/city-polish/ui',{recursive:true});
  const browser=await chromium.launch({headless:true,executablePath:process.env.PETUNYA_CHROMIUM??'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
  try{

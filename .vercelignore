@@ -41,3 +41,6 @@ apps/web/public/assets/campaign/models
 tools/generate-website-art.mjs
 
 apps/web/public/assets/city-polish
+
+dominion-v2
+apps/web/public/assets/dominion-models

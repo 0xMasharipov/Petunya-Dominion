@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "buildings": {
+    "university": {
+      "default": "clocktower-courtyard-academy"
+    },
+    "church": {
+      "default": "cologne-cathedral"
+    },
+    "small_church": {
+      "default": "ornate-gothic-cathedral"
+    },
+    "chapel": {
+      "default": "white-clocktower-town-hall"
+    },
+    "mosque": {
+      "default": "ottoman-mosque"
+    },
+    "ancient_temple": {
+      "default": "ivory-and-gold-temple"
+    },
+    "royal_pavilion": {
+      "default": "blue-and-gold-domed-pavilion"
+    },
+    "trading_harbor": {
+      "1": "fishing-dock-house"
+    },
+    "town_hall": {
+      "2": "historic-town-hall",
+      "3": "historic-town-hall"
+    },
+    "parliament": {
+      "default": "domed-gothic-cathedral"
+    },
+    "lumber_camp": {
+      "default": "village-forge"
+    },
+    "cattle_farm": {
+      "default": "thatched-livestock-pen"
+    },
+    "sheep_farm": {
+      "default": "thatched-livestock-pen"
+    },
+    "barracks": {
+      "default": "stonekeep-castle"
+    }
+  },
+  "residences": {
+    "1": [
+      "half-timbered-townhouse"
+    ],
+    "2": [
+      "tall-half-timbered-house",
+      "alpine-tavern-inn"
+    ],
+    "3": [
+      "coral-townhouse"
+    ]
+  },
+  "bazaarStalls": [
+    "butchers-market-stall",
+    "spice-market-stall",
+    "pottery-market-stall",
+    "carpet-market-stall",
+    "rustic-market-stall"
+  ],
+  "roadLamp": "wooden-lantern-post",
+  "portraits": {
+    "residence": [
+      "/assets/dominion-models/v2/portraits/half-timbered-townhouse.webp",
+      "/assets/dominion-models/v2/portraits/tall-half-timbered-house.webp",
+      "/assets/dominion-models/v2/portraits/coral-townhouse.webp"
+    ],
+    "town_hall": [
+      "/assets/campaign-polish/v1/construction/town_hall.webp",
+      "/assets/dominion-models/v2/portraits/historic-town-hall.webp",
+      "/assets/dominion-models/v2/portraits/historic-town-hall.webp"
+    ]
+  }
+}

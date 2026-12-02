@@ -1,36 +1,30 @@
-Petunya Dominion 0.4.5
+.. SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
+.. SPDX-FileCopyrightText: 2026 0xMasharipov
+
+Petunya Dominion 0.4.6
 ======================
 
-City streets and civic decoration
----------------------------------
+Supplied buildings and lively streets
+-------------------------------------
 
-* New generated dirt and limestone road textures, with continuous texture
-  coordinates across neighboring tiles.
-* Concrete roads in age two, including drag-to-build and upgrades from dirt
-  or stone roads. Concrete carries freight faster than stone paving.
-* Consistent stone foundations under land buildings and a timber apron under
-  the first trading harbor, matching its wooden jetty surface.
-* A ten-percent larger civic center visual, retaining its six-by-six footprint.
-* A new six-by-six Meshy arcade plaza based on the supplied references, and a
-  flowering bush in a carved planter.
-* Integrated Meshy monument, fountain and complete town square, with portraits
-  rendered from the actual models. Low quality reduces their polygons while
-  retaining their shapes and textures.
-* New bank artwork in construction and finance.
-* A refined desktop update card with download progress, clear install status
-  and a mobile layout below the menu.
+* New house models for levels one, two and three, including two level-two
+  appearances and visibly larger upper tiers.
+* Updated university, parliament, barracks, lumber camp, livestock pens,
+  level-two town hall and first trading harbor.
+* Village church, parish church, grand cathedral, mosque, ancient temple and
+  golden pavilion, each with a rendered construction portrait. Active worship
+  buildings and landmarks improve nearby home satisfaction.
+* A six-by-six bazaar with five distinct stalls and marketplace service.
+* Cobblestone roads with a model-derived texture, and optional paid roadside
+  lanterns. Lamps survive road upgrades and cost 8 gold plus 1 plank each.
+* Twenty-four locally optimized supplied models with self-contained textures.
+  Low quality retains the same models while reducing their polygons.
+* Existing 0.4.5 campaigns upgrade to the additive content catalog on load.
 
-Delivery and validation
------------------------
+Windows x64 Setup and Linux x86-64 AppImage are built and tested on their native
+GitHub Actions runners. Both installers are published together with updater
+metadata, SHA-256 sums and repository workflow attestations.
 
-Windows x64 Setup and Linux x86-64 AppImage builds are produced by the native
-GitHub Actions release workflow. The workflow runs content validation, the
-simulation and desktop tests, then packaged application checks before publishing.
-It also publishes updater metadata and SHA-256 sums for both installers.
-
-The content catalog is ``petunya-0.8.0`` with rules version 6. The online service
-must deploy the matching catalog for concrete roads and the new decorations.
-Generated asset sources and task records are documented in ``CITY-POLISH.rst``.
-
-Retains the Linux startup recovery and self-contained GLB texture loading from
-0.4.2–0.4.4, with the renderer sandbox enabled.
+The catalog is ``petunya-0.9.0``, rules version 7. Model provenance, mappings and
+processing are documented in ``DOMINION-MODELS.rst``. Full-resolution authoring
+originals remain local. This import used no new paid generation tasks.

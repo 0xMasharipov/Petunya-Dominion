@@ -12,6 +12,7 @@ import {armyCommandCapacity,constructionAccess,CAPITAL_RADIUS,districtError,foun
 import {event,makeBuilding,uid} from './state.ts';
 import {canTravel} from './navigation.ts';
 import {SpatialIndex} from './spatial.ts';
+import {ROAD_LIGHT_COST,roadLightAt} from '../../content/src/roadLighting.ts';
 import {connectedStroke,isRoad} from './roads.ts';
 import {dimensions,permission,visible} from './visibility.ts';
 import type {CampaignState,CompanyState} from './types.ts';
@@ -61,11 +62,13 @@ function execute(s:CampaignState,seatId:string,p:Payload) {
   requireRule(connectedStroke(p.tiles),'error.road_stroke');
   const settlement=s.settlements[p.settlementId];requireRule(settlement?.nationId===n.id&&!settlement.occupiedBy,'error.owner');
   for(const point of p.tiles){
-   const old=Object.values(s.buildings).find(b=>b.x===point.x&&b.y===point.y&&isRoad(b.kind));
+   const old=Object.values(s.buildings).find(b=>b.x===point.x&&b.y===point.y&&isRoad(b.kind)),wasLit=!!old?.roadLights,wantsLight=!!p.lighting&&roadLightAt(point);
    if(old){
     requireRule(old.nationId===n.id&&old.settlementId===settlement.id,'error.owner');
-    const rank:Record<string,number>={dirt_road:0,paved_road:1,concrete_road:2};
-    if(old.kind===p.kind||p.kind==='dirt_road'||(rank[old.kind]!==undefined&&rank[p.kind]<rank[old.kind]))continue;
+    const rank:Record<string,number>={dirt_road:0,paved_road:1,cobblestone_road:2,concrete_road:3};
+    if(old.kind===p.kind||p.kind==='dirt_road'||(rank[old.kind]!==undefined&&rank[p.kind]<rank[old.kind])){
+     if(wantsLight&&!wasLit){requireRule(!old.construction,'error.construction');requireRule(n.gold>=ROAD_LIGHT_COST.gold*SCALE,'error.gold');requireRule(holds(settlement.inventory.available,fixed(ROAD_LIGHT_COST)),'error.stock');n.gold-=ROAD_LIGHT_COST.gold*SCALE;add(settlement.inventory.available,fixed(ROAD_LIGHT_COST),-1);old.roadLights=true}continue;
+    }
     requireRule(rank[old.kind]!==undefined&&rank[p.kind]>rank[old.kind]&&!old.construction,'error.construction');
     delete s.buildings[old.id];
    }
@@ -73,6 +76,9 @@ function execute(s:CampaignState,seatId:string,p:Payload) {
    placementIndexes.delete(s);
    const issue=placementError(s,n.id,p.settlementId,p.kind,point.x,point.y,0);requireRule(!issue,issue??'error.terrain');
    const road=makeBuilding(s,p.settlementId,p.kind,point.x,point.y,false);
+   if(wasLit||wantsLight)road.roadLights=true;
+   if(wantsLight&&!wasLit){road.construction!.cost.planks=(road.construction!.cost.planks??0)+ROAD_LIGHT_COST.planks*SCALE;road.construction!.gold+=ROAD_LIGHT_COST.gold*SCALE}
+   requireRule(n.gold>=road.construction!.gold,'error.gold');requireRule(holds(settlement.inventory.available,road.construction!.cost),'error.stock');
    reserve(settlement.inventory,road.construction!.cost);n.gold-=road.construction!.gold;s.buildings[road.id]=road;
   }
   break;

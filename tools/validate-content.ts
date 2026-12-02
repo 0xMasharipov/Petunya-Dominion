@@ -13,7 +13,7 @@ function checkPublicMetadata(value:unknown,label:string){
   else checkPublicMetadata(child,label);
  }
 }
-for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,92],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
+for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,100],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
 for(const good of GOODS)if(!GOOD_NAMES[good]?.en||!GOOD_NAMES[good]?.tr||!Number.isFinite(PRICES[good])||PRICES[good]<=0)errors.push(`${good}: missing localized name or trade price`);
 for(const b of Object.values(BUILDINGS)){
  if(!b.name.en||!b.name.tr)errors.push(`${b.id}: missing localization`);
@@ -85,7 +85,7 @@ manifest.assets.push(...realm.map(asset=>({path:asset.path,provenance:asset.sour
 const polish=JSON.parse(await readFile('apps/web/public/assets/campaign-polish/v1/manifest.json','utf8')) as {id:string;kind:string;path:string;canvas:number[];sha256:string;source:string}[];
 checkPublicMetadata(polish,'Campaign artwork');
 const construction=JSON.parse(await readFile('apps/web/src/campaign/assets/construction-art.json','utf8')) as Record<string,string>;
-if(polish.length!==97||new Set(polish.map(a=>a.id)).size!==97)errors.push('Campaign artwork must contain 97 distinct illustrations');
+if(polish.length!==105||new Set(polish.map(a=>a.id)).size!==105)errors.push('Campaign artwork must contain 105 distinct illustrations');
 if(JSON.stringify(Object.keys(construction).sort())!==JSON.stringify(Object.keys(BUILDINGS).sort())||new Set(Object.values(construction)).size!==Object.keys(BUILDINGS).length)errors.push('Every construction kind requires a distinct portrait');
 for(const asset of polish){try{
  if(!/^\/assets\/campaign-polish\/v1\/(construction\/)?[a-z_-]+\.webp$/.test(asset.path))throw new Error('invalid campaign illustration path');
@@ -110,6 +110,23 @@ for(const asset of city.assets){try{
  }
 }catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
 manifest.assets.push(...city.assets.map(asset=>({path:asset.path,provenance:asset.source})));
+
+const dominionModels=JSON.parse(await readFile('apps/web/public/assets/dominion-models/v2/manifest.json','utf8')) as {models:{id:string;path:string;sha256:string;bytes:number;triangles:number;triangleBudget:number;sourceSha256:string;sourceTriangles:number;originalFilename:string;provenance:string}[];images:{id:string;path:string;sha256:string;source:string}[]};
+checkPublicMetadata(dominionModels,'Dominion supplied assets');
+for(const model of dominionModels.models){try{
+ if(!/^\/assets\/dominion-models\/v2\/[a-z-]+\.glb$/.test(model.path))throw new Error('invalid Dominion model path');
+ const bytes=await readFile('apps/web/public'+model.path);
+ if(bytes.toString('utf8',0,4)!=='glTF'||bytes.readUInt32LE(8)!==bytes.length||bytes.length!==model.bytes||createHash('sha256').update(bytes).digest('hex')!==model.sha256)throw new Error('invalid Dominion model or fingerprint');
+ const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)).trim()),triangles=gltf.meshes.reduce((sum:number,m:{primitives:{indices:number}[]})=>sum+m.primitives.reduce((n,p)=>n+gltf.accessors[p.indices].count/3,0),0);
+ if(triangles!==model.triangles||triangles>model.triangleBudget||model.sourceTriangles<triangles||!model.originalFilename||!/^[a-f0-9]{64}$/.test(model.sourceSha256))throw new Error('invalid Dominion geometry or source record');
+ if(gltf.images.some((i:{uri?:string;bufferView?:number})=>i.uri||i.bufferView===undefined)||gltf.buffers.some((b:{uri?:string})=>b.uri))throw new Error('Dominion textures must be embedded');
+ manifest.assets.push({path:model.path,provenance:model.provenance});
+}catch(error){errors.push(`${model.id}: ${String(error)}`)}}
+for(const asset of dominionModels.images){try{
+ if(!/^\/assets\/dominion-models\/v2\/(portraits|textures)\/[a-z-]+\.webp$/.test(asset.path))throw new Error('invalid Dominion image path');
+ const bytes=await readFile('apps/web/public'+asset.path);if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256||!asset.source)throw new Error('invalid Dominion illustration');
+ manifest.assets.push({path:asset.path,provenance:asset.source});
+}catch(error){errors.push(`${asset.id}: ${String(error)}`)}}
 
 const worldArt=JSON.parse(await readFile('apps/web/public/assets/living-world/v1/manifest.json','utf8')) as {id:string;path:string;sha256:string;canvas:number[];source:string}[];
 checkPublicMetadata(worldArt,'Living world artwork');
