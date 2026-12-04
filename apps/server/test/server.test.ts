@@ -15,12 +15,17 @@ test('the game server serves packaged audio with its browser media type',async()
  const dir=await mkdtemp(join(tmpdir(),'petunya-audio-http-')),oldRoot=process.env.WEB_ROOT;process.env.WEB_ROOT=fileURLToPath(new URL('../../web/public/',import.meta.url));
  const app=await createGameServer(new FileRepository(dir));try{const response=await app.inject({method:'GET',url:'/assets/audio/select.mp3'});assert.equal(response.statusCode,200);assert.equal(response.headers['content-type'],'audio/mpeg');assert.ok(response.rawPayload.length>1000);}finally{await app.close();if(oldRoot===undefined)delete process.env.WEB_ROOT;else process.env.WEB_ROOT=oldRoot;await rm(dir,{recursive:true,force:true});}
 });
-test('private membership, one-use invitations, recovery, four worker seats, durable accepted commands and restart',async()=>{
+test('private membership, one shared room code, recovery, four worker seats, durable accepted commands and restart',async()=>{
  const directory=await mkdtemp(join(tmpdir(),'petunya-integration-'));process.env.DATA_DIR=directory;const app=await createGameServer();
  try{
   assert.equal((await app.inject({method:'POST',url:'/api/campaigns',payload:{name:'Attack',map:'verdant_strait',faction:'verdant'}})).statusCode,403);
-  const created=await app.inject({method:'POST',url:'/api/campaigns',headers,payload:{name:'Four friends',map:'verdant_strait',faction:'verdant'}});assert.equal(created.statusCode,201);const campaignId=created.json().campaignId,recovery=created.json().recoveryCode,hostCookie=cookieHeader(created.headers['set-cookie']),cookies=[hostCookie];
-  for(const seatId of ['seat-2','seat-3','seat-4']) {const invitation=await app.inject({method:'POST',url:'/api/invitations',headers:{...headers,cookie:hostCookie},payload:{seatId},remoteAddress:seatId});assert.equal(invitation.statusCode,201);const token=new URL(invitation.json().url).searchParams.get('invite');const joined=await app.inject({method:'POST',url:'/api/join',headers,payload:{token},remoteAddress:seatId});assert.equal(joined.statusCode,200);cookies.push(cookieHeader(joined.headers['set-cookie']));assert.equal((await app.inject({method:'POST',url:'/api/join',headers,payload:{token},remoteAddress:seatId})).statusCode,403)}
+  const created=await app.inject({method:'POST',url:'/api/campaigns',headers,payload:{name:'Four friends',map:'verdant_strait',faction:'verdant'}});assert.equal(created.statusCode,201);const campaignId=created.json().campaignId,recovery=created.json().recoveryCode,roomCode=created.json().roomCode,hostCookie=cookieHeader(created.headers['set-cookie']),cookies=[hostCookie];assert.match(roomCode,/^[A-HJ-NP-Z2-9]{9}$/);
+  // A private room is closed to its id alone and to a wrong code; the one shared code seats every friend in turn.
+  assert.equal((await app.inject({method:'POST',url:'/api/rooms/join',headers,payload:{campaignId},remoteAddress:'stranger'})).statusCode,403);
+  assert.equal((await app.inject({method:'POST',url:'/api/rooms/join',headers,payload:{code:roomCode==='AAAAAAAAA'?'BBBBBBBBB':'AAAAAAAAA'},remoteAddress:'stranger'})).statusCode,403);
+  for(const seatId of ['seat-2','seat-3','seat-4']) {const joined=await app.inject({method:'POST',url:'/api/rooms/join',headers,payload:{code:roomCode.toLowerCase().replace(/(.{3})(?=.)/g,'$1 ')},remoteAddress:seatId});assert.equal(joined.statusCode,200);assert.equal(joined.json().seatId,seatId);assert.equal(joined.json().roomCode,roomCode);cookies.push(cookieHeader(joined.headers['set-cookie']))}
+  assert.equal((await app.inject({method:'POST',url:'/api/rooms/join',headers,payload:{code:roomCode},remoteAddress:'late'})).statusCode,409);
+  for(const removed of ['/api/invitations','/api/join'])assert.equal((await app.inject({method:'POST',url:removed,headers:{...headers,cookie:hostCookie},payload:{seatId:'seat-2',token:'x'},remoteAddress:'old-link'})).statusCode,404);
   const privateIdentity=JSON.parse(await readFile(join(directory,'identities.json'),'utf8'));assert.ok(!JSON.stringify(privateIdentity).includes(recovery));
   const room=app.rooms.get(campaignId)!;
   function call(type:string,data:Record<string,unknown>={}) {const requestId=randomUUID();return new Promise<any>((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('worker timeout')),10000);function listener(m:any){if(m.requestId===requestId){clearTimeout(timer);room.worker.off('message',listener);resolve(m.result??m.data)}}room.worker.on('message',listener);room.worker.postMessage({type,requestId,...data})})}
@@ -50,16 +55,15 @@ test('campaign presets persist and incompatible saves remain listed without bein
  }finally{await app.close();await rm(directory,{recursive:true,force:true})}
 });
 
-test('five-player worker campaigns invite all four other seats and solo campaigns reject invitations',async()=>{
+test('five-player worker campaigns seat all four other players by room code and solo campaigns have none',async()=>{
  const directory=await mkdtemp(join(tmpdir(),'dominion-five-')),previous=process.env.DATA_DIR;process.env.DATA_DIR=directory;const app=await createGameServer();
  try{
-  const created=await app.inject({method:'POST',url:'/api/campaigns',headers,payload:{name:'Five kingdoms',map:'five_sails',faction:'azure',mode:'multiplayer'}});assert.equal(created.statusCode,201);const cookie=cookieHeader(created.headers['set-cookie']);
+  const created=await app.inject({method:'POST',url:'/api/campaigns',headers,payload:{name:'Five kingdoms',map:'five_sails',faction:'azure',mode:'multiplayer'}});assert.equal(created.statusCode,201);const code=created.json().roomCode;
   for(const seatId of ['seat-2','seat-3','seat-4','seat-5']){
-   const invitation=await app.inject({method:'POST',url:'/api/invitations',headers:{...headers,cookie},payload:{seatId},remoteAddress:seatId});assert.equal(invitation.statusCode,201,seatId);
-   const token=new URL(invitation.json().url).searchParams.get('invite'),joined=await app.inject({method:'POST',url:'/api/join',headers,payload:{token},remoteAddress:seatId});assert.equal(joined.statusCode,200);assert.equal(joined.json().seatId,seatId);
+   const joined=await app.inject({method:'POST',url:'/api/rooms/join',headers,payload:{code},remoteAddress:seatId});assert.equal(joined.statusCode,200,seatId);assert.equal(joined.json().seatId,seatId);
   }
-  for(const seatId of ['seat-6','__proto__','constructor']){const invalid=await app.inject({method:'POST',url:'/api/invitations',headers:{...headers,cookie},payload:{seatId}});assert.equal(invalid.statusCode,409);}
-  const solo=await app.inject({method:'POST',url:'/api/campaigns',headers,payload:{name:'Solo kingdoms',map:'crown_seas',faction:'verdant',mode:'solo'}});assert.equal(solo.statusCode,201);
-  const response=await app.inject({method:'POST',url:'/api/invitations',headers:{...headers,cookie:cookieHeader(solo.headers['set-cookie'])},payload:{seatId:'seat-2'}});assert.equal(response.statusCode,409);
+  assert.equal((await app.inject({method:'POST',url:'/api/rooms/join',headers,payload:{code},remoteAddress:'sixth'})).statusCode,409);
+  const solo=await app.inject({method:'POST',url:'/api/campaigns',headers,payload:{name:'Solo kingdoms',map:'crown_seas',faction:'verdant',mode:'solo'}});assert.equal(solo.statusCode,201);assert.equal(solo.json().roomCode,undefined);
+  const response=await app.inject({method:'POST',url:'/api/rooms/join',headers,payload:{campaignId:solo.json().campaignId},remoteAddress:'solo-guest'});assert.equal(response.statusCode,409);
  }finally{await app.close();await rm(directory,{recursive:true,force:true});if(previous===undefined)delete process.env.DATA_DIR;else process.env.DATA_DIR=previous}
 });

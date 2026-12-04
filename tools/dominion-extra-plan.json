@@ -1,0 +1,184 @@
+[
+  {
+    "id": "cobblestone-pathway",
+    "source": "Meshy_AI_Cobblestone_Pathway_20251221_texture_remesh_tri.glb",
+    "target": 3000,
+    "textureSize": 1024,
+    "role": "bazaar-paving"
+  },
+  {
+    "id": "field-cannon",
+    "source": "Meshy_AI_Antique_Cannon_On_Wooden_Wheels_20261202_texture.glb",
+    "target": 6000,
+    "textureSize": 1024,
+    "role": "field_guns"
+  },
+  {
+    "id": "ironstone-outcrop",
+    "source": "Meshy_AI_Ironstone_Outcrop_20260825_texture.glb",
+    "target": 1200,
+    "textureSize": 1024,
+    "role": "ore-deposits",
+    "surfaceTexture": "apps/web/public/assets/dominion-extras/v1/ore-host.webp"
+  },
+  {
+    "id": "mossy-rock",
+    "source": "Meshy_AI_Mossy_Angular_Rock_20261120_image-to-3d-texture.glb",
+    "target": 450,
+    "textureSize": 1024,
+    "role": "scenery-rocks",
+    "surfaceTexture": "apps/web/public/assets/dominion-extras/v1/moss-host.webp"
+  },
+  {
+    "id": "tall-rock",
+    "source": "Meshy_AI_Tall_Rock_Formation_Mesh_20261101_texture.glb",
+    "target": 900,
+    "textureSize": 1024,
+    "role": "rock-variation"
+  },
+  {
+    "id": "timber-stone-well",
+    "source": "Meshy_AI_The_Well_of_Timber_and_Stone_20260730_texture.glb",
+    "target": 3500,
+    "textureSize": 1024,
+    "role": "well"
+  },
+  {
+    "id": "storage-shack",
+    "source": "Meshy_AI_wooden_storage_shack_stacked_crates_20260521_texture.glb",
+    "target": 12000,
+    "textureSize": 1024,
+    "role": "warehouse"
+  },
+  {
+    "id": "brick-factory",
+    "source": "Meshy_AI_Old_Brick_Factory_20261115_texture.glb",
+    "target": 16000,
+    "textureSize": 1024,
+    "role": "brick_kiln"
+  },
+  {
+    "id": "merchant-stall",
+    "source": "Meshy_AI_Rustic_Merchant_Stall_20260924_texture.glb",
+    "target": 8000,
+    "textureSize": 1024,
+    "role": "marketplace"
+  },
+  {
+    "id": "siege-cannon",
+    "source": "Meshy_AI_Industrial_Era_Field_Cannon_20260718_texture.glb",
+    "target": 6000,
+    "textureSize": 1024,
+    "role": "siege_battery"
+  },
+  {
+    "id": "harbor-warehouse",
+    "dir": "dominion-v2",
+    "source": "open-front-timber-hall.glb",
+    "target": 120000,
+    "textureSize": 1024,
+    "role": "harbor-warehouse",
+    "originalCatalog": "dominion-v2/model-catalog.json",
+    "originalFilename": "Meshy_AI_Timberhall_20261122_texture.glb"
+  },
+  {
+    "id": "harbor-crane",
+    "source": "Meshy_AI_Medieval_Crane_Construction_20261119_texture.glb",
+    "target": 7500,
+    "textureSize": 1024,
+    "role": "harbor-crane"
+  },
+  {
+    "id": "market-bounty",
+    "source": "Meshy_AI_Market_Bounty_20261116_texture.glb",
+    "target": 6000,
+    "textureSize": 1024,
+    "role": "bazaar-goods"
+  },
+  {
+    "id": "campfire-kitchen",
+    "source": "Meshy_AI_Campfire_Cooking_Setup_20260902_texture.glb",
+    "target": 4000,
+    "textureSize": 1024,
+    "role": "bazaar-cookfire"
+  },
+  {
+    "id": "timber-barn",
+    "source": "Meshy_AI_myrova_barn_20260904_image-to-3d-texture.glb",
+    "target": 12000,
+    "textureSize": 1024,
+    "role": "granary"
+  },
+  {
+    "id": "mine-entrance",
+    "source": "Meshy_AI_model_generate(1).glb",
+    "target": 9000,
+    "textureSize": 1024,
+    "role": "coal_mine"
+  },
+  {
+    "id": "stone-circle-patio",
+    "source": "Meshy_AI_Stone_Circle_Patio_20260727_texture.glb",
+    "target": 5000,
+    "textureSize": 1024,
+    "role": "plaza"
+  },
+  {
+    "id": "industrial-factory",
+    "source": "Meshy_AI_Un_grand_b\u00e2timent_d_usine_industriel_20260603_texture.glb",
+    "target": 16000,
+    "textureSize": 1024,
+    "role": "machine_works"
+  },
+  {
+    "id": "steamworks-terminal",
+    "source": "Meshy_AI_Steamworks_Terminal_20261116_texture.glb",
+    "target": 16000,
+    "textureSize": 1024,
+    "role": "freight_station"
+  },
+  {
+    "id": "signal-station",
+    "source": "Meshy_AI_Overgrown_Signal_Station_20260906_texture.glb",
+    "target": 12000,
+    "textureSize": 1024,
+    "role": "observatory"
+  },
+  {
+    "id": "fleur-belfry",
+    "source": "Meshy_AI_Fleur_de_Lis_Belfry_20260725_texture.glb",
+    "target": 10000,
+    "textureSize": 1024,
+    "role": "fire_station"
+  },
+  {
+    "id": "lanternlit-wooden-dock",
+    "dir": "harbor",
+    "source": "Meshy_AI_Lanternlit_Wooden_Dock_20261116_texture.glb",
+    "target": 45000,
+    "textureSize": 2048,
+    "role": "harbor-level-1-pier",
+    "originalCatalog": "harbor/model-catalog.json",
+    "originalFilename": "Meshy_AI_Lanternlit_Wooden_Dock_20261116_texture.glb"
+  },
+  {
+    "id": "lanternlit-harbor-pier",
+    "dir": "harbor",
+    "source": "Meshy_AI_Lanternlit_Harbor_Pier_20261021_texture_remesh_tri.glb",
+    "target": 30000,
+    "textureSize": 2048,
+    "role": "harbor-level-2-3-pier",
+    "originalCatalog": "harbor/model-catalog.json",
+    "originalFilename": "Meshy_AI_Lanternlit_Harbor_Pier_20261021_texture_remesh_tri.glb"
+  },
+  {
+    "id": "brickworks-port",
+    "dir": "harbor",
+    "source": "Meshy_AI_Brickworks_Factory_Station_20261115_texture.glb",
+    "target": 60000,
+    "textureSize": 2048,
+    "role": "harbor-level-3-station",
+    "originalCatalog": "harbor/model-catalog.json",
+    "originalFilename": "Meshy_AI_Brickworks_Factory_Station_20261115_texture.glb"
+  }
+]

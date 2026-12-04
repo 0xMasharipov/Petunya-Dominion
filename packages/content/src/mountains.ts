@@ -3,6 +3,8 @@ export interface Mountain extends Point {id:string;island:number;radius:number;h
 export const MOUNTAIN_CLEARANCE=8;
 /** Foothills are drawn this far beyond the rocky core, inside the strip where nothing may be built. */
 export const MOUNTAIN_FOOTHILLS=MOUNTAIN_CLEARANCE-1;
+/** Drawn summits reach this share of the nominal height, so slopes stay walkable to the eye. */
+export const MOUNTAIN_RELIEF_SCALE=.6;
 const cache=new Map<MapId,Mountain[]>();
 /** Exactly one summit per island on the current charts. Retired chart terrain is unchanged. */
 export function mountains(map:MapId):Mountain[]{
@@ -27,16 +29,17 @@ export function mountainRelief(map:MapId,x:number,y:number){
  // Bend the sampling position so that ridges wander instead of radiating like spokes.
  const warp=m.radius*.16,wx=x+(reliefNoise(x*.045,y*.045,seed+5)-.5)*warp*2,wy=y+(reliefNoise(x*.045+31,y*.045+17,seed+9)-.5)*warp*2;
  // The skirt rises gently from the plain and steepens towards the core.
- const skirt=Math.pow(1-r,1.7),edge=Math.min(1,(1-r)*4);
+ const skirt=Math.pow(1-r,1.25),edge=Math.min(1,(1-r)*3);
  let body=0;
  // The summit and its shoulders stand along one ridge line; the highest cone wins at each point, which leaves saddles between them.
  const axisX=Math.cos(m.phase),axisY=Math.sin(m.phase);
  // along the ridge, across it, height, reach
- for(const [along,across,height,reach] of [[.03,.05,1,.7],[-.43,-.08,.8,.52],[.45,.1,.7,.5]]){const px=m.x+(axisX*along-axisY*across)*m.radius,py=m.y+(axisY*along+axisX*across)*m.radius,d=Math.hypot(wx-px,wy-py)/(m.radius*reach);if(d<1)body=Math.max(body,height*Math.pow(1-d,1.4))}
+ for(const [along,across,height,reach] of [[.03,.05,1,.92],[-.5,-.1,.74,.7],[.52,.14,.62,.66],[.1,-.55,.5,.5]]){const px=m.x+(axisX*along-axisY*across)*m.radius,py=m.y+(axisY*along+axisX*across)*m.radius,d=Math.hypot(wx-px,wy-py)/(m.radius*reach);if(d<1)body=Math.max(body,height*(1-d*d)*(1-d*d)*(.55+.45*(1-d)))}
  const spurs=ridged(wx/m.radius*2.6+seed*.01,wy/m.radius*2.6,seed),crags=ridged(wx/m.radius*7.3,wy/m.radius*7.3,seed+71);
  // Spurs dominate the middle slopes, fine crags roughen everything above the foothills, and gullies cut between the spurs.
- const relief=skirt*.3+body*.62+spurs*skirt*.56*(1-body*.3)+crags*.08*Math.min(1,skirt*2.6)-(1-spurs)*skirt*(1-skirt)*.2;
- return Math.max(0,m.height*relief*edge);
+ const relief=skirt*.3+body*.52+spurs*skirt*.56*(1-body*.3)+crags*.1*Math.min(1,skirt*2.6)-(1-spurs)*skirt*(1-skirt)*.24;
+ // A broad massif rather than a needle: the same footprint carries about three fifths of the old height.
+ return Math.max(0,m.height*MOUNTAIN_RELIEF_SCALE*relief*edge);
 }
 /** Five marked mining aprons surround the same mountain, outside its protected perimeter. A campaign seed turns the ring and reorders the ores. */
 export function mountainDeposits(map:MapId,seed=0){return mountains(map).flatMap(m=>{

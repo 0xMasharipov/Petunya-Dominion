@@ -8,7 +8,7 @@ export const MILITARY_STYLES:Record<string,MilitaryStyle>={
  engineers:{hat:'cap',weapon:'tools',coat:'#a58b61',straps:'#593f2c',backpack:true,mounted:false,count:6,spacing:.5},
  dragoons:{hat:'helmet',weapon:'carbine',straps:'#decba5',backpack:false,mounted:true,count:4,spacing:.9},
  mounted_guard:{hat:'helmet',weapon:'sabre',straps:'#c6a55d',backpack:false,mounted:true,count:4,spacing:.94,plume:true},
- field_guns:{hat:'kepi',weapon:'ramrod',straps:'#9a8062',backpack:false,mounted:false,count:4,spacing:.65},
- siege_battery:{hat:'cap',weapon:'ramrod',coat:'#757b76',straps:'#9a8062',backpack:false,mounted:false,count:4,spacing:.8},
- armored_howitzer:{hat:'helmet',weapon:'ramrod',coat:'#5e6b6a',straps:'#685c4b',backpack:false,mounted:false,count:4,spacing:.85}
+ field_guns:{hat:'kepi',weapon:'ramrod',straps:'#9a8062',backpack:false,mounted:false,count:4,spacing:.32},
+ siege_battery:{hat:'cap',weapon:'ramrod',coat:'#757b76',straps:'#9a8062',backpack:false,mounted:false,count:4,spacing:.4},
+ armored_howitzer:{hat:'helmet',weapon:'ramrod',coat:'#5e6b6a',straps:'#685c4b',backpack:false,mounted:false,count:4,spacing:.45}
 };

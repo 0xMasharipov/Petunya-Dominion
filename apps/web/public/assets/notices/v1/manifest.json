@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "provider": "Pollinations",
+  "model": "z-image-turbo",
+  "note": "Generated medallions; generation briefs are in tools/generate-notice-art.mjs, raw masters stay in ignored local files, no credentials are shipped.",
+  "images": [
+    {
+      "id": "treaty",
+      "path": "/assets/notices/v1/treaty.webp",
+      "bytes": 8328,
+      "sha256": "5e4981f24b10b02c78e6d3acaa83821e63caa557599a4ea2fd3f420de81dad9a"
+    },
+    {
+      "id": "alliance",
+      "path": "/assets/notices/v1/alliance.webp",
+      "bytes": 8612,
+      "sha256": "85e201c9052f3d7d4244faa722dc06a68893e0d472159b36e11e22b63066dfd5"
+    },
+    {
+      "id": "trade",
+      "path": "/assets/notices/v1/trade.webp",
+      "bytes": 8074,
+      "sha256": "7732c9e19a886ae2c72cfd18e2c7508ddf22c1cbcd2d7c2c1d053ca0ecba7a47"
+    },
+    {
+      "id": "war",
+      "path": "/assets/notices/v1/war.webp",
+      "bytes": 7820,
+      "sha256": "7fad1e2cd611b2e1af2bd165e2da86840c47148c14de1836c7f610ae73933959"
+    },
+    {
+      "id": "peace",
+      "path": "/assets/notices/v1/peace.webp",
+      "bytes": 8740,
+      "sha256": "05ad010432661a2893172cea80c64d6ce91192f3d568255eb478b164a7d90b7c"
+    },
+    {
+      "id": "treasury",
+      "path": "/assets/notices/v1/treasury.webp",
+      "bytes": 7702,
+      "sha256": "6949041eabe25fb71cb73e8985c175f1154f41e1a3663851898c3f17abd4aa5c"
+    },
+    {
+      "id": "tax",
+      "path": "/assets/notices/v1/tax.webp",
+      "bytes": 7274,
+      "sha256": "72d7e13fde752ebbb7d97f0811e06dc87517850f39ba758a1054fe0216537fce"
+    },
+    {
+      "id": "mint",
+      "path": "/assets/notices/v1/mint.webp",
+      "bytes": 7836,
+      "sha256": "dd76816e045f27374cff00f31d771ef919642a7aa1a8c0db8d1dd6f1bff5f0cc"
+    },
+    {
+      "id": "grant",
+      "path": "/assets/notices/v1/grant.webp",
+      "bytes": 9072,
+      "sha256": "37385253c7acc1278c9eab18fbe94006e04fb99e11207fa99833202df9d2bdbd"
+    },
+    {
+      "id": "loan",
+      "path": "/assets/notices/v1/loan.webp",
+      "bytes": 6864,
+      "sha256": "6b849b04053981357dacf8c8c34ba2de8a13779229b07c9fe42ed824180dc481"
+    },
+    {
+      "id": "wages",
+      "path": "/assets/notices/v1/wages.webp",
+      "bytes": 7536,
+      "sha256": "f25353b3895d53ec0adf1a64b4d9d202f9340743126fee4f2eb8b6df7443c61e"
+    },
+    {
+      "id": "festival",
+      "path": "/assets/notices/v1/festival.webp",
+      "bytes": 7844,
+      "sha256": "e8677ca3e3c565f2148d34a6e303d5543cf767d81083d9cb4d153e9c650143bc"
+    },
+    {
+      "id": "unrest",
+      "path": "/assets/notices/v1/unrest.webp",
+      "bytes": 8742,
+      "sha256": "0f02fdc0504455adafa7a70beef75e4875eb83311a2682abbf970f0fe986dca1"
+    },
+    {
+      "id": "pirates",
+      "path": "/assets/notices/v1/pirates.webp",
+      "bytes": 7492,
+      "sha256": "a543c26daa06853692873d437fa4bce624c71decf0a385c0d4a609681654dc4f"
+    },
+    {
+      "id": "harbor",
+      "path": "/assets/notices/v1/harbor.webp",
+      "bytes": 6476,
+      "sha256": "0e9598f9da16419d2dcf63bffb4f59037cd1d5d23b081b3c4e4145ba29635cce"
+    },
+    {
+      "id": "discovery",
+      "path": "/assets/notices/v1/discovery.webp",
+      "bytes": 6440,
+      "sha256": "ae0a2cb76da7838521148a858671b4af0c19e5606f5e8a16b5c039c2243001fa"
+    },
+    {
+      "id": "storm",
+      "path": "/assets/notices/v1/storm.webp",
+      "bytes": 9024,
+      "sha256": "5507fc4e850ffe82190c36303edf6537d869e15a7daa1af3f22b6ddc65d25924"
+    },
+    {
+      "id": "spy",
+      "path": "/assets/notices/v1/spy.webp",
+      "bytes": 8480,
+      "sha256": "d9079ae3168c199433d87f204b29eec0d75125d8172bc9c09ee9f79e7010eec1"
+    },
+    {
+      "id": "guide",
+      "path": "/assets/notices/v1/guide.webp",
+      "bytes": 7364,
+      "sha256": "7f53c576730902342d0797d4e4174c55bde1616271d0a6d027987f7a290b191f"
+    },
+    {
+      "id": "homes",
+      "path": "/assets/notices/v1/homes.webp",
+      "bytes": 6366,
+      "sha256": "87411938887fdb5965bfb9176b1804b15dc14508db28eced5f559177443e5b9d"
+    },
+    {
+      "id": "roads",
+      "path": "/assets/notices/v1/roads.webp",
+      "bytes": 8664,
+      "sha256": "0435a3658dbe11d868266634ef70608ed9bb47bd288506046a9cd4a259ca2f3a"
+    },
+    {
+      "id": "food",
+      "path": "/assets/notices/v1/food.webp",
+      "bytes": 9506,
+      "sha256": "58bda56c3d958eb18295dad15458d7eb2e78074dd0cfa45076ee858aa48211b5"
+    },
+    {
+      "id": "timber",
+      "path": "/assets/notices/v1/timber.webp",
+      "bytes": 7242,
+      "sha256": "175b6696d2f0614b9b7e820437f8449a01a073425b5c21a92e13dd77dfc4a7bb"
+    },
+    {
+      "id": "army",
+      "path": "/assets/notices/v1/army.webp",
+      "bytes": 7106,
+      "sha256": "54b0851f4655cffa58867745ca25f8c118f86d836490528b062d31054dbc0e80"
+    }
+  ]
+}

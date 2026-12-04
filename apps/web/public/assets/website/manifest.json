@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "newGeneration": false,
+  "assets": [
+    {
+      "id": "harbor-480",
+      "path": "/assets/website/shots/harbor-480.webp",
+      "sha256": "6d206bb54f58b7a84bd439c6a08165effb0f17c356af894d1454bb96396064c6",
+      "bytes": 20090,
+      "sourceSha256": "e959bcef7626115f1619892aa0d17862ad0a1b329d6002e8a7faca48b4adfe5e",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "harbor-960",
+      "path": "/assets/website/shots/harbor-960.webp",
+      "sha256": "7b1ea99396caeda594e2d2c7d3fdc61d3b5c43b195c6a73e1cf503ee0389ddbf",
+      "bytes": 72910,
+      "sourceSha256": "e959bcef7626115f1619892aa0d17862ad0a1b329d6002e8a7faca48b4adfe5e",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "harbor-1920",
+      "path": "/assets/website/shots/harbor-1920.webp",
+      "sha256": "65f028ee19db1cea285a2077ee542cbafcbaabe10a108affb88f4d6b9a81c8b3",
+      "bytes": 242726,
+      "sourceSha256": "e959bcef7626115f1619892aa0d17862ad0a1b329d6002e8a7faca48b4adfe5e",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "town-480",
+      "path": "/assets/website/shots/town-480.webp",
+      "sha256": "6f1a3e2eef08fabe52e53e8cd2c26375f3c481db9b28aa6b28e77461c54e8faf",
+      "bytes": 28166,
+      "sourceSha256": "c690e7d5f4a9ce54de44e5358b0d5e16c201e32d31fe25bf7507ae40660f86e1",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "town-960",
+      "path": "/assets/website/shots/town-960.webp",
+      "sha256": "a4c9e47061e0a38a9140539938be2f12e08c00a2be0d69207fac3558fd6f4bd9",
+      "bytes": 118930,
+      "sourceSha256": "c690e7d5f4a9ce54de44e5358b0d5e16c201e32d31fe25bf7507ae40660f86e1",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "town-1920",
+      "path": "/assets/website/shots/town-1920.webp",
+      "sha256": "87f0d6a8baea1876a81ae41354c3e09e7fa20742fc6ff2715d4c1a4ede95c285",
+      "bytes": 434478,
+      "sourceSha256": "c690e7d5f4a9ce54de44e5358b0d5e16c201e32d31fe25bf7507ae40660f86e1",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "mountain-480",
+      "path": "/assets/website/shots/mountain-480.webp",
+      "sha256": "92a910e5cecea16c171461b11877aff6683966e6ccfbc92b66bc3f5ea057b721",
+      "bytes": 22618,
+      "sourceSha256": "7768d3c9103fff4fbf6529f5cfc0687321ffa0c327b8466547c6e8f059593834",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "mountain-960",
+      "path": "/assets/website/shots/mountain-960.webp",
+      "sha256": "ed16322af16a92d4e09109de99410a7fe4290240fdf481d82c080bba33535d31",
+      "bytes": 100128,
+      "sourceSha256": "7768d3c9103fff4fbf6529f5cfc0687321ffa0c327b8466547c6e8f059593834",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "mountain-1920",
+      "path": "/assets/website/shots/mountain-1920.webp",
+      "sha256": "5fc9aea8d50875f2371e7ea3dd8164111bbf97aed62738bc4fa244425672d15a",
+      "bytes": 426094,
+      "sourceSha256": "7768d3c9103fff4fbf6529f5cfc0687321ffa0c327b8466547c6e8f059593834",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "winter-480",
+      "path": "/assets/website/shots/winter-480.webp",
+      "sha256": "f4673bcd61434ba1d3502e1214965f992f3e53c6d7022cd90ef0407a746dfc87",
+      "bytes": 26680,
+      "sourceSha256": "dd3a302d54385328bc073be25d5917430259bba24d997c3c9e79dc821d04ffc2",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "winter-960",
+      "path": "/assets/website/shots/winter-960.webp",
+      "sha256": "569e184f6bc79060e92e3b6cb4b9931f3f74d0a67b816dce0598747ca3c08726",
+      "bytes": 90866,
+      "sourceSha256": "dd3a302d54385328bc073be25d5917430259bba24d997c3c9e79dc821d04ffc2",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "winter-1920",
+      "path": "/assets/website/shots/winter-1920.webp",
+      "sha256": "38d216b8756d5f1c2272aa33a5cad61fbab0e2905dcbfed765bd4d265e74478a",
+      "bytes": 294844,
+      "sourceSha256": "dd3a302d54385328bc073be25d5917430259bba24d997c3c9e79dc821d04ffc2",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "coast-480",
+      "path": "/assets/website/shots/coast-480.webp",
+      "sha256": "d377c8c5ed4113586491db6c32d50887104db2943ae1b27c4ba8444b58f421a0",
+      "bytes": 18228,
+      "sourceSha256": "481c78cbda14ef9f3f76c589a09f2de9c3b3b0fc804c9ae9afe7b8c91ab5e3be",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "coast-960",
+      "path": "/assets/website/shots/coast-960.webp",
+      "sha256": "05b558396e8158498c1e3d29a596e594b1311d8e2818ee720f1ef817beff2953",
+      "bytes": 75622,
+      "sourceSha256": "481c78cbda14ef9f3f76c589a09f2de9c3b3b0fc804c9ae9afe7b8c91ab5e3be",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "coast-1920",
+      "path": "/assets/website/shots/coast-1920.webp",
+      "sha256": "3e46b3f11e0df0ce13b1a82135a63e701bfb3e151dff7bd30610dd0e5ccac214",
+      "bytes": 307364,
+      "sourceSha256": "481c78cbda14ef9f3f76c589a09f2de9c3b3b0fc804c9ae9afe7b8c91ab5e3be",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "herd-480",
+      "path": "/assets/website/shots/herd-480.webp",
+      "sha256": "358949e6b05bae793795bdfc37166b4d66d047b609d172e9270fbbf515ad88f4",
+      "bytes": 22948,
+      "sourceSha256": "44d463759781316cc74e9a44ebc501b7f386f00a9bdfb05821fc5c906afbbbeb",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "herd-960",
+      "path": "/assets/website/shots/herd-960.webp",
+      "sha256": "7f30924d84f838dd48b0e0e27798c772d53fa3855e829beb515fd162e0c0df8c",
+      "bytes": 95424,
+      "sourceSha256": "44d463759781316cc74e9a44ebc501b7f386f00a9bdfb05821fc5c906afbbbeb",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "herd-1920",
+      "path": "/assets/website/shots/herd-1920.webp",
+      "sha256": "f9ef04cb94ff61518a5f6940c5b6faf562b3e698e105664dea8257ada054a7e6",
+      "bytes": 377232,
+      "sourceSha256": "44d463759781316cc74e9a44ebc501b7f386f00a9bdfb05821fc5c906afbbbeb",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "interface-480",
+      "path": "/assets/website/shots/interface-480.webp",
+      "sha256": "333857d60730d7dfa83d82fe91d7e9caba88f850cf5da938dbc0005058cb8de5",
+      "bytes": 30726,
+      "sourceSha256": "5cfdd7b70f584b4ef387c93faf2e5d5ebc83319240040d3fbad05cf8d32a11d6",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "interface-960",
+      "path": "/assets/website/shots/interface-960.webp",
+      "sha256": "ded030f8b25a37e9f18414660a3cfb1307d5f66980c0aa3495ed2450ebb48bda",
+      "bytes": 123656,
+      "sourceSha256": "5cfdd7b70f584b4ef387c93faf2e5d5ebc83319240040d3fbad05cf8d32a11d6",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "interface-1920",
+      "path": "/assets/website/shots/interface-1920.webp",
+      "sha256": "592c8794fbace44f456e84bada4896bc99b1a3bd97a28b23f776db8120ee916d",
+      "bytes": 444354,
+      "sourceSha256": "5cfdd7b70f584b4ef387c93faf2e5d5ebc83319240040d3fbad05cf8d32a11d6",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "festival-480",
+      "path": "/assets/website/shots/festival-480.webp",
+      "sha256": "c4775e30452169700bbd6e386ecac78aacd7ea546b39dd76ca29e7e6b86ab139",
+      "bytes": 24132,
+      "sourceSha256": "27ba9fd4e283e6d805a44a2cade4beb90f399d394c1d7065f45d7ecee6d37dd3",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "festival-960",
+      "path": "/assets/website/shots/festival-960.webp",
+      "sha256": "75a61f35e59cdc3b15a100722d0057cc70ec2bd61cd3b9c5bc45f6dae0dbd67d",
+      "bytes": 99348,
+      "sourceSha256": "27ba9fd4e283e6d805a44a2cade4beb90f399d394c1d7065f45d7ecee6d37dd3",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "festival-1920",
+      "path": "/assets/website/shots/festival-1920.webp",
+      "sha256": "7f90d8a3932b762a900e7f3bc79f97fe7a3ef239dcdc4b4d21a020d18e3e82d1",
+      "bytes": 374000,
+      "sourceSha256": "27ba9fd4e283e6d805a44a2cade4beb90f399d394c1d7065f45d7ecee6d37dd3",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "fortress-480",
+      "path": "/assets/website/shots/fortress-480.webp",
+      "sha256": "faa52f95b3479eef972e27f06e9fa5a770a5a54ed66f9b79e20fd1882489d44a",
+      "bytes": 13296,
+      "sourceSha256": "9ff3a20151009e192e9c6d4140ffa313ed97fc23edfd6f31ed1e795b0365aec0",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "fortress-960",
+      "path": "/assets/website/shots/fortress-960.webp",
+      "sha256": "1f10a5c2eb8dac9767a30c80e07f5fcbe0fd1016d40e1510814e8ce032ada1c6",
+      "bytes": 43820,
+      "sourceSha256": "9ff3a20151009e192e9c6d4140ffa313ed97fc23edfd6f31ed1e795b0365aec0",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "fortress-1920",
+      "path": "/assets/website/shots/fortress-1920.webp",
+      "sha256": "9363be8f92c5bde5414696e8ae41f355d541d069dc52e7bf7a43de5ebd6063df",
+      "bytes": 127192,
+      "sourceSha256": "9ff3a20151009e192e9c6d4140ffa313ed97fc23edfd6f31ed1e795b0365aec0",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "military-480",
+      "path": "/assets/website/shots/military-480.webp",
+      "sha256": "1814ccfd7ea2a8671d250b5cf3c3b419ab21e0c65489dacc6d23bf73f1eeba48",
+      "bytes": 25576,
+      "sourceSha256": "23fcb2d046746b0f0b7915cee8ba842e2a8eafd76c2e7bf28121b146eabb0087",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "military-960",
+      "path": "/assets/website/shots/military-960.webp",
+      "sha256": "0c2b68ec0630faab7f92dd239e274b84caada32148292629e00e6253c7c8fba7",
+      "bytes": 103546,
+      "sourceSha256": "23fcb2d046746b0f0b7915cee8ba842e2a8eafd76c2e7bf28121b146eabb0087",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "military-1920",
+      "path": "/assets/website/shots/military-1920.webp",
+      "sha256": "728cc04848997f0050bf25adc91da8a8f19670ba366d13f5ac833d2963a0b4a7",
+      "bytes": 399510,
+      "sourceSha256": "23fcb2d046746b0f0b7915cee8ba842e2a8eafd76c2e7bf28121b146eabb0087",
+      "source": "In-game client render of a curated local review campaign; no generated screenshot"
+    },
+    {
+      "id": "platform-windows",
+      "path": "/assets/website/platform-windows.webp",
+      "sha256": "98efa986bd53fc014ccd7ffc42b4b886aab827828a010453d58b3dbd6e687230",
+      "sourceSha256": "4c3eb05bcce896460dcd6d3932181941284acd5120883a4ce7f225886042ad96",
+      "bytes": 18152,
+      "source": "Existing generated Pollinations z-image-turbo medallion; raw master retained locally; no new generation for this refresh"
+    },
+    {
+      "id": "platform-linux",
+      "path": "/assets/website/platform-linux.webp",
+      "sha256": "f9f1b3bb7bfeec187726fa0a0b0f450e7f06c258561b38c627e538bec9cf63ac",
+      "sourceSha256": "46bfd880a7e775b51b20643ecfce97bb523c6a064f2c2c36461eb3709a87d9ec",
+      "bytes": 16358,
+      "source": "Existing generated Pollinations z-image-turbo medallion; raw master retained locally; no new generation for this refresh"
+    },
+    {
+      "id": "platform-macos",
+      "path": "/assets/website/platform-macos.webp",
+      "sha256": "f71267a0ef0d9b3d5f44a991f9d5bb1ef17da1f4119de93743e83dc253b10dba",
+      "sourceSha256": "23476d084089910a7c8511a659c9c642638d2aa476cd343f8377e4077641d71a",
+      "bytes": 23832,
+      "source": "Existing generated Pollinations z-image-turbo medallion; raw master retained locally; no new generation for this refresh"
+    },
+    {
+      "id": "unit-frigate",
+      "path": "/assets/website/units/frigate.webp",
+      "sha256": "1b6f267094aadf3846486978a067cadb9a115f12ac1f44af9c306bd88db89b2e",
+      "bytes": 7472,
+      "sourceSha256": "279c1142e023849d35bdc49fad482014b209239e4ebd140fcfd6d9f67b1ce0a2",
+      "source": "Derived from the current in-game military portrait; original provenance in assets/military/v1/manifest.json"
+    },
+    {
+      "id": "unit-line_infantry",
+      "path": "/assets/website/units/line_infantry.webp",
+      "sha256": "7e79a8c8c9dc1394e9e5df5f88e8f82ef3081265959d707bc155b562c45e7095",
+      "bytes": 4778,
+      "sourceSha256": "bf14b29eae6e27c82fc205d55689cb8c447261acc9163116fa7b58ba543a87eb",
+      "source": "Derived from the current in-game military portrait; original provenance in assets/military/v1/manifest.json"
+    },
+    {
+      "id": "unit-dragoons",
+      "path": "/assets/website/units/dragoons.webp",
+      "sha256": "9306d50e830421ff7562f935f194825199bae5aefdbe150dc1c8567030f5f79f",
+      "bytes": 6340,
+      "sourceSha256": "8dfb0ab59c0ade1fa2ba4dcb405b7f4fe5cb943dc8eab02774f2bfb8adb58567",
+      "source": "Derived from the current in-game military portrait; original provenance in assets/military/v1/manifest.json"
+    },
+    {
+      "id": "unit-field_guns",
+      "path": "/assets/website/units/field_guns.webp",
+      "sha256": "dd503cb5be423124f821c4ddb0b82ec68f7306a3d5de99b6789587e422f845a7",
+      "bytes": 3410,
+      "sourceSha256": "dc6aa4f818cbc2615af1733808d771edacc40dfba4e43360e7aad68e0e92f98a",
+      "source": "Derived from the current in-game military portrait; original provenance in assets/military/v1/manifest.json"
+    },
+    {
+      "id": "unit-siege_battery",
+      "path": "/assets/website/units/siege_battery.webp",
+      "sha256": "ad323c86f79c259e2b63786bbe4f1a59db5b377398424973714f403b319d975e",
+      "bytes": 5032,
+      "sourceSha256": "9d6f73efd54ed820e9dc950ef18f01c4793f12a5c8090126e66e9b4bdb35466a",
+      "source": "Derived from the current in-game military portrait; original provenance in assets/military/v1/manifest.json"
+    },
+    {
+      "id": "unit-rifle_company",
+      "path": "/assets/website/units/rifle_company.webp",
+      "sha256": "37b0eaa6c363d3029d159f02aad226593a330503f0223b293e9e17a90301bcb3",
+      "bytes": 3750,
+      "sourceSha256": "e9355963fc8b2af1d9e697a5636185a86f65614c7b20643ac52e2ae053a4d5ff",
+      "source": "Derived from the current in-game military portrait; original provenance in assets/military/v1/manifest.json"
+    },
+    {
+      "id": "unit-ironclad",
+      "path": "/assets/website/units/ironclad.webp",
+      "sha256": "bb5c791bdf85d0c6a6dc65af5d1625bf50d9aa251d373984314f5a868911624e",
+      "bytes": 4712,
+      "sourceSha256": "b79fab661b5aa170729773e2f98cc65dca8de0a40c47b62c87e1368ab440dee2",
+      "source": "Derived from the current in-game military portrait; original provenance in assets/military/v1/manifest.json"
+    },
+    {
+      "id": "unit-militia",
+      "path": "/assets/website/units/militia.webp",
+      "sha256": "b7d42754056d483516e9f83781519d84d4aca4441208b5d42a5548a8b5a4de56",
+      "bytes": 4520,
+      "sourceSha256": "4402741e448697a67052ae25ba7304ec5569ed12326441ae715f608f6990ccb4",
+      "source": "Derived from the current in-game military portrait; original provenance in assets/military/v1/manifest.json"
+    }
+  ]
+}

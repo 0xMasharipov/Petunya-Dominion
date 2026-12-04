@@ -1,13 +1,16 @@
+import {ADULT_HEIGHT} from './visualScale.ts';
 import {MILITARY_STYLES} from './militaryStyles.ts';
 import * as THREE from 'three';
 import {isLand,type Point} from '../../../../packages/content/src/maps.ts';
+import {campaignLakes,lakeAt} from '../../../../packages/content/src/lakes.ts';
+import {BUILDINGS} from '../../../../packages/content/src/index.ts';
 import {buildingTransform} from '../../../../packages/simulation/src/planning.ts';
 import {isRoad} from '../../../../packages/simulation/src/roads.ts';
 import type {PlayerView} from '../../../../packages/simulation/src/types.ts';
 
 // Keep a standing adult comfortably below the smallest cottage lintel.
-export const PERSON_SCALE=.19;
-export const PERSON_VISUAL_REVISION='village-scale-r3';
+export const PERSON_SCALE=ADULT_HEIGHT/2.3;
+export const PERSON_VISUAL_REVISION='village-scale-r4';
 interface Part {mesh:THREE.InstancedMesh;x:number;y:number;z:number;arm?:number;leg?:number}
 /** One instanced draw per body part for the whole crowd, with shared geometry. */
 export class PeopleBatch {
@@ -44,12 +47,12 @@ export class PeopleBatch {
   }else add(new THREE.BoxGeometry(.38,.52,.035),'#e2d0a3',0,.99,.28);
  }
  begin(count:number){for(const {mesh} of this.parts)mesh.count=Math.min(count,this.capacity)}
- person(index:number,x:number,y:number,z:number,yaw:number,time:number,moving:boolean,variant:number,uniform:string){
+ person(index:number,x:number,y:number,z:number,yaw:number,time:number,moving:boolean,variant:number,uniform:string,celebrating=false){
   if(index>=this.capacity)return;
   const stride=moving?Math.sin(time*7+variant)*.56:Math.sin(time*1.8+variant)*.025;
   this.body.position.set(x,y+(moving?Math.abs(Math.sin(time*7+variant))*.045*PERSON_SCALE:0),z);this.body.rotation.set(0,yaw,0);this.body.scale.setScalar(PERSON_SCALE*(.88+(variant%3)*.06));this.body.updateMatrix();
   for(let p=0;p<this.parts.length;p++){
-   const part=this.parts[p];this.pose.position.set(part.x,part.y,part.z);this.pose.rotation.set(part.arm?-stride*part.arm:part.leg?stride*part.leg:0,0,0);this.pose.updateMatrix();this.matrix.multiplyMatrices(this.body.matrix,this.pose.matrix);part.mesh.setMatrixAt(index,this.matrix);
+   const part=this.parts[p];this.pose.position.set(part.x,part.y,part.z);this.pose.rotation.set(part.arm?-stride*part.arm:part.leg?stride*part.leg:0,0,celebrating&&part.arm?-part.arm*(1.1+.2*Math.sin(time*3+variant)):0);this.pose.updateMatrix();this.matrix.multiplyMatrices(this.body.matrix,this.pose.matrix);part.mesh.setMatrixAt(index,this.matrix);
    if(p===0||part.arm){this.color.set(this.soldiers?(MILITARY_STYLES[this.role]?.coat??uniform):['#947958','#6b8a7a','#a8664c','#75869a','#c4ae77'][variant%5]);part.mesh.setColorAt(index,this.color)}
    if(p===1){this.color.set(['#d6a47b','#b77d57','#e2ba91','#916443'][variant%4]);part.mesh.setColorAt(index,this.color)}
   }
@@ -57,40 +60,52 @@ export class PeopleBatch {
  finish(){for(const {mesh} of this.parts){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}}
 }
 
-export interface VillagerRoute {id:string;points:Point[];variant:number}
-/** Cosmetic residents use walkable tiles; roads are preferred and buildings/water are excluded. */
+export interface VillagerRoute {id:string;points:Point[];variant:number;purpose?:'shopping'|'work'|'social'|'stroll';destinationId?:string;pause?:number}
+/** Cosmetic errands use reachable roads and open market aisles; they never change simulation residents. */
 export function villagerRoutes(view:PlayerView,limit=72):VillagerRoute[]{
- const blocked=new Set<string>(),roads=new Set<string>(),tile=(p:Point)=>`${p.x},${p.y}`;
- for(const b of view.buildings){
-  if(b.health<=0)continue;
+ const blocked=new Set<string>(),roads=new Set<string>(),tile=(p:Point)=>`${p.x},${p.y}`,lakes=campaignLakes(view.config);
+ const live=view.buildings.filter(b=>b.health>0),around=(b:typeof live[number])=>{const d=buildingTransform(b),points:Point[]=[];
+  if(b.kind==='bazaar_square'&&!b.construction){if(b.orientation){for(let y=b.y+1;y<b.y+d.depth-1;y++)points.push({x:b.x+Math.floor(d.width/2)-1,y},{x:b.x+Math.floor(d.width/2),y})}else for(let x=b.x+1;x<b.x+d.width-1;x++)points.push({x,y:b.y+Math.floor(d.depth/2)-1},{x,y:b.y+Math.floor(d.depth/2)});return points}
+  for(let x=b.x-1;x<=b.x+d.width;x++)points.push({x,y:b.y-1},{x,y:b.y+d.depth});
+  for(let y=b.y;y<b.y+d.depth;y++)points.push({x:b.x-1,y},{x:b.x+d.width,y});return points;
+ };
+ for(const b of live){
   if(isRoad(b.kind)){if(!b.construction)roads.add(tile(b));continue}
-  const d=buildingTransform(b);for(let y=b.y;y<b.y+d.depth;y++)for(let x=b.x;x<b.x+d.width;x++)blocked.add(`${x},${y}`);
- }
- const routes:VillagerRoute[]=[];
- const homes=view.buildings.filter(b=>b.nationId===view.nation.id&&b.kind==='residence'&&b.residents>0&&!b.construction&&b.health>0);
- // Round-robin homes so the visual budget covers every district fairly.
- for(let round=0;round<4&&routes.length<limit;round++)for(const home of homes){
-  if(routes.length>=limit)break;if(round>=Math.ceil(home.residents/6))continue;
-  const dims=buildingTransform(home),candidates:Point[]=[];
-  for(let x=home.x-1;x<=home.x+dims.width;x++){candidates.push({x,y:home.y-1},{x,y:home.y+dims.depth})}
-  for(let y=home.y;y<home.y+dims.depth;y++)candidates.push({x:home.x-1,y},{x:home.x+dims.width,y});
-  const walkable=(p:Point)=>!blocked.has(tile(p))&&isLand(view.config.map,p.x+.5,p.y+.5);
-  const available=candidates.filter(walkable).sort((a,b)=>Number(roads.has(tile(b)))-Number(roads.has(tile(a))));
-  const start=available[round%Math.max(1,available.length)];if(!start)continue;
-  const path=[start],seen=new Set([tile(start)]);let current=start;
-  for(let step=0;step<28;step++){
-   const next=[{x:current.x+1,y:current.y},{x:current.x,y:current.y+1},{x:current.x-1,y:current.y},{x:current.x,y:current.y-1}]
-    .filter(p=>walkable(p)&&!seen.has(tile(p))&&Math.hypot(p.x-home.x,p.y-home.y)<18)
-    .sort((a,b)=>Number(roads.has(tile(b)))-Number(roads.has(tile(a)))||((a.x*13+a.y*7+round)%11)-((b.x*13+b.y*7+round)%11));
-   if(!next.length)break;current=next[0];path.push(current);seen.add(tile(current));
+  const d=buildingTransform(b);for(let y=b.y;y<b.y+d.depth;y++)for(let x=b.x;x<b.x+d.width;x++){
+   const aisle=b.kind==='bazaar_square'&&!b.construction&&(b.orientation?(x-b.x===Math.floor(d.width/2)-1||x-b.x===Math.floor(d.width/2)):(y-b.y===Math.floor(d.depth/2)-1||y-b.y===Math.floor(d.depth/2)));
+   if(!aisle)blocked.add(`${x},${y}`);
   }
-  routes.push({id:`${home.id}:${round}`,points:path.map(p=>({x:p.x+.5,y:p.y+.5})),variant:routes.length});
+ }
+ const walkable=(p:Point)=>!blocked.has(tile(p))&&isLand(view.config.map,p.x+.5,p.y+.5)&&!lakeAt(lakes,{x:p.x+.5,y:p.y+.5},.2);
+ const routes:VillagerRoute[]=[],homes=live.filter(b=>b.nationId===view.nation.id&&b.kind==='residence'&&b.residents>0&&!b.construction);
+ const services=live.filter(b=>b.nationId===view.nation.id&&b.kind!=='residence'&&!isRoad(b.kind)&&!b.construction&&b.enabled);
+ for(let round=0;round<4&&routes.length<limit;round++)for(const home of homes){
+  if(routes.length>=limit)break;if(round>=Math.ceil(home.residents/4))continue;
+  const starts=around(home).filter(walkable).sort((a,b)=>Number(roads.has(tile(b)))-Number(roads.has(tile(a)))),start=starts[round%Math.max(1,starts.length)];if(!start)continue;
+  const purpose:VillagerRoute['purpose']=round%3===0?'shopping':round%3===1?'work':'social';
+  const preferred=(kind:string)=>purpose==='shopping'?['bazaar_square','marketplace','general_store'].includes(kind):purpose==='work'?BUILDINGS[kind]?.category==='production'||['warehouse','trading_harbor'].includes(kind):['tavern','well','garden','town_square','plaza','chapel','small_church','church'].includes(kind);
+  const targets=services.filter(b=>b.settlementId===home.settlementId&&Math.hypot(b.x-home.x,b.y-home.y)<42).sort((a,b)=>Number(preferred(b.kind))-Number(preferred(a.kind))||Math.hypot(a.x-home.x,a.y-home.y)-Math.hypot(b.x-home.x,b.y-home.y));
+  const destination=targets.length?targets[(Math.abs(home.x*7+home.y*3)+homes.indexOf(home)+round)%Math.min(3,targets.length)]:undefined,goals=new Set(destination?around(destination).filter(walkable).map(tile):[]);
+  let path:Point[]=[];
+  if(goals.size){
+   const queue=[start],parents=new Map<string,Point|null>([[tile(start),null]]);let end:Point|undefined;
+   for(let at=0;at<queue.length&&at<1800;at++){
+    const p=queue[at];if(goals.has(tile(p))){end=p;break}
+    const next=[{x:p.x+1,y:p.y},{x:p.x,y:p.y+1},{x:p.x-1,y:p.y},{x:p.x,y:p.y-1}].sort((a,b)=>Number(roads.has(tile(b)))-Number(roads.has(tile(a))));
+    for(const q of next)if(!parents.has(tile(q))&&Math.hypot(q.x-home.x,q.y-home.y)<45&&walkable(q)){parents.set(tile(q),p);queue.push(q)}
+   }
+   if(end){for(let p:Point|null=end;p;p=parents.get(tile(p))??null)path.push(p);path.reverse()}
+  }
+  if(!path.length){path=[start];const seen=new Set([tile(start)]);for(let i=0;i<12;i++){const p=path.at(-1)!,next=[{x:p.x+1,y:p.y},{x:p.x,y:p.y+1},{x:p.x-1,y:p.y},{x:p.x,y:p.y-1}].filter(q=>!seen.has(tile(q))&&walkable(q)).sort((a,b)=>Number(roads.has(tile(b)))-Number(roads.has(tile(a))))[0];if(!next)break;path.push(next);seen.add(tile(next))}}
+  routes.push({id:`${home.id}:${round}`,points:path.map(p=>({x:p.x+.5,y:p.y+.5})),variant:routes.length,purpose:path.length>1&&goals.has(tile(path.at(-1)!))?purpose:'stroll',destinationId:destination?.id,pause:6+round*2});
  }
  return routes;
 }
 export function villagerPose(route:VillagerRoute,time:number){
  if(route.points.length===1)return {...route.points[0],yaw:0,moving:false};
- const length=route.points.length-1,travel=(time*.85+route.variant*3.7)%(length*2),progress=travel>length?length*2-travel:travel;
- const i=Math.min(length-1,Math.floor(progress)),a=route.points[i],b=route.points[i+1],fraction=progress-i,direction=travel>length?-1:1;
- return {x:a.x+(b.x-a.x)*fraction,y:a.y+(b.y-a.y)*fraction,yaw:Math.atan2((b.x-a.x)*direction,(b.y-a.y)*direction),moving:true};
+ const length=route.points.length-1,travelTime=length/.35,pause=route.pause??0,phase=(time+route.variant*3.7)%(travelTime*2+pause*2);
+ const outbound=phase<travelTime+pause,moving=phase<travelTime||(phase>=travelTime+pause&&phase<travelTime*2+pause);
+ const progress=phase<travelTime?phase*.35:phase<travelTime+pause?length:phase<travelTime*2+pause?length-(phase-travelTime-pause)*.35:0;
+ const i=Math.min(length-1,Math.floor(progress)),a=route.points[i],b=route.points[i+1],fraction=progress-i,direction=outbound?1:-1;
+ return {x:a.x+(b.x-a.x)*fraction,y:a.y+(b.y-a.y)*fraction,yaw:Math.atan2((b.x-a.x)*direction,(b.y-a.y)*direction),moving};
 }

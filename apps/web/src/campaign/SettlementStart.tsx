@@ -5,13 +5,15 @@ import type {PlayerView} from '../../../../packages/simulation/src/types.ts';
 import type {Payload} from '../../../../packages/protocol/src/index.ts';
 import {CommodityIcon,BuildingGlyph} from './CommodityIcon';
 import {t,format} from './i18n';
+import {useGuides,setGuidesEnabled} from './AdvisorGuide';
 
 export function SettlementStart({view,locale,send,chooseTool,hidden=false}:{hidden?:boolean;view:PlayerView;locale:Locale;send:(p:Payload)=>void;chooseTool:(kind:string)=>void}) {
- const tr=(key:string)=>t(locale,key),ship=view.units.find(u=>u.nationId===view.nation.id&&u.founder),settlement=view.settlements[0];
+ const guides=useGuides(),tr=(key:string)=>t(locale,key),ship=view.units.find(u=>u.nationId===view.nation.id&&u.founder),settlement=view.settlements[0];
  const port=view.buildings.find(b=>b.settlementId===settlement?.id&&b.kind==='trading_harbor');
  const main=['town_hall','general_store','marketplace','residence'];
- if(hidden||view.status==='lobby'||view.status==='finished'||(!ship&&main.every(kind=>view.buildings.some(b=>b.nationId===view.nation.id&&b.kind===kind&&!b.construction))))return null;
+ if(hidden||(!guides&&!ship)||view.status==='lobby'||view.status==='finished'||(!ship&&main.every(kind=>view.buildings.some(b=>b.nationId===view.nation.id&&b.kind===kind&&!b.construction))))return null;
  return <aside className="mp-start-guide mp-panel" aria-label={tr('settlementPlan')}>
+  {!ship&&<button className="pd-guide-close" onClick={()=>setGuidesEnabled(false)} aria-label={locale==='tr'?'Rehberleri kapat':'Turn guides off'} title={locale==='tr'?'Rehberleri kapat (Ayarlar’dan geri açılır)':'Turn guides off (bring them back in Settings)'}>×</button>}
   <small>{tr('settlementPlan')}</small><h2>{tr(ship?'voyageStart':port?.construction?'portBuilding':'townStart')}</h2>
   <div className="mp-district-diagram" aria-hidden="true"><span><Anchor/>{tr('port')}</span><i/><span><House/>{tr('housingQuarter')}</span><i/><span><Buildings/>{tr('civicDistrict')}</span></div>
   <p>{tr(ship?'foundingHelp':'districtHelp')}</p>

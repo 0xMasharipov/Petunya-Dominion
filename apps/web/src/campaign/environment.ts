@@ -1,10 +1,10 @@
 import {terrainChunks,refreshTerrainBounds} from './spatialRendering.ts';
-import {mountains,mountainRelief,MOUNTAIN_FOOTHILLS} from '../../../../packages/content/src/mountains.ts';
+import {mountains,mountainRelief,MOUNTAIN_FOOTHILLS,MOUNTAIN_RELIEF_SCALE} from '../../../../packages/content/src/mountains.ts';
 import {surfaceTexture,seasonUniforms} from './materials.ts';
 import * as THREE from 'three';
 import {isLand,MAP_WIDTH,MAP_HEIGHT,type MapId} from '../../../../packages/content/src/maps.ts';
 import {FOG_WIDTH,FOG_HEIGHT,type FogMemory} from './fog.ts';
-import {BUILDINGS} from '../../../../packages/content/src/index.ts';
+import {buildingSize} from '../../../../packages/content/src/index.ts';
 import type {BuildingState} from '../../../../packages/simulation/src/types.ts';
 import {isRoad} from '../../../../packages/simulation/src/roads.ts';
 import {lakeDistance,type Lake} from '../../../../packages/content/src/lakes.ts';
@@ -32,7 +32,7 @@ export class Landscape {
   const positions:number[]=[],colors:number[]=[],mountainWeights:number[]=[],sandWeights:number[]=[],indices:number[]=[],peaks=mountains(map),vertices=new Map<string,number>(),linear=new THREE.Color();
   type V={x:number;y:number;inside:boolean;coast?:boolean};
   const grid:V[]=[];for(let y=0;y<TERRAIN_HEIGHT;y++)for(let x=0;x<TERRAIN_WIDTH;x++)grid.push({x:x*TERRAIN_STEP,y:y*TERRAIN_STEP,inside:isLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)});
-  const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);const peak=peaks.find(m=>Math.hypot(p.x-m.x,p.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS);mountainWeights.push(peak?mountainRelief(map,p.x,p.y)/peak.height:0);
+  const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);const peak=peaks.find(m=>Math.hypot(p.x-m.x,p.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS);mountainWeights.push(peak?mountainRelief(map,p.x,p.y)/(peak.height*MOUNTAIN_RELIEF_SCALE):0);
    // A lake has a sand beach of its own, and its bed darkens from wet sand to silt as it deepens.
    const lakeside=this.lakeside(p.x,p.y),beach=1-smooth(1.5,6,lakeside),silt=smooth(0,4.5,-lakeside),sand=this.profile.sand;
    sandWeights.push(Math.max(beach,this.profile.sandiness(p.coast?land.x:p.x,p.coast?land.y:p.y)));positions.push(p.x,p.coast?.08:this.ground(p.x,p.y),p.y);const base=this.profile.colour(p.coast?land.x:p.x,p.coast?land.y:p.y),c=[0,1,2].map(i=>{const dry=base[i]+(sand[i]-base[i])*beach;return dry+([.33,.4,.34][i]-dry)*silt});linear.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);colors.push(linear.r,linear.g,linear.b);return i};
@@ -71,20 +71,27 @@ float terrainNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix
  vec3 sandTone=texture2D(sandDetail,vTerrain.xz*.23).rgb*texture2D(sandDetail,vTerrain.xz*.041+.11).rgb*4.;
  float sand=smoothstep(.34,.66,vSand+(broad-.5)*.28);
  vec3 ground=diffuseColor.rgb*mix(vec3(1.),mix(grassTone,sandTone,sand),mix(.62,.55,sand));
+ // Meadows are not one green: broad drifts of lush, dry and clover-dark turf, with paler worn patches.
+ float meadow=terrainNoise(vTerrain.xz*.011+7.3),dry=smoothstep(.55,.8,terrainNoise(vTerrain.xz*.023+19.));
+ ground*=mix(vec3(1.),mix(mix(vec3(.86,.95,.8),vec3(1.08,1.05,.86),meadow),vec3(1.12,1.02,.78),dry*.55),1.-sand);
  ground*=mix(seasonTint,vec3(1.),sand);
  // Steep faces are sampled across their height as well as from above, so cliff texture does not smear.
  vec3 rockFlat=texture2D(mountainRock,vTerrain.xz*.11).rgb,rockWall=texture2D(mountainRock,vec2(vTerrain.x+vTerrain.z,vTerrain.y*1.5)*.11).rgb,rockTone=mix(rockFlat,rockWall,smoothstep(.3,.7,slope));
  float strata=sin(vTerrain.y*1.7+broad*5.)*.5+.5;
- vec3 rock=mix(vec3(.2,.19,.18),vec3(.46,.43,.39),rockTone.g*.8+strata*.25)*(.8+rockTone*.45);
+ vec3 rock=mix(vec3(.17,.16,.15),vec3(.4,.36,.31),rockTone.g*.8+strata*.25)*(.78+rockTone*.45);
+ // Lichen and thin turf cling to the gentler rock faces, darker and bluer than the meadow below.
+ rock=mix(rock,vec3(.2,.25,.16)*(.8+rockTone.g*.5),smoothstep(.55,.2,slope)*smoothstep(.75,.3,vMountain)*patchy*.75);
  // vMountain is the height within a massif, 0 at its foot and about 1 at the summit: grass gives way to scree, then bare rock.
  float alpine=vMountain+(patchy-.5)*.16;
  float cliff=smoothstep(.24,.5,slope+(fine-.5)*.1),massif=step(.0005,vMountain);
  // On a massif the foothills stay green even where they are steep; rock takes over with height.
- float rockiness=clamp(mix(cliff,cliff*smoothstep(.1,.34,alpine)+smoothstep(.36,.62,alpine),massif),0.,1.)*(1.-sand*.85);
- vec3 scree=mix(ground,rock,.4);
- vec3 surface=mix(mix(ground,scree,smoothstep(.2,.4,alpine)*massif),rock,rockiness);
+ float rockiness=clamp(mix(cliff,smoothstep(.42,.66,slope+(fine-.5)*.12)*smoothstep(.22,.5,alpine)+smoothstep(.6,.84,alpine),massif),0.,1.)*(1.-sand*.85);
+ vec3 scree=mix(ground*vec3(.8,.84,.74),rock,.45);
+ // The foot of the massif is darker upland turf before it thins to scree.
+ vec3 upland=mix(ground,ground*vec3(.72,.82,.68),smoothstep(.02,.22,alpine)*massif);
+ vec3 surface=mix(mix(upland,scree,smoothstep(.4,.66,alpine)*massif*(.55+patchy*.6)),rock,rockiness);
  // Summits keep their snow all year; in winter it settles in patches on open ground, thinning on beaches and sliding off steep faces.
- float summit=smoothstep(.5,.66,alpine)*smoothstep(.88,.5,slope);
+ float summit=smoothstep(.74,.9,alpine+(fine-.5)*.08)*smoothstep(.8,.42,slope);
  float settled=seasonSnow*smoothstep(.7-seasonSnow*.24,.82-seasonSnow*.24,patchy+vTerrain.y*.011+vMountain*.6-sand*.4+(fine-.5)*.1)*smoothstep(.76,.34,slope);
  float snow=clamp(max(summit,settled),0.,1.);
  // Snow is lit as strongly as everything else, so its albedo sits well below white to keep drifts and shadows readable.
@@ -122,8 +129,8 @@ float terrainNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix
   }return this.height(x,y);
  }
  setBuildings(buildings:BuildingState[]){
-  const relevant=buildings.filter(b=>!isRoad(b.kind)),topology=relevant.map(b=>`${b.id}:${b.x}:${b.y}:${b.orientation}`).join('|');if(topology===this.topology)return;this.topology=topology;this.revision++;this.foundations.clear();
-  for(const b of relevant){const size=BUILDINGS[b.kind].size,w=size[b.orientation?1:0],d=size[b.orientation?0:1],f={x:b.x+w/2,y:b.y+d/2,w,d,height:this.ground(b.x+w/2,b.y+d/2)};for(let y=Math.floor((b.y-3)/32);y<=Math.floor((b.y+d+3)/32);y++)for(let x=Math.floor((b.x-3)/32);x<=Math.floor((b.x+w+3)/32);x++){const key=`${x},${y}`,list=this.foundations.get(key)??[];list.push(f);this.foundations.set(key,list)}}
+  const relevant=buildings.filter(b=>!isRoad(b.kind)),topology=relevant.map(b=>`${b.id}:${b.x}:${b.y}:${b.orientation}:${b.footprint}`).join('|');if(topology===this.topology)return;this.topology=topology;this.revision++;this.foundations.clear();
+  for(const b of relevant){const size=buildingSize(b),w=size[b.orientation?1:0],d=size[b.orientation?0:1],f={x:b.x+w/2,y:b.y+d/2,w,d,height:this.ground(b.x+w/2,b.y+d/2)};for(let y=Math.floor((b.y-3)/32);y<=Math.floor((b.y+d+3)/32);y++)for(let x=Math.floor((b.x-3)/32);x<=Math.floor((b.x+w+3)/32);x++){const key=`${x},${y}`,list=this.foundations.get(key)??[];list.push(f);this.foundations.set(key,list)}}
   const positions=this.terrain.geometry.attributes.position;for(let i=0;i<positions.count;i++)positions.setY(i,Math.max(.08,this.height(positions.getX(i),positions.getZ(i))));positions.needsUpdate=true;this.terrain.geometry.computeVertexNormals();this.terrain.geometry.computeBoundingSphere();refreshTerrainBounds(this.renderedTerrain);
  }
 }

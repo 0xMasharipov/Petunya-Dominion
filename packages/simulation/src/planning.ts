@@ -1,6 +1,6 @@
 import {lakeFootprintBlocked,type Lake} from '../../content/src/lakes.ts';
 import {mountainFootprintBlocked} from '../../content/src/mountains.ts';
-import {BUILDINGS,SCALE} from '../../content/src/index.ts';
+import {BUILDINGS,buildingSize,SCALE} from '../../content/src/index.ts';
 import {allocated,isShore,isLand,islandAt,PIRATE_ISLAND_ID,resourceIslands,settlementAnchor,type MapId,type Point} from '../../content/src/maps.ts';
 import type {BuildingState,SettlementState} from './types.ts';
 export const CAPITAL_RADIUS=96;
@@ -12,8 +12,8 @@ export function constructionAccess(map:MapId,nationId:string,settlement:Settleme
   (b.kind==='frontier_outpost'||b.kind==='warehouse'&&b.settlementId===settlement.id)&&
   islandAt(map,b.x,b.y)===islandAt(map,point.x,point.y)&&Math.hypot(point.x-b.x,point.y-b.y)<=WAREHOUSE_BUILD_RADIUS);
 }
-export function buildingTransform(building:{kind:string;x:number;y:number;orientation:number}) {
- const size=BUILDINGS[building.kind].size,width=size[building.orientation?1:0],depth=size[building.orientation?0:1];
+export function buildingTransform(building:{kind:string;x:number;y:number;orientation:number;id?:string;footprint?:[number,number]}) {
+ const size=buildingSize(building),width=size[building.orientation?1:0],depth=size[building.orientation?0:1];
  return {centerX:building.x+width/2,centerZ:building.y+depth/2,width,depth,scaleX:size[0]/2,scaleZ:size[1]/2,rotationY:building.orientation?Math.PI/2:0};
 }
 export function districtError(buildings:BuildingState[],settlementId:string,kind:string,point:Point) {
@@ -52,7 +52,7 @@ export function previewPlacementError(view:{nation:{id:string;age:number;gold:nu
  if(mountainFootprintBlocked(map,point,w,h))return 'error.mountain';
  if(lakeFootprintBlocked(lakes,point,w,h))return 'error.lake';
  const inClaim=constructionAccess(map,view.nation.id,settlement,view.buildings,{x:point.x+w/2,y:point.y+h/2});const portDistrict=definition.coastal&&view.buildings.some(b=>b.settlementId===settlementId&&b.kind==='trading_harbor'&&Math.hypot(point.x-b.x,point.y-b.y)<=20);if(!inClaim&&!portDistrict)return 'error.territory';
- if(view.buildings.some(b=>{const d=BUILDINGS[b.kind].size,bw=d[b.orientation?1:0],bh=d[b.orientation?0:1];return point.x<b.x+bw&&point.x+w>b.x&&point.y<b.y+bh&&point.y+h>b.y}))return 'error.occupied';
+ if(view.buildings.some(b=>{const d=buildingSize(b),bw=d[b.orientation?1:0],bh=d[b.orientation?0:1];return point.x<b.x+bw&&point.x+w>b.x&&point.y<b.y+bh&&point.y+h>b.y}))return 'error.occupied';
  if(definition.coastal&&!isShore(map,point.x,point.y,w,h))return 'error.coast';
  if(definition.recipe?.allocation&&!allocated(map,definition.recipe.allocation,point,seed))return 'error.deposit';if(view.nation.gold<(definition.cost.gold??0)*SCALE)return 'error.gold';for(const [good,quantity]of Object.entries(definition.cost)){if(good!=='gold'&&(settlement.inventory.available[good as keyof typeof settlement.inventory.available]??0)<quantity*SCALE)return 'error.stock'}return districtError(view.buildings,settlementId,kind,point);
 }

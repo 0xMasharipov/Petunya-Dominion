@@ -1,4 +1,4 @@
-import {mountainRelief,mountainAt,MOUNTAIN_FOOTHILLS} from '../../../../packages/content/src/mountains.ts';
+import {mountainRelief,mountainAt,MOUNTAIN_FOOTHILLS,MOUNTAIN_RELIEF_SCALE} from '../../../../packages/content/src/mountains.ts';
 import {MAPS,MAP_WIDTH,MAP_HEIGHT,isLand,layoutHarborPoint,settlementAnchor,type MapId} from '../../../../packages/content/src/maps.ts';
 export const TERRAIN_REVISION='dominion-seasons-r2';
 export const TERRAIN_STEP=4,TERRAIN_WIDTH=MAP_WIDTH/TERRAIN_STEP+1,TERRAIN_HEIGHT=MAP_HEIGHT/TERRAIN_STEP+1;
@@ -52,7 +52,7 @@ export class TerrainProfile {
   if(!isLand(this.map,x,y)){const t=smooth(0,65,Math.max(0,-d));return mix([.22,.55,.53],[.055,.23,.31],clamp(-d/60)*.9+t*.1)}
   const h=this.height(x,y),wet=this.wetness(x,y),grass=mix(p.grass,p.forest,smooth(.42,.78,wet)*.65),rock=smooth(.2,.5,this.slope(x,y))*.65+smooth(12,21,h)*.38;
   // Foothills stay grassy; the bare rock and snow of the upper slopes are shaded per pixel from height and steepness.
-  const peak=mountainAt(this.map,{x,y},MOUNTAIN_FOOTHILLS),inland=peak?mix(grass,[.33,.36,.27],smooth(.12,.45,mountainRelief(this.map,x,y)/peak.height)):mix(grass,p.rock,Math.min(.82,rock)),color=mix(p.sand,inland,smooth(2,17+wet*8,d)),variation=.94+terrainNoise(x*.09,y*.09,this.seed+170)*.12;
+  const peak=mountainAt(this.map,{x,y},MOUNTAIN_FOOTHILLS),inland=peak?mix(grass,[.3,.36,.24],smooth(.3,.75,mountainRelief(this.map,x,y)/(peak.height*MOUNTAIN_RELIEF_SCALE))):mix(grass,p.rock,Math.min(.82,rock)),color=mix(p.sand,inland,smooth(2,17+wet*8,d)),variation=.94+terrainNoise(x*.09,y*.09,this.seed+170)*.12;
   return color.map(c=>Math.min(1,c*variation)) as unknown as RGB;
  }
 }

@@ -36,3 +36,8 @@ import '../tests/release-upgrade.test.ts';
 import '../tests/military-assets.test.ts';
 import '../tests/city-polish.test.ts';
 import '../tests/dominion-integration.test.ts';
+
+import '../tests/world-proportions.test.ts';
+
+import '../tests/harbor-town-life.test.ts';
+import '../tests/treasury-diplomacy.test.ts';

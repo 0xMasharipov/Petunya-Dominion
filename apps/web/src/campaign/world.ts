@@ -1,5 +1,8 @@
+import {fitHarborPier,harborPierAsset,type PierPlacement} from './harborScene';
+import {FestivalLife} from './FestivalLife.ts';
+import {HarborLife} from './HarborLife.ts';
 import {CitizenCrowd} from './CitizenCrowd.ts';
-import {buildingFoundation,civicCourtyard} from './paving.ts';
+import {buildingGround,groundKind,civicCourtyard} from './paving.ts';
 import {graphicsPreset,type GraphicsOptions,type Quality} from './graphics.ts';
 import {fitGeneratedUnit} from './meshyRendering.ts';
 import {articulatedWindmill,WELL_VISUAL_SCALE} from './movingBuildings.ts';
@@ -18,7 +21,7 @@ import {touchMetrics,touchCamera,zoomDistance,type TouchPoint,type TouchMetrics}
 import {cameraOffset,cameraPan,orbitStep} from './camera';
 import {modularBuilding,modularFence} from './modular';
 import * as THREE from 'three';
-import {BUILDINGS,UNITS} from '../../../../packages/content/src/index.ts';
+import {buildingSize,BUILDINGS,UNITS} from '../../../../packages/content/src/index.ts';
 import {deposits,isLand,islandAt,MAP_WIDTH,MAP_HEIGHT,type MapId,type Point} from '../../../../packages/content/src/maps.ts';
 import {buildingTransform,foundingSiteError,previewPlacementError} from '../../../../packages/simulation/src/planning.ts';
 import {isRoad,roadLine} from '../../../../packages/simulation/src/roads.ts';
@@ -27,7 +30,7 @@ import {ModelLibrary,merchantShip,releaseModel} from './models';
 import {heraldryFor} from '../../../../packages/content/src/heraldry.ts';
 import {territoryModel} from './territory';
 import {animatedFlag,flagWind,installFlagBody} from './heraldry';
-import {fitRoadLantern} from './dominionScenes.ts';
+import {fitRoadLantern,animateBazaar} from './dominionScenes.ts';
 import {civicCenter,residenceModel,mainStructureModel,buildingDress,constructionSite} from './architecture';
 import {TerrainScenery} from './scenery';
 import {waterfront,jettyPath,loadHarborKit,PIER_DECK,type HarborKit} from './waterfront';
@@ -59,7 +62,7 @@ export class CampaignWorld {
  private pirateBase=new THREE.Group();private pirateBaseKey='';private shotEffects=new ShotEffects();private pirateDefences=new PirateDefences();
  private claimMeshes=new Map<string,THREE.Group>();private treeTopology='';
  private landscape:Landscape;private lakeWaters!:LakeWaters;private scenery:TerrainScenery;private resourceMarks=new THREE.Group();private warehouseAreas=new THREE.Group();private warehouseTopology='';private ocean:THREE.Mesh;private fog:FogLayer;private models:ModelLibrary;private roadMaps=[roadTexture('dirt',this.loading.manager),roadTexture('stone',this.loading.manager),roadTexture('concrete',this.loading.manager),roadTexture('cobblestone',this.loading.manager)];
- private citizens=new CitizenCrowd(72);private villagers:PeopleBatch;private soldiers=new MilitaryRenderer(640);private routes:VillagerRoute[]=[];private peopleTopology='';private disposed=false;
+ private festivalLife=new FestivalLife();private harborLife=new HarborLife();private citizens=new CitizenCrowd(72);private villagers:PeopleBatch;private soldiers=new MilitaryRenderer(640);private routes:VillagerRoute[]=[];private peopleTopology='';private walkRoads=new Set<string>();private walkSquares:{x:number;y:number;w:number;d:number;height:number}[]=[];private disposed=false;
  constructor(private host:HTMLElement,private map:MapId,private cb:WorldCallbacks,quality='high',private seed=0,options:GraphicsOptions=graphicsPreset(quality),private lakes:Lake[]=[]) {
   this.high=quality==='high';this.models=new ModelLibrary(this.loading.manager,quality as Quality,options.textureDetail);this.villagers=new PeopleBatch(72,false);const shadows=quality!=='low'&&options.shadows;
   this.renderer=new THREE.WebGLRenderer({antialias:this.high,alpha:false,powerPreference:'high-performance'});this.renderer.setPixelRatio(Math.min(devicePixelRatio,options.resolution));this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.shadowMap.enabled=shadows;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -69,7 +72,7 @@ export class CampaignWorld {
   // Harbour paving and cargo come from a shared kit; quays placed before it arrives are rebuilt once it has.
   this.trackAsset(loadHarborKit(name=>this.models.load(name)).then(kit=>{if(!kit||this.disposed)return;this.harborKit=kit;for(const b of this.view?.buildings??[])if(BUILDINGS[b.kind]?.coastal)this.keys.delete(b.id);if(this.sourceView)this.update(this.sourceView)}).catch(()=>{/* Plain stone and timber quays remain. */}));
   this.wildlife=new Wildlife(this.landscape,seed,this.high);this.scene.add(this.wildlife.group);// Herds are ambience: they arrive when their models do and never hold up the loading screen.
-  void Promise.allSettled(this.wildlife.populate(kind=>this.models.animal(kind)));this.fog=new FogLayer(this.landscape);this.scenery=new TerrainScenery(this.landscape,this.high);this.scene.add(this.scenery.group,this.resourceMarks,this.warehouseAreas,this.pirateBase,this.pirateDefences.group,this.shotEffects.group);this.pirateDefences.group.userData.entityId='pirate-cove';this.pirateDefences.group.visible=false;this.ocean=oceanMesh(this.landscape.shore,this.high);this.scene.add(this.landscape.renderedTerrain,this.ocean,this.fog.mesh,this.villagers.group,this.citizens.group,this.soldiers.group);
+  void Promise.allSettled(this.wildlife.populate(kind=>this.models.animal(kind)));this.fog=new FogLayer(this.landscape);this.scenery=new TerrainScenery(this.landscape,this.high);this.trackAsset(this.scenery.populateSupplied(id=>this.models.extraPart(id),()=>!this.disposed).catch(()=>{/* Textured procedural rocks remain if a supplied file cannot load. */}));this.scene.add(this.scenery.group,this.resourceMarks,this.warehouseAreas,this.pirateBase,this.pirateDefences.group,this.shotEffects.group);this.pirateDefences.group.userData.entityId='pirate-cove';this.pirateDefences.group.visible=false;this.ocean=oceanMesh(this.landscape.shore,this.high);this.scene.add(this.festivalLife.group,this.harborLife.group,this.landscape.renderedTerrain,this.ocean,this.fog.mesh,this.villagers.group,this.citizens.group,this.soldiers.group);
   for(const d of deposits(map,seed)){const color=d.kind==='gold'?'#e9bd5b':d.kind==='gems'?'#ac8ad0':d.kind==='coal'?'#78848b':d.kind==='iron'?'#b28365':d.kind==='oil'?'#9c809d':d.kind==='copper'?'#c48b57':d.kind==='forest'?'#72a272':d.kind==='fertile'?'#d5be72':'#b1b6a3',points:THREE.Vector3[]=[];for(let i=0;i<=64;i++){const angle=i/64*Math.PI*2,x=d.x+Math.cos(angle)*d.radius,y=d.y+Math.sin(angle)*d.radius;points.push(new THREE.Vector3(x,this.landscape.height(x,y)+.18,y))}const marker=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:.7,depthWrite:false}));marker.userData.resource=d.kind;marker.visible=false;this.resourceMarks.add(marker)}
   // The placement marker is a footprint plate with a frame showing the building's bulk; a tinted model of the building stands inside it.
   this.ghost=new THREE.Mesh(new THREE.BoxGeometry(1,.12,1),new THREE.MeshBasicMaterial({color:'#e6cb83',transparent:true,opacity:.42,depthWrite:false}));this.ghost.visible=false;
@@ -161,7 +164,7 @@ export class CampaignWorld {
   const path=jettyPath(this.map,b);if(!path.length)return true;
   const mine=new Set(path.map(p=>p.x+','+p.y));
   for(const other of this.sourceView?.buildings??[]){
-   if(other.id===b.id||isRoad(other.kind))continue;const size=BUILDINGS[other.kind].size,w=size[other.orientation?1:0],d=size[other.orientation?0:1];
+   if(other.id===b.id||isRoad(other.kind))continue;const size=buildingSize(other),w=size[other.orientation?1:0],d=size[other.orientation?0:1];
    if(path.some(p=>p.x>=other.x&&p.x<other.x+w&&p.y>=other.y&&p.y<other.y+d))return false;
    // Of two jetties that would cross, the building that was founded first keeps its own.
    if(BUILDINGS[other.kind].coastal&&(!b.id||other.id<b.id)&&jettyPath(this.map,other).some(p=>mine.has(p.x+','+p.y)))return false;
@@ -200,7 +203,7 @@ export class CampaignWorld {
   this.trackAsset(this.models.meshyUnit(unit.kind).then(asset=>{
    if(!asset)return;if(this.disposed||this.unitMeshes.get(unit.id)!==group||group.userData.modelKey!==key){this.stopUnit(asset.model);releaseModel(asset.model);return}
    const content=fitGeneratedUnit(asset.model,unit.kind),ship=!!UNITS[unit.kind]?.ship,artillery=['field_guns','siege_battery','armored_howitzer'].includes(unit.kind),fallback=group.getObjectByName('unit-fallback');
-   if((ship||unit.kind==='caravan'||artillery)&&fallback){const wake=group.userData.wake as THREE.Object3D|undefined;if(wake)group.add(wake);fallback.visible=false;const standard=animatedFlag(flag,ship?2.5:1.4);standard.position.set(ship?0:-1,ship?1:0,ship?-2:0);group.add(standard)}
+   if((ship||unit.kind==='caravan'||artillery)&&fallback){const wake=group.userData.wake as THREE.Object3D|undefined;if(wake)group.add(wake);fallback.visible=false;const standard=animatedFlag(flag,ship?2.5:.7);standard.position.set(ship?0:-1,ship?1:0,ship?-2:0);group.add(standard)}
    group.add(content);group.userData.meshyModel=content;this.decorateFlagBodies(group);
    if(asset.animations.length){const mixer=new THREE.AnimationMixer(asset.model),action=mixer.clipAction(asset.animations[0]);action.play();mixer.update(0);group.userData.meshyAnimation={root:asset.model,mixer,action}}
   }).catch(()=>{/* Existing instanced soldiers and procedural vessels remain available. */}));
@@ -208,9 +211,10 @@ export class CampaignWorld {
  private installBuilding(b:BuildingState,key:string,content:THREE.Group){
   if(this.disposed||this.keys.get(b.id)!==key){releaseModel(content);return}
   const previous=this.meshes.get(b.id);if(previous){this.stopAnimals(b.id);this.importedBoats.delete(b.id);this.scene.remove(previous);releaseModel(previous)}
-  const transform=buildingTransform(b),group=new THREE.Group(),nation=this.view?.publicNations.find(n=>n.id===b.nationId),flag=heraldryFor(nation??{color:'#547b55'});let visual=content.userData.styled?content:buildingDress(content,b,flag);if(b.kind==='well')visual.scale.multiplyScalar(WELL_VISUAL_SCALE);if(b.construction&&!isRoad(b.kind))visual=constructionSite(b,visual);if(!content.userData.modular&&(BUILDINGS[b.kind].recipe?.crop||['sheep_farm','cattle_farm'].includes(b.kind))){const fence=modularFence(transform.width*.95,transform.depth*.95);visual.add(fence)}if(b.kind==='town_hall')visual.scale.multiplyScalar(1.1);group.add(visual);if(!isRoad(b.kind)&&!BUILDINGS[b.kind].coastal)group.add(buildingFoundation(...BUILDINGS[b.kind].size));if(b.paving)group.add(civicCourtyard(...BUILDINGS[b.kind].size,b.paving));group.position.set(transform.centerX,this.landscape.surfaceHeight(transform.centerX,transform.centerZ)+.08,transform.centerZ);group.rotation.y=isRoad(b.kind)?0:transform.rotationY;
+  const transform=buildingTransform(b),group=new THREE.Group(),nation=this.view?.publicNations.find(n=>n.id===b.nationId),flag=heraldryFor(nation??{color:'#547b55'});let visual=content.userData.styled?content:buildingDress(content,b,flag);if(b.kind==='well'&&!content.userData.meshy)visual.scale.multiplyScalar(WELL_VISUAL_SCALE);if(b.construction&&!isRoad(b.kind))visual=constructionSite(b,visual);if(!content.userData.modular&&(BUILDINGS[b.kind].recipe?.crop||['sheep_farm','cattle_farm'].includes(b.kind))){const fence=modularFence(transform.width*.95,transform.depth*.95);visual.add(fence)}if(b.kind==='town_hall'&&!content.userData.meshy)visual.scale.multiplyScalar(1.1);group.add(visual);if(!isRoad(b.kind)&&!BUILDINGS[b.kind].coastal&&!['town_square','hedge','statue','fountain'].includes(b.kind))group.add(buildingGround(b.kind==='bazaar_square'?'cobble':groundKind(b.kind,BUILDINGS[b.kind].category,!!BUILDINGS[b.kind].recipe?.crop),...buildingSize(b),b.x*31+b.y*17));if(b.paving)group.add(civicCourtyard(...buildingSize(b),b.paving));group.position.set(transform.centerX,this.landscape.surfaceHeight(transform.centerX,transform.centerZ)+.08,transform.centerZ);group.rotation.y=isRoad(b.kind)?0:transform.rotationY;
   // Quays and jetties are laid out in map axes and at sea-level heights, so they undo the building's own turn and lift.
   const quay=waterfront(this.map,b,this.harborKit,this.jettyClear(b),group.position.y);if(quay){quay.rotation.y=-group.rotation.y;quay.position.y=-group.position.y;group.add(quay);if(group.position.y<PIER_DECK){visual.position.y+=PIER_DECK-group.position.y}}
+  const pier=quay?.userData.suppliedPier as PierPlacement|undefined;if(quay&&pier&&b.kind==='trading_harbor'&&!b.construction&&b.health>0)this.trackAsset(this.models.extraPart(harborPierAsset(b.level)).then(model=>{if(!model)return;if(this.disposed||this.meshes.get(b.id)!==group){releaseModel(model);return}const fitted=fitHarborPier(model,pier);fitted.userData.sourceModel=harborPierAsset(b.level);quay.add(fitted);const fallback=quay.getObjectByName('harbor-head-fallback');if(fallback)fallback.visible=false}).catch(()=>{/* The existing plank head remains if the supplied pier cannot load. */}));
   const marker=quay?.getObjectByName('moored-boat');if(quay&&marker&&!b.construction&&b.health>0)this.trackAsset(this.models.importedProp('fishing-boat').then(model=>{
    if(!model)return;if(this.disposed||this.meshes.get(b.id)!==group){releaseModel(model);return}const boat=fitImportedFishingBoat(model);boat.position.copy(marker.position);boat.position.y=SEA_LEVEL-.13;boat.rotation.copy(marker.rotation);marker.visible=false;quay.add(boat);this.importedBoats.set(b.id,{boat,waterline:boat.position.y});
   }).catch(()=>{/* The small procedural boat remains available if the supplied asset cannot load. */}));
@@ -219,7 +223,7 @@ export class CampaignWorld {
   }
   // Roofs, decks and yards of every building gather snow in winter, whatever kit the model came from.
   group.traverse(node=>{if(node instanceof THREE.Mesh)for(const material of Array.isArray(node.material)?node.material:[node.material])if(material instanceof THREE.MeshStandardMaterial&&!material.userData.snowCapped&&!material.transparent){snowCapped(material,.85);material.needsUpdate=true}});
-  if(b.health<=0)group.scale.y=.15;group.userData.entityId=b.id;group.userData.animatedParts={windmill:group.getObjectByName('windmill'),waterwheel:group.getObjectByName('waterwheel'),pumpjack:group.getObjectByName('pumpjack')};this.meshes.set(b.id,group);this.scene.add(group);this.decorateFlagBodies(group);
+  if(b.health<=0)group.scale.y=.15;group.userData.entityId=b.id;group.userData.workingHarbor=b.kind==='trading_harbor'&&!b.construction&&b.health>0&&b.enabled;group.userData.animatedParts={windmill:group.getObjectByName('windmill'),waterwheel:group.getObjectByName('waterwheel'),pumpjack:group.getObjectByName('pumpjack'),bazaar:group.getObjectByName('bazaar-square')};this.meshes.set(b.id,group);this.scene.add(group);this.decorateFlagBodies(group);if(b.kind==='trading_harbor')this.harborLife.setHarbors([...this.meshes.values()]);
   if(b.roadLights&&isRoad(b.kind)&&!b.construction)this.trackAsset(this.models.roadLantern().then(model=>{if(!model)return;if(this.disposed||this.meshes.get(b.id)!==group){releaseModel(model);return}const lantern=fitRoadLantern(model);lantern.position.set(.3,.055,.12);group.add(lantern)}).catch(()=>{}));
   if(!b.construction&&FARM_ANIMALS[b.kind]){
    const definition=FARM_ANIMALS[b.kind],kind=definition.kind,count=this.high?definition.high:definition.low;
@@ -260,7 +264,7 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
   for(const [id,g] of this.claimMeshes)if(!claims.some(s=>s.id===id)){this.scene.remove(g);releaseModel(g);this.claimMeshes.delete(id)}
   const current=new Set<string>();
   for(const b of view.buildings){
-   current.add(b.id);const nation=view.publicNations.find(n=>n.id===b.nationId),color=nation?.color??'#aaa',flag=heraldryFor(nation??{color}),flagKey=JSON.stringify(flag),key=`${b.kind}:${b.x}:${b.y}:${b.orientation}:${b.level}:${b.residenceClass}:${b.paving??''}:${b.roadLights?'lit':''}:${flagKey}:${isRoad(b.kind)?this.landscape.revision:''}:${b.construction?'construction-'+((1-b.construction.remaining/b.construction.total)<.3?0:(1-b.construction.remaining/b.construction.total)<.72?1:2):b.health<=0?'ruin':'ready'}`;
+   current.add(b.id);const nation=view.publicNations.find(n=>n.id===b.nationId),color=nation?.color??'#aaa',flag=heraldryFor(nation??{color}),flagKey=JSON.stringify(flag),key=`${b.footprint?.join('x')??'legacy'}:${b.kind}:${b.x}:${b.y}:${b.orientation}:${b.level}:${b.residenceClass}:${b.paving??''}:${b.roadLights?'lit':''}:${flagKey}:${isRoad(b.kind)?this.landscape.revision:''}:${b.construction?'construction-'+((1-b.construction.remaining/b.construction.total)<.3?0:(1-b.construction.remaining/b.construction.total)<.72?1:2):b.health<=0?'ruin':'ready'}`;
    if(this.keys.get(b.id)===key)continue;this.keys.set(b.id,key);const d=BUILDINGS[b.kind];
    if(b.kind==='dirt_road'||b.kind==='paved_road'||b.kind==='cobblestone_road'||b.kind==='concrete_road'){
     const group=new THREE.Group(),transform=buildingTransform(b),roadGeometry=roadSurfaceGeometry(this.landscape,transform.centerX,transform.centerZ,transform.width,transform.depth);const mesh=new THREE.Mesh(roadGeometry,new THREE.MeshStandardMaterial({map:this.roadMaps[b.kind==='dirt_road'?0:b.kind==='concrete_road'?2:b.kind==='cobblestone_road'?3:1],roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));mesh.rotation.x=-Math.PI/2;mesh.position.y=.035;mesh.receiveShadow=true;group.add(mesh);group.userData.styled=true;this.installBuilding(b,key,group);continue;
@@ -270,7 +274,7 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
     if(b.kind==='flour_mill'&&this.models.hasMeshyPart('windmill-body'))this.trackAsset(this.models.meshyPart('windmill-body').then(model=>{if(model)this.installBuilding(b,key,articulatedWindmill(model,d.size[0],d.size[1]))}).catch(()=>{}));
     // Waterwheels and pumps retain their existing articulated parts.
     else if((this.models.hasDominionBuilding(b.kind,b.level,b.residenceClass)||(b.kind==='trading_harbor'&&b.level>1)||b.level===1||['statue','fountain','town_square','flowering_bush','arcade_plaza'].includes(b.kind))&&(this.models.hasDominionBuilding(b.kind,b.level,b.residenceClass)||b.kind!=='residence'||b.residenceClass===0)&&this.models.hasMeshyBuilding(b.kind)&&!['flour_mill','paper_mill','oil_well'].includes(b.kind))this.trackAsset(this.models.meshyBuilding(b.kind,b.level,b.residenceClass,(b.x*31+b.y*17)>>>0).then(model=>{
-     if(!model)return;const content=(model.userData.importedMeshy||model.userData.shoreFacing)&&d.coastal?fitImportedWaterfront(model,this.map,b):new THREE.Group();if(!content.children.length)content.add(this.models.normalize(model,d.size[0]*(model.userData.fitScale??1),d.size[1]*(model.userData.fitScale??1)));content.userData.styled=true;content.userData.meshy=true;content.userData.modular=true;
+     if(!model)return;const content=(model.userData.importedMeshy||model.userData.shoreFacing)&&d.coastal?fitImportedWaterfront(model,this.map,b):new THREE.Group();if(!content.children.length)content.add(this.models.normalize(model,buildingSize(b)[0]*(model.userData.fitScale??1),buildingSize(b)[1]*(model.userData.fitScale??1)));content.userData.styled=true;content.userData.meshy=true;content.userData.modular=true;
      if(['town_hall','bank','palace','parliament','barracks','military_academy'].includes(b.kind)){const standard=animatedFlag(flag,2.2);standard.position.set(d.size[0]*.38,0,d.size[1]*.3);content.add(standard)}
      this.installBuilding(b,key,content);
     }).catch(()=>{/* The complete procedural building stays available if a downloaded model cannot load. */}));
@@ -279,13 +283,16 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
    const main=mainStructureModel(b.kind,b.level,flag);if(main){main.userData.styled=true;this.installBuilding(b,key,main);continue}
    if(['town_hall','palace','flagpole','residence'].includes(b.kind)){const content=b.kind==='flagpole'?animatedFlag(flag,4.5,true):b.kind==='residence'?this.models.normalize(residenceModel(b.level,b.residenceClass,flag),d.size[0],d.size[1]):civicCenter(flag,b.level,b.kind==='palace');content.userData.styled=true;this.installBuilding(b,key,content);continue}
    this.installBuilding(b,key,this.models.normalize(this.models.fallback(b.kind),d.size[0],d.size[1]));
-   void this.models.building(b.kind,b.residenceClass).then(model=>{if(model)this.installBuilding(b,key,this.models.normalize(model,d.size[0]*(model.userData.fitScale??1),d.size[1]*(model.userData.fitScale??1)))}).catch(()=>{/* The procedural model remains available offline. */});
+   void this.models.building(b.kind,b.residenceClass).then(model=>{if(model)this.installBuilding(b,key,this.models.normalize(model,buildingSize(b)[0]*(model.userData.fitScale??1),buildingSize(b)[1]*(model.userData.fitScale??1)))}).catch(()=>{/* The procedural model remains available offline. */});
   }
-  const topology=view.buildings.map(b=>`${b.id}:${b.x}:${b.y}:${b.orientation}`).join('|');
+  const topology=view.buildings.map(b=>`${b.id}:${b.x}:${b.y}:${b.orientation}:${b.footprint}`).join('|');
   if(topology!==this.treeTopology){this.treeTopology=topology;this.scenery.update(view.buildings)}
   for(const [id,g]of this.meshes)if(!current.has(id)){this.stopAnimals(id);this.importedBoats.delete(id);this.scene.remove(g);releaseModel(g);this.meshes.delete(id);this.keys.delete(id)}
-  const peopleTopology=topology+view.buildings.map(b=>`${b.id}:${b.kind==='residence'?Math.ceil(b.residents/6):0}:${!!b.construction}:${b.health>0}`).join('|');
-  if(this.peopleTopology!==peopleTopology){this.peopleTopology=peopleTopology;this.routes=villagerRoutes(view,this.villagers.capacity);if(this.routes.length)this.trackAsset(this.citizens.populate(this.models))}
+  for(const harbor of view.buildings.filter(b=>b.kind==='trading_harbor')){const root=this.meshes.get(harbor.id);if(root)root.userData.workingHarbor=!harbor.construction&&harbor.health>0&&harbor.enabled}
+  this.harborLife.setHarbors([...this.meshes.values()]);
+  const peopleTopology=topology+view.buildings.map(b=>`${b.id}:${b.kind==='residence'?Math.ceil(b.residents/6):0}:${!!b.construction}:${b.health>0}:${b.enabled}`).join('|');
+  if(this.peopleTopology!==peopleTopology){this.peopleTopology=peopleTopology;this.walkRoads=new Set(view.buildings.filter(b=>['dirt_road','paved_road','cobblestone_road','concrete_road'].includes(b.kind)&&!b.construction&&b.health>0).map(b=>`${b.x},${b.y}`));this.walkSquares=view.buildings.filter(b=>b.kind==='bazaar_square'&&!b.construction&&b.health>0).map(b=>{const t=buildingTransform(b);return {x:b.x,y:b.y,w:t.width,d:t.depth,height:this.landscape.surfaceHeight(t.centerX,t.centerZ)+.141}});this.routes=villagerRoutes(view,this.villagers.capacity);if(this.routes.length)this.trackAsset(this.citizens.populate(this.models))}
+  this.festivalLife.sync(view,(x,z)=>this.actorHeight(x,z));
   const unitIds=new Set(view.units.map(u=>u.id));
   for(const u of view.units){
    this.movementTargets.set(u.id,u);const nation=view.publicNations.find(n=>n.id===u.nationId),color=u.nationId==='pirates'?'#773d3e':nation?.color??'#aaa',flag=heraldryFor(nation??{color}),key=`${u.kind}:${JSON.stringify(flag)}`;
@@ -294,17 +301,19 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
    if(UNITS[u.kind]?.ship)fallback.add(merchantShip(color,u.kind,flag));
    else if(u.kind==='caravan'){
     const cart=new THREE.Mesh(new THREE.BoxGeometry(2.8,1.5,3.2),new THREE.MeshStandardMaterial({color:'#af8b5c',roughness:1}));cart.position.y=1.2;fallback.add(cart);
-    for(const x of [-1.5,1.5])for(const z of [-1,1]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.22,8),new THREE.MeshStandardMaterial({color:'#35302b',roughness:1}));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.45,z);fallback.add(wheel)}
+    for(const x of [-1.5,1.5])for(const z of [-1,1]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.22,8),new THREE.MeshStandardMaterial({color:'#35302b',roughness:1}));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.45,z);fallback.add(wheel)}fallback.scale.setScalar(.25);
    }else{
     // The visible soldiers are globally instanced. This transparent proxy keeps companies selectable.
     const hit=new THREE.Mesh(new THREE.BoxGeometry(2.3,1.2,1.6),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.y=.6;fallback.add(hit);
-    const standard=animatedFlag(flag,1.4);standard.position.set(-1,0,0);fallback.add(standard);
+    const standard=animatedFlag(flag,.7);standard.position.set(-1,0,0);fallback.add(standard);
     if(['field_guns','siege_battery','armored_howitzer'].includes(u.kind))fallback.add(artilleryModel(u.kind,color));
    }
    const ring=new THREE.Mesh(new THREE.RingGeometry(UNITS[u.kind]?.ship?3.5:u.kind==='caravan'?2.2:1.1,UNITS[u.kind]?.ship?4:u.kind==='caravan'?2.5:1.3,24),new THREE.MeshBasicMaterial({color:'#e9cb7c',side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.12;ring.name='selection';group.add(ring);group.position.set(u.x,UNITS[u.kind]?.ship?SEA_LEVEL:this.landscape.height(u.x,u.y),u.y);const clouds:THREE.Object3D[]=[];group.traverse(node=>{if(node.name==='funnel-smoke')clouds.push(...node.children)});group.userData={entityId:u.id,modelKey:key,selectionRing:ring,wake:group.getObjectByName('wake'),smokeClouds:clouds};group.visible=!u.embarkedOn;this.unitMeshes.set(u.id,group);this.scene.add(group);this.decorateFlagBodies(group);if(u.nationId==='pirates'&&this.models.hasImportedProp('pirate-ship'))this.loadPirateShip(u,group,key);else this.loadMeshyUnit(u,group,key,flag);
   }
   for(const [id,g]of this.unitMeshes)if(!unitIds.has(id)){this.stopUnit(g);this.scene.remove(g);releaseModel(g);this.unitMeshes.delete(id);this.movementTargets.delete(id)}
  }
+ /** Feet follow the same terrain triangles and raised road surface that the player sees. */
+ private actorHeight(x:number,z:number){const square=this.walkSquares.find(p=>x>p.x&&x<p.x+p.w&&z>p.y&&z<p.y+p.d);if(square)return square.height;return this.landscape.surfaceHeight(x,z)+(this.walkRoads.has(`${Math.floor(x)},${Math.floor(z)}`)?.115:0)}
  private positionCamera(elapsed:number){
   this.target.x=THREE.MathUtils.clamp(this.target.x,0,MAP_WIDTH);this.target.z=THREE.MathUtils.clamp(this.target.z,0,MAP_HEIGHT);this.target.y=this.landscape.height(this.target.x,this.target.z);this.cameraAngle=orbitStep(this.cameraAngle,this.cameraTargetAngle,Math.min(.5,elapsed));const offset=cameraOffset(this.zoom,this.cameraAngle);this.camera.position.set(this.target.x+offset.x,this.target.y+offset.y,this.target.z+offset.z);this.camera.lookAt(this.target);this.fog.camera(this.camera);flagWind.value=this.time;this.sun.position.set(this.target.x-80,140,this.target.z+50);this.sun.target.position.set(this.target.x,0,this.target.z);const shadowRange=Math.min(160,Math.max(40,this.zoom*.65));if(this.sun.shadow.camera.right!==shadowRange){Object.assign(this.sun.shadow.camera,{left:-shadowRange,right:shadowRange,top:shadowRange,bottom:-shadowRange});this.sun.shadow.camera.updateProjectionMatrix()}
  }
@@ -312,21 +321,22 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
   if(this.disposed||document.hidden)return;
   const elapsed=this.previousFrame?Math.max(0,(timestamp-this.previousFrame)/1000):0,dt=Math.min(.05,elapsed);this.previousFrame=timestamp;const running=this.view?.status==='running';if(running)this.time+=dt*(this.view?.speed??1);
   (this.ocean.material as THREE.ShaderMaterial).uniforms.time.value=timestamp/1000;this.lakeWaters.update(timestamp/1000);(this.fog.mesh.material as THREE.ShaderMaterial).uniforms.time.value=timestamp/1000;
-  this.positionCamera(elapsed);
+  this.positionCamera(elapsed);this.wildlife.cull(this.camera);
   // The season follows campaign time: ground and roofs whiten, the light cools and flakes fall while it snows.
   const season=seasonAt(this.view?.time??0);applySeason(season);this.sun.color.setRGB(1,.95-season.snow*.01,.835+season.snow*.13,THREE.SRGBColorSpace);this.sun.intensity=2.4-season.snow*.35;this.sky.intensity=2.2+season.snow*.25;
   this.snowfall.update(timestamp/1000,this.target,this.zoom,season.snowfall,this.renderer.domElement.height);
   const blend=1-Math.exp(-12*dt);this.soldiers.begin();
   for(const u of this.view?.units??[]){const group=this.unitMeshes.get(u.id);if(!group||!group.visible)continue;const target=this.movementTargets.get(u.id)??u,dx=target.x-group.position.x,dz=target.y-group.position.z,moving=running&&(Math.hypot(dx,dz)>.05||u.path.length>0);
-   if(Math.hypot(dx,dz)>.05)group.rotation.y=Math.atan2(dx,dz);group.position.x+=dx*blend;group.position.z+=dz*blend;group.position.y=UNITS[u.kind]?.ship?oceanHeight(group.position.x,group.position.z,timestamp/1000):this.landscape.height(group.position.x,group.position.z);if(UNITS[u.kind]?.ship){group.rotation.z=Math.sin(timestamp/1000*.9+u.y)*.012;group.rotation.x=Math.cos(timestamp/1000*1.1+u.x)*.009}
+   if(Math.hypot(dx,dz)>.05)group.rotation.y=Math.atan2(dx,dz);group.position.x+=dx*blend;group.position.z+=dz*blend;group.position.y=UNITS[u.kind]?.ship?oceanHeight(group.position.x,group.position.z,timestamp/1000):this.actorHeight(group.position.x,group.position.z);if(UNITS[u.kind]?.ship){group.rotation.z=Math.sin(timestamp/1000*.9+u.y)*.012;group.rotation.x=Math.cos(timestamp/1000*1.1+u.x)*.009}
    const animation=group.userData.meshyAnimation as {mixer:THREE.AnimationMixer;action:THREE.AnimationAction}|undefined;if(animation){animation.action.paused=!moving;if(running)animation.mixer.update(dt*(this.view?.speed??1))}
    const ring=group.userData.selectionRing as THREE.Object3D|undefined;if(ring)ring.visible=this.selected.has(u.id);const wake=group.userData.wake as THREE.Object3D|undefined;if(wake)wake.visible=!!moving;for(const cloud of group.userData.smokeClouds as THREE.Object3D[]){const phase=(timestamp/4500+(cloud.userData.phase??0))%1;cloud.position.set(-phase*.35,phase*1.9,-phase*.8);cloud.scale.setScalar(.5+phase)}
    if(UNITS[u.kind]?.ship||u.kind==='caravan')continue;
-   const color=this.view?.publicNations.find(n=>n.id===u.nationId)?.color??'#aaa';this.soldiers.company(u.kind,group.position.x,group.position.z,group.rotation.y,this.time,moving,color,(x,z)=>this.landscape.surfaceHeight(x,z));
+   const color=this.view?.publicNations.find(n=>n.id===u.nationId)?.color??'#aaa';this.soldiers.company(u.kind,group.position.x,group.position.z,group.rotation.y,this.time,moving,color,(x,z)=>this.actorHeight(x,z));
   }
-  this.soldiers.finish();const generated=this.citizens.update(this.routes,this.time,dt*(this.view?.speed??1),!!running,(x,z)=>this.landscape.height(x,z));this.villagers.begin(Math.max(0,this.routes.length-generated));
-  this.routes.slice(generated).forEach((route,i)=>{const p=villagerPose(route,this.time);this.villagers.person(i,p.x,this.landscape.height(p.x,p.y),p.y,p.yaw,this.time,p.moving&&!!running,route.variant,'#aaa')});this.villagers.finish();
-  for(const b of this.view?.buildings??[]){if(b.operating!=='working')continue;const parts=this.meshes.get(b.id)?.userData.animatedParts;const blades=parts?.windmill as THREE.Object3D|undefined;if(blades)blades.rotation.z=this.time*.65;const wheel=parts?.waterwheel as THREE.Object3D|undefined;if(wheel)wheel.rotation.z=this.time*.5;const pump=parts?.pumpjack as THREE.Object3D|undefined;if(pump)pump.rotation.z=Math.sin(this.time*.8)*.2}
+  this.harborLife.update(this.time);this.festivalLife.update(this.time,(x,z)=>this.actorHeight(x,z));
+  this.soldiers.finish();const generated=this.citizens.update(this.routes,this.time,dt*(this.view?.speed??1),!!running,(x,z)=>this.actorHeight(x,z));this.villagers.begin(Math.max(0,this.routes.length-generated));
+  this.routes.slice(generated).forEach((route,i)=>{const p=villagerPose(route,this.time);this.villagers.person(i,p.x,this.actorHeight(p.x,p.y),p.y,p.yaw,this.time,p.moving&&!!running,route.variant,'#aaa')});this.villagers.finish();
+  for(const b of this.view?.buildings??[]){if(b.operating!=='working')continue;const parts=this.meshes.get(b.id)?.userData.animatedParts;const blades=parts?.windmill as THREE.Object3D|undefined;if(blades)blades.rotation.z=this.time*.65;const wheel=parts?.waterwheel as THREE.Object3D|undefined;if(wheel)wheel.rotation.z=this.time*.5;const pump=parts?.pumpjack as THREE.Object3D|undefined;if(pump)pump.rotation.z=Math.sin(this.time*.8)*.2;if(parts?.bazaar)animateBazaar(parts.bazaar as THREE.Object3D,this.time)}
   if(running)for(const animals of this.animalMixers.values())for(const {mixer}of animals)mixer.update(dt*(this.view?.speed??1));
   if(this.wildlifeRevision!==this.landscape.revision){this.wildlifeRevision=this.landscape.revision;this.wildlife.setBuildings(this.view?.buildings??[])}
   if(running)this.wildlife.update(dt*(this.view?.speed??1),this.target,this.zoom);

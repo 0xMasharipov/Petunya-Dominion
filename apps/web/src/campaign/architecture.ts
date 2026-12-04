@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {BUILDINGS} from '../../../../packages/content/src/index.ts';
+import {buildingSize,BUILDINGS} from '../../../../packages/content/src/index.ts';
 import type {Heraldry} from '../../../../packages/content/src/heraldry.ts';
 import type {BuildingState} from '../../../../packages/simulation/src/types.ts';
 import {animatedFlag} from './heraldry.ts';
@@ -100,7 +100,7 @@ export function mainStructureModel(kind:string,level:number,flag:Heraldry):THREE
  g.userData.visualLevel=level;g.userData.structureKind=kind;return finish(g);
 }
 export function buildingDress(model:THREE.Group,b:BuildingState,flag:Heraldry){
- const {g,box,roof}=workshop(),[w,d]=BUILDINGS[b.kind].size,scale=.76+(b.level-1)*.09;
+ const {g,box,roof}=workshop(),[w,d]=buildingSize(b),scale=.76+(b.level-1)*.09;
  model.scale.multiplyScalar(scale);model.scale.y*=1+(b.level-1)*.16;g.add(model);
  if(b.level>1&&!['garden','plaza','well','flagpole'].includes(b.kind)){
   const wingW=w*.22,wingD=d*.32,side=w*.32;box(wingW,.9+b.level*.3,wingD,side,.45+b.level*.15,-d*.12,'#cbb998');roof(wingW+.18,.55,wingD+.2,side,.9+b.level*.3,-d*.12,flag.primary);
@@ -110,7 +110,7 @@ export function buildingDress(model:THREE.Group,b:BuildingState,flag:Heraldry){
 }
 /** Real foundation, lumber piles, scaffolding and staged walls; no flattened finished model. */
 export function constructionSite(b:BuildingState,completed:THREE.Group){
- const {g,box}=workshop(),[w,d]=BUILDINGS[b.kind].size,progress=1-b.construction!.remaining/Math.max(1,b.construction!.total),stage=progress<.3?0:progress<.72?1:2;
+ const {g,box}=workshop(),[w,d]=buildingSize(b),progress=1-b.construction!.remaining/Math.max(1,b.construction!.total),stage=progress<.3?0:progress<.72?1:2;
  box(w*.97,.15,d*.97,0,.08,0,'#91806a');box(w*.8,.12,d*.8,0,.19,0,'#c3b28d');
  for(let i=0;i<4;i++)box(w*.28,.13,.14,-w*.22,.3+i*.14,d*.3,'#b38c5f');
  for(const side of [-1,1])for(const z of [-d*.42,0,d*.42]){box(.09,2.1,.09,side*w*.43,1.05,z,'#8e6945');for(const y of [.55,1.25,1.9])box(.12,.08,d*.87,side*w*.43,y,0,'#b29061')}

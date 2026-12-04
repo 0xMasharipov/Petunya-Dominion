@@ -1,5 +1,5 @@
 // Generate public updater feeds even for offline (--publish never) installer builds.
-// GitHub publication happens only after both platform jobs pass.
+// GitHub publication happens only after all platform jobs pass.
 const {createReadStream}=require('node:fs');
 const {stat,open,writeFile,readFile}=require('node:fs/promises');
 const {createHash}=require('node:crypto');

@@ -775,13 +775,13 @@
     {
       "id": "bazaar-square-portrait",
       "path": "/assets/dominion-models/v2/portraits/bazaar-square.webp",
-      "sha256": "cca9bbe498bc9953a69836426607cb0cc9c812a49b79ebb4d49bc3ac668e2bc9",
+      "sha256": "fdeea31482fed84abfc79cd41c19e6ead7b243baac7efa5aa528c328344f725e",
       "canvas": [
         384,
         384
       ],
       "alpha": true,
-      "source": "Local render of supplied runtime model bazaar-square; model fingerprints in /assets/dominion-models/v2/manifest.json"
+      "source": "Local render of the combined supplied market square, five stalls and supplied cobblestone paving; current square verification in /assets/dominion-extras/v1/manifest.json"
     },
     {
       "id": "cobblestone-albedo",
@@ -1423,8 +1423,8 @@
       {
         "id": "bazaar-square",
         "quality": "high",
-        "triangles": 107538,
-        "textures": 6,
+        "triangles": 134184,
+        "textures": 9,
         "dimensions": [
           6,
           1.7054422282827626,
@@ -1436,8 +1436,8 @@
       {
         "id": "bazaar-square",
         "quality": "low",
-        "triangles": 69658,
-        "textures": 6,
+        "triangles": 91182,
+        "textures": 9,
         "dimensions": [
           6,
           1.7054422282827626,

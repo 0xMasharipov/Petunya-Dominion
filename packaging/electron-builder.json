@@ -56,14 +56,6 @@
       "releaseType": "release"
     }
   ],
-  "protocols": [
-    {
-      "name": "Petunya multiplayer invitation",
-      "schemes": [
-        "petunya"
-      ]
-    }
-  ],
   "win": {
     "target": [
       {
@@ -115,5 +107,36 @@
     "executableName": "petunya-dominion",
     "syncDesktopName": true
   },
-  "afterAllArtifactBuild": "tools/desktop-update-metadata.cjs"
+  "afterAllArtifactBuild": "tools/desktop-update-metadata.cjs",
+  "mac": {
+    "target": [
+      {
+        "target": "dmg",
+        "arch": [
+          "universal"
+        ]
+      }
+    ],
+    "category": "public.app-category.strategy-games",
+    "icon": "packaging/windows/assets/icon.png",
+    "artifactName": "Petunya-Dominion-${version}-macOS-${arch}.${ext}",
+    "identity": "-",
+    "hardenedRuntime": false,
+    "notarize": false
+  },
+  "dmg": {
+    "title": "Petunya Dominion ${version}",
+    "contents": [
+      {
+        "x": 140,
+        "y": 180
+      },
+      {
+        "x": 410,
+        "y": 180,
+        "type": "link",
+        "path": "/Applications"
+      }
+    ]
+  }
 }

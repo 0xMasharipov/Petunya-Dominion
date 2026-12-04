@@ -36,12 +36,13 @@ test('serverless campaigns share four private seats across instances, commit com
  const created=await create();assert.equal(created.status,201);const host=cookies(created),data=created.data as any,id=data.campaignId,players=[host];
  assert.equal(data.transport,'http');
  assert.equal((await request('campaigns')).data instanceof Array,true);
- for(let i=2;i<=4;i++){
-  const inv=await request('invitations',{seatId:'seat-'+i},host);assert.equal(inv.status,201);
-  const token=new URL((inv.data as any).url).searchParams.get('invite');
-  // Concurrent claims of one token cannot create two owners or credentials.
-  const claims=await Promise.all([request('join',{token}),request('join',{token})]);assert.deepEqual(claims.map(r=>r.status).sort(),[200,403]);players.push(cookies(claims.find(r=>r.status===200)!));
- }
+ assert.match(data.roomCode,/^[A-HJ-NP-Z2-9]{9}$/);
+ // Two friends typing the one shared code at the same moment are given different seats and credentials.
+ const pair=await Promise.all([request('rooms/join',{code:data.roomCode}),request('rooms/join',{code:data.roomCode})]);assert.deepEqual(pair.map(r=>r.status),[200,200]);assert.deepEqual(pair.map(r=>(r.data as any).seatId).sort(),['seat-2','seat-3']);
+ pair.sort((x,y)=>(x.data as any).seatId.localeCompare((y.data as any).seatId));players.push(...pair.map(cookies));
+ const fourth=await request('rooms/join',{code:data.roomCode});assert.equal((fourth.data as any).seatId,'seat-4');players.push(cookies(fourth));
+ assert.equal((await request('rooms/join',{code:data.roomCode})).status,409);
+ for(const removed of ['invitations','join'])assert.equal((await request(removed,{seatId:'seat-2',token:'x'},host)).status,404);
  const ids=players.map(()=>randomUUID()),seq=[0,0,0,0];
  async function command(i:number,payload:unknown,commandId=randomUUID()) {return request('command',{clientId:ids[i],command:{id:commandId,sequence:++seq[i],contentVersion:CONTENT_VERSION,payload}},players[i])}
  const views=await Promise.all(players.map((cookie,i)=>request('live',{clientId:ids[i],connect:true},cookie)));
@@ -106,36 +107,41 @@ test('frequent commands retain sub-tick time and stale request timestamps cannot
 test('five-player serverless lobbies start with all five humans and solo mode survives recovery',async()=>{
  const {request,cookies}=setup(),created=await request('campaigns',{name:'Five kingdoms',map:'emperors_cross',faction:'aurelian',mode:'multiplayer'});assert.equal(created.status,201);const host=cookies(created),players=[host];
  for(let seat=2;seat<=5;seat++){
-  const invitation=await request('invitations',{seatId:'seat-'+seat},host);assert.equal(invitation.status,201);const token=new URL((invitation.data as any).url).searchParams.get('invite'),joined=await request('join',{token});assert.equal(joined.status,200);players.push(cookies(joined));
+  const joined=await request('rooms/join',{code:(created.data as any).roomCode});assert.equal(joined.status,200);assert.equal((joined.data as any).seatId,'seat-'+seat);players.push(cookies(joined));
  }
- for(const seatId of ['seat-6','__proto__','constructor'])assert.equal((await request('invitations',{seatId},host)).status,409);
  const clients=players.map(()=>randomUUID());for(const [i,cookie]of players.entries()){const live=await request('live',{clientId:clients[i],connect:true},cookie);assert.equal((live.data as any).view.seats.length,5);assert.equal((live.data as any).view.seats.filter((s:any)=>s.human).length,5);
   const ready=await request('command',{clientId:clients[i],command:{id:randomUUID(),sequence:1,contentVersion:CONTENT_VERSION,payload:{type:'ready',ready:true}}},cookie);assert.equal((ready.data as any).result.accepted,true);
  }
  const started=await request('command',{clientId:clients[0],command:{id:randomUUID(),sequence:2,contentVersion:CONTENT_VERSION,payload:{type:'start'}}},host);assert.equal((started.data as any).result.accepted,true);assert.equal((started.data as any).view.status,'running');
- const solo=await request('campaigns',{name:'Solo kingdoms',map:'stormbound',faction:'verdant',mode:'solo'});assert.equal(solo.status,201);assert.equal((await request('invitations',{seatId:'seat-2'},cookies(solo))).status,409);
+ const solo=await request('campaigns',{name:'Solo kingdoms',map:'stormbound',faction:'verdant',mode:'solo'});assert.equal(solo.status,201);assert.equal((solo.data as any).roomCode,undefined);assert.equal((await request('rooms/join',{campaignId:(solo.data as any).campaignId})).status,409);
  const recovered=await request('recover',{code:(solo.data as any).recoveryCode}),live=await request('live',{clientId:randomUUID(),connect:true},cookies(recovered));assert.equal((live.data as any).view.config.mode,'solo');assert.equal((live.data as any).view.seats.filter((s:any)=>!s.human).length,4);
 });
 
-test('active rooms protect private seats, keep flags, expire presence and claim the last slot atomically',async()=>{
+test('active rooms list private rooms as locked, admit by the shared code, expire presence and claim the last slot atomically',async()=>{
  const {store,request,cookies,advance}=setup();
  const profile={name:'Marble Coast',color:'#456748'};
- const created=await request('campaigns',{name:'Private harbor',faction:'verdant',map:'crown_seas',mode:'multiplayer',visibility:'private',password:'sailing-secret',profile});assert.equal(created.status,201);
- const host=cookies(created),id=(created.data as any).campaignId,clientId=randomUUID();
+ const created=await request('campaigns',{name:'Private harbor',faction:'verdant',map:'crown_seas',mode:'multiplayer',visibility:'private',profile});assert.equal(created.status,201);
+ const host=cookies(created),id=(created.data as any).campaignId,code=(created.data as any).roomCode as string,clientId=randomUUID();
  assert.deepEqual((await request('rooms')).data,[]);
- const live=await request('live',{clientId,connect:true},host);assert.equal((live.data as any).view.nation.name,profile.name);assert.equal((live.data as any).view.room,undefined);
- const listed=await request('rooms'),rooms=listed.data as any[];assert.equal(rooms.length,1);assert.equal(rooms[0].visibility,'private');assert.equal(rooms[0].passwordRequired,true);assert.ok(!JSON.stringify(rooms).includes('sailing-secret'));assert.ok(!JSON.stringify(rooms).includes('passwordHash'));
- assert.equal((await request('rooms/join',{campaignId:id,password:'wrong'})).status,403);
- const invitation=await request('invitations',{seatId:'seat-2'},host),token=new URL((invitation.data as any).url).searchParams.get('invite');
- assert.equal((await request('join',{token,password:'wrong'})).status,403);
- const guest=await request('rooms/join',{campaignId:id,password:'sailing-secret',profile:{name:'Guest fleet',color:'#743b35'}});assert.equal(guest.status,200);assert.equal((guest.data as any).seatId,'seat-2');
- const view=await request('live',{clientId:randomUUID(),connect:true},cookies(guest));assert.equal((view.data as any).view.nation.name,'Guest fleet');assert.equal((await request('join',{token,password:'sailing-secret'})).status,403);
- await request('rooms/join',{campaignId:id,password:'sailing-secret'});
- const claims=await Promise.all([request('rooms/join',{campaignId:id,password:'sailing-secret'}),request('rooms/join',{campaignId:id,password:'sailing-secret'})]);assert.deepEqual(claims.map(r=>r.status).sort(),[200,409]);
+ const live=await request('live',{clientId,connect:true},host);assert.equal((live.data as any).view.nation.name,profile.name);assert.equal((live.data as any).view.room,undefined);assert.equal((live.data as any).view.roomCode,code);
+ const listed=await request('rooms'),rooms=listed.data as any[];assert.equal(rooms.length,1);assert.equal(rooms[0].visibility,'private');assert.equal(rooms[0].codeRequired,true);assert.ok(!JSON.stringify(rooms).includes(code));
+ assert.equal((await request('rooms/join',{campaignId:id})).status,403);
+ assert.equal((await request('rooms/join',{campaignId:id,code:code==='AAAAAAAAA'?'BBBBBBBBB':'AAAAAAAAA'})).status,403);
+ assert.equal((await request('rooms/join',{code:'not a code'})).status,400);
+ const guest=await request('rooms/join',{campaignId:id,code,profile:{name:'Guest fleet',color:'#743b35'}});assert.equal(guest.status,200);assert.equal((guest.data as any).seatId,'seat-2');
+ const view=await request('live',{clientId:randomUUID(),connect:true},cookies(guest));assert.equal((view.data as any).view.nation.name,'Guest fleet');assert.equal((view.data as any).view.roomCode,code);
+ await request('rooms/join',{code});
+ const claims=await Promise.all([request('rooms/join',{code}),request('rooms/join',{code})]);assert.deepEqual(claims.map(r=>r.status).sort(),[200,409]);
  const saved=await store.read<CampaignDocument>(id);assert.equal(Object.values(saved!.value.state.seats).filter(s=>s.human).length,4);
  advance(31000);assert.deepEqual((await request('rooms')).data,[]);
  const open=await request('campaigns',{name:'Open harbor',faction:'verdant',map:'crown_seas',mode:'multiplayer',visibility:'public'}),openHost=cookies(open);await request('live',{clientId:randomUUID(),connect:true},openHost);
- assert.equal(((await request('rooms')).data as any[])[0].passwordRequired,false);
+ const openRoom=((await request('rooms')).data as any[])[0];assert.equal(openRoom.passwordRequired,false);assert.equal(openRoom.codeRequired,false);
  assert.equal((await request('rooms/join',{campaignId:(open.data as any).campaignId})).status,200);
- assert.equal((await request('campaigns',{name:'Missing password',faction:'verdant',map:'crown_seas',mode:'multiplayer',visibility:'private'})).status,400);
+ // A room's code belongs to that room alone: it cannot be paired with another room's id.
+ assert.equal((await request('rooms/join',{campaignId:id,code:(open.data as any).roomCode})).status,403);
+ // Rooms that still carry a password keep it for players who arrive without the code.
+ const guarded=await request('campaigns',{name:'Guarded harbor',faction:'verdant',map:'crown_seas',mode:'multiplayer',visibility:'private',password:'sailing-secret'}),guardedId=(guarded.data as any).campaignId;await request('live',{clientId:randomUUID(),connect:true},cookies(guarded));
+ assert.ok(!JSON.stringify((await request('rooms')).data).includes('passwordHash'));
+ assert.equal((await request('rooms/join',{campaignId:guardedId,password:'wrong'})).status,403);
+ assert.equal((await request('rooms/join',{campaignId:guardedId,password:'sailing-secret'})).status,200);
 });

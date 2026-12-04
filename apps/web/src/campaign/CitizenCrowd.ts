@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {fitGeneratedUnit} from './meshyRendering.ts';
-import {PERSON_SCALE,type VillagerRoute,villagerPose} from './people.ts';
+import {type VillagerRoute,villagerPose} from './people.ts';
 import {releaseModel} from './resources.ts';
 import type {ModelLibrary} from './models.ts';
 interface Walker {root:THREE.Group;model:THREE.Group;mixer:THREE.AnimationMixer;action:THREE.AnimationAction}
@@ -16,7 +16,7 @@ export class CitizenCrowd {
     if(item.status!=='fulfilled'||!item.value)continue;const {model,animations}=item.value;
     if(this.disposed||!animations.length){this.release(model);continue}
     const root=fitGeneratedUnit(model,'citizen'),mixer=new THREE.AnimationMixer(model),action=mixer.clipAction(animations[0]);
-    root.scale.multiplyScalar(PERSON_SCALE*2.3/1.6);root.visible=false;action.play();action.time=(this.walkers.length*.173)%animations[0].duration;
+    root.visible=false;action.play();action.time=(this.walkers.length*.173)%animations[0].duration;
     this.walkers.push({root,model,mixer,action});this.group.add(root);
    }
   }finally{this.pending=false}
@@ -25,7 +25,7 @@ export class CitizenCrowd {
   let shown=0;for(let i=0;i<this.walkers.length;i++){
    const walker=this.walkers[i],route=routes[i];walker.root.visible=!!route;if(!route)continue;
    const pose=villagerPose(route,time);walker.root.position.set(pose.x,ground(pose.x,pose.y),pose.y);walker.root.rotation.y=pose.yaw;
-   walker.action.paused=!running||!pose.moving;if(running)walker.mixer.update(dt);shown++;
+   walker.root.userData.purpose=route.purpose;walker.root.userData.destinationId=route.destinationId;walker.action.paused=!running||!pose.moving;if(!pose.moving){walker.action.time=0;walker.mixer.update(0)}else if(running)walker.mixer.update(dt);shown++;
   }return shown;
  }
  private release(model:THREE.Group){model.traverse(node=>{if(node instanceof THREE.SkinnedMesh)node.skeleton.dispose()});releaseModel(model)}

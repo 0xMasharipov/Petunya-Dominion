@@ -105,7 +105,7 @@ const EVENT_SOUNDS:Record<string,AudioId>={
   ship_sunk:'ship_sunk',expedition_lost:'ship_sunk',expedition_damaged:'thunder',incident_storm:'thunder',
   objective_open:'notify',incident_refugees:'notify',incident_guild:'notify',incident_resolved:'notify',storm_passed:'notify',
   objective_completed:'objective',project_completed:'objective',expedition_completed:'objective',pirate_defeated:'objective',pirate_sunk:'objective',
-  project_stage:'build_complete',incident_festival:'town_bell',civic_relief:'town_bell',society_joined:'town_bell',specialization:'town_bell',unrest_calm:'town_bell',
+  festival_started:'town_bell',project_stage:'build_complete',incident_festival:'town_bell',civic_relief:'town_bell',society_joined:'town_bell',specialization:'town_bell',unrest_calm:'town_bell',
   captain:'recruit',spy_departed:'spy',spy_succeeded:'spy',counterspy:'spy',sabotage:'sabotage',incited:'sabotage',
 };
 /** The effect announcing a campaign event, or null for events that pass silently. */

@@ -16,7 +16,7 @@ function issue(s:CampaignState,payload:unknown){return applyCommand(s,'seat-1',{
 test('selected residence and civic models follow the requested levels and variants',()=>{
  assert.equal(dominionBuildingAsset('residence')?.id,'half-timbered-townhouse');assert.equal(dominionBuildingAsset('residence',2,0,0)?.id,'tall-half-timbered-house');assert.equal(dominionBuildingAsset('residence',2,0,1)?.id,'alpine-tavern-inn');assert.equal(dominionBuildingAsset('residence',3)?.id,'coral-townhouse');
  assert.ok(dominionBuildingAsset('residence',2)!.fitScale>dominionBuildingAsset('residence',1)!.fitScale);assert.ok(dominionBuildingAsset('residence',3)!.fitScale>dominionBuildingAsset('residence',2)!.fitScale);
- assert.equal(dominionBuildingAsset('town_hall',1),null);assert.equal(dominionBuildingAsset('town_hall',2)?.id,'historic-town-hall');assert.equal(dominionBuildingAsset('trading_harbor',1)?.id,'fishing-dock-house');assert.equal(dominionBuildingAsset('trading_harbor',2),null);
+ assert.equal(dominionBuildingAsset('town_hall',1),null);assert.equal(dominionBuildingAsset('town_hall',2)?.id,'historic-town-hall');assert.equal(dominionBuildingAsset('trading_harbor',1)?.id,'working-harbor');assert.equal(dominionBuildingAsset('trading_harbor',2)?.id,'working-harbor');
  assert.equal(dominionBuildingAsset('university')?.id,'clocktower-courtyard-academy');assert.equal(dominionBuildingAsset('parliament')?.id,'domed-gothic-cathedral');assert.equal(dominionBuildingAsset('barracks')?.id,'stonekeep-castle');assert.equal(dominionBuildingAsset('royal_pavilion')?.id,'blue-and-gold-domed-pavilion');
  assert.equal(dominionBuildingAsset('cattle_farm')?.id,'thatched-livestock-pen');assert.equal(dominionBuildingAsset('sheep_farm')?.id,'thatched-livestock-pen');assert.equal(FARM_ANIMALS.cattle_farm.kind,'cow');assert.equal(FARM_ANIMALS.sheep_farm.kind,'sheep');
 });
@@ -26,7 +26,7 @@ test('the model cache keeps multiple levels and house variants distinct',async()
  assert.ok(a&&b&&c&&d);assert.equal(loads.length,3);assert.notEqual(a,d);assert.equal(a.userData.dominionModel,d.userData.dominionModel);assert.notEqual(b.userData.dominionModel,c.userData.dominionModel);library.dispose();
 });
 test('church tiers have distinct costs and footprints, and a bazaar provides real market service',()=>{
- assert.equal(BUILDINGS.chapel.age,1);assert.ok(BUILDINGS.small_church.cost.gold!<BUILDINGS.church.cost.gold!);assert.ok(BUILDINGS.small_church.size[0]*BUILDINGS.small_church.size[1]<BUILDINGS.church.size[0]*BUILDINGS.church.size[1]);assert.equal(BUILDINGS.mosque.happinessBonus,6);assert.equal(providesService('bazaar_square','marketplace'),true);assert.deepEqual(BUILDINGS.bazaar_square.size,[6,6]);
+ assert.equal(BUILDINGS.chapel.age,1);assert.ok(BUILDINGS.small_church.cost.gold!<BUILDINGS.church.cost.gold!);assert.ok(BUILDINGS.small_church.size[0]*BUILDINGS.small_church.size[1]<BUILDINGS.church.size[0]*BUILDINGS.church.size[1]);assert.equal(BUILDINGS.mosque.happinessBonus,6);assert.equal(providesService('bazaar_square','marketplace'),true);assert.deepEqual(BUILDINGS.bazaar_square.size,[10,8]);
 });
 test('road lanterns charge only once, persist through upgrades and survive save serialization',()=>{
  let s=developedCampaign('lanterns','Lanterns','crown_seas',42,'verdant');s.status='running';const t=s.settlements['settlement-1'],road=Object.values(s.buildings).find(b=>b.settlementId===t.id&&b.kind==='dirt_road'&&roadLightAt(b))!,tiles=Array.from({length:4},(_,i)=>({x:road.x+i,y:road.y}));const gold=s.nations['nation-1'].gold,planks=t.inventory.available.planks;

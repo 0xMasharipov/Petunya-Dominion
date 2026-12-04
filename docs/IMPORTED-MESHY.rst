@@ -18,8 +18,9 @@ Runtime assignments
   new commanded unit.
 * ``Meshy_AI_Harbor_Villa_at_Sunset_20261115_texture.glb`` is the larger waterfront
   complex. ``harbor-villa.glb`` replaces the trading harbor in High graphics.
-* ``Meshy_AI_Skull_Harbor_Tavern_20260712_texture.glb`` becomes the pirate island's
-  hideout, using ``skull-harbor-tavern.glb`` when the island is revealed.
+* ``Meshy_AI_Skull_Island_Fortress_20261129_texture.glb`` is the pirate island's
+  stronghold from 0.4.7, as ``skull-island-fortress.glb`` (58,065 triangles from
+  4.86 million). It replaces the earlier ``skull-harbor-tavern.glb`` hideout.
 
 Files are under ``apps/web/public/assets/imported-meshy/v1``. Their manifest
 records original filenames and source fingerprints, runtime fingerprints,
