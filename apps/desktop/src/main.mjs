@@ -11,7 +11,8 @@ const here=dirname(fileURLToPath(import.meta.url)),smoke=process.argv.includes('
 const networkCompatibility=configureNetworkCompatibility(app.commandLine);let networkFailures=0,startupAttempts=0;
 app.on('child-process-gone',(_event,details)=>{if(isNetworkFailure(details)){networkFailures++;console.error('Petunya network service: '+details.reason+' (exit '+details.exitCode+')')}});
 let window,local,updates;
-if(smoke){app.commandLine.appendSwitch('enable-unsafe-swiftshader');app.commandLine.appendSwitch('use-angle','swiftshader');app.setPath('userData',process.env.PETUNYA_SMOKE_DATA??join(app.getPath('temp'),'petunya-desktop-smoke'))}
+// The software renderer used for headless checks does not exist on macOS, which has Metal on every supported machine and on CI runners.
+if(smoke){if(process.platform!=='darwin'){app.commandLine.appendSwitch('enable-unsafe-swiftshader');app.commandLine.appendSwitch('use-angle','swiftshader')}app.setPath('userData',process.env.PETUNYA_SMOKE_DATA??join(app.getPath('temp'),'petunya-desktop-smoke'))}
 const lock=app.requestSingleInstanceLock();if(!lock)app.quit();
 app.on('second-instance',()=>{window?.show();window?.focus()});
 
