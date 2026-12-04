@@ -4,6 +4,7 @@ import {RELEASE_API,RELEASES_URL,GITHUB_REPO,releaseDownloads,platformFromAgent,
 import {SCREENSHOTS,GOODS_RIBBON,screenshot} from './showcase';
 import art from './art.json';
 import {MilitaryShowcase} from './MilitaryShowcase';
+import {CoffeeSupport,CoffeeSupportLink} from './CoffeeSupport';
 import './website.css';
 type Locale='en'|'tr';
 /** Sections fade up once as they enter the view; with reduced motion they are simply present. */
@@ -31,7 +32,7 @@ export default function Website(){
  const platformName={windows:'Windows',linux:'Linux',macos:'macOS'};
  return <div className="dominion-site">
   <a className="skip-link" href="#main">{t('Skip to content','İçeriğe geç')}</a>
-  <div className="site-tools"><button onClick={()=>setLocale(en?'tr':'en')} aria-label={t('Switch to Turkish','İngilizceye geç')}>{en?'TR':'EN'}</button><button onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={t('Change colour theme','Renk temasını değiştir')}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button></div>
+  <div className="site-tools"><CoffeeSupportLink locale={locale} compact/><button onClick={()=>setLocale(en?'tr':'en')} aria-label={t('Switch to Turkish','İngilizceye geç')}>{en?'TR':'EN'}</button><button onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={t('Change colour theme','Renk temasını değiştir')}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button></div>
   <main id="main">
 
 
@@ -93,6 +94,8 @@ export default function Website(){
      </Reveal>
     </div>
    </section>
+
+   <Reveal><CoffeeSupport locale={locale}/></Reveal>
 
    <section className="faq-section site-container"><h2>{t('Before you set sail','Yelken açmadan önce')}</h2><div>
     <details><summary>{t('Can Windows and Linux players play together?','Windows ve Linux oyuncuları birlikte oynayabilir mi?')}</summary><p>{t('Yes. Both clients use the same online multiplayer service. Create a room, share its 9-character room code, and join from either platform. Keep both clients updated.','Evet. İki istemci de aynı çevrimiçi çok oyunculu hizmeti kullanır. Bir oda oluştur, 9 karakterlik oda kodunu paylaş ve her iki platformdan da katıl. İstemcileri güncel tut.')}</p></details>

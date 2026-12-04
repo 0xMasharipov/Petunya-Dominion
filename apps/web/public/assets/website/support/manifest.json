@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "newGeneration": true,
+  "provider": "OpenAI built-in image_gen",
+  "asset": "Nautical coffee illustration for the owner-requested support links",
+  "sourceSha256": "93bd5726716c4a95ebcde102fa7d0d6dd7238dfc687ff297a66d1a7f31c7a711",
+  "sourceBytes": 1738997,
+  "promptSha256": "8d15181aa1fdae1c4622ef5adf105a90d71372baa33ead9616f6fe2c58233758",
+  "transparentBackground": true,
+  "processing": "Resized and encoded as WebP; alpha preserved",
+  "rights": "Generated output; provider provenance retained. No independent determination of authorship, exclusive copyright, or third-party clearance.",
+  "assets": [
+    {
+      "path": "/assets/website/support/coffee-160.webp",
+      "sha256": "778a471276a12c6febff0ff0c0cda17d96222b56ec90898f11258819d5faa181",
+      "bytes": 9430
+    },
+    {
+      "path": "/assets/website/support/coffee-320.webp",
+      "sha256": "1c4b9c44038472638dc8580660fd45e5cabb46f7e452ddc2f62ded0112c2b741",
+      "bytes": 25958
+    },
+    {
+      "path": "/assets/website/support/coffee-640.webp",
+      "sha256": "33f6fe35ba2b4fe3bd64cb9cf4a0db3f56b50b256798ad3be36000a8ab96a499",
+      "bytes": 76538
+    }
+  ]
+}

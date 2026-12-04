@@ -100,8 +100,14 @@ The refreshed website uses rendered views of a curated local game campaign,
 current military portraits, and the existing generated macOS platform medallion.
 The medallion's recorded provider is Pollinations z-image-turbo; its local raw
 master and published copy retain fingerprints in ``assets/website/manifest.json``.
-This refresh did not generate new images. These records retain provenance without
+That refresh did not generate new images. These records retain provenance without
 asserting independently verified source ownership.
+
+The owner-requested coffee support illustration was subsequently generated with
+OpenAI's built-in image generation tool. Its transparent WebP variants and source
+fingerprints are recorded in ``assets/website/support/manifest.json``. The raw
+master and brief remain local. This record does not establish independent human
+authorship, exclusive copyright, or third-party clearance.
 
 The pirate island uses the owner-supplied
 ``Meshy_AI_Skull_Island_Fortress_20261129_texture.glb``. The original stays local;
