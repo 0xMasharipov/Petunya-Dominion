@@ -20,6 +20,11 @@ This is a proprietary game with separately licensed third-party components.
 - Respect other work in the shared checkout. Do not overwrite unrelated changes.
 - Do not add Claude co-author trailers to Git commits. Preserve human contributor
   attribution and third-party asset provenance.
+- Claude must obtain the owner's explicit approval before every Git push,
+  including branches, tags, and force pushes. First present the exact commits,
+  target remote/refs, and a change summary, then wait for approval of that push.
+  Permission to implement or commit changes, or approval of an earlier push,
+  does not authorize a new push. Keep the `.claude/` directory out of Git.
 - Change project licensing, branding, or authorship claims only within a request
   that authorizes those changes. The owner's current request takes precedence
   over repository defaults within rights the owner can actually grant.

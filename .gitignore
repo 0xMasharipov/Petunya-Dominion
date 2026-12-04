@@ -16,6 +16,7 @@ backups/
 /models/
 
 # Internal agent metadata, Markdown notes and prompt sources stay local.
+/.claude/
 /.openai/
 /.codex/
 /.agents/
@@ -32,6 +33,7 @@ backups/
 
 # Public AI-use instructions requested as part of the project policy.
 !/AGENTS.md
+!/CLAUDE.md
 
 # Website generation briefs remain private; prepared runtime art is tracked.
 /tools/generate-website-art.mjs
