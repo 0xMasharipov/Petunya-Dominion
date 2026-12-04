@@ -13,6 +13,8 @@ const basePalettes={
  iron_crescent:{sand:[.69,.64,.48],grass:[.43,.49,.31],forest:[.29,.38,.29],rock:[.47,.48,.46]},
  emerald_reach:{sand:[.85,.76,.53],grass:[.40,.57,.33],forest:[.23,.41,.29],rock:[.54,.54,.47]}
 };
+/** Beach colour of a chart, for anything that has to continue the shore by hand. */
+export function sandColour(map:MapId):RGB{return palettes[map].sand as unknown as RGB}
 const palettes=Object.fromEntries(Object.keys(MAPS).map((id,i)=>[id,basePalettes[id as keyof typeof basePalettes]??Object.values(basePalettes)[i%3]])) as Record<MapId,typeof basePalettes.emerald_reach>;
 const mix=(a:readonly number[],b:readonly number[],t:number):RGB=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 /** Deterministic visual relief. Land, deposits and shipping lanes remain authoritative in maps.ts. */

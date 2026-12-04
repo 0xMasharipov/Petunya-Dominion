@@ -3,9 +3,13 @@
 """Update construction portraits from local, verified supplied-model renders."""
 from pathlib import Path
 from PIL import Image
-import json,hashlib
+import json,hashlib,sys
 public=Path('apps/web/public');folder=public/'assets/dominion-extras/v1';manifest=json.loads((folder/'manifest.json').read_text());catalog=public/'assets/campaign-polish/v1/manifest.json';records=json.loads(catalog.read_text())
 choices={'well':'timber-stone-well','warehouse':'storage-shack','brick_kiln':'brick-factory','marketplace':'merchant-stall','bazaar_square':'bazaar-square','trading_harbor':'working-harbor-1'}
+selected=next((a.split('=',1)[1].split(',') for a in sys.argv[1:] if a.startswith('--only=')),None)
+if selected:
+ assert set(selected)<=set(choices),'Unknown portrait selection'
+ choices={kind:model for kind,model in choices.items() if kind in selected}
 ids={kind+'-portrait' for kind in choices};manifest['images']=[i for i in manifest.get('images',[]) if i['id'] not in ids]
 for kind,model in choices.items():
  im=Image.open(Path('artifacts/world-proportions')/(model+'.png')).convert('RGBA');bounds=im.getbbox();im=im.crop(bounds) if bounds else im;im.thumbnail((360,360),Image.Resampling.LANCZOS);canvas=Image.new('RGBA',(384,384));canvas.alpha_composite(im,((384-im.width)//2,(384-im.height)//2))
@@ -20,6 +24,7 @@ for kind,model in choices.items():
 catalog.write_text(json.dumps(records,indent=2)+'\n');(folder/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(dict(portraits=list(choices))))
 
 # Upgrade cards show their own locally rendered harbor stage.
+if selected and 'trading_harbor' not in selected: sys.exit(0)
 registry=public/'../src/campaign/assets/dominion-models.json';data=json.loads(registry.read_text());paths=[]
 for level in (1,2,3):
  im=Image.open(Path('artifacts/world-proportions')/f'working-harbor-{level}.png').convert('RGBA');bounds=im.getbbox();im=im.crop(bounds) if bounds else im;im.thumbnail((360,360),Image.Resampling.LANCZOS);canvas=Image.new('RGBA',(384,384));canvas.alpha_composite(im,((384-im.width)//2,(384-im.height)//2))

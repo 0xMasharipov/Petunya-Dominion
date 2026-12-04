@@ -44,3 +44,9 @@ apps/web/public/assets/city-polish
 
 dominion-v2
 apps/web/public/assets/dominion-models
+
+# Local supplied model masters and game-only runtime models are not website inputs.
+harbor
+.claude
+apps/web/public/assets/dominion-extras
+apps/web/public/assets/notices

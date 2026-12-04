@@ -3,6 +3,7 @@ import {BUILDINGS} from '../../../../packages/content/src/index.ts';
 import {isLand,shoreFacing,type MapId} from '../../../../packages/content/src/maps.ts';
 import {constructionMaterial} from './materials.ts';
 import {SEA_LEVEL} from './environment.ts';
+import {sandColour} from './terrain.ts';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 /** KayKit Dungeon pieces (CC0) used for harbour paving, jetty decks, bollards and cargo. */
 export const HARBOR_KIT_PIECES=['floor_tile_large','floor_wood_large','floor_wood_large_dark','barrel_small_stack','box_large','keg','trunk_large_A','pillar','crates_stacked','barrel_large'] as const;
@@ -40,6 +41,24 @@ export function jettyPath(map:MapId,b:{kind:string;x:number;y:number;orientation
  for(let along=edge+.8;along<=edge+reach;along+=.5)for(const across of plan.offsets)tiles.push({x:Math.floor(cx+facing.x*along-facing.y*across),y:Math.floor(cy+facing.y*along+facing.x*across)});
  return tiles;
 }
+/** A raised bank of beach sand under a harbour: flat where the yard stands, then falling away in an uneven slope that disappears into the shore and the shallows.
+ * It replaces a squared masonry platform, so the port stands on the island's own ground. */
+export function shoreBank(map:MapId,width:number,depth:number,top:number,bottom:number,seed:number){
+ const skirt=2.6,spanX=width+1.2+skirt*2,spanZ=depth+1.2+skirt*2,nx=28,nz=22,geometry=new THREE.PlaneGeometry(spanX,spanZ,nx,nz);geometry.rotateX(-Math.PI/2);
+ const position=geometry.attributes.position,colors=new Float32Array(position.count*3),[r,g,b]=sandColour(map),dry=new THREE.Color().setRGB(r,g,b,THREE.SRGBColorSpace),wet=dry.clone().multiplyScalar(.62),tone=new THREE.Color();
+ const hash=(x:number,y:number)=>{const v=Math.sin(x*127.1+y*311.7+seed*.37)*43758.5453;return v-Math.floor(v)},noise=(x:number,y:number)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);return (hash(ix,iy)*(1-u)+hash(ix+1,iy)*u)*(1-v)+(hash(ix,iy+1)*(1-u)+hash(ix+1,iy+1)*u)*v};
+ const hx=width/2+.25,hz=depth/2+.25,corner=1.1;
+ for(let i=0;i<position.count;i++){
+  const x=position.getX(i),z=position.getZ(i),qx=Math.max(0,Math.abs(x)-(hx-corner)),qz=Math.max(0,Math.abs(z)-(hz-corner));
+  // Distance beyond a rounded yard outline; the rim wanders so the foot of the bank is never a ruled line.
+  const outside=Math.max(0,Math.hypot(qx,qz)-corner)/(skirt*(.72+.5*noise(x*.55+9,z*.55+3))),t=Math.min(1,outside),fall=t*t*(3-2*t);
+  const height=top-(top-bottom)*fall+(noise(x*1.7,z*1.7)-.5)*.07*Math.min(1,outside*3);position.setY(i,height);
+  // Sand darkens where it is washed by the sea, with faint drifts above.
+  const damp=1-Math.min(1,Math.max(0,(height-SEA_LEVEL)/.45));tone.copy(dry).lerp(wet,damp*.8).multiplyScalar(.93+noise(x*2.3+5,z*2.3)*.14);colors.set([tone.r,tone.g,tone.b],i*3);
+ }
+ geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));geometry.computeVertexNormals();
+ const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0}));mesh.name='quay-foundation';mesh.userData.natural=true;mesh.receiveShadow=true;return mesh;
+}
 /** jetties:false keeps the quay but leaves out jetties, for a building whose way to the water is taken. */
 export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientation:number;level?:number},kit:HarborKit|null=null,jetties=true,foundationHeight=PIER_DECK):THREE.Group|null {
  const definition=BUILDINGS[b.kind];if(!definition?.coastal)return null;
@@ -54,19 +73,23 @@ export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientatio
  const add=(geometry:THREE.BufferGeometry,material:THREE.Material,x:number,y:number,z:number,yaw=0,pitch=0)=>{const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.set(pitch,yaw,0,'YXZ');mesh.castShadow=mesh.receiveShadow=true;destination.add(mesh);return mesh};
  // The quay is a low stone apron: it squares off the beach under the building and steps down to the waterline on the seaward side.
  const bottom=SEA_LEVEL-1.2,top=Math.max(PIER_DECK,foundationHeight)-.08;
- const retaining=add(new THREE.BoxGeometry(width+1.2,top-bottom,depth+1.2),wooden?dark:stone,0,(top+bottom)/2,0);retaining.name='quay-foundation';
+ // A trading harbour stands on a natural sand bank; other waterfront buildings keep their built quay.
+ const natural=b.kind==='trading_harbor';group.userData.naturalGround=natural;
+ if(natural){const mound=shoreBank(map,width,depth,top-.03,bottom,(b.x|0)*31+(b.y|0)*17);destination.add(mound)}
+ else{const retaining=add(new THREE.BoxGeometry(width+1.2,top-bottom,depth+1.2),wooden?dark:stone,0,(top+bottom)/2,0);retaining.name='quay-foundation'}
  // Projected stone joints and a pale coping course make the quay read as masonry.
  const seam=new THREE.MeshStandardMaterial({color:'#696e61',roughness:1});
- for(let y=bottom+.38;!wooden&&y<top-.08;y+=.38)for(const side of [-1,1]){
+ for(let y=bottom+.38;!wooden&&!natural&&y<top-.08;y+=.38)for(const side of [-1,1]){
   add(new THREE.BoxGeometry(width+1.23,.018,.015),seam,0,y,side*(depth+1.21)/2);
   add(new THREE.BoxGeometry(.015,.018,depth+1.23),seam,side*(width+1.21)/2,y,0);
  }
- for(const side of [-1,1]){
+ for(const side of natural?[]:[-1,1]){
   add(new THREE.BoxGeometry(width+1.42,.13,.2),apron,0,top+.06,side*(depth+1.2)/2);
   add(new THREE.BoxGeometry(.2,.13,depth+1.42),apron,side*(width+1.2)/2,top+.06,0);
  }
  const apronW=width+1.5,apronD=depth+1.5;
- if(kit){
+ if(natural){/* No paving: the yard is the island's own ground. */}
+ else if(kit){
   // Flagstones are stretched slightly so that whole tiles always meet the quay edge.
   const nx=Math.max(1,Math.round(apronW/2.4)),nz=Math.max(1,Math.round(apronD/2.4)),tx=apronW/nx,tz=apronD/nz;
   for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++)piece(wooden?'floor_wood_large':'floor_tile_large',-apronW/2+tx*(ix+.5),top+.05,-apronD/2+tz*(iz+.5),tx/4,.9,tz/4,wooden?0:Math.floor(random()*4)*Math.PI/2*(Math.abs(tx-tz)<.02?1:0));
@@ -75,9 +98,13 @@ export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientatio
  const dx=facing.x,dy=facing.y,yaw=Math.atan2(dx,dy),edge=Math.min(Math.abs(width/2/(dx||1e-9)),Math.abs(depth/2/(dy||1e-9))),sand=beach(map,b.x+width/2,b.y+depth/2,edge,dx,dy),length=sand+plan.reach,px=-dy,py=dx;
  // Broad stone steps join the land-height apron to the tidal working deck.
  const drop=top+.08-PIER_DECK,steps=Math.ceil(drop/.18);
- for(let i=0;i<steps;i++){const along=edge+.65+(i+.5)*.23,y=top+.08-(i+1)*drop/steps;add(new THREE.BoxGeometry(Math.min(width,depth)*.65,.12,.25),apron,dx*along,y,dy*along,yaw)}
+ for(let i=0;i<steps;i++){const along=edge+.65+(i+.5)*.23,y=top+.08-(i+1)*drop/steps;add(new THREE.BoxGeometry(Math.min(width,depth)*.65,.12,.25),natural?timber:apron,dx*along,y,dy*along,yaw)}
+ // A trading harbour's plank fingers are a stand-in: the supplied pier model takes their place once it has loaded.
+ const fingers=natural?new THREE.Group():null,fingerBaked:THREE.BufferGeometry[]=[],suppliedFingers:{x:number;z:number;width:number;yaw:number;deck:number}[]=[];
+ if(fingers){fingers.name='harbor-finger-fallback';group.add(fingers);destination=fingers;pieces=fingerBaked}
  for(const offset of plan.offsets){
   const start=edge+.3,mid=start+length/2,cx=dx*mid+px*offset,cz=dy*mid+py*offset;
+  if(fingers)suppliedFingers.push({x:cx,z:cz,width:length+.5,yaw:yaw+Math.PI/2,deck:PIER_DECK+.06});
   if(b.kind==='trading_harbor'){const walkStart=Math.min(start+length-2,Math.max(start+.45,edge+.65+steps*.23+.3));group.userData.harborPaths.push({ax:dx*walkStart+px*offset,az:dy*walkStart+py*offset,bx:dx*(start+length-1.3)+px*offset,bz:dy*(start+length-1.3)+py*offset,height:PIER_DECK+.08})}
   if(plan.ramp){
    // A slipway slopes from the yard into the water on greased timber rails.
@@ -93,6 +120,7 @@ export function waterfront(map:MapId,b:{kind:string;x:number;y:number;orientatio
   // Cargo waits part-way along each working jetty.
   if(kit&&plan.width>=1.4){const along=start+length*(.35+random()*.3),name=CARGO[Math.floor(random()*CARGO.length)],side=random()<.5?-1:1;piece(name,dx*along+px*(offset+side*plan.width*.22),PIER_DECK+.05,dy*along+py*(offset+side*plan.width*.22),.26,.26,.26,random()*Math.PI)}
  }
+ if(fingers){if(fingerBaked.length){const merged=mergeGeometries(fingerBaked,false);fingerBaked.forEach(g=>g.dispose());if(merged){const mesh=new THREE.Mesh(merged,kit!.material.clone());mesh.castShadow=mesh.receiveShadow=true;fingers.add(mesh)}}destination=group;pieces=baked;group.userData.suppliedFingers=suppliedFingers}
  if(plan.head){
   const head=new THREE.Group(),headBaked:THREE.BufferGeometry[]=[];head.name='harbor-head-fallback';group.add(head);destination=head;pieces=headBaked;
   // A cross jetty joins the fingers so that a merchantman can lie alongside.

@@ -649,14 +649,53 @@
     {
       "id": "trading_harbor-portrait",
       "path": "/assets/campaign-polish/v1/construction/trading_harbor.webp",
-      "sha256": "06f19486533a87ea63048b7e85e9707f7a6bab61f09e904dac7643cca9460548",
-      "bytes": 22054,
+      "sha256": "09c0f987d019d6b8a0bc6ce0942f4f382b56d4fd398089a6842f05775c96665c",
+      "bytes": 14036,
       "dimensions": [
         384,
         384
       ],
       "alpha": true,
       "sourceModel": "working-harbor-1",
+      "newGeneration": false
+    },
+    {
+      "id": "harbor-level-1-portrait",
+      "path": "/assets/dominion-extras/v1/harbor-level-1.webp",
+      "sha256": "09c0f987d019d6b8a0bc6ce0942f4f382b56d4fd398089a6842f05775c96665c",
+      "bytes": 14036,
+      "dimensions": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "sourceModel": "working-harbor-1",
+      "newGeneration": false
+    },
+    {
+      "id": "harbor-level-2-portrait",
+      "path": "/assets/dominion-extras/v1/harbor-level-2.webp",
+      "sha256": "d61c09d9a0036e1a5ea83b94c5403f20860d8762bd661b592e9b1bec69ee5314",
+      "bytes": 14118,
+      "dimensions": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "sourceModel": "working-harbor-2",
+      "newGeneration": false
+    },
+    {
+      "id": "harbor-level-3-portrait",
+      "path": "/assets/dominion-extras/v1/harbor-level-3.webp",
+      "sha256": "fe7930bc866d7a487c3257bc1a887d74ddfa2db59c92143a36fc60a9a17ff793",
+      "bytes": 14366,
+      "dimensions": [
+        384,
+        384
+      ],
+      "alpha": true,
+      "sourceModel": "working-harbor-3",
       "newGeneration": false
     }
   ],
@@ -935,70 +974,6 @@
         "uploaded": true
       },
       {
-        "id": "working-harbor",
-        "quality": "high",
-        "triangles": 87441,
-        "textures": 6,
-        "decoded": true,
-        "uploaded": true
-      },
-      {
-        "id": "working-harbor",
-        "quality": "low",
-        "triangles": 47385,
-        "textures": 6,
-        "decoded": true,
-        "uploaded": true
-      },
-      {
-        "id": "working-harbor-1",
-        "quality": "high",
-        "triangles": 87441,
-        "textures": 6,
-        "decoded": true,
-        "uploaded": true
-      },
-      {
-        "id": "working-harbor-1",
-        "quality": "low",
-        "triangles": 47385,
-        "textures": 6,
-        "decoded": true,
-        "uploaded": true
-      },
-      {
-        "id": "working-harbor-2",
-        "quality": "high",
-        "triangles": 179586,
-        "textures": 7,
-        "decoded": true,
-        "uploaded": true
-      },
-      {
-        "id": "working-harbor-2",
-        "quality": "low",
-        "triangles": 159974,
-        "textures": 7,
-        "decoded": true,
-        "uploaded": true
-      },
-      {
-        "id": "working-harbor-3",
-        "quality": "high",
-        "triangles": 119592,
-        "textures": 7,
-        "decoded": true,
-        "uploaded": true
-      },
-      {
-        "id": "working-harbor-3",
-        "quality": "low",
-        "triangles": 65176,
-        "textures": 7,
-        "decoded": true,
-        "uploaded": true
-      },
-      {
         "id": "market-bounty",
         "quality": "high",
         "triangles": 5964,
@@ -1139,6 +1114,70 @@
         "quality": "low",
         "triangles": 4200,
         "textures": 1,
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "working-harbor",
+        "quality": "high",
+        "triangles": 139294,
+        "textures": 5,
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "working-harbor",
+        "quality": "low",
+        "triangles": 82328,
+        "textures": 5,
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "working-harbor-1",
+        "quality": "high",
+        "triangles": 139294,
+        "textures": 5,
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "working-harbor-1",
+        "quality": "low",
+        "triangles": 82328,
+        "textures": 5,
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "working-harbor-2",
+        "quality": "high",
+        "triangles": 232100,
+        "textures": 4,
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "working-harbor-2",
+        "quality": "low",
+        "triangles": 195558,
+        "textures": 4,
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "working-harbor-3",
+        "quality": "high",
+        "triangles": 172106,
+        "textures": 4,
+        "decoded": true,
+        "uploaded": true
+      },
+      {
+        "id": "working-harbor-3",
+        "quality": "low",
+        "triangles": 100760,
+        "textures": 4,
         "decoded": true,
         "uploaded": true
       }

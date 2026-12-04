@@ -5,25 +5,25 @@
     {
       "id": "harbor-480",
       "path": "/assets/website/shots/harbor-480.webp",
-      "sha256": "6d206bb54f58b7a84bd439c6a08165effb0f17c356af894d1454bb96396064c6",
-      "bytes": 20090,
-      "sourceSha256": "e959bcef7626115f1619892aa0d17862ad0a1b329d6002e8a7faca48b4adfe5e",
+      "sha256": "8020548157b5bf00f9fc5de077caba0720785f233ec643482c2496eb76d696b0",
+      "bytes": 19862,
+      "sourceSha256": "32cdef40d52019b25f15f056877ddea22b0afda58ef5ff55bfcb4dff478ad04b",
       "source": "In-game client render of a curated local review campaign; no generated screenshot"
     },
     {
       "id": "harbor-960",
       "path": "/assets/website/shots/harbor-960.webp",
-      "sha256": "7b1ea99396caeda594e2d2c7d3fdc61d3b5c43b195c6a73e1cf503ee0389ddbf",
-      "bytes": 72910,
-      "sourceSha256": "e959bcef7626115f1619892aa0d17862ad0a1b329d6002e8a7faca48b4adfe5e",
+      "sha256": "093494b638ae1c3418077140e6ef6b020f13eb5ec73e5dedb6acb7af334ba82d",
+      "bytes": 73174,
+      "sourceSha256": "32cdef40d52019b25f15f056877ddea22b0afda58ef5ff55bfcb4dff478ad04b",
       "source": "In-game client render of a curated local review campaign; no generated screenshot"
     },
     {
       "id": "harbor-1920",
       "path": "/assets/website/shots/harbor-1920.webp",
-      "sha256": "65f028ee19db1cea285a2077ee542cbafcbaabe10a108affb88f4d6b9a81c8b3",
-      "bytes": 242726,
-      "sourceSha256": "e959bcef7626115f1619892aa0d17862ad0a1b329d6002e8a7faca48b4adfe5e",
+      "sha256": "6429d612d084479f23a58ba4f6b3633ced522de4348381730c64123f658c55ea",
+      "bytes": 250820,
+      "sourceSha256": "32cdef40d52019b25f15f056877ddea22b0afda58ef5ff55bfcb4dff478ad04b",
       "source": "In-game client render of a curated local review campaign; no generated screenshot"
     },
     {

@@ -29,6 +29,6 @@ test('adjacent road tiles share continuous world-space UVs',()=>{
  for(let i=0;i<ap.count;i++)if(ap.getX(i)===.5){const j=Array.from({length:bp.count},(_,k)=>k).find(k=>bp.getX(k)===-.5&&bp.getY(k)===ap.getY(i));assert.notEqual(j,undefined);assert.equal(au.getX(i),bu.getX(j!));assert.equal(au.getY(i),bu.getY(j!))}
  a.dispose();b.dispose();releaseModel(landscape.terrain);landscape.shore.dispose();
 });
-test('first harbor uses timber and upgraded harbor uses masonry',()=>{
- const p=harborPoint('crown_seas',{x:400,y:300});for(const level of [1,2]){const quay=waterfront('crown_seas',{kind:'trading_harbor',...p,orientation:0,level})!;assert.equal(quay.userData.deckSurface,level===1?'timber':'stone');const base=quay.getObjectByName('quay-foundation') as THREE.Mesh;assert.equal((base.material as THREE.MeshStandardMaterial).color.getHexString(),level===1?'73513a':'b0ab96');releaseModel(quay)}
+test('trading harbors use natural sand banks and supplied pier placements',()=>{
+ const p=harborPoint('crown_seas',{x:400,y:300});for(const level of [1,2]){const quay=waterfront('crown_seas',{kind:'trading_harbor',...p,orientation:0,level})!;assert.equal(quay.userData.deckSurface,level===1?'timber':'stone');const base=quay.getObjectByName('quay-foundation') as THREE.Mesh;assert.equal(base.userData.natural,true,'A trading harbour stands on a sand bank, not a masonry platform');assert.equal(quay.userData.naturalGround,true);assert.equal(quay.userData.suppliedFingers.length,2);assert.ok(quay.getObjectByName('harbor-finger-fallback'));releaseModel(quay)}
 });

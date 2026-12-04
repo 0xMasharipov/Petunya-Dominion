@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import type {CivicPaving} from '../../../../packages/content/src/paving.ts';
 import {snowCapped} from './materials.ts';
-export type GroundKind='earth'|'cobble'|'gravel'|'soil';
+export type GroundKind='earth'|'cobble'|'gravel'|'soil'|'shore';
 const GROUND_TONES:Record<GroundKind,{base:[number,number,number];speck:[number,number,number];grout?:[number,number,number]}>={
- earth:{base:[132,112,82],speck:[104,88,62]},cobble:{base:[142,137,124],speck:[118,113,102],grout:[84,78,66]},gravel:{base:[126,119,107],speck:[92,86,76]},soil:{base:[104,80,56],speck:[78,58,40]},
+ earth:{base:[132,112,82],speck:[104,88,62]},cobble:{base:[142,137,124],speck:[118,113,102],grout:[84,78,66]},gravel:{base:[126,119,107],speck:[92,86,76]},soil:{base:[104,80,56],speck:[78,58,40]},shore:{base:[172,140,92],speck:[128,102,66]},
 };
 /** Housing stands on trodden earth, farms on tilled soil, workshops on gravel and public buildings on worn cobbles. */
 export function groundKind(kind:string,category:string,crop=false):GroundKind{

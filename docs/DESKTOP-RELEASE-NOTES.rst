@@ -1,8 +1,20 @@
 .. SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
 .. SPDX-FileCopyrightText: 2026 0xMasharipov
 
-Petunya Dominion 0.4.7
+Petunya Dominion 0.4.8
 ======================
+
+Harbor and shoreline refinements
+--------------------------------
+
+* Harbor buildings have larger, clearer silhouettes at all three levels.
+* The brick port station fills the back of its cargo yard.
+* Trading harbors stand on a blended sand bank, with supplied textured piers
+  replacing the placeholder plank fingers. Other waterfront buildings retain
+  their existing quays.
+* Construction portraits and website harbor captures match the updated harbor.
+
+Recent improvements included in this release follow below.
 
 A working treasury
 ------------------

@@ -18,6 +18,8 @@ This is a proprietary game with separately licensed third-party components.
 - Do not publish secrets, recovery codes, private signing keys, or ignored private
   authoring sources. Use only task-authorized services and necessary inputs.
 - Respect other work in the shared checkout. Do not overwrite unrelated changes.
+- Do not add Claude co-author trailers to Git commits. Preserve human contributor
+  attribution and third-party asset provenance.
 - Change project licensing, branding, or authorship claims only within a request
   that authorizes those changes. The owner's current request takes precedence
   over repository defaults within rights the owner can actually grant.

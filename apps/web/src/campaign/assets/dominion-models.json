@@ -75,6 +75,11 @@
       "/assets/campaign-polish/v1/construction/town_hall.webp",
       "/assets/dominion-models/v2/portraits/historic-town-hall.webp",
       "/assets/dominion-models/v2/portraits/historic-town-hall.webp"
+    ],
+    "trading_harbor": [
+      "/assets/dominion-extras/v1/harbor-level-1.webp",
+      "/assets/dominion-extras/v1/harbor-level-2.webp",
+      "/assets/dominion-extras/v1/harbor-level-3.webp"
     ]
   }
 }
