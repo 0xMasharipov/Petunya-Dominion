@@ -1,4 +1,4 @@
-import {checkRoomPassword,configurePlayer,roomAccess,roomSummary} from './lobby.ts';
+import {checkRoomEntry,configurePlayer,roomAccess,roomSummary} from './lobby.ts';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import type {Server,IncomingMessage,ServerResponse} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
@@ -15,6 +15,8 @@ interface Socket {readyState:number;bufferedAmount:number;send(data:Uint8Array):
 interface Room {worker:Worker;pending:Map<string,{resolve:(data:any)=>void;reject:(e:Error)=>void;timer:ReturnType<typeof setTimeout>}>;ready:Promise<void>;sockets:Map<string,Socket>;metrics:Record<string,number>;failed:boolean}
 const secret=()=>randomBytes(32).toString('base64url');
 export const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
+/** Room codes share the identity table under their own prefix, so a code can never be presented as a session. */
+const roomKey=(code:string)=>'room:'+code;
 function cookie(headers:IncomingMessage['headers']) {return headers.cookie?.split(';').map(v=>v.trim()).find(v=>v.startsWith('petunya_session='))?.slice(16)}
 export async function createGameServer(repo?:Repository) {
  repo??=await repository();await repo.initialize();const rooms=new Map<string,Room>(),rate=new Map<string,{tokens:number;at:number}>();let closing=false;
@@ -60,28 +62,30 @@ export async function createGameServer(repo?:Repository) {
     const parsed=createCampaignSchema.safeParse(await body(req));if(!parsed.success)return send(res,400,{key:'error.command'});const p=parsed.data,id=randomUUID(),state=createCampaign(id,p.name,p.map,p.seed,p.faction,p.difficulty,p.startingAge,p.startingResources,p.mode);
     if(p.mode!=='solo')state.room=roomAccess(p.visibility,p.password);configurePlayer(state,'seat-1',p.profile);
     await repo!.save(state,0);const token=secret(),recovery=secret();await repo!.addIdentity(identity(token,id,'seat-1','session'));await repo!.addIdentity(identity(recovery,id,'seat-1','recovery'));
-    return send(res,201,{campaignId:id,seatId:'seat-1',recoveryCode:recovery},{'set-cookie':campaignCookies(token,id)});
+    if(state.room?.code)await repo!.addIdentity(identity(roomKey(state.room.code),id,'','room'));
+    return send(res,201,{campaignId:id,seatId:'seat-1',recoveryCode:recovery,...(state.room?.code?{roomCode:state.room.code}:{})},{'set-cookie':campaignCookies(token,id)});
    }
    if(path==='/api/rooms'&&method==='GET'){
     const listed=[];for(const [id,room]of rooms){if(room.failed||!room.sockets.size)continue;const stored=await repo!.load(id);if(!stored)continue;const info=roomSummary(stored.snapshot,Date.now());if(info&&info.status==='lobby'&&info.players<info.maxPlayers)listed.push(info)}return send(res,200,listed);
    }
    if(path==='/api/rooms/join'&&method==='POST'){
     const parsed=joinRoomSchema.safeParse(await body(req));if(!parsed.success)return send(res,400,{key:'error.command'});
-    const p=parsed.data,stored=await repo!.load(p.campaignId);if(!stored?.snapshot.room||stored.snapshot.config.mode==='solo')return send(res,409,{key:'error.lobby'});
-    checkRoomPassword(stored.snapshot.room,p.password);
-    const room=await getRoom(p.campaignId),info=await call(room,'inspect');if(!room.sockets.size||info.status!=='lobby')return send(res,409,{key:'error.lobby'});
+    const p=parsed.data;let campaignId=p.campaignId;
+    if(p.code){const link=await repo!.identity(hash(roomKey(p.code)));if(link?.kind!=='room'||campaignId&&campaignId!==link.campaignId)return send(res,403,{key:'error.room_code'});campaignId=link.campaignId}
+    const stored=await repo!.load(campaignId!);if(!stored?.snapshot.room||stored.snapshot.config.mode==='solo')return send(res,409,{key:'error.lobby'});
+    checkRoomEntry(stored.snapshot.room,p.code,p.password);
+    // The list only offers rooms whose host is present. A code is an invitation in itself, so it also opens a room the host has stepped away from.
+    const room=await getRoom(campaignId!),info=await call(room,'inspect');if(!p.code&&!room.sockets.size||info.status!=='lobby')return send(res,409,{key:'error.lobby'});
     const seat=Object.values(info.seats as Record<string,{id:string;human:boolean}>).find(s=>!s.human);if(!seat)return send(res,409,{key:'error.lobby'});
-    const invitation=secret(),token=secret(),recovery=secret();await repo!.addIdentity(identity(invitation,p.campaignId,seat.id,'invitation',Date.now()+60000));
-    if(!await repo!.claimInvitation(hash(invitation),identity(token,p.campaignId,seat.id,'session'),identity(recovery,p.campaignId,seat.id,'recovery')))return send(res,409,{key:'error.lobby'});
-    await call(room,'claim',{seatId:seat.id,profile:p.profile});return send(res,200,{campaignId:p.campaignId,seatId:seat.id,recoveryCode:recovery},{'set-cookie':campaignCookies(token,p.campaignId)});
+    const invitation=secret(),token=secret(),recovery=secret();await repo!.addIdentity(identity(invitation,campaignId!,seat.id,'invitation',Date.now()+60000));
+    if(!await repo!.claimInvitation(hash(invitation),identity(token,campaignId!,seat.id,'session'),identity(recovery,campaignId!,seat.id,'recovery')))return send(res,409,{key:'error.lobby'});
+    await call(room,'claim',{seatId:seat.id,profile:p.profile});return send(res,200,{campaignId,seatId:seat.id,recoveryCode:recovery,...(stored.snapshot.room.code?{roomCode:stored.snapshot.room.code}:{})},{'set-cookie':campaignCookies(token,campaignId!)});
    }
    if(path==='/api/recover'&&method==='POST'){const p=await body(req);if(typeof p.code!=='string'||p.code.length>100)return send(res,400,{key:'error.recovery'});const i=await repo!.identity(hash(p.code));if(!i||i.kind!=='recovery')return send(res,403,{key:'error.recovery'});const saved=await repo!.load(i.campaignId);if(saved?.snapshot.config.contentVersion!==CONTENT_VERSION)return send(res,409,{key:'error.campaign_version'});const token=secret();await repo!.addIdentity(identity(token,i.campaignId,i.seatId,'session'));return send(res,200,{campaignId:i.campaignId,seatId:i.seatId},{'set-cookie':campaignCookies(token,i.campaignId)})}
-   if(path==='/api/join'&&method==='POST'){const p=await body(req);if(typeof p.token!=='string'||p.token.length>100)return send(res,400,{key:'error.invitation'});const i=await repo!.identity(hash(p.token));if(!i||i.kind!=='invitation'||i.used)return send(res,403,{key:'error.invitation'});const stored=await repo!.load(i.campaignId);checkRoomPassword(stored?.snapshot.room,p.password);const profile=p.profile;if(profile!==undefined&&!joinRoomSchema.shape.profile.safeParse(profile).success)return send(res,400,{key:'error.command'});const room=await getRoom(i.campaignId),info=await call(room,'inspect');if(info.status!=='lobby'||info.seats[i.seatId].human)return send(res,409,{key:'error.lobby'});const token=secret(),recovery=secret();if(!await repo!.claimInvitation(i.hash,identity(token,i.campaignId,i.seatId,'session'),identity(recovery,i.campaignId,i.seatId,'recovery')))return send(res,409,{key:'error.invitation'});await call(room,'claim',{seatId:i.seatId,profile});return send(res,200,{campaignId:i.campaignId,seatId:i.seatId,recoveryCode:recovery},{'set-cookie':campaignCookies(token,i.campaignId)})}
    const auth=await authenticate(req);
    if(path==='/api/campaigns'&&method==='GET'){const campaigns=[];for(const cookie of (req.headers.cookie??'').split(';').map(v=>v.trim()).filter(v=>v.startsWith('petunya_campaign_')).slice(0,32)){const token=cookie.slice(cookie.indexOf('=')+1),membership=await repo!.identity(hash(token));if(membership?.kind!=='session'||membership.used)continue;const stored=await repo!.load(membership.campaignId);if(stored)campaigns.push({id:stored.snapshot.id,name:stored.snapshot.name,map:stored.snapshot.config.map,status:stored.snapshot.status,seatId:membership.seatId,compatible:stored.snapshot.config.contentVersion===CONTENT_VERSION})}return send(res,200,campaigns)}
    if(path==='/api/select-campaign'&&method==='POST'){const p=await body(req);if(typeof p.campaignId!=='string'||!/^[-a-f0-9]{36}$/.test(p.campaignId))return send(res,400,{key:'error.command'});const name=`petunya_campaign_${p.campaignId}=`,token=(req.headers.cookie??'').split(';').map(v=>v.trim()).find(v=>v.startsWith(name))?.slice(name.length),membership=token?await repo!.identity(hash(token)):null;if(!membership||membership.kind!=='session'||membership.campaignId!==p.campaignId||membership.used)return send(res,403,{key:'error.owner'});const saved=await repo!.load(membership.campaignId);if(saved?.snapshot.config.contentVersion!==CONTENT_VERSION)return send(res,409,{key:'error.campaign_version'});return send(res,200,{campaignId:membership.campaignId,seatId:membership.seatId},{'set-cookie':sessionCookie(token!)})}
    if(path==='/api/session'&&method==='GET')return send(res,200,auth?{campaignId:auth.campaignId,seatId:auth.seatId}:null);
-   if(path==='/api/invitations'&&method==='POST'){if(!auth||auth.seatId!=='seat-1')return send(res,403,{key:'error.owner'});const p=await body(req),room=await getRoom(auth.campaignId),info=await call(room,'inspect');if(info.status!=='lobby'||info.mode==='solo'||typeof p.seatId!=='string'||p.seatId==='seat-1'||!Object.hasOwn(info.seats,p.seatId)||info.seats[p.seatId].human)return send(res,409,{key:'error.lobby'});const token=secret();await repo!.addIdentity(identity(token,auth.campaignId,p.seatId,'invitation',Date.now()+86400000));return send(res,201,{url:`${origin(req)}/?invite=${token}`})}
    if(path==='/api/metrics'){if(!auth||auth.seatId!=='seat-1')return send(res,403,{key:'error.owner'});return send(res,200,rooms.get(auth.campaignId)?.metrics??{})}
    if(path.startsWith('/api/'))return send(res,404,{key:'error.route'});
    const root=resolve(process.env.WEB_ROOT??'apps/web/dist'),file=resolve(root,'.'+decodeURIComponent(path));if(!file.startsWith(root+sep)&&file!==root)return send(res,403,{key:'error.route'});

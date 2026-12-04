@@ -2,7 +2,7 @@ import {compatibleCampaign} from './campaign-compatibility.ts';
 import {mkdir,readFile,rename,open} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
 import type {CampaignState} from '../../../packages/simulation/src/types.ts';
-export interface Identity {hash:string;campaignId:string;seatId:string;kind:'session'|'recovery'|'invitation';expires:number|null;used:boolean}
+export interface Identity {hash:string;campaignId:string;seatId:string;kind:'session'|'recovery'|'invitation'|'room';expires:number|null;used:boolean}
 export interface RecordState {snapshot:CampaignState;revision:number;journal:{ordinal:number;tick:number;command:unknown;seatId:string}[]}
 export interface Repository {initialize():Promise<void>;list():Promise<{id:string;name:string}[]>;load(id:string):Promise<RecordState|null>;save(state:CampaignState,revision:number,entry?:{command:unknown;seatId:string}):Promise<number>;addIdentity(identity:Identity):Promise<void>;identity(hash:string):Promise<Identity|null>;claimInvitation(hash:string,session:Identity,recovery:Identity):Promise<boolean>;close():Promise<void>}
 // Local development uses atomic rename and a single writer queue. Production uses PostgreSQL transactions.

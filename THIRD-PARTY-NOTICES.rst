@@ -67,11 +67,58 @@ Original filenames, source hashes and offline processing records are retained.
 Provider task ownership and source license details have not been independently
 verified. No new generation was performed for this import.
 
+The extra supplied model review and proportion changes are documented in
+``docs/WORLD-PROPORTIONS.rst`` and
+``apps/web/public/assets/dominion-extras/v1/manifest.json``. Source and runtime
+hashes, offline simplification, derived surface bakes and rendered UI portraits
+are retained. The original files remain local. Provider task ownership and
+source license details have not been independently verified; no new generation
+or community asset downloads were performed.
+
+The working harbor reuses the supplied timber hall, medieval crane and existing
+house model, with their hashes and processing in the Dominion manifests. The
+assembly, local surface/portrait rendering and code-native town activity are
+documented in ``docs/HARBOR-TOWN-LIFE.rst``. No Anno models, artwork or code were
+imported. Researching public Meshy listings did not transfer their authorship or
+license claims to the supplied files.
+
+The additional harbor stages use the owner-supplied
+``Meshy_AI_Lanternlit_Wooden_Dock_20261116_texture.glb``,
+``Meshy_AI_Lanternlit_Harbor_Pier_20261021_texture_remesh_tri.glb`` and
+``Meshy_AI_Brickworks_Factory_Station_20261115_texture.glb``. Their original
+files remain local in ``harbor/``; source/runtime hashes and offline processing
+are retained in ``assets/dominion-extras/v1/manifest.json``. Provider task
+ownership and source rights remain independently unverified.
+
 Rgsdev/Quaternius geometry baked into project data files retains its source
 license even when the containing code also has original project contributions.
 File-family SPDX declarations distinguish those mixed files. In uncertain cases,
 the SPDX inventory uses ``NOASSERTION`` pending a specific rights assessment.
 Do not infer a proprietary asset license solely from its repository location.
+
+The refreshed website uses rendered views of a curated local game campaign,
+current military portraits, and the existing generated macOS platform medallion.
+The medallion's recorded provider is Pollinations z-image-turbo; its local raw
+master and published copy retain fingerprints in ``assets/website/manifest.json``.
+This refresh did not generate new images. These records retain provenance without
+asserting independently verified source ownership.
+
+The pirate island uses the owner-supplied
+``Meshy_AI_Skull_Island_Fortress_20261129_texture.glb``. The original stays local;
+its source and runtime hashes and offline simplification are recorded in
+``assets/imported-meshy/v1/manifest.json``. The earlier hideout model is no longer
+registered. Nine further owner-supplied models (market produce, cook fire, barn,
+mine entrance, stone patio, factory, steamworks terminal, signal station and
+belfry) are recorded in ``assets/dominion-extras/v1/manifest.json``.
+Provider task ownership and source rights remain independently unverified.
+
+Twenty-four notice and guide medallions in ``assets/notices/v1`` were generated
+through Pollinations (z-image-turbo) for release 0.4.7. Their briefs are in
+``tools/generate-notice-art.mjs`` and published fingerprints in the folder's
+``manifest.json``; raw masters stay in ignored local files and no credentials are
+shipped. The macOS platform medallion was generated the same way. Rights in
+generated images are reported as recorded by the provider terms, not as
+independently verified authorship.
 
 Distribution
 -------------

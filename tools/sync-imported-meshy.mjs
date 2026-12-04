@@ -5,7 +5,7 @@ const assignments=[
  {input:'source-3d',id:'harbor-fish-shop',category:'building',use:'fishing_hut'},
  {input:'harbor-lantern',id:'fishing-boat',category:'prop',use:'fishing-boat'},
  {input:'harbor-villa',id:'harbor-villa',category:'building',use:'trading_harbor'},
- {input:'skull-harbor-tavern',id:'skull-harbor-tavern',category:'world',use:'pirate-cove'},
+ {input:'skull-island-fortress',id:'skull-island-fortress',category:'world',use:'pirate-cove'},
  {input:'pirate-ship',id:'pirate-ship',category:'prop',use:'pirate-ship'},
  {input:'lioncrest-manor',id:'lioncrest-manor',category:'building',use:'palace'},
  {input:'market-square',id:'market-square',category:'building',use:'marketplace'},

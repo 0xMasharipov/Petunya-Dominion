@@ -3,7 +3,7 @@ import {mkdir,writeFile,readdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 const platform=process.platform,out=path.resolve('artifacts/desktop');await mkdir(out,{recursive:true});
-const packed=path.resolve(platform==='win32'?'release/win-unpacked/Petunya Dominion.exe':'release/linux-unpacked/petunya-dominion');
+const packed=path.resolve(platform==='win32'?'release/win-unpacked/Petunya Dominion.exe':platform==='darwin'?'release/mac-universal/Petunya Dominion.app/Contents/MacOS/Petunya Dominion':'release/linux-unpacked/petunya-dominion');
 async function check(executable,mode,flags=[]){
  const argv=['--smoke-test',...flags],child=spawn(platform==='linux'?'xvfb-run':executable,platform==='linux'?['-a',executable,...argv]:argv,{env:{...process.env,...(executable.endsWith('.AppImage')?{APPIMAGE_EXTRACT_AND_RUN:'1'}:{}),PETUNYA_SMOKE_DATA:path.join(out,'profile-'+platform+'-'+mode),PETUNYA_SMOKE_SCREENSHOT:path.join(out,'menu-'+platform+'-'+mode+'.png')}});
  let stdout='',stderr='';child.stdout.on('data',v=>stdout+=v);child.stderr.on('data',v=>stderr+=v);const timeout=setTimeout(()=>child.kill(),180000);

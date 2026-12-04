@@ -16,6 +16,8 @@ const plan=[
  {id:'lioncrest-manor',dir:'models/new-assets',source:'Meshy_AI_Lioncrest_Manor_20260910_texture.glb',target:40000,textureSize:2048,sloppy:true},
  {id:'market-square',dir:'models/new-assets',source:'Meshy_AI_Medieval_Market_Square_20261115_texture.glb',target:14000,textureSize:1024},
  {id:'market-arcade',dir:'models/new-assets',source:'Meshy_AI_mitras_market_arcade_20261116_image-to-3d-texture.glb',target:10000,textureSize:1024},
+ // Third delivery: the fortified island that replaces the pirate cove.
+ {id:'skull-island-fortress',dir:'models/new-assets',source:'Meshy_AI_Skull_Island_Fortress_20261129_texture.glb',target:60000,textureSize:2048,sloppy:true},
 ];
 // Models that are already prepared from the same source keep their exact bytes, so published hashes stay valid.
 const previous=await readFile(path.join(out,'manifest.json'),'utf8').then(text=>JSON.parse(text).models,()=>[]);

@@ -7,6 +7,7 @@ import {add,fixed,holds,space,total,inventory} from './inventory.ts';
 import {pathfind} from './pathfinding.ts';
 import {planAI} from './ai.ts';
 import {armyCommandCapacity} from './planning.ts';
+import {BUSINESS_TAX,emptyFinance,inflationFactor,payForces,treasuryMood} from './treasury.ts';
 import {residenceCapacity,residenceTaxPerMinute,satisfactionScore} from './citizens.ts';
 import {canTravel,blockedNavigation} from './navigation.ts';
 import {event,uid,makeBuilding} from './state.ts';
@@ -26,9 +27,9 @@ function roadNetwork(s:CampaignState,t:SettlementState) {
 function touching(a:{x:number;y:number},b:BuildingState,range=2) {const [w,h]=dimensions(b);return a.x>=b.x-range&&a.x<=b.x+w+range&&a.y>=b.y-range&&a.y<=b.y+h+range}
 export function economy(s:CampaignState) {
  const season=Math.floor(s.time/900)%4;
- for(const nation of Object.values(s.nations))nation.taxIncome=0;
+ for(const nation of Object.values(s.nations)){nation.taxIncome=0;nation.finance=emptyFinance()}
  for(const t of Object.values(s.settlements)) {
-  const n=s.nations[t.nationId],i=t.inventory,buildings=Object.values(s.buildings).filter(b=>b.settlementId===t.id),roads=roadNetwork(s,t);
+  const n=s.nations[t.nationId],f=n.finance!,levy=BUSINESS_TAX[n.businessTax??'none'],mood=treasuryMood(n,s.time),i=t.inventory,buildings=Object.values(s.buildings).filter(b=>b.settlementId===t.id),roads=roadNetwork(s,t);
   const workingByKind=new Map<string,BuildingState[]>();
   for(const building of buildings)if(working(building)){const list=workingByKind.get(building.kind);if(list)list.push(building);else workingByKind.set(building.kind,[building])}
   i.capacity=(4000+buildings.filter(b=>storageBonus(b.kind)>0&&working(b)).reduce((sum,b)=>sum+storageBonus(b.kind)*b.level,0))*SCALE;
@@ -42,7 +43,7 @@ export function economy(s:CampaignState) {
    if(!working(b)){b.operating=b.health<=0?'ruined':b.construction?'construction':'idle';continue}
    const needs=Math.ceil(d.workers*(1+(b.level-1)*.2));
    if(needs>workers){b.operating='workers';continue}workers-=needs;
-   const upkeep=d.upkeep*SCALE/60;if(n.gold<upkeep){b.operating='funds';continue}n.gold-=Math.floor(upkeep);
+   const upkeep=d.upkeep*SCALE/60*inflationFactor(n);if(n.gold<upkeep){b.operating='funds';continue}n.gold-=Math.floor(upkeep);f.upkeep+=Math.floor(upkeep)*60;
    if(d.researchRate)n.research+=Math.round(d.researchRate*SCALE*researchYield(s,t));
    if(d.id==='school'||d.id==='university')n.research+=Math.round((d.id==='university'?.5:.12)*SCALE*researchYield(s,t));
    if(!d.recipe||d.id==='power_station'){b.operating='working';continue}
@@ -62,8 +63,11 @@ export function economy(s:CampaignState) {
    if(!holds(b.inputBuffer,cycleInput)){b.operating=b.freightJob?.direction==='input'?'freight':'input';continue}
    if(total(b.outputBuffer)>=total(fixed(r.output))*2&&total(b.outputBuffer)>0){b.operating='storage';continue}
    b.operating='working';b.cycle++;
+   // Workshops pay the business levy while they run. A heavier levy also leaves them less to reinvest in output.
+   if(levy.rate){const due=Math.floor((1+d.upkeep)*b.level*levy.rate*SCALE/60);n.gold+=due;f.businessTax+=due*60}
+   if(r.treasury)f.production+=Math.floor(r.treasury*(1000+(b.level-1)*350)*levy.output)*2;
    if(b.cycle<30)continue;b.cycle=0;add(b.inputBuffer,cycleInput,-1);
-   let permille=Math.floor((1000+(b.level-1)*350)*settlementYield(s,t,b.kind));
+   let permille=Math.floor((1000+(b.level-1)*350)*settlementYield(s,t,b.kind)*levy.output);
    if(r.crop)permille=Math.floor(permille*[1000,1150,1250,650][season]/1000);
    if(n.faction==='verdant'&&(r.crop||['cattle_farm','sheep_farm'].includes(b.kind)))permille=Math.floor(permille*1.1);
    if(n.faction==='ironridge'&&['iron_furnace','steelworks'].includes(b.kind))permille=Math.floor(permille*1.1);
@@ -87,18 +91,19 @@ export function economy(s:CampaignState) {
    for(const good of requiredGoods){const g=good as Good,q=Math.ceil(home.residents*SCALE/3600);if(i.available[g]>=q){i.available[g]-=q;supplied++}}
    const requiresPower=home.residenceClass===3,powered=t.electricityUntil>=s.time;
    const amenity=Math.max(0,...buildings.filter(b=>working(b)&&b.operating==='working'&&distance(b,home)<(BUILDINGS[b.kind].amenityRadius??40)).map(b=>BUILDINGS[b.kind].happinessBonus??0));
-   home.satisfaction=Math.min(100,amenity+satisfactionScore(healthy,covered,services.length,supplied+(requiresPower&&powered?1:0),requiredGoods.length+(requiresPower?1:0),n.tax));
+   home.satisfaction=Math.max(0,Math.min(100,mood+amenity+((s.world?.unrest[t.id]?.festivalUntil??0)>s.time?5:0)+satisfactionScore(healthy,covered,services.length,supplied+(requiresPower&&powered?1:0),requiredGoods.length+(requiresPower?1:0),n.tax)));
    const met=healthy&&covered===services.length&&supplied===requiredGoods.length&&(!requiresPower||powered);
    if(met)satisfied++;
    if(Math.floor(s.time)%30===0){if(met&&home.satisfaction>=60&&home.residents<residenceCapacity(home))home.residents++;else if(t.shortageSeconds>120&&home.residents>0)home.residents--}
-   home.taxIncome=Math.floor(residenceTaxPerMinute(home.residents,home.residenceClass,home.satisfaction,n.tax,n.faction)*taxYield(s,t));n.taxIncome+=home.taxIncome;n.gold+=Math.floor(home.taxIncome/60);
+   home.taxIncome=Math.floor(residenceTaxPerMinute(home.residents,home.residenceClass,home.satisfaction,n.tax,n.faction)*taxYield(s,t));n.taxIncome+=home.taxIncome;f.residenceTax+=home.taxIncome;n.gold+=Math.floor(home.taxIncome/60);
   }
-  if(t.occupiedBy){const tribute=Math.min(n.gold,Math.floor(population*SCALE/120));n.gold-=tribute;s.nations[t.occupiedBy].gold+=tribute}
+  if(t.occupiedBy){const tribute=Math.min(n.gold,Math.floor(population*SCALE/120));n.gold-=tribute;s.nations[t.occupiedBy].gold+=tribute;f.tributeOut+=tribute*60;s.nations[t.occupiedBy].finance!.tributeIn+=tribute*60}
   if(satisfied===homes.length&&homes.length)n.servicePrestige=Math.min(1000,n.servicePrestige+.1);
  }
  for(const n of Object.values(s.nations)) {
   n.population=[0,0,0,0];for(const b of Object.values(s.buildings))if(b.nationId===n.id&&b.kind==='residence'&&working(b))n.population[b.residenceClass]+=b.residents;
   const homes=Object.values(s.buildings).filter(b=>b.nationId===n.id&&b.kind==='residence'&&working(b)),weight=homes.reduce((sum,b)=>sum+Math.max(1,b.residents),0);n.happiness=weight?Math.round(homes.reduce((sum,b)=>sum+b.satisfaction*Math.max(1,b.residents),0)/weight):75;n.armyCapacity=armyCommandCapacity(Object.values(s.buildings),n.id);
+  const f=n.finance!;f.wages=payForces(s,n);f.net=f.residenceTax+f.businessTax+f.production+f.tributeIn-f.upkeep-f.wages-f.tributeOut;
   if(n.researching){n.researching.remaining--;if(n.researching.remaining<=0){n.discoveries.push(n.researching.id);const next=n.researchQueue.shift(),t=TECHNOLOGIES.find(t=>t.id===next);n.researching=t?{id:t.id,remaining:t.seconds}:null;event(s,'event.research',[n.id])}}
   n.prestige=Math.floor(Math.min(2000,n.population.reduce((a,b)=>a+b,0))+n.discoveries.length*100+n.servicePrestige+n.tradePrestige+(n.fairStage===3?5000:0));
  }

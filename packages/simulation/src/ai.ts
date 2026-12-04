@@ -2,20 +2,20 @@ import {constructionAccess} from './planning.ts';
 import {mountainFootprintBlocked} from '../../content/src/mountains.ts';
 import {pathfind} from './pathfinding.ts';
 import {PROMOTION_COST} from '../../content/src/upgrades.ts';
-import {AGE_REQUIREMENTS,BUILDINGS,CAPACITY,GOODS,PRICES,SCALE,TECHNOLOGIES,type Good,type Goods} from '../../content/src/index.ts';
+import {AGE_REQUIREMENTS,buildingSize,BUILDINGS,CAPACITY,GOODS,PRICES,SCALE,TECHNOLOGIES,type Good,type Goods} from '../../content/src/index.ts';
 import {isLand,islandAt,harborPoint,seaPoint,deposits,type Point} from '../../content/src/maps.ts';
 import type {Payload} from '../../protocol/src/index.ts';
 import {placementError} from './commands.ts';
 import {fixed,holds,total,space} from './inventory.ts';
 import {visible} from './visibility.ts';
 import type {BuildingState,CampaignState,Seat,SettlementState} from './types.ts';
-function touches(x:number,y:number,b:BuildingState){const d=BUILDINGS[b.kind],w=d.size[b.orientation?1:0],h=d.size[b.orientation?0:1];return x>=b.x-2&&x<=b.x+w+2&&y>=b.y-2&&y<=b.y+h+2}
+function touches(x:number,y:number,b:BuildingState){const d=BUILDINGS[b.kind],w=buildingSize(b)[b.orientation?1:0],h=buildingSize(b)[b.orientation?0:1];return x>=b.x-2&&x<=b.x+w+2&&y>=b.y-2&&y<=b.y+h+2}
 function roadFor(s:CampaignState,t:SettlementState,b:BuildingState,seat:Seat):Payload|null {
  const cached=seat.aiRoadPlan;if(cached?.buildingId===b.id){while(cached.tiles.length){const point=cached.tiles[0];if(!placementError(s,t.nationId,t.id,'dirt_road',point.x,point.y))return {type:'build',kind:'dirt_road',settlementId:t.id,...point,orientation:0};cached.tiles.shift()}}
  const buildings=Object.values(s.buildings).filter(b=>b.settlementId===t.id),roads=buildings.filter(b=>['dirt_road','paved_road','cobblestone_road','concrete_road','railway'].includes(b.kind));
  if(!roads.length){const warehouse=buildings.find(b=>b.kind==='warehouse'&&!b.construction);if(warehouse){const definition=BUILDINGS[warehouse.kind],points:Point[]=[];for(let y=-2;y<=definition.size[1]+2;y++)for(let x=-2;x<=definition.size[0]+2;x++)points.push({x:warehouse.x+x,y:warehouse.y+y});points.sort((a,c)=>Math.hypot(a.x-b.x,a.y-b.y)-Math.hypot(c.x-b.x,c.y-b.y));for(const point of points)if(!placementError(s,t.nationId,t.id,'dirt_road',point.x,point.y))return {type:'build',kind:'dirt_road',settlementId:t.id,...point,orientation:0};}}
  if(roads.some(r=>touches(r.x,r.y,b)))return null;
- const occupied=new Set<string>();for(const p of buildings){const d=BUILDINGS[p.kind],w=d.size[p.orientation?1:0],h=d.size[p.orientation?0:1];for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)occupied.add(`${p.x+dx},${p.y+dy}`)}
+ const occupied=new Set<string>();for(const p of buildings){const d=BUILDINGS[p.kind],w=buildingSize(p)[p.orientation?1:0],h=buildingSize(p)[p.orientation?0:1];for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)occupied.add(`${p.x+dx},${p.y+dy}`)}
  const previous=new Map<string,string|null>(),queue=roads.map(r=>({x:r.x,y:r.y}));for(const r of roads)previous.set(`${r.x},${r.y}`,null);let found:string|null=null;
  for(let at=0;at<queue.length&&at<11000;at++){const p=queue[at],key=`${p.x},${p.y}`;if(touches(p.x,p.y,b)){found=key;break}for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const x=p.x+dx,y=p.y+dy,next=`${x},${y}`;if(previous.has(next)||occupied.has(next)||!constructionAccess(s.config.map,t.nationId,t,buildings,{x,y})||!isLand(s.config.map,x,y)||mountainFootprintBlocked(s.config.map,{x,y},1,1))continue;previous.set(next,key);queue.push({x,y})}}
  if(!found)return null;const tiles:{x:number;y:number}[]=[];let node:string|null=found;while(node&&previous.get(node)!==null){const [x,y]=node.split(',').map(Number);tiles.push({x,y});node=previous.get(node)??null}tiles.reverse();seat.aiRoadPlan={buildingId:b.id,tiles};const point=tiles[0];return point?{type:'build',kind:'dirt_road',settlementId:t.id,...point,orientation:0}:null;

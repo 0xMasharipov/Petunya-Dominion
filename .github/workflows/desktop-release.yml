@@ -23,6 +23,8 @@ jobs:
             target: linux
           - os: windows-latest
             target: win
+          - os: macos-latest
+            target: mac
     permissions:
       contents: read
       id-token: write
@@ -78,12 +80,14 @@ jobs:
           subject-path: |
             release/*.exe
             release/*.AppImage
+            release/*.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.target }}
           path: |
             release/*.exe
             release/*.AppImage
+            release/*.dmg
             release/*.blockmap
             release/latest*.yml
           if-no-files-found: error
@@ -101,10 +105,10 @@ jobs:
           pattern: desktop-*
           path: release
           merge-multiple: true
-      - name: Publish both platforms together
+      - name: Publish all platforms together
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
-          sha256sum release/*.exe release/*.AppImage > release/SHA256SUMS.txt
-          gh release create "$RELEASE_TAG" release/*.exe release/*.AppImage release/*.blockmap release/latest*.yml release/SHA256SUMS.txt --verify-tag --title "Petunya Dominion $RELEASE_TAG" --notes-file docs/DESKTOP-RELEASE-NOTES.rst --latest
+          sha256sum release/*.exe release/*.AppImage release/*.dmg > release/SHA256SUMS.txt
+          gh release create "$RELEASE_TAG" release/*.exe release/*.AppImage release/*.dmg release/*.blockmap release/latest*.yml release/SHA256SUMS.txt --verify-tag --title "Petunya Dominion $RELEASE_TAG" --notes-file docs/DESKTOP-RELEASE-NOTES.rst --latest

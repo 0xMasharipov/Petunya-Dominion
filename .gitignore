@@ -38,3 +38,6 @@ backups/
 
 # Full-detail supplied model sources and the local review gallery.
 /dominion-v2/
+
+# Owner-supplied full-detail harbor source models and their local review gallery.
+/harbor/

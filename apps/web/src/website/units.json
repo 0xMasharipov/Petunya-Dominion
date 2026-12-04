@@ -1,0 +1,122 @@
+[
+  {
+    "id": "frigate",
+    "name": {
+      "en": "Frigate",
+      "tr": "Fırkateyn"
+    },
+    "role": {
+      "en": "Naval escort",
+      "tr": "Deniz muhafızı"
+    },
+    "description": {
+      "en": "Escort merchants, patrol sea lanes and bring naval guns to the pirate fortress.",
+      "tr": "Tüccarları koru, deniz yollarında devriye gez ve korsan kalesine donanma ateşi götür."
+    }
+  },
+  {
+    "id": "line_infantry",
+    "name": {
+      "en": "Line infantry",
+      "tr": "Hat piyadesi"
+    },
+    "role": {
+      "en": "Infantry",
+      "tr": "Piyade"
+    },
+    "description": {
+      "en": "Hold a line on land while your fleet keeps the supply routes open.",
+      "tr": "Filon ikmal yollarını açık tutarken karadaki hattı koru."
+    }
+  },
+  {
+    "id": "dragoons",
+    "name": {
+      "en": "Dragoons",
+      "tr": "Dragonlar"
+    },
+    "role": {
+      "en": "Cavalry",
+      "tr": "Süvari"
+    },
+    "description": {
+      "en": "Fast-moving companies that can reinforce a threatened flank or pursue a retreat.",
+      "tr": "Tehdit altındaki kanada yetişen veya geri çekileni izleyen hızlı birlikler."
+    }
+  },
+  {
+    "id": "field_guns",
+    "name": {
+      "en": "Field gun battery",
+      "tr": "Sahra topu bataryası"
+    },
+    "role": {
+      "en": "Field artillery",
+      "tr": "Sahra topçusu"
+    },
+    "description": {
+      "en": "Wheeled guns and their crews give your army long-range fire. Keep the battery behind your infantry.",
+      "tr": "Tekerlekli toplar ve mürettebatı orduna uzun menzilli ateş gücü verir. Bataryayı piyadenin arkasında tut."
+    }
+  },
+  {
+    "id": "siege_battery",
+    "name": {
+      "en": "Siege battery",
+      "tr": "Kuşatma bataryası"
+    },
+    "role": {
+      "en": "Heavy artillery",
+      "tr": "Ağır topçu"
+    },
+    "description": {
+      "en": "Heavier cannon for a sustained bombardment. Protect the battery while it advances.",
+      "tr": "Sürekli bombardıman için ağır toplar. İlerlerken bataryayı koru."
+    }
+  },
+  {
+    "id": "rifle_company",
+    "name": {
+      "en": "Rifle company",
+      "tr": "Tüfek bölüğü"
+    },
+    "role": {
+      "en": "Ranged infantry",
+      "tr": "Menzilli piyade"
+    },
+    "description": {
+      "en": "Rifle fire reaches beyond the early infantry line as your nation enters the third age.",
+      "tr": "Ulusun üçüncü çağa geçtiğinde tüfek ateşi ilk piyade hattının ötesine ulaşır."
+    }
+  },
+  {
+    "id": "ironclad",
+    "name": {
+      "en": "Ironclad",
+      "tr": "Zırhlı gemi"
+    },
+    "role": {
+      "en": "Armoured warship",
+      "tr": "Zırhlı savaş gemisi"
+    },
+    "description": {
+      "en": "The fourth age brings armour and heavy naval firepower to the seas.",
+      "tr": "Dördüncü çağ denizlere zırh ve ağır donanma ateş gücü getirir."
+    }
+  },
+  {
+    "id": "militia",
+    "name": {
+      "en": "Militia",
+      "tr": "Milis"
+    },
+    "role": {
+      "en": "Town defence",
+      "tr": "Kasaba savunması"
+    },
+    "description": {
+      "en": "Your first armed companies. Guard the settlement while its economy takes shape.",
+      "tr": "İlk silahlı birliklerin. Ekonomi gelişirken yerleşimi koru."
+    }
+  }
+]

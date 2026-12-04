@@ -25,7 +25,7 @@ const intrigue=():Intrigue=>({society:null,counterspyUntil:0,reports:[]});
 export function createWorld(s:CampaignState):WorldState {
  const camp=pirateIsland(s.config.map);
  const sites=['wreck','ruins','outpost'].map((kind,i)=>({id:`discovery-${i+1}`,kind:kind as 'wreck'|'ruins'|'outpost',...seaPoint(s.config.map,{x:camp.x+(i-1)*70,y:camp.y+90}),claimedBy:null}));
- return {unrest:{},intrigue:{},missions:{},expeditions:{},sites,objectives:[],incidents:[],routes:{},projects:{},pirates:{id:'pirate-cove',...camp,health:PIRATE_STRENGTH,maxHealth:PIRATE_STRENGTH,bounty:PIRATE_BOUNTY,patrols:{},defeated:false,revealed:false,nextRaid:900,ships:{},plunder:{},captures:0,lastWarning:{}},bank:{reserve:12000*SCALE,deposits:{},charters:{}},nextIncident:420,nextObjective:300};
+ return {unrest:{},intrigue:{},missions:{},expeditions:{},sites,objectives:[],incidents:[],routes:{},projects:{},pirates:{id:'pirate-cove',...camp,health:PIRATE_STRENGTH,maxHealth:PIRATE_STRENGTH,bounty:PIRATE_BOUNTY,patrols:{},defeated:false,revealed:false,nextRaid:900,ships:{},plunder:{},captures:0,lastWarning:{}},bank:{reserve:12000*SCALE,deposits:{},charters:{}},nextIncident:180,nextObjective:90};
 }
 export function livingWorld(s:CampaignState){return s.world??=createWorld(s)}
 export function unrestFor(s:CampaignState,t:SettlementState):Unrest {return livingWorld(s).unrest[t.id]??={settlementId:t.id,value:0,pressure:0,phase:'calm',concessionsUntil:0,reliefUntil:0,specialization:'balanced',specializedAt:-600}}
@@ -101,10 +101,10 @@ export function worldCommand(s:CampaignState,nationId:string,p:Payload):boolean 
   if(p.choice==='accept'){
    if(incident.kind==='refugees'){requireRule(t.inventory.available.bread>=15*SCALE,'error.stock');const homes=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&b.kind==='residence'&&operational(b));requireRule(homes.some(home=>home.residents<residenceCapacity(home)),'error.needs');t.inventory.available.bread-=15*SCALE;let remaining=12;for(const home of homes){const cap=residenceCapacity(home);const count=Math.min(remaining,Math.max(0,Math.floor(cap)-home.residents));home.residents+=count;remaining-=count}n.reputation=Math.min(100,n.reputation+5)}
    if(incident.kind==='guild'){requireRule(space(t.inventory)>=20*SCALE,'error.capacity');spend(s,n.id,150);t.inventory.available.tools+=20*SCALE;u.value=Math.min(99,u.value+8)}
-   if(incident.kind==='festival'){spend(s,n.id,120);u.value=Math.max(0,u.value-20);u.reliefUntil=s.time+180;n.servicePrestige=Math.min(1000,n.servicePrestige+20)}
+   if(incident.kind==='festival'){spend(s,n.id,120);u.value=Math.max(0,u.value-20);u.reliefUntil=s.time+180;u.festivalUntil=s.time+180;u.festivalNextAt=s.time+900;event(s,'event.festival_started',[n.id],{settlement:t.name,duration:180});n.servicePrestige=Math.min(1000,n.servicePrestige+20)}
    if(incident.kind==='storm'){spend(s,n.id,100);for(const ship of Object.values(s.units))if(ship.nationId===n.id&&UNITS[ship.kind]?.ship&&!ship.founder&&!ship.contractId&&!reservedShip(s,ship.id))sail(s,ship,portPosition(s,t))}
   }
-  incident.choice=p.choice;incident.status='resolved';event(s,'event.incident_resolved',[n.id],{settlement:t.name});return true;
+  incident.choice=p.choice;incident.status='resolved';event(s,'event.incident_resolved',[n.id],{settlement:t.name,kind:incident.kind,choice:p.choice});return true;
  }
  case 'bank_charter':requireRule(!w.bank.charters[n.id]&&Object.values(s.buildings).some(b=>b.nationId===n.id&&b.kind==='bank'&&operational(b)),'error.bank_building');spend(s,n.id,300);w.bank.reserve+=300*SCALE;w.bank.charters[n.id]=p.charter;event(s,'event.bank_chartered',[n.id]);return true;
  case 'bank_deposit':{
@@ -253,11 +253,28 @@ function updatePirates(s:CampaignState){
 }
 function updateOpportunities(s:CampaignState){
  const w=livingWorld(s);
- if(s.time>=w.nextObjective){w.nextObjective=s.time+480;const goods:Good[]=['tools','bread','garments','planks','beer'],good=goods[Math.floor(random(s)*goods.length)],amount=20+Math.floor(random(s)*3)*10;w.objectives=w.objectives.filter(o=>o.expires>s.time);w.objectives.push({id:uid(s,'objective'),good,amount,reward:Math.floor(amount*PRICES[good]*1.6*SCALE),prestige:75,expires:s.time+600,claimedBy:null});event(s,'event.objective_open',[],{amount,good})}
- if(s.time>=w.nextIncident){w.nextIncident=s.time+360;
+ const ports=Object.values(s.buildings).filter(b=>b.kind==='trading_harbor'&&operational(b)&&!s.settlements[b.settlementId]?.occupiedBy);
+ if(s.time>=w.nextObjective){
+  if(!ports.length)w.nextObjective=s.time+30;
+  else{
+   w.nextObjective=s.time+240;const age=Math.min(...ports.map(p=>s.nations[p.nationId]?.age??1)),produced=new Set<Good>();
+   for(const b of Object.values(s.buildings))if(operational(b)&&BUILDINGS[b.kind]?.age<=age)for(const good of Object.keys(BUILDINGS[b.kind]?.recipe?.output??{}))produced.add(good as Good);
+   const choices:Good[]=['planks','stone','fish','bread','cloth','tools','garments','beer'];let goods=choices.filter(g=>produced.has(g));if(!goods.length)goods=['planks','stone','fish','bread'];
+   const last=w.objectives.at(-1)?.good;if(goods.length>1)goods=goods.filter(g=>g!==last);
+   const good=goods[Math.floor(random(s)*goods.length)],amount=age===1?10+Math.floor(random(s)*2)*5:20+Math.floor(random(s)*3)*10;
+   w.objectives=w.objectives.filter(o=>o.expires>s.time);w.objectives.push({id:uid(s,'objective'),good,amount,reward:Math.floor(amount*PRICES[good]*1.6*SCALE),prestige:75,expires:s.time+420,claimedBy:null});event(s,'event.objective_open',[],{amount,good});
+  }
+ }
+ if(s.time>=w.nextIncident){w.nextIncident=s.time+240;
   for(const n of Object.values(s.nations)){
-   const t=Object.values(s.settlements).find(t=>t.nationId===n.id&&t.capital);if(!t)continue;
-   const kinds=['refugees','guild','festival','storm'] as const,kind=kinds[Math.floor(random(s)*kinds.length)];w.incidents.push({id:uid(s,'incident'),nationId:n.id,settlementId:t.id,kind,expires:s.time+120,status:'open'});event(s,`event.incident_${kind}`,[n.id],{settlement:t.name});
+   const t=Object.values(s.settlements).find(t=>t.nationId===n.id&&t.capital&&!t.occupiedBy);if(!t||!ports.some(p=>p.settlementId===t.id)||w.incidents.some(i=>i.nationId===n.id&&i.status==='open'&&i.expires>s.time))continue;
+   const homes=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&b.kind==='residence'&&operational(b));
+   const kinds:('refugees'|'guild'|'festival'|'storm')[]=['guild'];
+   if(homes.some(h=>h.residents<residenceCapacity(h))&&t.inventory.available.bread>=15*SCALE)kinds.push('refugees');
+   if(homes.some(h=>h.residents>0)&&(w.unrest[t.id]?.festivalUntil??0)<=s.time)kinds.push('festival');
+   if(Object.values(s.units).some(u=>u.nationId===n.id&&UNITS[u.kind]?.ship&&!u.founder&&ports.every(p=>distance(u,p)>55)))kinds.push('storm');
+   const last=w.incidents.filter(i=>i.nationId===n.id).at(-1)?.kind,choices=kinds.length>1?kinds.filter(k=>k!==last):kinds,kind=choices[Math.floor(random(s)*choices.length)];
+   w.incidents.push({id:uid(s,'incident'),nationId:n.id,settlementId:t.id,kind,expires:s.time+180,status:'open'});event(s,`event.incident_${kind}`,[n.id],{settlement:t.name});
   }
  }
  for(const incident of w.incidents)if(incident.kind==='storm'&&!incident.applied&&incident.expires<=s.time){
@@ -271,9 +288,21 @@ function updateOpportunities(s:CampaignState){
  const expeditions=Object.values(w.expeditions).filter(e=>['completed','lost'].includes(e.status));for(const e of expeditions.slice(0,-20))delete w.expeditions[e.id];
  for(const [id,r]of Object.entries(w.routes))if(!r.active)delete w.routes[id];
 }
+/** Happy, well-fed towns occasionally organize their own celebration; the cooldown is saved. */
+function updateCelebrations(s:CampaignState){
+ for(const t of Object.values(s.settlements)){
+  if(t.occupiedBy)continue;const n=s.nations[t.nationId],u=unrestFor(s,t);
+  if(s.time<(u.festivalNextAt??300)||(u.festivalUntil??0)>s.time||n.happiness<80||u.value>=35)continue;
+  const homes=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&b.kind==='residence'&&operational(b));
+  if(homes.reduce((sum,b)=>sum+b.residents,0)<20||t.inventory.available.bread+t.inventory.available.fish+t.inventory.available.meat<10*SCALE)continue;
+  if(!Object.values(s.buildings).some(b=>b.settlementId===t.id&&['bazaar_square','marketplace','town_hall'].includes(b.kind)&&operational(b)))continue;
+  for(const request of livingWorld(s).incidents)if(request.settlementId===t.id&&request.kind==='festival'&&request.status==='open')request.status='resolved';
+  u.festivalUntil=s.time+120;u.festivalNextAt=s.time+900;u.reliefUntil=Math.max(u.reliefUntil,s.time+120);event(s,'event.festival_started',[n.id],{settlement:t.name,duration:120});
+ }
+}
 export function updateWorld(s:CampaignState){
  for(const ship of Object.values(s.units))if(UNITS[ship.kind]?.ship&&!ship.founder&&ship.health<UNITS[ship.kind].hp){const t=s.settlements[ship.settlementId];if(t?.nationId===ship.nationId&&!t.occupiedBy&&(ship.captain==='quartermaster'||s.world?.unrest[t.id]?.specialization==='naval')){const port=Object.values(s.buildings).find(b=>b.settlementId===t.id&&b.kind==='trading_harbor'&&operational(b));if(port&&distance(ship,port)<45)ship.health=Math.min(UNITS[ship.kind].hp,ship.health+.25)}}
- livingWorld(s);updateUnrest(s);updateMissions(s);updateExpeditions(s);updateRoutes(s);updatePirates(s);updateOpportunities(s)}
+ livingWorld(s);updateUnrest(s);updateMissions(s);updateExpeditions(s);updateRoutes(s);updatePirates(s);updateOpportunities(s);updateCelebrations(s)}
 
 export function worldView(s:CampaignState,nationId:string):WorldView {
  const w=livingWorld(s),p=w.pirates;

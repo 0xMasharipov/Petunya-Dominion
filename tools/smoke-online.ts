@@ -26,10 +26,9 @@ try{
  const created=await request('campaigns',{name:'Online acceptance '+new Date().toISOString(),map:'crown_seas',faction:'verdant',seed:42,startingAge:2,startingResources:'abundant'},undefined,201);
  const campaignId=created.data.campaignId;assert.equal(created.data.transport,'http');
  players.push({cookie:created.cookie,clientId:randomUUID(),sequence:0,recovery:created.data.recoveryCode,active:true});
+ await request('rooms/join',{campaignId},undefined,403);await request('rooms/join',{code:'AAAAAAAAA'},undefined,403);
  for(let i=2;i<=4;i++){
-  const invitation=await request('invitations',{seatId:'seat-'+i},players[0],201),token=new URL(invitation.data.url).searchParams.get('invite');
-  const joined=await request('join',{token});players.push({cookie:joined.cookie,clientId:randomUUID(),sequence:0,recovery:joined.data.recoveryCode,active:true});
-  await request('join',{token},undefined,403);
+  const joined=await request('rooms/join',{code:created.data.roomCode});assert.equal(joined.data.seatId,'seat-'+i);players.push({cookie:joined.cookie,clientId:randomUUID(),sequence:0,recovery:joined.data.recoveryCode,active:true});
  }
  for(const p of players){const r=await live(p,true);assert.equal(r.view.nation.age,2);assert.equal(r.view.units.length,1);assert.equal(r.view.settlements.length,0);assert.equal(r.view.identities,undefined)}
  heartbeat=setInterval(()=>{for(const p of players.filter(p=>p.active)){const request=live(p).then(()=>{},e=>{heartbeatFailure=e});heartbeatRequests.add(request);void request.finally(()=>heartbeatRequests.delete(request))}},2000);
@@ -54,10 +53,10 @@ try{
  const soloCreated=await request('campaigns',soloConfig,undefined,201);
  const solo:Player={cookie:soloCreated.cookie,clientId:randomUUID(),sequence:0,active:true};players.push(solo);
  let soloView=(await live(solo,true)).view;assert.equal(soloView.seats.length,5);assert.equal(soloView.seats.filter((s:any)=>s.human).length,1);assert.equal(soloView.config.mode,'solo');
- await request('invitations',{seatId:'seat-2'},solo,409);
+ await request('rooms/join',{campaignId:soloCreated.data.campaignId},undefined,409);
  await command(solo,{type:'ready',ready:true});await command(solo,{type:'start'});soloView=(await live(solo)).view;assert.equal(soloView.status,'running');
 
- console.log(JSON.stringify({ok:true,url:base,campaignId,players:4,soloNations:5,checks:['JSON health','origin protection','one-use invitations','private views','shared ticking','four founded ports','ownership','idempotency','save','seat takeover','recovery','resume list','disconnect pause','unanimous resume','extended heraldry persistence and public views','five-nation solo bots','solo invitation rejection']}));
+ console.log(JSON.stringify({ok:true,url:base,campaignId,players:4,soloNations:5,checks:['JSON health','origin protection','shared room code','private views','shared ticking','four founded ports','ownership','idempotency','save','seat takeover','recovery','resume list','disconnect pause','unanimous resume','extended heraldry persistence and public views','five-nation solo bots','solo invitation rejection']}));
 }finally{
  clearInterval(heartbeat);for(const p of players)p.active=false;await Promise.all([...heartbeatRequests]);
  await Promise.allSettled(players.map(p=>request('disconnect',{clientId:p.clientId},p)));

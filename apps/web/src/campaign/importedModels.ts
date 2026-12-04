@@ -8,7 +8,7 @@ export function fitImportedWaterfront(model:THREE.Group,map:MapId,b:{kind:string
  model.rotation.y=yaw;model.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
  model.position.set(-center.x,-bounds.min.y,-center.z);
- const fitted=new THREE.Group();fitted.add(model);fitted.scale.setScalar(Math.min(transform.width*.94/Math.max(.01,size.x),transform.depth*.94/Math.max(.01,size.z)));
+ const fitted=new THREE.Group();fitted.add(model);fitted.scale.setScalar(Math.min(transform.width*.94/Math.max(.01,size.x),transform.depth*.94/Math.max(.01,size.z),(model.userData.maxHeight??Infinity)/Math.max(.01,size.y)));
  // The building root still owns its saved placement rotation; undo it for this shoreline-facing visual.
  const visual=new THREE.Group();visual.rotation.y=-transform.rotationY;visual.add(fitted);visual.userData.styled=true;visual.userData.meshy=true;visual.userData.modular=true;visual.userData.seawardYaw=yaw;visual.name='imported-waterfront';return visual;
 }

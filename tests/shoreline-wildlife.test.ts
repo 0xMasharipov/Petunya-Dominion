@@ -35,3 +35,15 @@ test('snow settles only in winter and thaws in early spring',()=>{
  assert.equal(at(3,.5).snow,1);assert.ok(at(3,.5).snowfall>0);assert.ok(at(3,.05).snow<at(3,.12).snow);assert.ok(at(4,.05).snow>0&&at(4,.05).snow<1,'spring begins with thawing snow');assert.equal(at(1,.5).snowfall,0);
  assert.equal(at(7,.5).index,3,'the cycle repeats every four seasons');
 });
+
+test('wildlife culls off-screen animated roots and responds to a paused camera move',async()=>{
+ const {Wildlife}=await import('../apps/web/src/campaign/wildlife.ts'),landscape=new Landscape('crown_seas'),wildlife=new Wildlife(landscape,42,true);
+ wildlife.herds.splice(0,wildlife.herds.length,{kind:'sheep',x:340,y:740,count:1},{kind:'sheep',x:900,y:900,count:1});
+ await Promise.all(wildlife.populate(async()=>{const model=new THREE.Group();model.add(new THREE.Mesh(new THREE.BoxGeometry(.5,.7,.5),new THREE.MeshStandardMaterial()));return {model,mixer:new THREE.AnimationMixer(model),clips:[]}}));
+ const camera=new THREE.OrthographicCamera(-12,12,12,-12,.1,100);camera.position.set(340,30,740);camera.lookAt(340,0,740);wildlife.cull(camera);
+ assert.equal(wildlife.group.userData.visibleAnimals,1);assert.equal(wildlife.group.children[0].visible,true);assert.equal(wildlife.group.children[1].visible,false);
+ camera.position.set(900,30,900);camera.lookAt(900,0,900);wildlife.cull(camera);
+ assert.equal(wildlife.group.children[0].visible,false);assert.equal(wildlife.group.children[1].visible,true,'Culling responds without advancing animation');
+ wildlife.setBuildings([{kind:'residence',x:900,y:900} as never]);wildlife.cull(camera);assert.equal(wildlife.group.userData.visibleAnimals,0,'Built-over herds stay hidden');
+ wildlife.dispose();landscape.terrain.geometry.dispose();landscape.shore.dispose();
+});

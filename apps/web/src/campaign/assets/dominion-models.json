@@ -23,7 +23,7 @@
       "default": "blue-and-gold-domed-pavilion"
     },
     "trading_harbor": {
-      "1": "fishing-dock-house"
+      "default": "working-harbor"
     },
     "town_hall": {
       "2": "historic-town-hall",

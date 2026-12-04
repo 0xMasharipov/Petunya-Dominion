@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {startDesktopServer} from '../apps/desktop/src/server.mjs';
-import {configureUpdates,invitationFromURL,trustedExternal} from '../apps/desktop/src/releases.mjs';
+import {configureUpdates,trustedExternal} from '../apps/desktop/src/releases.mjs';
 import {createServerlessApi} from '../apps/server/src/serverless.ts';
 import {CONTENT_VERSION} from '../packages/content/src/index.ts';
 
@@ -21,7 +21,7 @@ test('two desktop clients share one authoritative multiplayer campaign with isol
  const clients=[];for(let i=0;i<2;i++){const local=await startDesktopServer({assets,upstream,port:0,fetcher});t.after(()=>local.close());clients.push({local,cookies:'',id:randomUUID(),sequence:0})}
  async function api(client,path,body){const response=await fetch(client.local.origin+'/api/'+path,{method:body?'POST':'GET',headers:{origin:client.local.origin,'content-type':'application/json',cookie:client.cookies},body:body?JSON.stringify(body):undefined});const set=response.headers.getSetCookie();if(set.length){assert.ok(set.every(c=>!c.includes('Secure')&&c.includes('HttpOnly')&&c.includes('SameSite=Strict')));client.cookies=set.map(c=>c.split(';')[0]).join('; ')}const data=await response.json();assert.ok(response.ok,JSON.stringify(data));return data}
  const [windows,linux]=clients,host=await api(windows,'campaigns',{name:'Cross-platform fleet',map:'verdant_strait',faction:'verdant',mode:'multiplayer'});assert.equal(host.transport,'http');
- const invite=await api(windows,'invitations',{seatId:'seat-2'}),guest=await api(linux,'join',{token:new URL(invite.url).searchParams.get('invite')});assert.equal(guest.campaignId,host.campaignId);assert.notEqual(windows.cookies,linux.cookies);
+ assert.match(host.roomCode,/^[A-HJ-NP-Z2-9]{9}$/);const guest=await api(linux,'rooms/join',{code:host.roomCode});assert.equal(guest.campaignId,host.campaignId);assert.notEqual(windows.cookies,linux.cookies);
  for(const client of clients){const live=await api(client,'live',{clientId:client.id,connect:true});assert.equal(live.view.id,host.campaignId);assert.equal(live.view.seatId,client===windows?'seat-1':'seat-2');const result=await api(client,'command',{clientId:client.id,command:{id:randomUUID(),sequence:++client.sequence,contentVersion:CONTENT_VERSION,payload:{type:'ready',ready:true}}});assert.equal(result.result.accepted,true)}
  const started=await api(windows,'command',{clientId:windows.id,command:{id:randomUUID(),sequence:++windows.sequence,contentVersion:CONTENT_VERSION,payload:{type:'start'}}});assert.equal(started.result.accepted,true);
  assert.equal((await api(linux,'live',{clientId:linux.id})).view.status,'running');assert.equal((await api(windows,'live',{clientId:windows.id})).view.status,'running');
@@ -34,9 +34,7 @@ test('GitHub updates download in the background and only install after an explic
  const states=[],updates=configureUpdates(updater,{version:'0.3.0',packaged:true,onState:s=>states.push(s)});assert.equal(updater.autoDownload,true);assert.equal(updater.autoInstallOnAppQuit,false);updates.install();assert.equal(installs,0);await updates.check();assert.equal(checks,1);assert.equal(updates.state().status,'downloading');await updates.check();assert.equal(checks,1);updates.install();assert.equal(installs,0);updater.emit('download-progress',{percent:55.8});assert.equal(updates.state().progress,55);updater.emit('update-downloaded',{version:'0.3.1'});updates.install();assert.equal(installs,1);assert.equal(updates.state().status,'ready');assert.equal(states.at(-1).nextVersion,'0.3.1');
  updater.emit('error',new Error('secret network diagnostic'));assert.equal(updates.state().status,'error');assert.ok(!updates.state().error.includes('secret'));
 });
-test('desktop invitations and external navigation accept only the intended protocols and hosts',()=>{
- const httpToken=randomUUID()+'.'+'x'.repeat(32);assert.equal(invitationFromURL('petunya://join?invite='+httpToken),httpToken);
- const token='abcDEF1234567890_';assert.equal(invitationFromURL('petunya://join?invite='+token),token);for(const url of ['https://evil.test/?invite='+token,'petunya://other?invite='+token,'petunya://join?invite=x'])assert.equal(invitationFromURL(url),null);
+test('desktop external navigation accepts only the intended protocols and hosts',()=>{
  assert.equal(trustedExternal('https://github.com/0xMasharipov/Petunya-Dominion/releases/latest'),'https://github.com/0xMasharipov/Petunya-Dominion/releases/latest');for(const url of ['javascript:alert(1)','file:///etc/passwd','https://github.com.evil.test/'])assert.equal(trustedExternal(url),null);
 });
 
@@ -59,4 +57,11 @@ test('a navigation left pending by a dead network helper times out and stops aft
  const {loadLocalGame}=await import('../apps/desktop/src/startup.mjs');let loads=0,stops=0;
  const window={isDestroyed:()=>false,loadURL:()=>{loads++;return new Promise(()=>{})},webContents:{stop:()=>stops++}};
  await assert.rejects(loadLocalGame(window,'http://127.0.0.1/',{timeoutMs:2,wait:async()=>{}}),/navigation timed out/);assert.equal(loads,4);assert.equal(stops,4);
+});
+
+test('the universal Mac installer has native packaging and ad-hoc builds use manual updates',async()=>{
+ const {readFile}=await import('node:fs/promises'),{supportsAutomaticUpdates}=await import('../apps/desktop/src/releases.mjs'),config=JSON.parse(await readFile('packaging/electron-builder.json','utf8'));
+ assert.deepEqual(config.mac.target,[{target:'dmg',arch:['universal']}]);assert.equal(config.mac.identity,'-');assert.equal(config.mac.hardenedRuntime,false);assert.equal(config.mac.notarize,false);assert.match(config.mac.artifactName,/macOS-\$\{arch\}/);assert.ok(config.dmg.contents.some(c=>c.path==='/Applications'));
+ assert.equal(supportsAutomaticUpdates('darwin'),false);assert.equal(supportsAutomaticUpdates('win32'),true);assert.equal(supportsAutomaticUpdates('linux'),false);assert.equal(supportsAutomaticUpdates('linux','/game.AppImage'),true);
+ const updater=new EventEmitter();let checks=0;updater.checkForUpdates=()=>checks++;const updates=configureUpdates(updater,{version:'0.4.6',packaged:true,supported:supportsAutomaticUpdates('darwin')});await updates.check();assert.equal(checks,0);assert.equal(updates.state().status,'manual');
 });

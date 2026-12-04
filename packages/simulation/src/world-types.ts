@@ -4,7 +4,7 @@ import type {CompanyState} from './types.ts';
 
 export type Specialization='balanced'|'agriculture'|'commerce'|'naval'|'scholarship';
 export type Society='lantern'|'tide'|'oak';
-export interface Unrest {settlementId:string;value:number;pressure:number;phase:'calm'|'protest'|'strike'|'rebellion';concessionsUntil:number;reliefUntil:number;specialization:Specialization;specializedAt:number}
+export interface Unrest {settlementId:string;value:number;pressure:number;phase:'calm'|'protest'|'strike'|'rebellion';concessionsUntil:number;reliefUntil:number;festivalUntil?:number;festivalNextAt?:number;specialization:Specialization;specializedAt:number}
 export interface Intrigue {society:Society|null;counterspyUntil:number;reports:{targetNationId:string;time:number;gold:number;happiness:number;goods:Goods}[]}
 export interface SpyMission {id:string;nationId:string;targetNationId:string;kind:'recon'|'sabotage'|'incite';ends:number;status:'active'|'succeeded'|'caught'}
 export interface Expedition {id:string;nationId:string;shipId:string;siteId:string;approach:'careful'|'bold';status:'sailing'|'exploring'|'returning'|'completed'|'lost';ends:number;reward:Goods;gold:number;origin:Point}

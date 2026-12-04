@@ -37,8 +37,9 @@ Requested placements
   appear larger within their existing placement footprints.
 * University #44; grand cathedral #06; parish church #14; village church #30;
   mosque #27; ancient temple #02; golden pavilion #13.
-* First harbor #10; level-two and level-three harbors retain their existing
-  models. Level-two town hall #43; parliament #35; barracks #34.
+* Trading harbors use the supplied timber hall #39, crane and townhouse
+  assembly described in ``HARBOR-TOWN-LIFE.rst``. Model #10 remains retained
+  as a supplied source. Level-two town hall #43; parliament #35; barracks #34.
 * Lumber camp #38; cattle and sheep pens #36 with their respective animated
   animals. These are visual replacements for the existing production chains.
 * A six-by-six bazaar contains five distinct stalls: #01, #04, #09, #28, #46.

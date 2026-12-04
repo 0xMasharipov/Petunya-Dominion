@@ -1,5 +1,5 @@
 import {createWorld} from './living-world.ts';
-import {BUILDINGS,CONTENT_VERSION,FACTIONS,GOODS,RULES_VERSION,SCALE,type Faction} from '../../content/src/index.ts';
+import {BUILDINGS,LEGACY_BUILDING_SIZES,CONTENT_VERSION,FACTIONS,GOODS,RULES_VERSION,SCALE,type Faction} from '../../content/src/index.ts';
 import {MAPS,harborPoint,seaPoint,type MapId} from '../../content/src/maps.ts';
 import {fixed,stock,total} from './inventory.ts';
 import {startingLoadout,type StartingResources} from '../../content/src/starts.ts';
@@ -10,7 +10,7 @@ export function event(s:CampaignState,key:string,nations:string[]=[],params?:Rec
 export function ledger(s:CampaignState,key:string,participants:string[],amount:number,reference:string) {s.ledger.push({id:uid(s,'ledger'),time:s.time,key,participants,amount,reference});if(s.ledger.length>500)s.ledger.shift()}
 export function makeBuilding(s:CampaignState,settlementId:string,kind:string,x:number,y:number,complete=true):BuildingState {
  const settlement=s.settlements[settlementId],d=BUILDINGS[kind];
- return {id:uid(s,'building'),nationId:settlement.nationId,settlementId,kind,x,y,level:1,residenceClass:0,residents:kind==='residence'?10:0,orientation:0,construction:complete?null:{remaining:d.seconds,total:d.seconds,cost:fixed(d.cost),gold:(d.cost.gold??0)*SCALE},health:100,enabled:true,cycle:0,inputBuffer:{},outputBuffer:{},operating:complete?'idle':'construction',satisfaction:75,taxIncome:0};
+ return {id:uid(s,'building'),nationId:settlement.nationId,settlementId,kind,x,y,...(LEGACY_BUILDING_SIZES[kind]?{footprint:[...d.size] as [number,number]}:{}),level:1,residenceClass:0,residents:kind==='residence'?10:0,orientation:0,construction:complete?null:{remaining:d.seconds,total:d.seconds,cost:fixed(d.cost),gold:(d.cost.gold??0)*SCALE},health:100,enabled:true,cycle:0,inputBuffer:{},outputBuffer:{},operating:complete?'idle':'construction',satisfaction:75,taxIncome:0};
 }
 export function createCampaign(id:string,name:string,map:MapId,seed:number,faction:Faction,difficulty:'easy'|'normal'|'hard'='normal',startingAge=1,startingResources:StartingResources='standard',mode:'solo'|'multiplayer'='multiplayer'):CampaignState {
  const s:CampaignState={id,name,config:{mode,map,mapVersion:MAPS[map].version,seed,contentVersion:CONTENT_VERSION,rulesVersion:RULES_VERSION,difficulty,startingAge,startingResources,victory:{prestige:12000,dominionSeconds:900,resultSeconds:21600}},tick:0,time:0,prng:seed>>>0||1,nextId:1,status:'lobby',pauseReason:'',speed:1,hostSeatId:'seat-1',seats:{},nations:{},settlements:{},buildings:{},units:{},proposals:{},contracts:{},shipments:{},treaties:{},loans:{},quotes:{},ledger:[],events:[],results:{},pauseVotes:{},speedVotes:{},aiVotes:[],lastSeen:{},winner:null,victoryReason:null,continued:false,npcStocks:stock()};

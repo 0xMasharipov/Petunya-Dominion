@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {isLand,MAP_WIDTH,MAP_HEIGHT,type MapId} from '../../../../packages/content/src/maps.ts';
 import {mountains,mountainAt,MOUNTAIN_FOOTHILLS} from '../../../../packages/content/src/mountains.ts';
-import {BUILDINGS} from '../../../../packages/content/src/index.ts';
+import {buildingSize} from '../../../../packages/content/src/index.ts';
 import type {BuildingState} from '../../../../packages/simulation/src/types.ts';
 import type {Landscape} from './environment.ts';
 import type {AnimalKind} from './farmAnimals.ts';
@@ -31,6 +31,7 @@ interface Animal {speed:number;root:THREE.Object3D;mixer:THREE.AnimationMixer;wa
 type Loaded={model:THREE.Group;mixer:THREE.AnimationMixer;clips:THREE.AnimationClip[];stride?:number}|null;
 export class Wildlife {
  readonly group=new THREE.Group();readonly herds:Herd[];private animals:Animal[]=[];private random:()=>number;private hidden=new Set<Herd>();private disposed=false;
+ private frustum=new THREE.Frustum();private projection=new THREE.Matrix4();private bounds=new THREE.Sphere(new THREE.Vector3(),2.5);
  constructor(private landscape:Landscape,seed:number,high:boolean){this.group.name='wildlife';this.herds=herds(landscape,seed,high?20:8);if(!high)for(const herd of this.herds)herd.count=Math.min(3,herd.count);this.random=generator(landscape.map,seed+7919)}
  /** Loads one animated model per animal. Returns the jobs so that the world can wait for them before its first frame. */
  populate(load:(kind:AnimalKind)=>Promise<Loaded>){
@@ -48,8 +49,14 @@ export class Wildlife {
  }
  /** Herds make way for settlement: one whose range has been built on leaves the map. */
  setBuildings(buildings:BuildingState[]){
-  this.hidden.clear();for(const herd of this.herds)if(buildings.some(b=>{const size=BUILDINGS[b.kind]?.size??[1,1];return Math.hypot(b.x+size[0]/2-herd.x,b.y+size[1]/2-herd.y)<ROAM+5}))this.hidden.add(herd);
+  this.hidden.clear();for(const herd of this.herds)if(buildings.some(b=>{const size=buildingSize(b);return Math.hypot(b.x+size[0]/2-herd.x,b.y+size[1]/2-herd.y)<ROAM+5}))this.hidden.add(herd);
   for(const animal of this.animals)animal.root.visible=!this.hidden.has(animal.herd);
+ }
+ /** FBX skin bounds are unreliable, so cull the placed animal root instead. Also runs while paused. */
+ cull(camera:THREE.Camera){
+  camera.updateMatrixWorld();this.frustum.setFromProjectionMatrix(this.projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));let visible=0;
+  for(const animal of this.animals){this.bounds.center.copy(animal.root.position);this.bounds.center.y+=.6;animal.root.visible=!this.hidden.has(animal.herd)&&this.frustum.intersectsSphere(this.bounds);if(animal.root.visible)visible++}
+  this.group.userData.visibleAnimals=visible;this.group.userData.totalAnimals=this.animals.length;
  }
  /** Animals graze, then amble to another spot inside their range. Only herds near the view are animated. */
  update(dt:number,focus:THREE.Vector3,zoom:number){

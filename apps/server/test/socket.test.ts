@@ -62,8 +62,7 @@ test('four real WebSockets authenticate, apply deltas, preserve private state an
   const host=await post('campaigns',{name:'Socket acceptance',map:'iron_crescent',faction:'azure'});
   const seats=[await connect(host.cookie)],cookies=[host.cookie];
   for(let i=2;i<=4;i++){
-   const invitation=await post('invitations',{seatId:`seat-${i}`},host.cookie);
-   const joined=await post('join',{token:new URL(invitation.data.url).searchParams.get('invite')});
+   const joined=await post('rooms/join',{code:host.data.roomCode});
    cookies.push(joined.cookie);seats.push(await connect(joined.cookie));
   }
   for(const seat of seats)assert.equal((await seat.command({type:'ready',ready:true})).accepted,true);

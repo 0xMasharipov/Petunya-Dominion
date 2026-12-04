@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {ADULT_HEIGHT,MOUNTED_HEIGHT,ARTILLERY_BOUNDS} from './visualScale.ts';
 import {SHIP_APPEARANCES} from './ships.ts';
 
 /** Authoritative unit movement owns X/Z; keep imported walking clips in place. */
@@ -14,8 +15,8 @@ export function fitGeneratedUnit(model:THREE.Group,kind:string){
  const center=bounds.getCenter(new THREE.Vector3());model.position.set(-center.x,-bounds.min.y,-center.z);const group=new THREE.Group();group.add(model);
  let scale=1;
  if(ship)scale=Math.min(ship.width*1.8/Math.max(.01,size.x),ship.length/Math.max(.01,size.z));
- else if(kind==='caravan')scale=Math.min(3/Math.max(.01,size.x),6/Math.max(.01,size.z));
- else if(artillery)scale=Math.min(1.8/Math.max(.01,size.x),2.8/Math.max(.01,size.z));
- else scale=(['dragoons','mounted_guard'].includes(kind)?2.6:1.6)/Math.max(.01,size.y);
+ else if(kind==='caravan')scale=Math.min(.8/Math.max(.01,size.x),1.8/Math.max(.01,size.z));
+ else if(artillery)scale=Math.min(ARTILLERY_BOUNDS.width/Math.max(.01,size.x),ARTILLERY_BOUNDS.length/Math.max(.01,size.z));
+ else scale=(['dragoons','mounted_guard'].includes(kind)?MOUNTED_HEIGHT:ADULT_HEIGHT)/Math.max(.01,size.y);
  group.scale.setScalar(scale);if(ship)group.position.y=-.55;group.name='meshy-unit';return group;
 }

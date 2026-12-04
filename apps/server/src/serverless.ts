@@ -1,6 +1,6 @@
 import {compatibleCampaign} from './campaign-compatibility.ts';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
-import {checkRoomPassword,configurePlayer,roomAccess,roomSummary} from './lobby.ts';
+import {checkRoomEntry,configurePlayer,newRoomCode,roomAccess,roomSummary} from './lobby.ts';
 import {CONTENT_VERSION} from '../../../packages/content/src/index.ts';
 import {createCampaignSchema,commandSchema,joinRoomSchema} from '../../../packages/protocol/src/index.ts';
 import {advanceTick,applyCommand,createCampaign,playerView,setConnected,type CampaignState} from '../../../packages/simulation/src/index.ts';
@@ -21,6 +21,7 @@ const token=(id:string)=>id+'.'+randomBytes(24).toString('base64url');
 const tokenCampaign=(value:string)=>/^([a-f0-9-]{36})\.[A-Za-z0-9_-]{32}$/.exec(value)?.[1];
 function fail(key:string,status=400):never{throw Object.assign(new Error(key),{status})}
 const leaseMs=15000;
+const codeKey=(code:string)=>'__code__'+code;
 function compatible(doc:CampaignDocument){if(!compatibleCampaign(doc.state))fail('error.campaign_version',409)}
 function identity(doc:CampaignDocument,value:string,kind:Identity['kind'],now:number){const i=doc.identities[hash(value)];return i?.kind===kind&&!i.used&&(!i.expires||i.expires>now)?i:null}
 
@@ -68,7 +69,7 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
    if(method!=='GET'&&method!=='POST')fail('error.route',405);
    if(method==='POST'&&req.headers.origin!==req.origin)fail('error.origin',403);
    if(method==='POST'&&!req.headers['content-type']?.startsWith('application/json'))fail('error.command',415);
-   if(method==='POST'&&['/api/join','/api/rooms/join'].includes(path)&&store.allowJoin&&!await store.allowJoin(hash(req.ip??'unknown')))fail('error.rate',429);
+   if(method==='POST'&&path==='/api/rooms/join'&&store.allowJoin&&!await store.allowJoin(hash(req.ip??'unknown')))fail('error.rate',429);
    const body=(req.body??{}) as Record<string,unknown>;
    const cookies=Object.fromEntries((req.headers.cookie??'').split(';').map(s=>s.trim().split('=').slice(0,2)).filter(p=>p.length===2));
    const session=(campaignId:string,seatId:string)=>({campaignId,seatId,transport:'http'});
@@ -89,37 +90,32 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
    }
    if(path==='/api/rooms/join'&&method==='POST'){
     const parsed=joinRoomSchema.safeParse(body);if(!parsed.success)fail('error.command');
-    const p=parsed.data,id=p.campaignId,st=token(id),recovery=token(id);
-    const seatId=await update(id,doc=>{
-     if(doc.state.status!=='lobby'||doc.state.config.mode==='solo'||!doc.state.room||!Object.values(doc.presence).some(p=>p.seenAt+leaseMs>now))fail('error.lobby',409);
-     checkRoomPassword(doc.state.room,p.password);
+    const p=parsed.data;let id=p.campaignId;
+    if(p.code){const link=await store.read<{id:string}>(codeKey(p.code));if(!link||id&&id!==link.value.id)fail('error.room_code',403);id=link.value.id}
+    const campaignId=id!,st=token(campaignId),recovery=token(campaignId);
+    const joined=await update(campaignId,doc=>{
+     // The list only offers rooms whose host is present. A code is an invitation in itself, so it also opens a room the host has stepped away from.
+     if(doc.state.status!=='lobby'||doc.state.config.mode==='solo'||!doc.state.room||!p.code&&!Object.values(doc.presence).some(p=>p.seenAt+leaseMs>now))fail('error.lobby',409);
+     checkRoomEntry(doc.state.room,p.code,p.password);
      const seat=Object.values(doc.state.seats).find(s=>!s.human);if(!seat)fail('error.lobby',409);
      seat.human=true;configurePlayer(doc.state,seat.id,p.profile);
-     for(const i of Object.values(doc.identities))if(i.kind==='invitation'&&i.seatId===seat.id)i.used=true;
-     doc.identities[hash(st)]={kind:'session',seatId:seat.id};doc.identities[hash(recovery)]={kind:'recovery',seatId:seat.id};return seat.id;
+     doc.identities[hash(st)]={kind:'session',seatId:seat.id};doc.identities[hash(recovery)]={kind:'recovery',seatId:seat.id};return {seatId:seat.id,roomCode:doc.state.room.code};
     });
-    return ok({...session(id,seatId),recoveryCode:recovery},200,membershipCookies(st,id));
+    return ok({...session(campaignId,joined.seatId),recoveryCode:recovery,...(joined.roomCode?{roomCode:joined.roomCode}:{})},200,membershipCookies(st,campaignId));
    }
    if(path==='/api/campaigns'&&method==='POST'){
     const parsed=createCampaignSchema.safeParse(body);if(!parsed.success)fail('error.command');
     if(Object.keys(cookies).filter(k=>k.startsWith('petunya_campaign_')).length>=24||!await store.allowCreation(hash(req.ip??'unknown')))fail('error.rate',429);
     const p=parsed.data,id=randomUUID(),sessionToken=token(id),recovery=token(id);
     const doc:CampaignDocument={state:createCampaign(id,p.name,p.map,p.seed,p.faction,p.difficulty,p.startingAge,p.startingResources,p.mode),identities:{[hash(sessionToken)]:{seatId:'seat-1',kind:'session'},[hash(recovery)]:{seatId:'seat-1',kind:'recovery'}},presence:{},clock:now};
-    if(p.mode!=='solo')doc.state.room=roomAccess(p.visibility,p.password);configurePlayer(doc.state,'seat-1',p.profile);
+    configurePlayer(doc.state,'seat-1',p.profile);
+    if(p.mode!=='solo'){
+     const room=doc.state.room=roomAccess(p.visibility,p.password);
+     // Claim the code before the room exists, so two rooms can never answer to the same one.
+     for(let attempt=0;!await store.write(codeKey(room.code!),{id},0);attempt++){if(attempt>=4)fail('error.storage',503);room.code=newRoomCode()}
+    }
     if(!await store.write(id,doc,0))fail('error.storage',503);
-    return ok({...session(id,'seat-1'),recoveryCode:recovery},201,membershipCookies(sessionToken,id));
-   }
-   if(path==='/api/join'&&method==='POST'){
-    const value=typeof body.token==='string'?body.token:'',id=tokenCampaign(value);if(!id)fail('error.invitation',403);
-    const st=token(id),recovery=token(id);
-    const seatId=await update(id,doc=>{
-     const invite=identity(doc,value,'invitation',now);if(!invite)fail('error.invitation',403);
-     if(doc.state.status!=='lobby'||doc.state.seats[invite.seatId].human)fail('error.lobby',409);
-     checkRoomPassword(doc.state.room,body.password);configurePlayer(doc.state,invite.seatId,body.profile);
-     invite.used=true;doc.state.seats[invite.seatId].human=true;
-     doc.identities[hash(st)]={kind:'session',seatId:invite.seatId};doc.identities[hash(recovery)]={kind:'recovery',seatId:invite.seatId};return invite.seatId;
-    });
-    return ok({...session(id,seatId),recoveryCode:recovery},200,membershipCookies(st,id));
+    return ok({...session(id,'seat-1'),recoveryCode:recovery,...(doc.state.room?.code?{roomCode:doc.state.room.code}:{})},201,membershipCookies(sessionToken,id));
    }
    if(path==='/api/recover'&&method==='POST'){
     const value=typeof body.code==='string'?body.code:'',id=tokenCampaign(value);if(!id)fail('error.recovery',403);const st=token(id);
@@ -144,17 +140,6 @@ export function createServerlessApi(store:AtomicStore,clock=()=>Date.now()){
    if(path==='/api/session'&&method==='GET')return ok(a?session(a.id,a.member.seatId):null);
    if(!a)fail('error.owner',403);
    compatible(a.doc);
-   if(path==='/api/invitations'&&method==='POST'){
-    if(a.member.seatId!=='seat-1')fail('error.owner',403);const seatId=body.seatId;
-    if(typeof seatId!=='string'||seatId==='seat-1'||!Object.hasOwn(a.doc.state.seats,seatId)||a.doc.state.config.mode==='solo')fail('error.lobby',409);
-    const value=token(a.id);
-    await update(a.id,doc=>{
-     if(doc.state.status!=='lobby'||doc.state.seats[seatId].human)fail('error.lobby',409);
-     for(const [key,i]of Object.entries(doc.identities))if(i.kind==='invitation'&&(i.seatId===seatId||i.expires!<=now))delete doc.identities[key];
-     doc.identities[hash(value)]={kind:'invitation',seatId,expires:now+86400000};
-    });
-    return ok({url:req.origin+'/?invite='+value},201);
-   }
    if(['/api/live','/api/command','/api/disconnect'].includes(path)&&method==='POST'){
     const clientId=body.clientId;if(typeof clientId!=='string'||!/^[a-f0-9-]{36}$/.test(clientId))fail('error.command');
     if(path==='/api/command'&&!commandSchema.safeParse(body.command).success)fail('error.command');

@@ -63,7 +63,7 @@
   "buildings": 100,
   "technologies": 32,
   "units": 20,
-  "hash": "bcb2df634eee6e55d26bf6ca7aa269ca7b5e42b68fc4b88d3ba5c90eb7b1e5f2",
+  "hash": "47330fd6588f0ccda70f3214895352cddde28c5e9efa9fea38fbc629ecefd8f4",
   "assets": [
     {
       "path": "/assets/campaign/harbor-style-v1.png",
@@ -855,7 +855,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/brick_kiln.webp",
-      "provenance": "Original built-in image generation; authoring records remain private"
+      "provenance": "Local render of supplied model brick-factory; fingerprints in /assets/dominion-extras/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/bridge.webp",
@@ -1023,7 +1023,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/marketplace.webp",
-      "provenance": "Original built-in image generation; authoring records remain private"
+      "provenance": "Local render of supplied model merchant-stall; fingerprints in /assets/dominion-extras/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/military_academy.webp",
@@ -1167,7 +1167,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/trading_harbor.webp",
-      "provenance": "Rendered from supplied model fishing-dock-house; provenance in /assets/dominion-models/v2/manifest.json"
+      "provenance": "Local render of supplied model working-harbor-1; fingerprints in /assets/dominion-extras/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/university.webp",
@@ -1175,7 +1175,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/warehouse.webp",
-      "provenance": "Original built-in image generation; authoring records remain private"
+      "provenance": "Local render of supplied model storage-shack; fingerprints in /assets/dominion-extras/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/watchtower.webp",
@@ -1187,7 +1187,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/well.webp",
-      "provenance": "Original built-in image generation; authoring records remain private"
+      "provenance": "Local render of supplied model timber-stone-well; fingerprints in /assets/dominion-extras/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/world_fair.webp",
@@ -1231,7 +1231,7 @@
     },
     {
       "path": "/assets/campaign-polish/v1/construction/bazaar_square.webp",
-      "provenance": "Rendered from supplied model bazaar-square; provenance in /assets/dominion-models/v2/manifest.json"
+      "provenance": "Local render of supplied model bazaar-square; fingerprints in /assets/dominion-extras/v1/manifest.json"
     },
     {
       "path": "/assets/campaign-polish/v1/construction/cobblestone_road.webp",
@@ -1463,7 +1463,7 @@
     },
     {
       "path": "/assets/dominion-models/v2/portraits/bazaar-square.webp",
-      "provenance": "Local render of supplied runtime model bazaar-square; model fingerprints in /assets/dominion-models/v2/manifest.json"
+      "provenance": "Local render of the combined supplied market square, five stalls and supplied cobblestone paving; current square verification in /assets/dominion-extras/v1/manifest.json"
     },
     {
       "path": "/assets/dominion-models/v2/textures/cobblestone.webp",
@@ -1902,8 +1902,8 @@
       "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_Harbor_Villa_at_Sunset_20261115_texture.glb; measured 14066 triangles"
     },
     {
-      "path": "/assets/imported-meshy/v1/skull-harbor-tavern.glb",
-      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_Skull_Harbor_Tavern_20260712_texture.glb; measured 248724 triangles"
+      "path": "/assets/imported-meshy/v1/skull-island-fortress.glb",
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_Skull_Island_Fortress_20261129_texture.glb; measured 58065 triangles"
     },
     {
       "path": "/assets/imported-meshy/v1/pirate-ship.glb",
