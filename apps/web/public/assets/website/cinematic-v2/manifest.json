@@ -1,0 +1,70 @@
+{
+  "version": 2,
+  "created": "2026-12-05",
+  "provider": "OpenAI built-in image generation",
+  "kind": "AI-generated promotional illustrations, not gameplay screenshots",
+  "rights": "Provider/source provenance retained. Generated output is not independent proof of human authorship or exclusive rights.",
+  "privateSources": true,
+  "assets": [
+    {
+      "id": "hero-1920",
+      "path": "/assets/website/cinematic-v2/hero-1920.webp",
+      "width": 1920,
+      "height": 800,
+      "bytes": 269694,
+      "sha256": "9da1bad08777ed57ff3463828c74f77c5dbdbdc818a3bd52b826184961218c48",
+      "sourceSha256": "ac735b8bbcd99e689034444a016efea9a8dd3c16900fb4b623800a67c80c7f4a",
+      "generationInputSha256": "10e0063df1aff55397c07199179f9e9b981daa0eae6bd9cee2496a9605f3fd50"
+    },
+    {
+      "id": "hero-1280",
+      "path": "/assets/website/cinematic-v2/hero-1280.webp",
+      "width": 1280,
+      "height": 533,
+      "bytes": 139954,
+      "sha256": "be3828804e737e569e49189ab94673c471fae1952372bf50d6c8164d7fd1f2c2",
+      "sourceSha256": "ac735b8bbcd99e689034444a016efea9a8dd3c16900fb4b623800a67c80c7f4a",
+      "generationInputSha256": "10e0063df1aff55397c07199179f9e9b981daa0eae6bd9cee2496a9605f3fd50"
+    },
+    {
+      "id": "battle-1920",
+      "path": "/assets/website/cinematic-v2/battle-1920.webp",
+      "width": 1920,
+      "height": 1081,
+      "bytes": 447222,
+      "sha256": "03213b1c49698e17eed8b5e9ac4ef68964793048c5d274e7064aa32dbd843103",
+      "sourceSha256": "6bd380bc58c7e146c3a095f21862970b257cbe860b55f55657e32ff8e7e8b2a2",
+      "generationInputSha256": "aea98b67b1d564722626942f14386ee5acac39ad41bfb9fba833deeb19a75fbf"
+    },
+    {
+      "id": "battle-960",
+      "path": "/assets/website/cinematic-v2/battle-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 164270,
+      "sha256": "66eabfa3a2570afb73a21fc792827e0ea15397259eed231b69becb604e6f9046",
+      "sourceSha256": "6bd380bc58c7e146c3a095f21862970b257cbe860b55f55657e32ff8e7e8b2a2",
+      "generationInputSha256": "aea98b67b1d564722626942f14386ee5acac39ad41bfb9fba833deeb19a75fbf"
+    },
+    {
+      "id": "support-1280",
+      "path": "/assets/website/cinematic-v2/support-1280.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 155034,
+      "sha256": "e0678a97975152ae4b505e2aed3a7b8ecce38395c5baa878eb34207b07395277",
+      "sourceSha256": "cd8074dc7f8adf686b8f837b45c172eec5b40ebd18304a16703a7cde4c1dca06",
+      "generationInputSha256": "47e3bb4e7b72ac44429d59983af296fc1578ab8493b79e56f296cb5d6bc12546"
+    },
+    {
+      "id": "support-768",
+      "path": "/assets/website/cinematic-v2/support-768.webp",
+      "width": 768,
+      "height": 432,
+      "bytes": 60922,
+      "sha256": "ae803e848a8498bd98b86e28ce8bee1f0940066a92421a4e987f3677478fce97",
+      "sourceSha256": "cd8074dc7f8adf686b8f837b45c172eec5b40ebd18304a16703a7cde4c1dca06",
+      "generationInputSha256": "47e3bb4e7b72ac44429d59983af296fc1578ab8493b79e56f296cb5d6bc12546"
+    }
+  ]
+}

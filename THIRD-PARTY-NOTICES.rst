@@ -152,6 +152,16 @@ soundtrack or cloned voice. See ``docs/FESTIVAL-PARADE.rst`` for integration and
 verification details.
 
 
+The cinematic website redesign adds three owner-requested promotional
+illustrations: a harbor arrival, naval battle and shipbuilder's workbench.
+They were generated with OpenAI's built-in image generation tool. Responsive
+WebP copies, source fingerprints and provider records are retained in
+``apps/web/public/assets/website/cinematic-v2/manifest.json``. Generation briefs
+and PNG masters remain in ignored local authoring storage. The illustrations
+are identified as promotional artwork, separate from actual development-build
+gameplay captures. These records do not establish independently verified human
+authorship, exclusive copyright or third-party clearance.
+
 Distribution
 -------------
 

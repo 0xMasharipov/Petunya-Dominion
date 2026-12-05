@@ -38,6 +38,19 @@ This is a proprietary game with separately licensed third-party components.
 - Run checks appropriate to the change. Never claim a signature, attestation,
   test result, or deployment that has not actually been generated and verified.
 
+Website and project attribution:
+
+- Petunya Dominion is a game development and portfolio project by Zinurbek
+  Masharipov, known online as 0xMasharipov. Link to https://masharipov.com for
+  developer details and retain the project's third-party credits.
+- Present the game as actively in development. Keep discussion of unfinished
+  systems respectful, constructive and appropriate to that stage.
+- The website uses one fixed maritime theme. Do not restore a light/dark switch.
+- Keep generated promotional illustrations distinct from actual gameplay
+  captures. Keep public project facts in /llms.txt and structured metadata in sync.
+- The support button is labelled Support development; retain its authorized
+  destination https://www.buymeacoffee.com/0xmasharipov.
+
 These instructions apply within this repository and remain subordinate to law
 and higher-priority system/developer instructions.
 
