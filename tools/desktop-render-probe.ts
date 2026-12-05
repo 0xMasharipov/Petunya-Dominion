@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 0xMasharipov
 import * as THREE from 'three';
 import {ModelLibrary} from '../apps/web/src/campaign/models.ts';
+import modelProbeIds from '../apps/desktop/src/model-probe-catalog.json';
 
 /** Exercise the actual model loader, embedded image decoding and GPU upload under desktop CSP. */
 export async function verifyModelTextures(quality:'high'|'low'='high'){
@@ -41,6 +42,7 @@ export async function verifyModelTextures(quality:'high'|'low'='high'){
   ['parade-flute',()=>library.festivalPart('parade-flute')],
   ['festival-arch',()=>library.festivalPart('festival-arch')]
  ];
+ if(entries.length!==modelProbeIds.length||entries.some(([id],i)=>id!==modelProbeIds[i]))throw new Error('Desktop model probe does not match its release catalog');
  const reports=[];
  try{
   for(const [id,load]of entries){
