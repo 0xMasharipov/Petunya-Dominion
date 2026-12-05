@@ -32,7 +32,7 @@ type Loaded={model:THREE.Group;mixer:THREE.AnimationMixer;clips:THREE.AnimationC
 export class Wildlife {
  readonly group=new THREE.Group();readonly herds:Herd[];private animals:Animal[]=[];private random:()=>number;private hidden=new Set<Herd>();private disposed=false;
  private frustum=new THREE.Frustum();private projection=new THREE.Matrix4();private bounds=new THREE.Sphere(new THREE.Vector3(),2.5);
- constructor(private landscape:Landscape,seed:number,high:boolean){this.group.name='wildlife';this.herds=herds(landscape,seed,high?20:8);if(!high)for(const herd of this.herds)herd.count=Math.min(3,herd.count);this.random=generator(landscape.map,seed+7919)}
+ constructor(private landscape:Landscape,seed:number,_high:boolean){this.group.name='wildlife';this.herds=herds(landscape,seed,20);this.random=generator(landscape.map,seed+7919)}
  /** Loads one animated model per animal. Returns the jobs so that the world can wait for them before its first frame. */
  populate(load:(kind:AnimalKind)=>Promise<Loaded>){
   return this.herds.flatMap(herd=>Array.from({length:herd.count},()=>load(herd.kind).then(animal=>{

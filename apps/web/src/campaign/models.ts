@@ -4,6 +4,7 @@ import {workingHarbor} from './harborScene.ts';
 import {BUILDING_HEIGHTS} from './visualScale.ts';
 import {bazaarSquare} from './dominionScenes.ts';
 import {reduceModelPolygons,type Quality} from './graphics.ts';
+import {festivalAsset,type CitizenKind} from './festivalAssets.ts';
 import {ANIMAL_BOUNDS,type AnimalKind} from './farmAnimals.ts';
 import {releaseModel} from './resources.ts';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
@@ -12,7 +13,6 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {defaultHeraldry} from '../../../../packages/content/src/heraldry.ts';
 import {animatedFlag} from './heraldry.ts';
 import {BUILDINGS} from '../../../../packages/content/src/index.ts';
-import meshyRegistry from './assets/meshy-models.json' with {type:'json'};
 import importedMeshy from './assets/imported-meshy.json' with {type:'json'};
 import releaseAssets from './assets/release-models.json' with {type:'json'};
 import {inPlaceClip} from './meshyRendering.ts';
@@ -25,6 +25,8 @@ const fallbacks:Record<string,BuildingKind>={residence:'house',warehouse:'wareho
 const material=(color:string)=>new THREE.MeshStandardMaterial({color,roughness:.88});
 function box(g:THREE.Group,w:number,h:number,d:number,x:number,y:number,z:number,m:THREE.Material){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);return mesh}
 function pole(g:THREE.Group,r:number,h:number,x:number,y:number,z:number,m:THREE.Material){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,8),m);mesh.position.set(x,y,z);mesh.castShadow=true;g.add(mesh);return mesh}
+/** Prepared by tools/prepare-government-agency.mjs. */
+export const governmentAgencyPath=(level:number)=>`/assets/government-agency/v1/level-${level}.glb`;
 export function nationFlag(color:string,height=3){return animatedFlag(defaultHeraldry(color),height)}
 export {merchantShip} from './ships.ts';
 
@@ -42,14 +44,14 @@ export class ModelLibrary {
   let job=this.pending.get(name);if(!job){job=this.loader.loadAsync(path+name+'.gltf').then(async({scene})=>{await reduceModelPolygons(scene,this.quality);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;o.userData.sharedResource=true}});if(!this.disposed)this.loaded.set(name,scene);else releaseModel(scene,true);return scene});this.pending.set(name,job);job.catch(()=>this.pending.delete(name))}return job;
  }
  hasDominionBuilding(kind:string,level=1,residenceClass=0){return !!EXTRA_BUILDINGS[kind]||hasDominionBuilding(kind,level,residenceClass)}
- hasMeshyBuilding(kind:string){return this.hasDominionBuilding(kind)||!!((releaseAssets.buildings as Record<string,string>)[kind]||(importedMeshy.buildings as Record<string,string>)[kind]||(meshyRegistry.buildings as Record<string,string>)[kind])}
- hasMeshyUnit(kind:string){return !!EXTRA_UNITS[kind]||!!(meshyRegistry.units as Record<string,string>)[kind]}
- hasMeshyWorld(kind:string){return !!((importedMeshy.world as Record<string,string>)[kind]||(meshyRegistry.world as Record<string,string>)[kind])}
+ hasMeshyBuilding(kind:string){return this.hasDominionBuilding(kind)||!!((releaseAssets.buildings as Record<string,string>)[kind]||(importedMeshy.buildings as Record<string,string>)[kind])}
+ hasMeshyUnit(kind:string){return !!EXTRA_UNITS[kind]||!!(releaseAssets.units as Record<string,string>)[kind]}
+ hasMeshyWorld(kind:string){return !!((importedMeshy.world as Record<string,string>)[kind])}
  hasImportedProp(kind:string){return !!(importedMeshy.props as Record<string,string>)[kind]}
- hasMeshyPart(kind:string){return !!(meshyRegistry.parts as Record<string,string>)[kind]}
+ hasMeshyPart(_kind:string){return false}
  private async meshyTemplate(key:string,url:string|undefined){
   if(!url||this.disposed)return null;let template=this.loaded.get(key);
-  if(!template){let job=this.pending.get(key);if(!job){job=this.loader.loadAsync(url).then(async({scene,animations})=>{await reduceModelPolygons(scene,url===extraModelPath('harbor-warehouse')?'high':this.quality);scene.animations=(animations??[]).map(inPlaceClip);scene.traverse(node=>{if(node instanceof THREE.Mesh){node.castShadow=node.receiveShadow=true;node.userData.sharedResource=true;for(const material of Array.isArray(node.material)?node.material:[node.material])for(const value of Object.values(material))if(value instanceof THREE.Texture)value.anisotropy=this.textureDetail==='high'?8:2}});if(this.disposed){releaseModel(scene,true);return scene}this.loaded.set(key,scene);return scene});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job}
+  if(!template){let job=this.pending.get(key);if(!job){job=this.loader.loadAsync(url).then(async({scene,animations})=>{await reduceModelPolygons(scene,this.quality);scene.animations=(animations??[]).map(inPlaceClip);scene.traverse(node=>{if(node instanceof THREE.Mesh){node.castShadow=node.receiveShadow=true;node.userData.sharedResource=true;for(const material of Array.isArray(node.material)?node.material:[node.material])for(const value of Object.values(material))if(value instanceof THREE.Texture)value.anisotropy=this.textureDetail==='high'?8:2}});if(this.disposed){releaseModel(scene,true);return scene}this.loaded.set(key,scene);return scene});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job}
   return this.disposed?null:template;
  }
  async roadLantern(){const template=await this.meshyTemplate('dominion-lantern',dominionLampPath);return template?.clone(true)??null}
@@ -65,25 +67,31 @@ export class ModelLibrary {
    this.bazaarJob??=bazaarSquare(async id=>{const template=await this.meshyTemplate('dominion-part:'+id,dominionModelPath(id));return template?.clone(true)??null},undefined,id=>id==='market-square'?this.meshyTemplate('bazaar-market-square',importedMeshy.buildings.marketplace).then(m=>m?.clone(true)??null):this.extraPart(id)).then(scene=>{scene.traverse(n=>{if(n instanceof THREE.Mesh||n instanceof THREE.Line)n.userData.sharedResource=true});if(!this.disposed)this.loaded.set('dominion-bazaar',scene);else releaseModel(scene,true);return scene});
    const template=await this.bazaarJob;if(this.disposed)return null;const model=template.clone(true);model.userData.meshy=true;model.userData.bazaarStalls=[...template.userData.bazaarStalls];model.userData.fittedSquare=true;return model;
   }
+  if(kind==='government_agency'){
+   // One prepared model per level; the caller fits it to that level's envelope inside the reserved plot.
+   const stage=Math.min(3,Math.max(1,level)),template=await this.meshyTemplate('government-agency:'+stage,governmentAgencyPath(stage));if(!template)return null;
+   const model=template.clone(true);model.userData.meshy=true;model.userData.dominionModel='government-agency-level-'+stage;model.userData.agencyLevel=stage;return model;
+  }
   const extraBuilding=EXTRA_BUILDINGS[kind];
-  const selected=dominionBuildingAsset(kind,level,residenceClass,variation),current=(releaseAssets.buildings as Record<string,string>)[kind],supplied=(importedMeshy.buildings as Record<string,string>)[kind],url=selected?.path??(extraBuilding?extraModelPath(extraBuilding):undefined)??current??supplied??(meshyRegistry.buildings as Record<string,string>)[kind],template=await this.meshyTemplate('meshy:'+kind+':'+url,url);
+  const selected=dominionBuildingAsset(kind,level,residenceClass,variation),current=(releaseAssets.buildings as Record<string,string>)[kind],supplied=(importedMeshy.buildings as Record<string,string>)[kind],url=selected?.path??(extraBuilding?extraModelPath(extraBuilding):undefined)??current??supplied,template=await this.meshyTemplate('meshy:'+kind+':'+url,url);
   if(!template)return null;const model=template.clone(true);model.userData.meshy=true;model.userData.dominionModel=selected?.id??extraBuilding??url?.split('/').pop()?.replace('.glb','');model.userData.fitScale=selected?.fitScale??1;model.userData.importedMeshy=!selected&&!current&&!!supplied;model.userData.shoreFacing=!!BUILDINGS[kind]?.coastal;return model;
  }
 
- async meshyWorld(kind:string){const supplied=(importedMeshy.world as Record<string,string>)[kind],template=await this.meshyTemplate('meshy-world:'+kind,supplied??(meshyRegistry.world as Record<string,string>)[kind]);if(!template)return null;const model=template.clone(true);model.userData.importedMeshy=!!supplied;return model}
+ async meshyWorld(kind:string){const supplied=(importedMeshy.world as Record<string,string>)[kind],template=await this.meshyTemplate('meshy-world:'+kind,supplied);if(!template)return null;const model=template.clone(true);model.userData.importedMeshy=!!supplied;return model}
  async importedProp(kind:string){const template=await this.meshyTemplate('imported-prop:'+kind,(importedMeshy.props as Record<string,string>)[kind]);if(!template)return null;const model=template.clone(true);model.userData.importedMeshy=true;return model}
- async meshyPart(kind:string){const template=await this.meshyTemplate('meshy-part:'+kind,(meshyRegistry.parts as Record<string,string>)[kind]);return template?.clone(true)??null}
- async meshyUnit(kind:string){const rig=(meshyRegistry.rigs as Record<string,{walking:string}>)[kind],url=(EXTRA_UNITS[kind]?extraModelPath(EXTRA_UNITS[kind]):undefined)??(releaseAssets.units as Record<string,string>)[kind]??rig?.walking??(meshyRegistry.units as Record<string,string>)[kind],template=await this.meshyTemplate('meshy-unit:'+kind,url);if(!template)return null;return {model:cloneSkinned(template) as THREE.Group,animations:template.animations}}
- async citizen(kind:'citizen_man'|'citizen_woman'){const template=await this.meshyTemplate('citizen:'+kind,releaseAssets.citizens[kind]);return template?{model:cloneSkinned(template) as THREE.Group,animations:template.animations}:null}
+ async meshyPart(_kind:string):Promise<THREE.Group|null>{return null}
+ async meshyUnit(kind:string){const url=(EXTRA_UNITS[kind]?extraModelPath(EXTRA_UNITS[kind]):undefined)??(releaseAssets.units as Record<string,string>)[kind],template=await this.meshyTemplate('meshy-unit:'+kind,url);if(!template)return null;return {model:cloneSkinned(template) as THREE.Group,animations:template.animations}}
+ async festivalPart(id:string){const template=await this.meshyTemplate('festival-part:'+id,festivalAsset(id));return template?.clone(true)??null}
+ async citizen(kind:CitizenKind){const url=kind==='citizen_man'||kind==='citizen_woman'?releaseAssets.citizens[kind]:festivalAsset(kind+'-walking'),template=await this.meshyTemplate('citizen:'+kind,url);return template?{model:cloneSkinned(template) as THREE.Group,animations:template.animations,kind}:null}
  async animal(kind:AnimalKind){
   const key='animal_'+kind;let template=this.loaded.get(key);
-  if(!template){let job=this.pending.get(key);if(!job){job=import('three/addons/loaders/FBXLoader.js').then(({FBXLoader})=>new FBXLoader(this.manager).loadAsync(path+key+'.fbx')).then(model=>{model.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=o.receiveShadow=true;o.userData.sharedResource=true;
+  if(!template){let job=this.pending.get(key);if(!job){job=import('three/addons/loaders/FBXLoader.js').then(({FBXLoader})=>new FBXLoader(this.manager).loadAsync(path+key+'.fbx')).then(async model=>{model.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=o.receiveShadow=true;o.userData.sharedResource=true;
    // The exporter splits each animal into hundreds of tiny draw ranges, one draw call each. Ranges that share a material are joined.
    compactDrawGroups(o);
    // The source files carry a transparency factor that the loader reads as fully see-through; these animals are opaque.
    for(const m of Array.isArray(o.material)?o.material:[o.material]){m.transparent=false;m.opacity=1;m.depthWrite=true}}});
    // The exported walk and run clips only slide the hooves; every species gets a walk baked from its own rig instead.
-   const gait=walkCycle(model);model.animations=model.animations.filter(clip=>!/walk|run/i.test(clip.name));if(gait){model.animations.push(gait.clip);model.userData.stride=gait.stride}
+   await reduceModelPolygons(model,this.quality);const gait=walkCycle(model);model.animations=model.animations.filter(clip=>!/walk|run/i.test(clip.name));if(gait){model.animations.push(gait.clip);model.userData.stride=gait.stride}
    if(this.disposed){releaseModel(model,true);return model}this.loaded.set(key,model);return model});this.pending.set(key,job);job.catch(()=>this.pending.delete(key))}template=await job;}
   if(this.disposed)return null;
   const model=cloneSkinned(template) as THREE.Group,mixer=new THREE.AnimationMixer(model),idle=template.animations.find(a=>/Idle/.test(a.name))??template.animations[0];if(idle)mixer.clipAction(idle).play();

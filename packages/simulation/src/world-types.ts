@@ -10,7 +10,8 @@ export interface SpyMission {id:string;nationId:string;targetNationId:string;kin
 export interface Expedition {id:string;nationId:string;shipId:string;siteId:string;approach:'careful'|'bold';status:'sailing'|'exploring'|'returning'|'completed'|'lost';ends:number;reward:Goods;gold:number;origin:Point}
 export interface DiscoverySite extends Point {id:string;kind:'wreck'|'ruins'|'outpost';claimedBy:string|null}
 export interface PurchaseObjective {id:string;good:Good;amount:number;reward:number;prestige:number;expires:number;claimedBy:string|null}
-export interface Incident {id:string;nationId:string;settlementId:string;kind:'refugees'|'guild'|'festival'|'storm';expires:number;status:'open'|'resolved'|'expired';choice?:'accept'|'decline';applied?:boolean}
+/** A thief or a captured foreign agent awaits judgment: accepting executes the prisoner. A captured agent records who sent it. */
+export interface Incident {id:string;nationId:string;settlementId:string;kind:'refugees'|'guild'|'festival'|'storm'|'thief'|'spy';expires:number;status:'open'|'resolved'|'expired';choice?:'accept'|'decline';applied?:boolean;fromNationId?:string;from?:string}
 export interface TradeRoute {id:string;nationId:string;shipId:string;fromId:string;toId:string;good:Good;amount:number;reserve:number;leg:'loading'|'outbound'|'returning';active:boolean;notified:boolean;reservedCargo?:number}
 export interface PublicProject {id:string;nationId:string;settlementId:string;kind:'observatory'|'harbor'|'exhibition';stage:number;completed:boolean}
 /** One round fired at a target: enough for every client to draw the same cannon smoke, ball and splash. */

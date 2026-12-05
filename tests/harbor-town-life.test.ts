@@ -22,7 +22,7 @@ test('early commissions need a completed port and request goods available in the
 test('civic requests fit actual town conditions and replay deterministically',()=>{
  const s=fixture();s.time=180;s.world!.nextIncident=180;for(const home of Object.values(s.buildings).filter(b=>b.kind==='residence'))home.residents=10;
  for(const t of Object.values(s.settlements))t.inventory.available.bread=0;
- const copy=JSON.parse(JSON.stringify(s));updateWorld(s);updateWorld(copy);assert.deepEqual(s,copy);assert.ok(s.world!.incidents.length>0);assert.ok(s.world!.incidents.every(i=>i.kind==='guild'||i.kind==='festival'));
+ const copy=JSON.parse(JSON.stringify(s));updateWorld(s);updateWorld(copy);assert.deepEqual(s,copy);assert.ok(s.world!.incidents.length>0);assert.ok(s.world!.incidents.every(i=>i.kind==='guild'||i.kind==='festival'||i.kind==='thief'));
 });
 test('funded festivals charge once, persist their duration and add a temporary satisfaction bonus',()=>{
  const s=fixture(),t=s.settlements['settlement-1'];s.nations['nation-1'].tax='emergency';s.world!.incidents.push({id:'festival-test',nationId:'nation-1',settlementId:t.id,kind:'festival',expires:100,status:'open'});
@@ -43,9 +43,9 @@ test('errands reach real destinations along adjacent walkable tiles and include 
  for(const r of routes)for(let i=1;i<r.points.length;i++)assert.equal(Math.abs(r.points[i].x-r.points[i-1].x)+Math.abs(r.points[i].y-r.points[i-1].y),1);
  const r={id:'pause',points:[{x:0,y:0},{x:1,y:0}],variant:0,pause:6};assert.equal(villagerPose(r,3).moving,false);assert.equal(villagerPose(r,3).x,1);assert.equal(villagerPose(r,9).moving,true);
 });
-test('festival crowds and decorations follow saved activity and disappear when it expires',()=>{
- const s=fixture(),t=s.settlements['settlement-1'];unrestFor(s,t).festivalUntil=180;const life=new FestivalLife();life.sync(playerView(s,'seat-1'),()=>0);life.update(20,()=>0);assert.ok(life.group.userData.festivals>0&&life.group.userData.celebrants>=6);
- s.time=181;life.sync(playerView(s,'seat-1'),()=>0);life.update(181,()=>0);assert.equal(life.group.userData.festivals,0);assert.equal(life.group.userData.celebrants,0);releaseModel(life.group);
+test('festival crowds and decorations follow saved activity and disappear when it expires',async()=>{
+ const s=fixture(),t=s.settlements['settlement-1'];unrestFor(s,t).festivalUntil=180;const life=new FestivalLife();life.sync(playerView(s,'seat-1'),()=>0);await life.populate({citizen:async(kind:string)=>{const model=new THREE.Group();model.add(new THREE.Mesh(new THREE.BoxGeometry(.5,1.75,.3),new THREE.MeshStandardMaterial()));return {model,kind,animations:[new THREE.AnimationClip('walking',1,[])]}},festivalPart:async()=>{const model=new THREE.Group();model.add(new THREE.Mesh(new THREE.BoxGeometry(.2,.3,.1),new THREE.MeshStandardMaterial()));return model}} as unknown as import('../apps/web/src/campaign/models.ts').ModelLibrary);life.update(20,()=>0,.016,true);assert.ok(life.group.userData.festivals>0&&life.group.userData.celebrants>=6);
+ s.time=181;life.sync(playerView(s,'seat-1'),()=>0);life.update(181,()=>0);assert.equal(life.group.userData.festivals,0);assert.equal(life.group.userData.celebrants,0);life.dispose();
 });
 test('working harbor is composed from supplied warehouse and crane with grounded, bounded components',async()=>{
  const load=async()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.BoxGeometry(4,2,3),new THREE.MeshStandardMaterial()));return g};const harbor=await workingHarbor(load,1,load),bounds=new THREE.Box3().setFromObject(harbor),size=bounds.getSize(new THREE.Vector3());assert.ok(size.x<6&&size.z<4&&size.y<2.6);assert.ok(Math.abs(bounds.min.y)<1e-6);assert.ok(harbor.getObjectByName('harbor-warehouse')&&harbor.getObjectByName('harbor-crane')&&harbor.getObjectByName('harbormaster-office'));releaseModel(harbor);

@@ -8,7 +8,7 @@ import {residenceCapacity} from './citizens.ts';
 import {event,random,uid} from './state.ts';
 import {visible} from './visibility.ts';
 import type {CampaignState,CompanyState,SettlementState} from './types.ts';
-import {pirateGunSites,PIRATE_GUNS,type Intrigue,type WorldState,type WorldView,type Unrest,type TradeRoute,type PirateCamp,type Shot} from './world-types.ts';
+import {pirateGunSites,PIRATE_GUNS,type Intrigue,type WorldState,type WorldView,type Unrest,type TradeRoute,type PirateCamp,type Shot,type Incident} from './world-types.ts';
 export {pirateGunSites,PIRATE_GUNS};
 
 const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -61,6 +61,28 @@ export function damagePirate(s:CampaignState,id:string,damage:number,nationId:st
  if(p.health===0){const bounty=p.bounty??600;p.defeated=true;s.nations[nationId].gold+=bounty*SCALE;s.nations[nationId].tradePrestige=Math.min(2500,s.nations[nationId].tradePrestige+300);event(s,'event.pirate_defeated',[],{nation:s.nations[nationId].name,bounty:bounty.toLocaleString('en-US')});return true}
 }
 function ownedSettlement(s:CampaignState,nationId:string,id:string){const t=s.settlements[id];requireRule(t?.nationId===nationId&&!t.occupiedBy,'error.owner');return t}
+/** Agents are trained only by a realm that has enlarged its civic center and researched the Secret Service. */
+export function canSpy(s:{buildings:Record<string,{nationId:string;kind:string;level:number;enabled:boolean;health:number;construction:unknown}>;nations:Record<string,{discoveries:string[]}>},nationId:string){
+ return !!s.nations[nationId]?.discoveries.includes('secret_service')&&Object.values(s.buildings).some(b=>b.nationId===nationId&&b.kind==='town_hall'&&b.level>=2&&operational(b));
+}
+/** How much harder a nation is to infiltrate: a full treasury pays for watchmen and a standing force keeps strangers in view. At most 0.25. */
+export function spySecurity(s:CampaignState,nationId:string){
+ const n=s.nations[nationId];if(!n)return 0;const force=Object.values(s.units).reduce((sum,u)=>sum+(u.nationId===nationId?UNITS[u.kind]?.points??0:0),0);
+ return Math.min(.125,Math.max(0,n.gold)/(8000*SCALE)*.125)+Math.min(.125,force/24*.125);
+}
+/** Sentences a prisoner. A thief is hanged or put to labour; a foreign agent is executed or ransomed home, and whoever sent the agent is told either way. */
+function judge(s:CampaignState,incident:Incident,execute:boolean){
+ const n=s.nations[incident.nationId],t=s.settlements[incident.settlementId],u=t?unrestFor(s,t):null,settlement=t?.name??'';if(!n)return;
+ if(incident.kind==='thief'){
+  if(execute){if(u)u.value=Math.max(0,u.value-6);n.reputation=Math.max(0,n.reputation-1);event(s,'event.thief_executed',[n.id],{settlement})}
+  else{n.gold+=40*SCALE;n.reputation=Math.min(100,n.reputation+2);event(s,'event.thief_pardoned',[n.id],{settlement})}
+  return;
+ }
+ const sender=s.nations[incident.fromNationId??''],from=sender?.name??incident.from??'';
+ if(execute){if(u)u.value=Math.max(0,u.value-3);event(s,'event.spy_executed',[n.id],{nation:from});if(sender)event(s,'event.agent_executed',[sender.id],{nation:n.name});return}
+ const ransom=sender?Math.min(600*SCALE,Math.max(0,sender.gold-sender.reservedGold)):0;if(sender)sender.gold-=ransom;n.gold+=ransom;
+ event(s,'event.spy_ransomed',[n.id],{nation:from,gold:Math.floor(ransom/SCALE)});if(sender)event(s,'event.agent_ransomed',[sender.id],{nation:n.name,gold:Math.floor(ransom/SCALE)});
+}
 function spend(s:CampaignState,nationId:string,amount:number){requireRule(s.nations[nationId].gold>=amount*SCALE,'error.gold');s.nations[nationId].gold-=amount*SCALE}
 export function portPosition(s:CampaignState,t:SettlementState){const port=Object.values(s.buildings).find(b=>b.settlementId===t.id&&b.kind==='trading_harbor'&&operational(b));requireRule(port,'error.coast');return seaPoint(s.config.map,port)}
 function sail(s:CampaignState,u:CompanyState,destination:Point){const path=pathfind(s.config.map,u,destination,true);requireRule(path,'error.route');u.orders=[{type:'move',...destination}];u.path=path}
@@ -78,13 +100,13 @@ export function worldCommand(s:CampaignState,nationId:string,p:Payload):boolean 
  }
  case 'specialize':{const t=ownedSettlement(s,n.id,p.settlementId),u=unrestFor(s,t);requireRule(s.time-u.specializedAt>=600&&u.specialization!==p.specialization,'error.cooldown');if(p.specialization!=='balanced')spend(s,n.id,200);u.specialization=p.specialization;u.specializedAt=s.time;event(s,'event.specialization',[n.id],{settlement:t.name});return true}
  case 'society_join':requireRule(n.age>=2&&!c.society,'error.society');spend(s,n.id,150);c.society=p.society;event(s,'event.society_joined',[n.id]);return true;
- case 'counterspy':requireRule(c.counterspyUntil<=s.time,'error.cooldown');spend(s,n.id,100);c.counterspyUntil=s.time+300;event(s,'event.counterspy',[n.id]);return true;
+ case 'counterspy':requireRule(c.counterspyUntil<=s.time,'error.cooldown');spend(s,n.id,600);c.counterspyUntil=s.time+300;event(s,'event.counterspy',[n.id]);return true;
  case 'spy_mission':{
-  requireRule(n.age>=2&&Object.values(s.buildings).some(b=>b.nationId===n.id&&['school','university'].includes(b.kind)&&operational(b)),'error.spy_school');
+  requireRule(canSpy(s,n.id),'error.spy_school');
   const target=Object.values(s.settlements).find(t=>t.nationId===p.targetNationId&&t.capital);requireRule(target&&p.targetNationId!==n.id,'error.owner');
   requireRule(Object.values(s.lastSeen[n.id]??{}).some(b=>b.nationId===p.targetNationId)||visible(s,n.id,target),'error.undiscovered');
   requireRule(Object.values(w.missions).filter(m=>m.nationId===n.id&&m.status==='active').length<2,'error.mission_cap');
-  spend(s,n.id,p.kind==='recon'?100:200);const id=uid(s,'spy');w.missions[id]={id,nationId:n.id,targetNationId:p.targetNationId,kind:p.kind,ends:s.time+90,status:'active'};event(s,'event.spy_departed',[n.id]);return true;
+  spend(s,n.id,p.kind==='recon'?700:1200);const id=uid(s,'spy');w.missions[id]={id,nationId:n.id,targetNationId:p.targetNationId,kind:p.kind,ends:s.time+90,status:'active'};event(s,'event.spy_departed',[n.id]);return true;
  }
  case 'expedition':{
   const ship=s.units[p.shipId],site=w.sites.find(site=>site.id===p.siteId);requireRule(ship?.nationId===n.id&&!ship.founder&&UNITS[ship.kind]?.ship&&!ship.contractId&&!reservedShip(s,ship.id)&&!ship.loadedUnitIds?.length&&total(ship.cargo)===0,'error.carrier');requireRule(site&&!site.claimedBy,'error.discovery');
@@ -98,6 +120,7 @@ export function worldCommand(s:CampaignState,nationId:string,p:Payload):boolean 
  }
  case 'incident_choice':{
   const incident=w.incidents.find(i=>i.id===p.incidentId);requireRule(incident?.nationId===n.id&&incident.status==='open'&&incident.expires>s.time,'error.incident');const t=ownedSettlement(s,n.id,incident.settlementId),u=unrestFor(s,t);
+  if(incident.kind==='thief'||incident.kind==='spy'){judge(s,incident,p.choice==='accept');incident.choice=p.choice;incident.status='resolved';return true}
   if(p.choice==='accept'){
    if(incident.kind==='refugees'){requireRule(t.inventory.available.bread>=15*SCALE,'error.stock');const homes=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&b.kind==='residence'&&operational(b));requireRule(homes.some(home=>home.residents<residenceCapacity(home)),'error.needs');t.inventory.available.bread-=15*SCALE;let remaining=12;for(const home of homes){const cap=residenceCapacity(home);const count=Math.min(remaining,Math.max(0,Math.floor(cap)-home.residents));home.residents+=count;remaining-=count}n.reputation=Math.min(100,n.reputation+5)}
    if(incident.kind==='guild'){requireRule(space(t.inventory)>=20*SCALE,'error.capacity');spend(s,n.id,150);t.inventory.available.tools+=20*SCALE;u.value=Math.min(99,u.value+8)}
@@ -153,8 +176,8 @@ function updateMissions(s:CampaignState){
   const target=Object.values(s.settlements).find(t=>t.nationId===mission.targetNationId&&t.capital),n=s.nations[mission.nationId];
   if(!target){mission.status='caught';event(s,'event.spy_failed',[n.id]);continue}
   const protectedTarget=(w.intrigue[mission.targetNationId]?.counterspyUntil??0)>s.time,police=Object.values(s.buildings).some(b=>b.settlementId===target.id&&b.kind==='police_station'&&operational(b));
-  const chance=Math.max(.15,.8-(protectedTarget?.4:0)-(police?.15:0)+(w.intrigue[n.id]?.society==='tide'?.1:0));
-  if(random(s)>chance){mission.status='caught';n.reputation=Math.max(0,n.reputation-8);event(s,'event.spy_failed',[n.id]);event(s,'event.spy_caught',[mission.targetNationId],{nation:n.name});continue}
+  const chance=Math.max(.15,.8-(protectedTarget?.4:0)-(police?.15:0)-spySecurity(s,mission.targetNationId)+(w.intrigue[n.id]?.society==='tide'?.1:0));
+  if(random(s)>chance){mission.status='caught';n.reputation=Math.max(0,n.reputation-8);event(s,'event.spy_captured',[n.id],{nation:s.nations[mission.targetNationId].name});event(s,'event.spy_caught',[mission.targetNationId],{nation:n.name});w.incidents.push({id:uid(s,'incident'),nationId:mission.targetNationId,settlementId:target.id,kind:'spy',expires:s.time+180,status:'open',fromNationId:n.id,from:n.name});continue}
   mission.status='succeeded';event(s,'event.spy_succeeded',[n.id]);
   if(mission.kind==='recon'){const c=w.intrigue[n.id]??=intrigue();c.reports.push({targetNationId:mission.targetNationId,time:s.time,gold:s.nations[mission.targetNationId].gold,happiness:s.nations[mission.targetNationId].happiness,goods:{...target.inventory.available}});c.reports=c.reports.slice(-6)}
   if(mission.kind==='incite'){const u=unrestFor(s,target);u.value=Math.min(99,u.value+12);event(s,'event.incited',[mission.targetNationId],{settlement:target.name})}
@@ -269,11 +292,16 @@ function updateOpportunities(s:CampaignState){
   for(const n of Object.values(s.nations)){
    const t=Object.values(s.settlements).find(t=>t.nationId===n.id&&t.capital&&!t.occupiedBy);if(!t||!ports.some(p=>p.settlementId===t.id)||w.incidents.some(i=>i.nationId===n.id&&i.status==='open'&&i.expires>s.time))continue;
    const homes=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&b.kind==='residence'&&operational(b));
-   const kinds:('refugees'|'guild'|'festival'|'storm')[]=['guild'];
+   const kinds:Incident['kind'][]=['guild'];if(homes.some(h=>h.residents>0))kinds.push('thief');
    if(homes.some(h=>h.residents<residenceCapacity(h))&&t.inventory.available.bread>=15*SCALE)kinds.push('refugees');
    if(homes.some(h=>h.residents>0)&&(w.unrest[t.id]?.festivalUntil??0)<=s.time)kinds.push('festival');
    if(Object.values(s.units).some(u=>u.nationId===n.id&&UNITS[u.kind]?.ship&&!u.founder&&ports.every(p=>distance(u,p)>55)))kinds.push('storm');
    const last=w.incidents.filter(i=>i.nationId===n.id).at(-1)?.kind,choices=kinds.length>1?kinds.filter(k=>k!==last):kinds,kind=choices[Math.floor(random(s)*choices.length)];
+   if(kind==='thief'){
+    // Citizens raise the alarm more readily where a watch house stands and people are content. A thief who slips away takes a share of the treasury, so richer realms lose more.
+    const police=Object.values(s.buildings).some(b=>b.settlementId===t.id&&b.kind==='police_station'&&operational(b));
+    if(random(s)>.45+(police?.3:0)+(n.happiness>=60?.1:0)){const stolen=Math.min(200*SCALE,Math.floor(Math.max(0,n.gold-n.reservedGold)*.03));n.gold-=stolen;w.incidents.push({id:uid(s,'incident'),nationId:n.id,settlementId:t.id,kind,expires:s.time,status:'expired'});event(s,'event.theft',[n.id],{settlement:t.name,gold:Math.floor(stolen/SCALE)});continue}
+   }
    w.incidents.push({id:uid(s,'incident'),nationId:n.id,settlementId:t.id,kind,expires:s.time+180,status:'open'});event(s,`event.incident_${kind}`,[n.id],{settlement:t.name});
   }
  }
@@ -281,7 +309,7 @@ function updateOpportunities(s:CampaignState){
   incident.applied=true;const t=s.settlements[incident.settlementId];if(t)for(const ship of Object.values(s.units))if(ship.nationId===incident.nationId&&UNITS[ship.kind]?.ship&&!ship.founder&&distance(ship,t)<260&&!Object.values(s.buildings).some(b=>b.nationId===ship.nationId&&b.kind==='trading_harbor'&&operational(b)&&distance(b,ship)<55))ship.health=Math.max(1,ship.health-8);
   event(s,'event.storm_passed',[incident.nationId]);
  }
- for(const incident of w.incidents)if(incident.status==='open'&&incident.expires<=s.time){incident.status='expired';event(s,'event.incident_expired',[incident.nationId])}
+ for(const incident of w.incidents)if(incident.status==='open'&&incident.expires<=s.time){incident.status='expired';if(incident.kind==='spy')judge(s,incident,true);else if(incident.kind==='thief')event(s,'event.thief_escaped',[incident.nationId],{settlement:s.settlements[incident.settlementId]?.name??''});else event(s,'event.incident_expired',[incident.nationId])}
  w.incidents=w.incidents.filter(i=>i.status==='open'||i.expires>s.time-600);
  // Bounded histories preserve long-running saves and client packet sizes.
  for(const [id,m] of Object.entries(w.missions))if(m.status!=='active'&&m.ends<s.time-600)delete w.missions[id];

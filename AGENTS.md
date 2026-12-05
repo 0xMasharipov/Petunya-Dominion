@@ -18,6 +18,11 @@ This is a proprietary game with separately licensed third-party components.
 - Do not publish secrets, recovery codes, private signing keys, or ignored private
   authoring sources. Use only task-authorized services and necessary inputs.
 - Respect other work in the shared checkout. Do not overwrite unrelated changes.
+- Do not select first-generation `assets/meshy/v1` models in the campaign runtime.
+  Keep historical source files and provenance intact.
+- Graphics presets change polygon detail only. Keep the same current models,
+  scenery, citizens, children, festivals, textures and lighting at every preset;
+  separate manual graphics controls may still follow the player's choices.
 - Do not add Claude co-author trailers to Git commits. Preserve human contributor
   attribution and third-party asset provenance.
 - Claude must obtain the owner's explicit approval before every Git push,

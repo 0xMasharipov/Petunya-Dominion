@@ -53,10 +53,14 @@ export const AUDIO_ASSETS = {
   menu_music: {bus:'music',loop:true},
   settlement_music: {bus:'music',loop:true},
   battle_music: {bus:'music',loop:true},
+  festival_music: {bus:'music',loop:true},
+  festival_crowd: {bus:'ambience',loop:true},
+  children_play: {bus:'effects',loop:false},
+  parade_steps: {bus:'effects',loop:false},
 } as const;
 export type AudioId = keyof typeof AUDIO_ASSETS;
 export type AudioBus = 'music'|'ambience'|'effects';
-export type AudioScene = 'menu'|'voyage'|'village'|'battle';
+export type AudioScene = 'menu'|'voyage'|'village'|'battle'|'festival';
 export const audioUrl = (id:AudioId) => `/assets/audio/${id}.mp3`;
 export interface AudioPreferences {enabled:boolean;master:number;music:number;ambience:number;effects:number}
 export const DEFAULT_AUDIO:AudioPreferences = {enabled:false,master:.75,music:.5,ambience:.6,effects:.8};
@@ -71,6 +75,7 @@ export function audioPreferences(value:unknown):AudioPreferences {
 export interface CueSettings {gain:number;cooldown:number;vary:number;duck:number}
 const DEFAULT_CUE:CueSettings={gain:.85,cooldown:450,vary:.035,duck:0};
 const CUES:Partial<Record<AudioId,Partial<CueSettings>>>={
+  children_play:{gain:.4,cooldown:45000,vary:.025},parade_steps:{gain:.38,cooldown:20000,vary:.015},
   select:{gain:.42,cooldown:130,vary:.05},error:{gain:.55,vary:.02},research:{gain:.72},
   panel_open:{gain:.5,cooldown:180,vary:.06},panel_close:{gain:.42,cooldown:180,vary:.06},notify:{gain:.6,cooldown:2500,vary:0},warning:{gain:.75,cooldown:6000,vary:0},
   place:{gain:.8,cooldown:160,vary:.07},road:{gain:.7,cooldown:220,vary:.08},build:{cooldown:300},build_complete:{gain:.8,cooldown:1500},demolish:{gain:.8,cooldown:500},upgrade:{gain:.8,cooldown:600},repair:{gain:.8,cooldown:400,vary:.06},
@@ -98,14 +103,14 @@ export function commandSound(payload:{type:string;order?:string}):AudioId|null {
 }
 const EVENT_SOUNDS:Record<string,AudioId>={
   research:'discovery',age:'age_advance',discovery:'discovery',
-  contract_fulfilled:'contract',loan_repaid:'coins',bank_chartered:'coins',
-  loan_overdue:'warning',loan_default:'warning',contract_canceled:'warning',route_blocked:'warning',no_route:'warning',incident_expired:'warning',spy_failed:'warning',spy_caught:'warning',unrest_protest:'warning',unrest_strike:'warning',
+  contract_fulfilled:'contract',loan_repaid:'coins',spy_ransomed:'coins',agent_ransomed:'coins',bank_chartered:'coins',
+  loan_overdue:'warning',loan_default:'warning',contract_canceled:'warning',route_blocked:'warning',no_route:'warning',incident_expired:'warning',spy_failed:'warning',spy_caught:'warning',spy_captured:'warning',agent_executed:'warning',theft:'warning',incident_thief:'warning',thief_escaped:'warning',unrest_protest:'warning',unrest_strike:'warning',
   unrest_rebellion:'war_horn',pirates_arrived:'war_horn',pirate_attack:'war_horn',occupied:'war_horn',ship_captured:'war_horn',
   port_founded:'ship_bell',expedition_returning:'ship_bell',route_started:'cargo',expedition_departed:'cargo',
   ship_sunk:'ship_sunk',expedition_lost:'ship_sunk',expedition_damaged:'thunder',incident_storm:'thunder',
-  objective_open:'notify',incident_refugees:'notify',incident_guild:'notify',incident_resolved:'notify',storm_passed:'notify',
+  objective_open:'notify',incident_refugees:'notify',incident_guild:'notify',incident_resolved:'notify',storm_passed:'notify',thief_pardoned:'notify',spy_executed:'notify',
   objective_completed:'objective',project_completed:'objective',expedition_completed:'objective',pirate_defeated:'objective',pirate_sunk:'objective',
-  festival_started:'town_bell',project_stage:'build_complete',incident_festival:'town_bell',civic_relief:'town_bell',society_joined:'town_bell',specialization:'town_bell',unrest_calm:'town_bell',
+  festival_started:'town_bell',thief_executed:'town_bell',project_stage:'build_complete',incident_festival:'town_bell',civic_relief:'town_bell',society_joined:'town_bell',specialization:'town_bell',unrest_calm:'town_bell',
   captain:'recruit',spy_departed:'spy',spy_succeeded:'spy',counterspy:'spy',sabotage:'sabotage',incited:'sabotage',
 };
 /** The effect announcing a campaign event, or null for events that pass silently. */

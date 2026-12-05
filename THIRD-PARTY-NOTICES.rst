@@ -126,6 +126,32 @@ shipped. The macOS platform medallion was generated the same way. Rights in
 generated images are reported as recorded by the provider terms, not as
 independently verified authorship.
 
+
+The festival parade adds eight owner-requested Meshy models: two musicians, two
+children, drum, fiddle, flute and garland arch. Four automatic rigs include
+walking animations. Provider task IDs, the reported 140-credit total and source
+and runtime fingerprints are in ``assets/festival/v1/manifest.json``. Raw models
+and signed task responses remain local. No independent determination of human
+authorship, exclusive copyright or third-party clearance has been made.
+
+The Government Agency adds three owner-commissioned Meshy 7.5 models, one for
+each building level, and three construction portraits made from the provider's
+preview renders. Runtime copies were simplified offline with meshoptimizer and
+their textures resized; source and runtime fingerprints and triangle counts are
+in ``assets/government-agency/v1/manifest.json``. Provider task IDs and the
+reported 120-credit total are in ``docs/GOVERNMENT-AGENCY-MODELS.rst``. Detailed
+masters and signed task responses remain local. No independent determination of
+human authorship, exclusive copyright or third-party clearance has been made.
+
+The festival tune, crowd ambience, children's play and parade footsteps were
+generated through Higgsfield using Sonilo Music and Mirelo Text to Audio.
+``docs/audio-assets.json`` retains job IDs, source/runtime hashes and measured
+levels. Source files and generation briefs remain local. Actual charges were not
+reported in the job responses. These are generated recordings, with no imported
+soundtrack or cloned voice. See ``docs/FESTIVAL-PARADE.rst`` for integration and
+verification details.
+
+
 Distribution
 -------------
 

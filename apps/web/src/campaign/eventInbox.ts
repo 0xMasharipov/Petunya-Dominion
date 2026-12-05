@@ -31,8 +31,8 @@ export type NoticeArt='treaty'|'alliance'|'trade'|'war'|'peace'|'treasury'|'tax'
 const ART:[RegExp,NoticeArt][]=[
  [/^event\.war_declared|occupied/,'war'],[/^event\.treaty_(ended|declined)/,'peace'],[/^event\.treaty_/,'treaty'],[/^event\.society_joined/,'alliance'],
  [/^event\.(trade_|contract_|route_|no_route|expedition_|objective_)/,'trade'],[/^event\.levy/,'tax'],[/^event\.mint/,'mint'],[/^event\.(stimulus|civic_relief|incident_refugees)/,'grant'],
- [/^event\.(loan_|bank_)/,'loan'],[/^event\.wages_unpaid/,'wages'],[/^event\.(festival_|incident_festival|incident_resolved)/,'festival'],[/^event\.(unrest_|incited|incident_guild|incident_expired)/,'unrest'],
- [/^event\.(pirate|ship_captured|ship_sunk)/,'pirates'],[/^event\.(incident_storm|storm_passed|expedition_damaged|expedition_lost)/,'storm'],[/^event\.(spy_|counterspy|sabotage)/,'spy'],
+ [/^event\.(loan_|bank_)/,'loan'],[/^event\.wages_unpaid/,'wages'],[/^event\.(festival_|incident_festival|incident_resolved)/,'festival'],[/^event\.(unrest_|incited|incident_guild|incident_expired|incident_thief|theft|thief_)/,'unrest'],
+ [/^event\.(pirate|ship_captured|ship_sunk)/,'pirates'],[/^event\.(incident_storm|storm_passed|expedition_damaged|expedition_lost)/,'storm'],[/^event\.(spy_|agent_|counterspy|sabotage)/,'spy'],
  [/^event\.(research|discovery|age|project_|specialization|captain)/,'discovery'],
 ];
 export function noticeArt(event:GameEvent):NoticeArt{

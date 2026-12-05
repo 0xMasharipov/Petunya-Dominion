@@ -2,17 +2,19 @@ import {UNITS} from '../../../../packages/content/src/index.ts';
 import type {PlayerView} from '../../../../packages/simulation/src/types.ts';
 import {UNIT_SOUNDS,eventSound,unitSoundClass,type AudioId} from './catalog.ts';
 type Unit=PlayerView['units'][number];
+export const hasActiveFestival=(view:PlayerView)=>!!view.world?.unrest?.some(u=>(u.festivalUntil??0)>view.time&&view.settlements.some(s=>s.id===u.settlementId&&s.nationId===view.nation.id));
 const sounds=(unit:Unit)=>UNIT_SOUNDS[unitSoundClass(unit.kind,!!UNITS[unit.kind]?.ship)];
 /** Events announced together are limited so that a busy tick stays legible. */
 export const MAX_EVENT_CUES=2;
 export class CampaignSoundObserver {
   private previous:PlayerView|null=null;
   private marchAt=-Infinity;
+  private lifeAt=-Infinity;
   /** emit plays an effect; combat reports fighting near the player's focus so that the ambience can follow it. */
   update(view:PlayerView,selected:string[],emit:(id:AudioId)=>void,combat:()=>void=()=>{}) {
     const previous=this.previous;this.previous=view;
     // Initial snapshots and long reconnect gaps establish a baseline, without replaying old events.
-    if(!previous||previous.id!==view.id||view.tick<previous.tick||view.time-previous.time>15){this.marchAt=-Infinity;return;}
+    if(!previous||previous.id!==view.id||view.tick<previous.tick||view.time-previous.time>15){this.marchAt=-Infinity;this.lifeAt=view.time;return;}
     if(view.tick===previous.tick)return;
     const known=new Set(previous.events.map(event=>event.id)),announced=new Set<AudioId>();
     for(const event of view.events){
@@ -21,6 +23,9 @@ export class CampaignSoundObserver {
     }
     if(view.status==='finished'&&previous.status!=='finished')emit(view.winner&&view.winner!==view.nation.id?'defeat':'victory');
     if(view.status!=='running')return;
+    if(view.time-this.lifeAt>=(hasActiveFestival(view)?26:55)){
+      this.lifeAt=view.time;if(hasActiveFestival(view))emit('parade_steps');else if(view.buildings.filter(b=>b.nationId===view.nation.id&&b.kind==='residence'&&b.residents>0).reduce((sum,b)=>sum+b.residents,0)>=12&&!view.nation.wars?.length)emit('children_play');
+    }
     const priorBuildings=new Map(previous.buildings.map(building=>[building.id,building]));
     if(view.buildings.some(building=>building.nationId===view.nation.id&&!building.construction&&priorBuildings.get(building.id)?.construction))emit('build_complete');
     const focus=view.units.find(unit=>selected.includes(unit.id))??view.settlements[0]??view.units.find(unit=>unit.nationId===view.nation.id);

@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-05",
+  "estimatedCredits": 140,
+  "consumedCredits": 140,
+  "models": [
+    {
+      "id": "festival-man-walking",
+      "path": "/assets/festival/v1/festival-man-walking.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "4bd6df526d6f32090985a62ee28e1d8879ab00c1ebfef57d81c88b95c67bb93c",
+      "sourceBytes": 8363340,
+      "sha256": "9696e208e60f16c2d591c0e60b3bcaccbed7735050d21f98ba4847fc3a569ee3",
+      "bytes": 1225004,
+      "triangles": 6174,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "Armature|walking_man|baselayer"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a2456f-6a6e-7411-9f0a-fb50b848219d",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24572-d7af-779c-9e1b-0925ac415aa7",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a24577-abd8-71b2-ab7d-7040d149b5cf",
+          "consumedCredits": 5
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. Skins, animation clips, UVs, hierarchy and geometry retained byte for byte.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "festival-woman-walking",
+      "path": "/assets/festival/v1/festival-woman-walking.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "3f45b1a365dda07f08086dd21203f99e2a2d63de624cf0d3f693057e26731c7e",
+      "sourceBytes": 8454632,
+      "sha256": "97c6d245bae7277c1326cc3312d9414258c90865a8a9bb55ee460308f6d07177",
+      "bytes": 1243628,
+      "triangles": 6331,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "Armature|walking_man|baselayer"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a2456f-7cd7-77ca-ab95-4975356b3df1",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24572-e290-7494-ae84-7b38bfbcc4ac",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a24577-c5a3-77ca-b016-155695f3bdaa",
+          "consumedCredits": 5
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. Skins, animation clips, UVs, hierarchy and geometry retained byte for byte.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "child-boy-walking",
+      "path": "/assets/festival/v1/child-boy-walking.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "6ddc598938316dcf9e44fdc9fedc7fcf27954ba6c0e1ea3ca83e1d32ac386b90",
+      "sourceBytes": 8659736,
+      "sha256": "d02d6355c0f40445cbf3a249907cf20f1719b61cb1660ca82be8278633a09ef7",
+      "bytes": 1202308,
+      "triangles": 5243,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "Armature|walking_man|baselayer"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a2456f-9273-747a-8d45-012ed6d022cf",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24572-f0fa-76d8-a919-14b73d5b1da2",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a24577-e848-7467-9112-5b783f8ed56e",
+          "consumedCredits": 5
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. Skins, animation clips, UVs, hierarchy and geometry retained byte for byte.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "child-girl-walking",
+      "path": "/assets/festival/v1/child-girl-walking.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "2c087375fec0fe2479c7d11825571d3a3644b4aa223d97880e8783b302f02e12",
+      "sourceBytes": 8803360,
+      "sha256": "f1bae3acc7434a4892c3e831720eb532fd8b5a11c3d70c9baeca274d21c0eace",
+      "bytes": 1149172,
+      "triangles": 5156,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "Armature|walking_man|baselayer"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a2456f-a4a9-7122-8741-b7d3b9a6e605",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24572-febe-7703-8d49-62ca03a8121e",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a24577-ffee-7229-923e-88e857770053",
+          "consumedCredits": 5
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. Skins, animation clips, UVs, hierarchy and geometry retained byte for byte.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "parade-drum",
+      "path": "/assets/festival/v1/parade-drum.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "797feda32dd18355269844846ff29453516d58f6d9b387161d4da43e7250a8ca",
+      "sourceBytes": 6458980,
+      "sha256": "06ad4d44e375a2918fd25edee81e0836daf360e2c9b2303027e1ee25c36392f2",
+      "bytes": 835236,
+      "triangles": 1485,
+      "textured": true,
+      "skins": 0,
+      "animations": [],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a2456f-b64a-7436-a42c-881b8c056106",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24573-082c-731c-b92c-dd57fd6ef879",
+          "consumedCredits": 10
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. Skins, animation clips, UVs, hierarchy and geometry retained byte for byte.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "parade-fiddle",
+      "path": "/assets/festival/v1/parade-fiddle.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "7112c247d5377a02055f81fb1de60787e29cadf08dd5403fe3bfa6e6373fd9de",
+      "sourceBytes": 7052000,
+      "sha256": "4f1d4dfe5a3a661633fa0c6c5dd11e9983de839c6654a84f5fbc559f86287810",
+      "bytes": 978524,
+      "triangles": 1860,
+      "textured": true,
+      "skins": 0,
+      "animations": [],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a2456f-c617-736a-9ab9-65267a483242",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24573-15cb-75e0-b210-96d22d862684",
+          "consumedCredits": 10
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. Skins, animation clips, UVs, hierarchy and geometry retained byte for byte.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "parade-flute",
+      "path": "/assets/festival/v1/parade-flute.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "d6d140918e46339e6c8fd5f774fe7d6e1ea93703482161d960f3c8f5a4f9f252",
+      "sourceBytes": 4763832,
+      "sha256": "51135d3e9f475e9fc202da7eb7c2a9ea8d78b7a1fa89d7a6db7db4bcb049fbbd",
+      "bytes": 539280,
+      "triangles": 1063,
+      "textured": true,
+      "skins": 0,
+      "animations": [],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a2456f-d689-77f2-8b24-19c6904c4ed2",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24573-222d-76e2-9586-803de89fdfb3",
+          "consumedCredits": 10
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. Skins, animation clips, UVs, hierarchy and geometry retained byte for byte.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "festival-arch",
+      "path": "/assets/festival/v1/festival-arch.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "6a7047918722c06b21e4bfb651ad050d66c55c380edfad9678c702cffb3daff7",
+      "sourceBytes": 8933496,
+      "sha256": "32740795a073f5f1735ddd1c4c77d4d7659376c788708684d38dbb7c9d0f8639",
+      "bytes": 1079928,
+      "triangles": 4290,
+      "textured": true,
+      "skins": 0,
+      "animations": [],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a2456f-e602-7395-bfbf-cfc1b75d9a0f",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24573-2f81-757c-9554-fe3e4ff9b6f7",
+          "consumedCredits": 10
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. Skins, animation clips, UVs, hierarchy and geometry retained byte for byte.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    }
+  ]
+}

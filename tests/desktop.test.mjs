@@ -65,3 +65,12 @@ test('the universal Mac installer has native packaging and ad-hoc builds use man
  assert.equal(supportsAutomaticUpdates('darwin'),false);assert.equal(supportsAutomaticUpdates('win32'),true);assert.equal(supportsAutomaticUpdates('linux'),false);assert.equal(supportsAutomaticUpdates('linux','/game.AppImage'),true);
  const updater=new EventEmitter();let checks=0;updater.checkForUpdates=()=>checks++;const updates=configureUpdates(updater,{version:'0.4.6',packaged:true,supported:supportsAutomaticUpdates('darwin')});await updates.check();assert.equal(checks,0);assert.equal(updates.state().status,'manual');
 });
+
+test('builds without automatic updates announce a newer release once and ignore older or malformed tags',async()=>{
+ const {newerVersion,latestRelease}=await import('../apps/desktop/src/releases.mjs');
+ assert.equal(newerVersion('0.4.9','0.4.8'),true);assert.equal(newerVersion('v0.10.0','0.9.9'),true);assert.equal(newerVersion('0.4.8','0.4.8'),false);assert.equal(newerVersion('0.4.7','0.4.8'),false);assert.equal(newerVersion('latest','0.4.8'),false);assert.equal(newerVersion('1.0.0-beta','0.4.8'),false);
+ assert.equal(await latestRelease(async url=>{assert.equal(new URL(url).hostname,'api.github.com');return {ok:true,json:async()=>({tag_name:'v0.5.0'})}}),'0.5.0');await assert.rejects(latestRelease(async()=>({ok:false})));
+ const updater=new EventEmitter();let checks=0,next='0.4.8';updater.checkForUpdates=()=>checks++;const states=[],updates=configureUpdates(updater,{version:'0.4.8',packaged:true,supported:false,latest:async()=>next,onState:s=>states.push(s)});
+ await updates.check();assert.equal(updates.state().status,'manual');next='0.5.0';await updates.check();await updates.check();assert.equal(checks,0);assert.equal(states.length,1);assert.deepEqual({status:updates.state().status,nextVersion:updates.state().nextVersion},{status:'available',nextVersion:'0.5.0'});
+ const offline=configureUpdates(new EventEmitter(),{version:'0.4.8',packaged:true,supported:false,latest:async()=>{throw new Error('offline')}});await offline.check();assert.equal(offline.state().status,'manual');
+});

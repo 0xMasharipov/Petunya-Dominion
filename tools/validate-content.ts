@@ -13,7 +13,7 @@ function checkPublicMetadata(value:unknown,label:string){
   else checkPublicMetadata(child,label);
  }
 }
-for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,100],['technologies',TECHNOLOGIES.length,32],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
+for(const [name,count,expected]of [['goods',GOODS.length,33],['buildings',Object.keys(BUILDINGS).length,101],['technologies',TECHNOLOGIES.length,33],['units',Object.keys(UNITS).length,20]] as const)if(count!==expected)errors.push(`${name}: expected ${expected}, got ${count}`);
 for(const good of GOODS)if(!GOOD_NAMES[good]?.en||!GOOD_NAMES[good]?.tr||!Number.isFinite(PRICES[good])||PRICES[good]<=0)errors.push(`${good}: missing localized name or trade price`);
 for(const b of Object.values(BUILDINGS)){
  if(!b.name.en||!b.name.tr)errors.push(`${b.id}: missing localization`);

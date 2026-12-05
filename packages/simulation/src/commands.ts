@@ -18,6 +18,7 @@ import {connectedStroke,isRoad} from './roads.ts';
 import {dimensions,permission,visible} from './visibility.ts';
 import type {CampaignState,CompanyState} from './types.ts';
 const controls=new Set(['ready','start','pause_vote','speed_vote','ai_vote','save','rename','continue']);
+// Built once per tick. A building placed later in the same tick is added to it, so a second order cannot claim the same ground.
 const placementIndexes=new WeakMap<CampaignState,{tick:number;index:SpatialIndex<CampaignState['buildings'][string]>}>();
 function placementIndex(s:CampaignState) {
  const cached=placementIndexes.get(s);if(cached?.tick===s.tick)return cached.index;
@@ -95,7 +96,7 @@ function execute(s:CampaignState,seatId:string,p:Payload) {
   ship.cargo={};ship.capacity=Math.floor(100*SCALE*(n.faction==='azure'?1.15:1));ship.founder=false;ship.settlementId=id;ship.orders=[];ship.path=[];event(s,'event.port_founded',[n.id]);break;
  }
 
- case 'build': {const error=placementError(s,n.id,p.settlementId,p.kind,p.x,p.y,p.orientation);requireRule(!error,error??'error.terrain');const b=makeBuilding(s,p.settlementId,p.kind,p.x,p.y,false);b.orientation=p.orientation;reserve(s.settlements[p.settlementId].inventory,b.construction!.cost);n.gold-=b.construction!.gold;s.buildings[b.id]=b;break}
+ case 'build': {const error=placementError(s,n.id,p.settlementId,p.kind,p.x,p.y,p.orientation);requireRule(!error,error??'error.terrain');const b=makeBuilding(s,p.settlementId,p.kind,p.x,p.y,false);b.orientation=p.orientation;reserve(s.settlements[p.settlementId].inventory,b.construction!.cost);n.gold-=b.construction!.gold;s.buildings[b.id]=b;placementIndexes.get(s)?.index.insert(b);break}
  case 'cancel': {const b=own(p.buildingId),c=b.construction;requireRule(c,'error.construction');const remaining=c.remaining/c.total,refund=Object.fromEntries(Object.entries(c.cost).map(([g,v])=>[g,Math.floor(v*remaining)]));const i=s.settlements[b.settlementId].inventory;add(i.reserved,c.cost,-1);add(i.available,refund);n.gold+=Math.floor(c.gold*remaining);if(b.level>1){b.level--;b.construction=null}else delete s.buildings[b.id];break}
  case 'demolish': {const b=own(p.buildingId);requireRule(b.kind!=='town_hall'&&!b.construction&&!b.freightJob,'error.construction');const i=s.settlements[b.settlementId].inventory,refund=fixed(BUILDINGS[b.kind].cost);for(const g of Object.keys(refund) as Good[])refund[g]=Math.floor((refund[g]??0)/2);requireRule(space(i)>=total(refund)+total(b.inputBuffer)+total(b.outputBuffer),'error.capacity');add(i.available,refund);add(i.available,b.inputBuffer);add(i.available,b.outputBuffer);delete s.buildings[b.id];break}
  case 'upgrade': {const b=own(p.buildingId),d=BUILDINGS[b.kind],i=s.settlements[b.settlementId].inventory;requireRule(!b.construction&&b.level<3&&n.age>=Math.max(d.age,b.level),'error.age');const cost=fixed(d.cost),gold=(d.cost.gold??0)*SCALE;requireRule(n.gold>=gold&&holds(i.available,cost),'error.stock');reserve(i,cost);n.gold-=gold;b.level++;b.construction={remaining:d.seconds,total:d.seconds,cost,gold};break}

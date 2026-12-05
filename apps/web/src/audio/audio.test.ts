@@ -83,5 +83,11 @@ test('combat reports follow the firing company, losses are mourned and embarking
 test('all generated audio assets match their catalog, provenance and file hashes',async()=>{
  const manifest=JSON.parse(await readFile(new URL('../../../../docs/audio-assets.json',import.meta.url),'utf8'));
  assert.deepEqual(manifest.assets.map((a:{id:string})=>a.id).sort(),Object.keys(AUDIO_ASSETS).sort());
- const providers=new Set<string>();for(const asset of manifest.assets){const bytes=await readFile(new URL('../../../../'+asset.path,import.meta.url));assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.sha256);assert.ok(asset.durationSeconds>.1&&asset.durationSeconds<90);assert.ok(asset.peakDb<=-1&&asset.meanDb>-60);assert.ok(asset.provenance);assert.equal('prompt' in asset,false,'Published audio metadata must not contain generation prompts');assert.ok(bytes.length>1000&&bytes.length<1_500_000);providers.add(asset.provider);}assert.deepEqual([...providers].sort(),['elevenlabs','pollinations']);
+ const providers=new Set<string>();for(const asset of manifest.assets){const bytes=await readFile(new URL('../../../../'+asset.path,import.meta.url));assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.sha256);assert.ok(asset.durationSeconds>.1&&asset.durationSeconds<90);assert.ok(asset.peakDb<=-1&&asset.meanDb>-60);assert.ok(asset.provenance);assert.equal('prompt' in asset,false,'Published audio metadata must not contain generation prompts');assert.ok(bytes.length>1000&&bytes.length<1_500_000);providers.add(asset.provider);}assert.deepEqual([...providers].sort(),['elevenlabs','higgsfield','pollinations']);
+});
+
+test('festival music and crowd fade out when paused, resume, and leave when the celebration ends',async()=>{
+ const {engine,context,requests}=fixture();engine.setPreferences({...DEFAULT_AUDIO,enabled:true});engine.setScene('festival');await engine.unlock();await flush();assert.ok(requests.includes('/assets/audio/festival_music.mp3'));assert.ok(requests.includes('/assets/audio/festival_crowd.mp3'));
+ const festival=context.sources.slice();engine.setScene('festival',true);await flush();assert.ok(festival.every(s=>s.stopped));const paused=context.sources.length;await flush();assert.equal(context.sources.length,paused);
+ engine.setScene('festival',false);await flush();assert.ok(context.sources.length>paused);engine.setScene('village');await flush();assert.ok(requests.includes('/assets/audio/settlement_music.mp3'));assert.ok(requests.includes('/assets/audio/village_ambience.mp3'));engine.dispose();
 });

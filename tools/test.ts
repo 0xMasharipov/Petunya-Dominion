@@ -41,3 +41,7 @@ import '../tests/world-proportions.test.ts';
 
 import '../tests/harbor-town-life.test.ts';
 import '../tests/treasury-diplomacy.test.ts';
+
+import '../tests/festival-parade.test.ts';
+
+import '../tests/government-agency.test.ts';

@@ -8,7 +8,7 @@ import {developedCampaign} from '../packages/simulation/test/fixtures.ts';
 import {makeBuilding} from '../packages/simulation/src/state.ts';
 import {playerView} from '../packages/simulation/src/visibility.ts';
 import {repay,reserveContract,dispatchContract,updateContracts} from '../packages/simulation/src/commerce.ts';
-import {updateWorld,unrestFor,portPosition,worldView,loseShip,damagePirate,settlementYield,taxYield,researchYield} from '../packages/simulation/src/living-world.ts';
+import {spySecurity,updateWorld,unrestFor,portPosition,worldView,loseShip,damagePirate,settlementYield,taxYield,researchYield} from '../packages/simulation/src/living-world.ts';
 import {assertInventory} from '../packages/simulation/src/inventory.ts';
 import type {CampaignState,CompanyState} from '../packages/simulation/src/types.ts';
 import {EventInbox} from '../apps/web/src/campaign/eventInbox.ts';
@@ -43,7 +43,7 @@ test('specializations and secret societies apply real modifiers and membership r
  s=command(s,{type:'society_join',society:'lantern'}).state;assert.equal(researchYield(s,s.settlements['settlement-1']),1.15);assert.equal(command(s,{type:'society_join',society:'tide'}).result.accepted,false);assert.equal(playerView(s,'seat-1').world!.intrigue.society,'lantern');assert.equal(playerView(s,'seat-2').world!.intrigue.society,null);
 });
 test('spy targets must be discovered, reports are earned privately, and counters improve detection',()=>{
- let s=fixture();s.nations['nation-1'].age=2;assert.equal(command(s,{type:'spy_mission',targetNationId:'nation-2',kind:'recon'}).result.key,'error.undiscovered');
+ let s=fixture();s.nations['nation-1'].age=2;s.nations['nation-1'].gold=5000*SCALE;const hall=Object.values(s.buildings).find(b=>b.nationId==='nation-1'&&b.kind==='town_hall')!;hall.level=1;assert.equal(command(s,{type:'spy_mission',targetNationId:'nation-2',kind:'recon'}).result.key,'error.spy_school');hall.level=2;assert.equal(command(s,{type:'spy_mission',targetNationId:'nation-2',kind:'recon'}).result.key,'error.spy_school');s.nations['nation-1'].discoveries.push('secret_service');assert.equal(command(s,{type:'spy_mission',targetNationId:'nation-2',kind:'recon'}).result.key,'error.undiscovered');
  s.lastSeen['nation-1'].discovered={id:'discovered',nationId:'nation-2',kind:'town_hall',x:1,y:1,tick:0};s.prng=1;
  const old=JSON.stringify(s);const issued=command(s,{type:'spy_mission',targetNationId:'nation-2',kind:'recon'});assert.ok(issued.result.accepted);assert.equal(JSON.stringify(s),old);s=issued.state;
  seconds(s,90);assert.equal(Object.values(s.world!.missions)[0].status,'succeeded');assert.equal(worldView(s,'nation-1').intrigue.reports.length,1);assert.equal(worldView(s,'nation-2').intrigue.reports.length,0);assert.equal(worldView(s,'nation-2').missions.length,0);
@@ -112,4 +112,27 @@ test('public projects cannot repeat rewards and veteran specialization cannot be
 test('new systems replay deterministically across saved snapshots and event IDs deduplicate notifications',()=>{
  const s=fixture();s.world!.nextIncident=1;s.world!.nextObjective=1;const copy=JSON.parse(JSON.stringify(s)) as CampaignState;seconds(s,430);seconds(copy,430);assert.deepEqual(s,copy);
  const inbox=new EventInbox(),view=playerView(s,'seat-1');assert.deepEqual(inbox.update(view),[]);view.events.push({id:'one',tick:20,key:'event.unrest_rebellion',nations:['nation-1'],params:{settlement:'Dawn'}});assert.equal(inbox.update(view).length,1);assert.deepEqual(inbox.update(view),[]);assert.match(eventText('en',view.events.at(-1)!,k=>t('en',k)),/Dawn/);for(const [key,copy]of Object.entries(worldCopy)){assert.ok(copy[0]&&copy[1],key);assert.notEqual(t('tr',key),key)}
+});
+
+test('wealth and armed strength make a realm harder to infiltrate, up to a fixed limit',()=>{
+ const s=fixture(),n=s.nations['nation-2'];for(const u of Object.values(s.units))if(u.nationId===n.id)delete s.units[u.id];
+ n.gold=0;assert.equal(spySecurity(s,n.id),0);n.gold=4000*SCALE;assert.equal(spySecurity(s,n.id),.0625);n.gold=1e9;assert.equal(spySecurity(s,n.id),.125);
+ const guard=Object.values(s.units)[0];for(let i=0;i<40;i++)s.units['guard-'+i]={...guard,kind:'militia',id:'guard-'+i,nationId:n.id};assert.equal(spySecurity(s,n.id),.25);
+});
+test('a captured agent is judged by the captor, and the sender learns of the execution or pays the ransom',()=>{
+ const caught=()=>{const s=fixture();s.nations['nation-1'].age=2;s.nations['nation-1'].gold=5000*SCALE;s.nations['nation-1'].discoveries.push('secret_service');Object.values(s.buildings).find(b=>b.nationId==='nation-1'&&b.kind==='town_hall')!.level=2;s.lastSeen['nation-1'].discovered={id:'discovered',nationId:'nation-2',kind:'town_hall',x:1,y:1,tick:0};s.world!.intrigue['nation-2']={society:null,counterspyUntil:1e9,reports:[]};s.nations['nation-2'].gold=1e9;
+  let next=command(s,{type:'spy_mission',targetNationId:'nation-2',kind:'recon'}).state;for(let seed=1;;seed++){const trial=structuredClone(next);trial.prng=seed*7919;seconds(trial,90);if(Object.values(trial.world!.missions)[0].status==='caught')return trial}};
+ let s=caught();const cell=s.world!.incidents.find(i=>i.kind==='spy')!;assert.equal(cell.nationId,'nation-2');assert.equal(cell.fromNationId,'nation-1');assert.equal(worldView(s,'nation-1').incidents.length,0);assert.equal(worldView(s,'nation-2').incidents[0].from,s.nations['nation-1'].name);
+ assert.ok(s.events.some(e=>e.key==='event.spy_captured'&&e.nations[0]==='nation-1'));assert.ok(s.events.some(e=>e.key==='event.spy_caught'&&e.nations[0]==='nation-2'));
+ const executed=command(s,{type:'incident_choice',incidentId:cell.id,choice:'accept'},'seat-2').state,told=executed.events.find(e=>e.key==='event.agent_executed')!;assert.deepEqual(told.nations,['nation-1']);assert.equal(told.params!.nation,s.nations['nation-2'].name);assert.equal(command(executed,{type:'incident_choice',incidentId:cell.id,choice:'accept'},'seat-2').result.key,'error.incident');
+ const before=s.nations['nation-1'].gold+s.nations['nation-2'].gold,ransomed=command(s,{type:'incident_choice',incidentId:cell.id,choice:'decline'},'seat-2').state;assert.equal(ransomed.nations['nation-1'].gold+ransomed.nations['nation-2'].gold,before);assert.equal(ransomed.nations['nation-2'].gold-s.nations['nation-2'].gold,600*SCALE);assert.deepEqual(ransomed.events.find(e=>e.key==='event.agent_ransomed')!.nations,['nation-1']);
+ seconds(s,181);assert.ok(s.events.some(e=>e.key==='event.agent_executed'),'an unanswered case ends in execution');assert.equal(s.world!.incidents.find(i=>i.id===cell.id)!.status,'expired');
+});
+test('a caught thief is executed or pardoned once, and every new event has copy, art and sound',async()=>{
+ let s=fixture();s.world!.incidents.push({id:'thief',nationId:'nation-1',settlementId:'settlement-1',kind:'thief',expires:100,status:'open'});unrestFor(s,s.settlements['settlement-1']).value=40;
+ const hanged=command(s,{type:'incident_choice',incidentId:'thief',choice:'accept'}).state;assert.equal(hanged.world!.unrest['settlement-1'].value,34);assert.ok(hanged.events.some(e=>e.key==='event.thief_executed'));assert.equal(command(hanged,{type:'incident_choice',incidentId:'thief',choice:'decline'}).result.key,'error.incident');
+ const spared=command(s,{type:'incident_choice',incidentId:'thief',choice:'decline'}).state;assert.equal(spared.nations['nation-1'].gold-s.nations['nation-1'].gold,40*SCALE);
+ seconds(s,101);assert.ok(s.events.some(e=>e.key==='event.thief_escaped'));
+ const {noticeArt}=await import('../apps/web/src/campaign/eventInbox.ts'),{eventSound}=await import('../apps/web/src/audio/catalog.ts');
+ for(const key of ['spy_captured','spy_executed','agent_executed','spy_ransomed','agent_ransomed','incident_thief','theft','thief_executed','thief_pardoned','thief_escaped']){const full='event.'+key;assert.ok(worldCopy[full]?.every(Boolean),full);assert.ok(eventSound(full),full);assert.notEqual(noticeArt({id:'x',tick:0,nations:[],key:full}),'harbor',full)}
 });

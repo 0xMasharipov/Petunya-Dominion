@@ -50,3 +50,5 @@ harbor
 .claude
 apps/web/public/assets/dominion-extras
 apps/web/public/assets/notices
+
+apps/web/public/assets/festival

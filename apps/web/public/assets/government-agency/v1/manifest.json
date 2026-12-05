@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "level-1",
+      "name": "Veiled Registry",
+      "source": "level-1-detailed.glb",
+      "sourceSha256": "21f48dda2d0c8f7bba3840d0f27886ed3b1de02b0291e0ba048aa62404d787da",
+      "sourceBytes": 159719272,
+      "sourceTriangles": 4239420,
+      "path": "/assets/government-agency/v1/level-1.glb",
+      "sha256": "be24b3149a1b51dc4b35c4636c8605b2d05e8399f7e82ff9a8a628886baa8d30",
+      "bytes": 5706000,
+      "triangles": 45000,
+      "simplificationError": 0.0014039351372048259,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 2048,
+      "triangleTarget": 45000,
+      "provider": "Meshy",
+      "provenance": "Owner-commissioned Meshy 7.5 multi-image model; detailed master retained locally; offline geometry simplification and texture resizing; no additional generation"
+    },
+    {
+      "id": "level-2",
+      "name": "Inner Council",
+      "source": "level-2-detailed.glb",
+      "sourceSha256": "a89391a24e52e6f000f76f77ec48e6446e95c56b14b0a251836eeff9f9b5843e",
+      "sourceBytes": 152647088,
+      "sourceTriangles": 4068356,
+      "path": "/assets/government-agency/v1/level-2.glb",
+      "sha256": "8dd3e8bb6984c67f10579669d10ac94e80627f92d9a514d0534198051a5de10b",
+      "bytes": 6035360,
+      "triangles": 55000,
+      "simplificationError": 0.0010740121360868216,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 2048,
+      "triangleTarget": 55000,
+      "provider": "Meshy",
+      "provenance": "Owner-commissioned Meshy 7.5 multi-image model; detailed master retained locally; offline geometry simplification and texture resizing; no additional generation"
+    },
+    {
+      "id": "level-3",
+      "name": "Grand Veiled Council",
+      "source": "level-3-detailed.glb",
+      "sourceSha256": "02952ce7893a36f33e157e9a08050b92e88e94488fc3a9ebe9c86089638c4ea9",
+      "sourceBytes": 163711996,
+      "sourceTriangles": 4395892,
+      "path": "/assets/government-agency/v1/level-3.glb",
+      "sha256": "e3c07a65e160f579c65db2951c30c10a71ad4e6789bbb9c3012fb02fff3c3ed8",
+      "bytes": 6716924,
+      "triangles": 65000,
+      "simplificationError": 0.0010357142891734838,
+      "errorMetric": "Relative position error; UV seams retained; meshoptimizer 1.1.1",
+      "textureSize": 2048,
+      "triangleTarget": 65000,
+      "provider": "Meshy",
+      "provenance": "Owner-commissioned Meshy 7.5 multi-image model; detailed master retained locally; offline geometry simplification and texture resizing; no additional generation"
+    }
+  ]
+}

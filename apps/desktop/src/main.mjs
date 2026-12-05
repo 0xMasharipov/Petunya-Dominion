@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {join,dirname} from 'node:path';
 import {startDesktopServer,DEFAULT_SERVER} from './server.mjs';
 import {loadLocalGame,configureNetworkCompatibility,isNetworkFailure} from './startup.mjs';
-import {configureUpdates,trustedExternal,RELEASES_URL,supportsAutomaticUpdates} from './releases.mjs';
+import {configureUpdates,trustedExternal,RELEASES_URL,supportsAutomaticUpdates,latestRelease} from './releases.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url)),smoke=process.argv.includes('--smoke-test');
 const networkCompatibility=configureNetworkCompatibility(app.commandLine);let networkFailures=0,startupAttempts=0;
@@ -22,12 +22,12 @@ if(lock)app.whenReady().then(async()=>{
  window.webContents.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false));
  window.webContents.setWindowOpenHandler(({url})=>{const target=trustedExternal(url);if(target)void shell.openExternal(target);return {action:'deny'}});
  window.webContents.on('will-navigate',(event,url)=>{if(new URL(url).origin!==local.origin){event.preventDefault();const target=trustedExternal(url);if(target)void shell.openExternal(target)}});
- updates=configureUpdates(updaterPackage.autoUpdater,{version:app.getVersion(),packaged:app.isPackaged&&!smoke,supported:supportsAutomaticUpdates(process.platform,process.env.APPIMAGE),onState:state=>window?.webContents.send('desktop:update',state)});
+ updates=configureUpdates(updaterPackage.autoUpdater,{version:app.getVersion(),packaged:app.isPackaged&&!smoke,supported:supportsAutomaticUpdates(process.platform,process.env.APPIMAGE),latest:()=>latestRelease(),onState:state=>window?.webContents.send('desktop:update',state)});
  const authorized=event=>event.sender===window?.webContents&&event.senderFrame?.url?.startsWith(local.origin+'/');
  ipcMain.handle('desktop:info',event=>{if(!authorized(event))throw new Error('Invalid window');return {...updates.state(),platform:process.platform,releases:RELEASES_URL}});
  ipcMain.handle('desktop:check-updates',event=>{if(!authorized(event))throw new Error('Invalid window');return updates.check()});
- ipcMain.handle('desktop:install-update',async event=>{if(!authorized(event))throw new Error('Invalid window');if(updates.state().status!=='ready')return;const answer=await dialog.showMessageBox(window,{type:'question',message:'Restart to install the update?',detail:'Your campaign remains saved online. Rejoin after the game restarts.',buttons:['Restart and install','Keep playing'],defaultId:1,cancelId:1});if(answer.response===0)updates.install()});
- Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Petunya Dominion',submenu:[{label:'Check for updates',click:()=>{if(updates.state().status==='manual')void shell.openExternal(RELEASES_URL);else void updates.check()}},{label:'GitHub releases',click:()=>void shell.openExternal(RELEASES_URL)},{type:'separator'},{role:'quit'}]},{label:'View',submenu:[{role:'togglefullscreen'},...(app.isPackaged?[]:[{role:'toggleDevTools'}])]}]));
+ ipcMain.handle('desktop:install-update',async event=>{if(!authorized(event))throw new Error('Invalid window');if(updates.state().status==='available'){void shell.openExternal(RELEASES_URL);return}if(updates.state().status!=='ready')return;const answer=await dialog.showMessageBox(window,{type:'question',message:'Restart to install the update?',detail:'Your campaign remains saved online. Rejoin after the game restarts.',buttons:['Restart and install','Keep playing'],defaultId:1,cancelId:1});if(answer.response===0)updates.install()});
+ Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Petunya Dominion',submenu:[{label:'Check for updates',click:()=>{if(['manual','available'].includes(updates.state().status))void shell.openExternal(RELEASES_URL);else void updates.check()}},{label:'GitHub releases',click:()=>void shell.openExternal(RELEASES_URL)},{type:'separator'},{role:'quit'}]},{label:'View',submenu:[{role:'togglefullscreen'},...(app.isPackaged?[]:[{role:'toggleDevTools'}])]}]));
  window.once('ready-to-show',()=>window.show());
  if(smoke&&process.argv.includes('--smoke-crash-network')){
   let injected=false;window.webContents.session.webRequest.onBeforeRequest({urls:[local.origin+'/']},(_details,callback)=>{

@@ -9,6 +9,6 @@ export function dominionBuildingAsset(kind:string,level=1,residenceClass=0,varia
  const choices=(registry.buildings as Record<string,Record<string,string>>)[kind],id=choices?.[String(level)]??choices?.default;
  return id?{id,path:id==='working-harbor'?extraModelPath(level===3?'brickworks-port':level===1?'storage-shack':'harbor-warehouse'):dominionModelPath(id),fitScale:1}:null;
 }
-export const hasDominionBuilding=(kind:string,level=1,residenceClass=0)=>kind==='bazaar_square'||!!dominionBuildingAsset(kind,level,residenceClass);
+export const hasDominionBuilding=(kind:string,level=1,residenceClass=0)=>kind==='bazaar_square'||kind==='government_agency'||!!dominionBuildingAsset(kind,level,residenceClass);
 export const dominionBazaarStalls=registry.bazaarStalls;
 export const dominionLampPath=dominionModelPath(registry.roadLamp);

@@ -16,7 +16,7 @@ function swan(){
 /** Still freshwater: clear over the sandy shallows, deep blue in the middle, with slow ripples, sky glints and winter ice. */
 export class LakeWaters {
  readonly group=new THREE.Group();private material:THREE.ShaderMaterial;private swans:Swan[]=[];
- constructor(landscape:Landscape,detailed=true){
+ constructor(landscape:Landscape,_detailed=true){
   this.group.name='lakes';
   this.material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0},seasonSnow:seasonUniforms.seasonSnow},vertexShader:`attribute float aShore;varying float vShore;varying vec3 vWorld;void main(){vShore=aShore;vec4 p=modelMatrix*vec4(position,1.);vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`
  uniform float time;uniform float seasonSnow;varying float vShore;varying vec3 vWorld;
@@ -50,7 +50,7 @@ export class LakeWaters {
    for(let ring=0;ring<RINGS.length-1;ring++)for(let i=0;i<BEARINGS;i++){const a=ring*BEARINGS+i,b=ring*BEARINGS+(i+1)%BEARINGS,c=a+BEARINGS,d=b+BEARINGS;indices.push(a,b,c,b,d,c)}
    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('aShore',new THREE.Float32BufferAttribute(shore,1));geometry.setIndex(indices);geometry.computeBoundingSphere();
    const mesh=new THREE.Mesh(geometry,this.material);mesh.position.set(lake.x,level,lake.y);mesh.renderOrder=2;mesh.name=lake.id;mesh.userData.lake=lake.id;this.group.add(mesh);
-   for(let i=0;i<(detailed?3:1);i++){const body=swan();this.group.add(body);this.swans.push({body,lake,level,offset:i*2.1+lake.phase,reach:.2+i*.11,pace:(i%2?-1:1)*(.045+i*.012)})}
+   for(let i=0;i<3;i++){const body=swan();this.group.add(body);this.swans.push({body,lake,level,offset:i*2.1+lake.phase,reach:.2+i*.11,pace:(i%2?-1:1)*(.045+i*.012)})}
   }
   this.update(0);
  }

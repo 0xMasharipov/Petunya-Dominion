@@ -1,81 +1,66 @@
 .. SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
 .. SPDX-FileCopyrightText: 2026 0xMasharipov
 
-Petunya Dominion 0.4.8
+Petunya Dominion 0.4.9
 ======================
 
-Harbor and shoreline refinements
---------------------------------
+Festivals and a livelier town
+-----------------------------
 
-* Harbor buildings have larger, clearer silhouettes at all three levels.
-* The brick port station fills the back of its cargo yard.
-* Trading harbors stand on a blended sand bank, with supplied textured piers
-  replacing the placeholder plank fingers. Other waterfront buildings retain
-  their existing quays.
-* Construction portraits and website harbor captures match the updated harbor.
+* Sponsored festivals bring a walking drummer, fiddler and flutist, celebrants,
+  a garland arch, lanterns, bunting and additional town decorations.
+* Festival music and crowd ambience follow the celebration, with children and
+  occasional parade-footstep sounds. Audio respects mute, volume, pause and
+  background-tab settings.
+* New adult appearances and children join the town crowd. Parade and citizen
+  routes avoid building footprints and lakes.
+* Fountains gain spray and working workshops gain chimney smoke.
 
-Recent improvements included in this release follow below.
-
-A working treasury
-------------------
-
-* Business tax and army pay are now policies beside the home tax. Higher levies
-  earn more and slow workshops; unpaid companies lose morale.
-* Three treasury measures with cooldowns: an emergency levy, public grants and
-  debased coinage, which raises prices for a while.
-* The treasury panel shows income and spending per minute, and the top bar shows
-  the net change under national gold.
-
-Diplomacy you can see
----------------------
-
-* Treaty, trade and loan offers, acceptances, refusals and declarations of war
-  arrive as notices centred under the top bar, each with its own medallion.
-* Offers can be accepted or declined from the notice. Ordinary news clears
-  itself; warnings stay until dismissed.
-* Treaties can now be declined.
-
-Rooms with one code
--------------------
-
-* Invitation links are gone. Every room has one nine-character code, shared by
-  all of its players, and the multiplayer page lists the rooms that are waiting.
-
-A more natural world
---------------------
-
-* Mountains are broad massifs with wooded foothills, ridges, bare upper rock
-  and a snow cap, instead of pale spikes. Meadows vary in colour.
-* Buildings stand on worn earth, tilled soil, gravel or cobbles that follow the
-  footprint and fade into the grass; the tan rectangles are gone.
-* The bazaar has striped awnings, heaped produce, rugs, lantern lines, pennants
-  and a cook fire, all moving in the breeze.
-* The pirate island is a new fortress model. New models for the granary, coal
-  mine, plaza, machine works, freight station, observatory and fire station.
-* Three harbour stages with supplied docks and piers.
-
-Easier starts and smoother play
+A three-level Government Agency
 -------------------------------
 
-* A harbour master offers one step of advice at a time. Each tip can be
-  dismissed, the advisor can be minimised, and all guides can be switched off or
-  brought back in Settings.
-* Herd animals are skipped when off screen and draw in far fewer steps. In the
-  developed-town test scene, draw calls fell from 3,328 to about 560. This is a
-  count from a software-rendered test browser, not a frame-rate benchmark.
+* Build the Veiled Registry and upgrade it into the Inner Council and Grand
+  Veiled Council, with three distinct textured pentagonal models and portraits.
+* The full 10-by-8 tile plot is reserved at level one. The building grows inside
+  that plot, so neighboring buildings cannot block its later upgrades.
+* The agency provides a nearby satisfaction bonus. Its models are prepared
+  for gameplay from the detailed Meshy masters, retaining their source records.
 
-macOS
------
+Town decisions and intrigue
+---------------------------
 
-* First macOS build: a universal disk image for Apple Silicon and Intel. It is
-  not signed with an Apple Developer ID or notarized, so the first launch needs
-  Control-click, then Open. macOS updates are manual downloads.
+* Citizens can catch a thief, bringing a sentencing decision to the town
+  dispatch. A thief who escapes can take treasury gold.
+* Captured foreign agents bring execution or ransom decisions and identify
+  the sender. Secret Service research adds another protection against spying.
+* Festival notices show their satisfaction and service-prestige benefits.
 
-Windows x64 Setup, Linux x86-64 AppImage and the macOS disk image are built and
-tested on their native GitHub Actions runners and published together with
-SHA-256 sums and repository workflow attestations.
+Smoother motion and consistent graphics
+---------------------------------------
 
-The catalog remains ``petunya-0.9.0``, rules version 7; 0.4.6 campaigns load
-unchanged. Computer-controlled nations do not yet use the new treasury policies
-or answer treaty offers. Model and artwork provenance is in
-``THIRD-PARTY-NOTICES.rst``, ``IMPORTED-MESHY.rst`` and ``CONTINUATION-POLISH.rst``.
+* Ships turn and follow received positions more smoothly, while server
+  navigation, movement speed and combat remain authoritative.
+* Low, medium and high presets retain the same models, citizens, children,
+  festivals, scenery, textures and lighting. Presets change polygon detail;
+  separate manual resolution, shadow and filtering controls remain available.
+* First-generation Meshy models are no longer selected by the campaign.
+
+Desktop updates and platforms
+-----------------------------
+
+* Builds that need manual updates can detect a newer published version and
+  offer its GitHub download page. Installing an update remains explicit.
+* Windows x64 Setup, Linux x86-64 AppImage and universal macOS DMG are prepared
+  from the same release commit on native runners. The packaged render check
+  includes all three agency models and the new festival models at high and low
+  polygon settings.
+* macOS remains ad-hoc signed, without an Apple Developer ID or notarization;
+  first launch may require Control-click, then Open. macOS updates are manual.
+
+The catalog remains ``petunya-0.9.0``, rules version 7. Existing campaigns retain
+their saved buildings and progress. The corresponding server update must be
+deployed before public release so it accepts the new building and town choices.
+
+This release is prepared as a draft. Platform build/test results, SHA-256 sums
+and repository workflow attestations are recorded by CI when generated. A
+workflow attestation records build origin; it is separate from OS code signing.

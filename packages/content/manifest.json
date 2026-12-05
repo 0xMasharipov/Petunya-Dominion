@@ -60,10 +60,10 @@
     }
   ],
   "goods": 33,
-  "buildings": 100,
-  "technologies": 32,
+  "buildings": 101,
+  "technologies": 33,
   "units": 20,
-  "hash": "47330fd6588f0ccda70f3214895352cddde28c5e9efa9fea38fbc629ecefd8f4",
+  "hash": "192df519cfe2d68b0cac04129bc2f2716c245f810d29adb09c3be2250fc1ab77",
   "assets": [
     {
       "path": "/assets/campaign/harbor-style-v1.png",
@@ -612,6 +612,22 @@
     {
       "path": "/assets/audio/battle_ambience.mp3",
       "provenance": "Original audio generated from the recorded prompt via pollinations. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/festival_music.mp3",
+      "provenance": "Owner-requested audio generated through Higgsfield sonilo_music; source and job records retained locally. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/festival_crowd.mp3",
+      "provenance": "Owner-requested audio generated through Higgsfield mirelo_text_to_audio; source and job records retained locally. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/children_play.mp3",
+      "provenance": "Owner-requested audio generated through Higgsfield mirelo_text_to_audio; source and job records retained locally. No external soundtrack or cloned voice used."
+    },
+    {
+      "path": "/assets/audio/parade_steps.mp3",
+      "provenance": "Owner-requested audio generated through Higgsfield mirelo_text_to_audio; source and job records retained locally. No external soundtrack or cloned voice used."
     },
     {
       "path": "/assets/dominion/wordmark.png",

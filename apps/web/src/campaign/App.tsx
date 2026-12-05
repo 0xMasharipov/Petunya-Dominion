@@ -4,12 +4,12 @@ import {UnitPortrait} from './MilitaryArt';
 import {campaignLakes} from '../../../../packages/content/src/lakes.ts';
 import {CivicPavingOptions} from './CivicPaving';
 import {GraphicsSettings} from './GraphicsSettings';
-import {graphicsPreset,type GraphicsOptions} from './graphics';
+import {graphicsPreset,restoreGraphics,type GraphicsOptions} from './graphics';
 import {PlayerSetup,savedProfile} from './PlayerSetup';
 import {RoomBrowser} from './RoomBrowser';
 import './release.css';
 import {ROAD_LIGHT_COST} from '../../../../packages/content/src/roadLighting.ts';
-import {DesktopUpdates} from './DesktopUpdates';
+import {DesktopUpdates,UpdateNotice} from './DesktopUpdates';
 import {CivicPanel,IntriguePanel,CommissionPanel,AdventurePanel,CharterBankPanel,RoutePanel,ProjectsPanel,TreasuryPanel} from './WorldPanels';
 import {EventNotifications} from './EventNotifications';
 import {eventText} from './worldCopy';
@@ -48,7 +48,7 @@ import './imperial.css';
 import {useGameAudio} from '../audio/useGameAudio';
 import {AudioControls,AudioToggle} from '../audio/AudioControls';
 import {commandSound,UNIT_SOUNDS,unitSoundClass} from '../audio/catalog';
-import {CampaignSoundObserver} from '../audio/campaign';
+import {CampaignSoundObserver,hasActiveFestival} from '../audio/campaign';
 import {placementHint,operatingHint} from './guidance';
 import {api} from './api';
 import {HttpCampaignSocket,type CampaignSocket} from './HttpCampaignSocket';
@@ -74,8 +74,8 @@ export default function CampaignApp(){
  const [placementIssue,setPlacementIssue]=useState(''),[panel,setPanel]=useState<Panel>(null),[settlementId,setSettlementId]=useState(''),[tool,setTool]=useState<string|null>(null),[orientation,setOrientation]=useState(0),[selectedBuilding,setSelectedBuilding]=useState<string|null>(null),[selection,setSelection]=useState<string[]>([]),[order,setOrder]=useState('move'),[category,setCategory]=useState('all'),[query,setQuery]=useState('');
  const [pins,setPins]=useState<Good[]>(()=>{try{const v=JSON.parse(localStorage.getItem('petunya-pins')??'null');if(Array.isArray(v))return v.filter((g:Good)=>GOODS.includes(g)).slice(0,8)}catch{}return ['planks','stone','bricks','coal','bread','fish','tools','steel']});
  const [scale,setScale]=useState(()=>Number(localStorage.getItem('petunya-scale')??100)),[quality,setQuality]=useState(()=>localStorage.getItem('petunya-quality')??(matchMedia('(pointer:coarse)').matches?'low':'high'));
- const [graphics,setGraphics]=useState<GraphicsOptions>(()=>{try{return {...graphicsPreset(quality),...JSON.parse(localStorage.getItem('petunya-graphics')??'{}')}}catch{return graphicsPreset(quality)}});
- const gameAudio=useGameAudio(!view||view.status==='lobby'?'menu':view.nation.wars.length?'battle':view.nation.population.some(value=>value>0)?'village':'voyage',!!view&&view.status!=='running'&&view.status!=='lobby');
+ const [graphics,setGraphics]=useState<GraphicsOptions>(()=>{try{return restoreGraphics(quality,JSON.parse(localStorage.getItem('petunya-graphics')??'{}'))}catch{return graphicsPreset(quality)}});
+ const gameAudio=useGameAudio(!view||view.status==='lobby'?'menu':hasActiveFestival(view)?'festival':view.nation.wars.length?'battle':view.nation.population.some(value=>value>0)?'village':'voyage',!!view&&view.status!=='running'&&view.status!=='lobby');
  const audioObserver=useRef(new CampaignSoundObserver());
  const stockWarnings=useStockNotifications(view),[tradeGood,setTradeGood]=useState<Good>('planks');
  useEffect(()=>{if(view)audioObserver.current.update(view,selection,id=>{void gameAudio.engine.current?.cue(id);},()=>gameAudio.engine.current?.combat());},[view,selection,gameAudio.engine]);
@@ -198,6 +198,7 @@ export default function CampaignApp(){
   {panel==='events'&&<><AdventurePanel view={view} locale={locale} send={send} onFocus={p=>worldRef.current?.center(p)}/><StockNotifications alerts={stockWarnings} locale={locale} {...stockActions}/><h3>{tr('events')}</h3>{view.events.length?view.events.slice().reverse().map(e=><div className="mp-event" key={e.id}><small>{clock(e.tick/20)}</small><p>{eventText(locale,e,tr)}</p></div>):<p>{tr('noEntries')}</p>}</>}
   </div></aside>}
   {view.status!=='lobby'&&<EventNotifications view={view} locale={locale} onOpen={setPanel} send={send}/>}
+  <UpdateNotice locale={locale}/>
   {toast&&<div className="mp-toast" role="status"><Compass size={20}/>{tr(toast)}<button onClick={()=>setToast('')} aria-label={tr('close')}><X/></button></div>}
  </main>;
 }

@@ -88,10 +88,11 @@ export class GameAudio {
   }
   private syncLoops() {
     if(!this.available())return;
-    const music:AudioId=this.scene==='menu'?'menu_music':this.scene==='battle'?'battle_music':'settlement_music';
-    const ambience:AudioId=this.scene!=='menu'&&this.clock()<this.combatUntil?'battle_ambience':this.scene==='village'||this.scene==='battle'?'village_ambience':this.scene==='voyage'?'open_sea_ambience':'harbor_ambience';
+    const fighting=this.scene!=='menu'&&this.clock()<this.combatUntil;
+    const music:AudioId=this.scene==='menu'?'menu_music':fighting||this.scene==='battle'?'battle_music':this.scene==='festival'?'festival_music':'settlement_music';
+    const ambience:AudioId=fighting?'battle_ambience':this.scene==='festival'?'festival_crowd':this.scene==='village'||this.scene==='battle'?'village_ambience':this.scene==='voyage'?'open_sea_ambience':'harbor_ambience';
     for(const [bus,id] of [['music',music],['ambience',ambience]] as const){
-      if(!this.preferences[bus]||(this.paused&&bus==='ambience')){const old=this.loops.get(bus);if(old)this.release(old.voice,.3);this.loops.delete(bus);this.pendingLoops.delete(bus);continue;}
+      if(!this.preferences[bus]||(this.paused&&(bus==='ambience'||this.scene==='festival'))){const old=this.loops.get(bus);if(old)this.release(old.voice,.3);this.loops.delete(bus);this.pendingLoops.delete(bus);continue;}
       if(this.loops.get(bus)?.id===id||this.pendingLoops.get(bus)===id)continue;
       this.pendingLoops.set(bus,id);const epoch=this.epoch;
       void this.buffer(id).then(buffer=>{

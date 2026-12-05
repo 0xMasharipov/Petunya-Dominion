@@ -60,9 +60,9 @@ export class PeopleBatch {
  finish(){for(const {mesh} of this.parts){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}}
 }
 
-export interface VillagerRoute {id:string;points:Point[];variant:number;purpose?:'shopping'|'work'|'social'|'stroll';destinationId?:string;pause?:number}
+export interface VillagerRoute {id:string;points:Point[];variant:number;purpose?:'shopping'|'work'|'social'|'stroll'|'play';destinationId?:string;pause?:number}
 /** Cosmetic errands use reachable roads and open market aisles; they never change simulation residents. */
-export function villagerRoutes(view:PlayerView,limit=72):VillagerRoute[]{
+export function villagerRoutes(view:PlayerView,limit=96):VillagerRoute[]{
  const blocked=new Set<string>(),roads=new Set<string>(),tile=(p:Point)=>`${p.x},${p.y}`,lakes=campaignLakes(view.config);
  const live=view.buildings.filter(b=>b.health>0),around=(b:typeof live[number])=>{const d=buildingTransform(b),points:Point[]=[];
   if(b.kind==='bazaar_square'&&!b.construction){if(b.orientation){for(let y=b.y+1;y<b.y+d.depth-1;y++)points.push({x:b.x+Math.floor(d.width/2)-1,y},{x:b.x+Math.floor(d.width/2),y})}else for(let x=b.x+1;x<b.x+d.width-1;x++)points.push({x,y:b.y+Math.floor(d.depth/2)-1},{x,y:b.y+Math.floor(d.depth/2)});return points}
@@ -79,11 +79,11 @@ export function villagerRoutes(view:PlayerView,limit=72):VillagerRoute[]{
  const walkable=(p:Point)=>!blocked.has(tile(p))&&isLand(view.config.map,p.x+.5,p.y+.5)&&!lakeAt(lakes,{x:p.x+.5,y:p.y+.5},.2);
  const routes:VillagerRoute[]=[],homes=live.filter(b=>b.nationId===view.nation.id&&b.kind==='residence'&&b.residents>0&&!b.construction);
  const services=live.filter(b=>b.nationId===view.nation.id&&b.kind!=='residence'&&!isRoad(b.kind)&&!b.construction&&b.enabled);
- for(let round=0;round<4&&routes.length<limit;round++)for(const home of homes){
-  if(routes.length>=limit)break;if(round>=Math.ceil(home.residents/4))continue;
+ for(let round=0;round<6&&routes.length<limit;round++)for(const home of homes){
+  if(routes.length>=limit)break;if(round>=Math.ceil(home.residents/3))continue;
   const starts=around(home).filter(walkable).sort((a,b)=>Number(roads.has(tile(b)))-Number(roads.has(tile(a)))),start=starts[round%Math.max(1,starts.length)];if(!start)continue;
-  const purpose:VillagerRoute['purpose']=round%3===0?'shopping':round%3===1?'work':'social';
-  const preferred=(kind:string)=>purpose==='shopping'?['bazaar_square','marketplace','general_store'].includes(kind):purpose==='work'?BUILDINGS[kind]?.category==='production'||['warehouse','trading_harbor'].includes(kind):['tavern','well','garden','town_square','plaza','chapel','small_church','church'].includes(kind);
+  const purpose:VillagerRoute['purpose']=routes.length%6>=4?'play':round%3===0?'shopping':round%3===1?'work':'social';
+  const preferred=(kind:string)=>purpose==='play'?['garden','town_square','plaza','school','bazaar_square','well'].includes(kind):purpose==='shopping'?['bazaar_square','marketplace','general_store'].includes(kind):purpose==='work'?BUILDINGS[kind]?.category==='production'||['warehouse','trading_harbor'].includes(kind):['tavern','well','garden','town_square','plaza','chapel','small_church','church'].includes(kind);
   const targets=services.filter(b=>b.settlementId===home.settlementId&&Math.hypot(b.x-home.x,b.y-home.y)<42).sort((a,b)=>Number(preferred(b.kind))-Number(preferred(a.kind))||Math.hypot(a.x-home.x,a.y-home.y)-Math.hypot(b.x-home.x,b.y-home.y));
   const destination=targets.length?targets[(Math.abs(home.x*7+home.y*3)+homes.indexOf(home)+round)%Math.min(3,targets.length)]:undefined,goals=new Set(destination?around(destination).filter(walkable).map(tile):[]);
   let path:Point[]=[];
