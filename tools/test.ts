@@ -45,3 +45,4 @@ import '../tests/treasury-diplomacy.test.ts';
 import '../tests/festival-parade.test.ts';
 
 import '../tests/government-agency.test.ts';
+import '../tests/mountain-plateau.test.ts';

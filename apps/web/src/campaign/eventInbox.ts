@@ -33,7 +33,7 @@ const ART:[RegExp,NoticeArt][]=[
  [/^event\.(trade_|contract_|route_|no_route|expedition_|objective_)/,'trade'],[/^event\.levy/,'tax'],[/^event\.mint/,'mint'],[/^event\.(stimulus|civic_relief|incident_refugees)/,'grant'],
  [/^event\.(loan_|bank_)/,'loan'],[/^event\.wages_unpaid/,'wages'],[/^event\.(festival_|incident_festival|incident_resolved)/,'festival'],[/^event\.(unrest_|incited|incident_guild|incident_expired|incident_thief|theft|thief_)/,'unrest'],
  [/^event\.(pirate|ship_captured|ship_sunk)/,'pirates'],[/^event\.(incident_storm|storm_passed|expedition_damaged|expedition_lost)/,'storm'],[/^event\.(spy_|agent_|counterspy|sabotage)/,'spy'],
- [/^event\.(research|discovery|age|project_|specialization|captain)/,'discovery'],
+ [/^event\.(research|discovery|age|project_|specialization|captain|achievement_)/,'discovery'],
 ];
 export function noticeArt(event:GameEvent):NoticeArt{
  // Storm and loss reports about expeditions read as weather, not commerce, so those are matched before the trade rule.

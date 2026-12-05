@@ -21,13 +21,14 @@ export async function workingHarbor(load:(id:string)=>Promise<THREE.Group|null>,
   const fitted=new THREE.Group();fitted.name=name;fitted.add(model);fitted.scale.setScalar(Math.min(width/size.x,depth/size.z,height/size.y));fitted.position.set(x,0,z);group.add(fitted);return fitted;
  };
  if(level===1){
-  place(warehouse,3.2,3.3,2.15,-1.25,-.15,'harbor-warehouse');place(crane,1.9,1.3,2.05,1.9,1.0,'harbor-crane');if(office)place(office,1.7,1.6,1.6,1.8,-1.0,'harbormaster-office');
+  // The cargo hall takes two thirds of the yard; the crane and the harbourmaster share the quay end.
+  place(warehouse,3.9,3.7,3.0,-.95,-.05,'harbor-warehouse');place(crane,1.85,1.3,2.2,1.98,1.05,'harbor-crane');if(office)place(office,1.6,1.5,1.7,2.05,-1.05,'harbormaster-office');
  }else if(level===2){
-  place(warehouse,3.7,3.8,2.55,-1.1,-.05,'harbor-warehouse');place(crane,2.15,1.45,2.35,1.85,1.05,'harbor-crane');if(office)place(office,1.85,1.7,1.85,1.9,-1.0,'harbormaster-office');
+  place(warehouse,4.1,3.9,3.4,-.9,0,'harbor-warehouse');place(crane,1.75,1.4,2.5,2.07,1.1,'harbor-crane');if(office)place(office,1.6,1.6,1.9,2.1,-1.05,'harbormaster-office');
  }else{
   // The brick station is long and shallow, so it spans the back of the yard with the crane and office on the quayside.
-  place(warehouse,5.8,2.3,3.3,0,-.8,'harbor-warehouse');place(crane,2.2,1.45,2.5,1.85,1.15,'harbor-crane');if(office)place(office,1.6,1.5,1.7,-2.05,1.05,'harbormaster-office');
+  place(warehouse,5.95,2.75,3.9,0,-.6,'harbor-warehouse');place(crane,2.2,1.2,2.7,1.85,1.38,'harbor-crane');if(office)place(office,1.6,1.2,1.8,-2.05,1.38,'harbormaster-office');
  }
- group.userData.dominionModel='working-harbor';group.userData.maxHeight=level===3?3.4:level===2?2.8:2.6;group.userData.meshy=true;group.userData.shoreFacing=true;group.userData.harborLevel=level;group.userData.harborStyle=['timber-landing','cargo-yard','brick-port'][level-1];
+ group.userData.dominionModel='working-harbor';group.userData.maxHeight=level===3?4:level===2?3.5:3.1;group.userData.meshy=true;group.userData.shoreFacing=true;group.userData.harborLevel=level;group.userData.harborStyle=['timber-landing','cargo-yard','brick-port'][level-1];
  return group;
 }

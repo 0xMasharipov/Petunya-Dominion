@@ -1,5 +1,6 @@
 import {lakeFootprintBlocked,type Lake} from '../../content/src/lakes.ts';
-import {mountainFootprintBlocked} from '../../content/src/mountains.ts';
+import {mountainFootprintBlocked,mountainBuildBlocked} from '../../content/src/mountains.ts';
+import {isRoad} from './roads.ts';
 import {BUILDINGS,buildingSize,SCALE} from '../../content/src/index.ts';
 import {allocated,isShore,isLand,islandAt,PIRATE_ISLAND_ID,resourceIslands,settlementAnchor,type MapId,type Point} from '../../content/src/maps.ts';
 import type {BuildingState,SettlementState} from './types.ts';
@@ -49,7 +50,7 @@ export function previewPlacementError(view:{nation:{id:string;age:number;gold:nu
  if(definition.faction&&definition.faction!==view.nation.faction)return 'error.faction';
  const [w,h]=orientation?[definition.size[1],definition.size[0]]:definition.size;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!isLand(map,point.x+x,point.y+y))return 'error.terrain';
- if(mountainFootprintBlocked(map,point,w,h))return 'error.mountain';
+ if(mountainBuildBlocked(map,point,w,h,isRoad(kind)))return 'error.mountain';
  if(lakeFootprintBlocked(lakes,point,w,h))return 'error.lake';
  const inClaim=constructionAccess(map,view.nation.id,settlement,view.buildings,{x:point.x+w/2,y:point.y+h/2});const portDistrict=definition.coastal&&view.buildings.some(b=>b.settlementId===settlementId&&b.kind==='trading_harbor'&&Math.hypot(point.x-b.x,point.y-b.y)<=20);if(!inClaim&&!portDistrict)return 'error.territory';
  if(view.buildings.some(b=>{const d=buildingSize(b),bw=d[b.orientation?1:0],bh=d[b.orientation?0:1];return point.x<b.x+bw&&point.x+w>b.x&&point.y<b.y+bh&&point.y+h>b.y}))return 'error.occupied';

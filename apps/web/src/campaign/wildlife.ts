@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {isLand,MAP_WIDTH,MAP_HEIGHT,type MapId} from '../../../../packages/content/src/maps.ts';
+import {isLand,mapWidth,mapHeight,type MapId} from '../../../../packages/content/src/maps.ts';
 import {mountains,mountainAt,MOUNTAIN_FOOTHILLS} from '../../../../packages/content/src/mountains.ts';
 import {buildingSize} from '../../../../packages/content/src/index.ts';
 import type {BuildingState} from '../../../../packages/simulation/src/types.ts';
@@ -18,7 +18,7 @@ function generator(map:MapId,seed:number){let n=(Math.imul(seed|0,0x9e3779b1)^Ar
 export function herds(landscape:Landscape,seed:number,limit:number):Herd[]{
  const map=landscape.map,random=generator(map,seed),result:Herd[]=[],peaks=mountains(map);
  for(let attempt=0;attempt<6000&&result.length<limit;attempt++){
-  const x=20+random()*(MAP_WIDTH-40),y=20+random()*(MAP_HEIGHT-40),roll=random(),size=random();
+  const x=20+random()*(mapWidth(map)-40),y=20+random()*(mapHeight(map)-40),roll=random(),size=random();
   if(!isLand(map,x,y)||landscape.distance(x,y)<16||mountainAt(map,{x,y},MOUNTAIN_FOOTHILLS+2)||landscape.lakeside(x,y)<ROAM+2)continue;
   if(landscape.profile.centers.some(p=>Math.hypot(p.x-x,p.y-y)<46)||result.some(h=>Math.hypot(h.x-x,h.y-y)<52))continue;
   const highland=peaks.some(m=>Math.hypot(m.x-x,m.y-y)<m.radius+38),wet=landscape.profile.wetness(x,y);

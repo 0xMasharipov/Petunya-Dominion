@@ -1,8 +1,9 @@
-import {mountainAt} from '../../content/src/mountains.ts';
-import {isLand,MAP_WIDTH,MAP_HEIGHT,type MapId,type Point} from '../../content/src/maps.ts';
+import {mountainImpassable} from '../../content/src/mountains.ts';
+import {isLand,MAP_WIDTH,MAP_HEIGHT,mapWidth,mapHeight,type MapId,type Point} from '../../content/src/maps.ts';
+// One grid serves every chart: it spans the largest world, and cells beyond a smaller chart's edge are neither land nor open sea.
 const STEP=8, W=MAP_WIDTH/STEP, H=MAP_HEIGHT/STEP;
 const masks=new Map<string,Uint8Array>();
-function mask(map:MapId,ship:boolean) {const key=map+ship;let m=masks.get(key);if(!m){m=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*STEP+4,py=y*STEP+4;m[y*W+x]=Number(ship?!isLand(map,px,py)&&[[5,0],[-5,0],[0,5],[0,-5],[-2,-4],[2,-4],[-2,4],[2,4]].every(([dx,dy])=>!isLand(map,px+dx,py+dy)):isLand(map,px,py)&&!mountainAt(map,{x:px,y:py},2));}masks.set(key,m)}return m}
+function mask(map:MapId,ship:boolean) {const key=map+ship;let m=masks.get(key);if(!m){m=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*STEP+4,py=y*STEP+4;m[y*W+x]=Number(px>=mapWidth(map)||py>=mapHeight(map)?false:ship?!isLand(map,px,py)&&[[5,0],[-5,0],[0,5],[0,-5],[-2,-4],[2,-4],[-2,4],[2,4]].every(([dx,dy])=>!isLand(map,px+dx,py+dy)):isLand(map,px,py)&&!mountainImpassable(map,{x:px,y:py},2));}masks.set(key,m)}return m}
 export function pathfind(map:MapId,from:Point,to:Point,ship:boolean,blocked=new Set<number>()):Point[]|null {
  const m=mask(map,ship),sx=Math.floor(from.x/STEP),sy=Math.floor(from.y/STEP),tx=Math.floor(to.x/STEP),ty=Math.floor(to.y/STEP),start=sy*W+sx,goal=ty*W+tx;
  if(!m[start]||!m[goal])return null;if(start===goal)return [to];

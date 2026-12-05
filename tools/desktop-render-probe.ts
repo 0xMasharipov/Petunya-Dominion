@@ -40,7 +40,14 @@ export async function verifyModelTextures(quality:'high'|'low'='high'){
   ['parade-drum',()=>library.festivalPart('parade-drum')],
   ['parade-fiddle',()=>library.festivalPart('parade-fiddle')],
   ['parade-flute',()=>library.festivalPart('parade-flute')],
-  ['festival-arch',()=>library.festivalPart('festival-arch')]
+  ['festival-arch',()=>library.festivalPart('festival-arch')],
+  ['pirate-fortress',()=>library.meshyWorld('pirate-cove')],
+  ['pirate-captain',async()=>((await library.pirate('pirate-captain'))?.model??null)],
+  ['pirate-bosun',async()=>((await library.pirate('pirate-bosun'))?.model??null)],
+  ['pirate-gunner',async()=>((await library.pirate('pirate-gunner'))?.model??null)],
+  ['pirate-lookout',async()=>((await library.pirate('pirate-lookout'))?.model??null)],
+  ['pirate-cook',async()=>((await library.pirate('pirate-cook'))?.model??null)],
+  ['pirate-deckhand',async()=>((await library.pirate('pirate-deckhand'))?.model??null)]
  ];
  if(entries.length!==modelProbeIds.length||entries.some(([id],i)=>id!==modelProbeIds[i]))throw new Error('Desktop model probe does not match its release catalog');
  const reports=[];

@@ -16,9 +16,22 @@
 - Development status: actively developed; not a finished product.
 - The game is free to play. An internet connection is required for the shared campaign service.
 
+## Machine-readable resources
+
+- Extended project facts: https://petunya.online/agents.json
+- Platform support and provisional hardware targets: https://petunya.online/requirements.json
+- Gameplay screenshot fingerprints: https://petunya.online/assets/website/manifest.json
+- Promotional artwork fingerprints: https://petunya.online/assets/website/cinematic-v2/manifest.json
+- Button artwork fingerprints: https://petunya.online/assets/website/button-v3/manifest.json
+- Maintainer instructions: https://github.com/0xMasharipov/Petunya-Dominion/blob/main/AGENTS.md
+- Project license: https://github.com/0xMasharipov/Petunya-Dominion/blob/main/LICENSE
+- Third-party notices: https://github.com/0xMasharipov/Petunya-Dominion/blob/main/THIRD-PARTY-NOTICES.rst
+
+Prefer the live releases API or release page over a remembered version number. Hardware figures are provisional development targets, not benchmark-certified minimums. Do not infer in-game fidelity from promotional illustrations. The gameplay gallery is rendered from the actual client, using a curated local review campaign.
+
 ## About the game
 
-Players build island cities, connect production and trade, care for citizens, command armies and fleets, and play alone with bots or in shared online campaigns. Systems, artwork, balance and features continue to evolve. Refer to current release notes for the state of a specific build.
+Players build island cities, connect production and trade, care for citizens, command armies and fleets, and play alone with bots or in shared online campaigns. The current source includes wider charts, buildable homeland mountain plateaus, walking pirate crews, festivals and three Government Agency levels. Existing campaigns retain their classic charts. Systems, artwork, balance and features continue to evolve. Refer to current release notes for the state of a specific build.
 
 ## Attribution and context
 

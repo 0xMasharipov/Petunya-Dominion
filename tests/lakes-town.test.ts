@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {BUILDINGS,CONTENT_VERSION,RULES_VERSION,SCALE} from '../packages/content/src/index.ts';
-import {MAPS,NEW_MAP_IDS,deposits,islandAt,layoutHarborPoint,settlementAnchor} from '../packages/content/src/maps.ts';
+import {MAPS,MAP_WIDTH,NEW_MAP_IDS,deposits,islandAt,layoutHarborPoint,settlementAnchor} from '../packages/content/src/maps.ts';
 import {mountains,MOUNTAIN_CLEARANCE} from '../packages/content/src/mountains.ts';
 import {lakes,campaignLakes,lakeAt,lakeDistance,lakeFootprintBlocked,lakeOutline,LAKE_RULES_VERSION,LAKE_SHORE} from '../packages/content/src/lakes.ts';
 import {placementError,applyCommand} from '../packages/simulation/src/commands.ts';
@@ -43,7 +43,7 @@ test('nothing is built on a lake and land companies march around it',()=>{
  state.config.rulesVersion=LAKE_RULES_VERSION-1;assert.notEqual(placementError(state,nation.id,t.id,'residence',lake.x,lake.y),'error.lake');state.config.rulesVersion=RULES_VERSION;
  const soldier=Object.values(state.units).find(u=>u.nationId===nation.id&&!u.founder)??Object.values(state.units)[0],walker={...soldier,kind:'militia'};
  assert.equal(canTravel(state,walker,{x:lake.x,y:lake.y}),false);assert.equal(canTravel(state,walker,{x:east+6,y:lake.y}),true);
- const cell=Math.floor(lake.y/8)*(1536/8)+Math.floor(lake.x/8);assert.ok(blockedNavigation(state,walker,{x:t.x,y:t.y}).has(cell));assert.ok(lakeAt(all,lake));assert.equal(lakeAt(all,{x:east+4,y:lake.y}),undefined);
+ const cell=Math.floor(lake.y/8)*(MAP_WIDTH/8)+Math.floor(lake.x/8);assert.ok(blockedNavigation(state,walker,{x:t.x,y:t.y}).has(cell));assert.ok(lakeAt(all,lake));assert.equal(lakeAt(all,{x:east+4,y:lake.y}),undefined);
 });
 test('the landscape cuts a basin and a beach, and herds keep out of the water',()=>{
  const all=lakes('crown_seas',42),landscape=new Landscape('crown_seas',42,all),dry=new Landscape('crown_seas',42);

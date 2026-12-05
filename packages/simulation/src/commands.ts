@@ -1,10 +1,10 @@
 import {campaignLakes,lakeFootprintBlocked} from '../../content/src/lakes.ts';
 import {CIVIC_PAVING,PAVED_CIVIC_BUILDINGS} from '../../content/src/paving.ts';
 import {worldCommand,livingWorld,reservedShip,pirateTarget,isHostile} from './living-world.ts';
-import {mountainFootprintBlocked} from '../../content/src/mountains.ts';
+import {mountainBuildBlocked} from '../../content/src/mountains.ts';
 import {PROMOTION_COST,REPAIR_COST} from '../../content/src/upgrades.ts';
 import {AGE_REQUIREMENTS,BUILDINGS,PRICES,CONTENT_VERSION,SCALE,TECHNOLOGIES,UNITS,type Good} from '../../content/src/index.ts';
-import {allocated,isShore,isLand,seaPoint,settlementAnchor,MAP_HEIGHT,MAP_WIDTH} from '../../content/src/maps.ts';
+import {allocated,isShore,isLand,seaPoint,settlementAnchor,mapHeight,mapWidth} from '../../content/src/maps.ts';
 import {commandSchema,type Command,type CommandResult,type Payload} from '../../protocol/src/index.ts';
 import {activateLoan,BANK_PRODUCTS,cancelContract,dispatchContract,repay,requireRule,reserveContract,valueCollateral} from './commerce.ts';
 import {add,fixed,holds,reserve,release,space,total,inventory} from './inventory.ts';
@@ -32,10 +32,10 @@ export function placementError(s:CampaignState,nationId:string,settlementId:stri
  const district=districtError(Object.values(s.buildings),settlementId,kind,{x,y});if(district)return district;
  if(d.age>n.age)return 'error.age';if(d.faction&&d.faction!==n.faction)return 'error.faction';
  const [w,h]=orientation?[d.size[1],d.size[0]]:d.size;
- if(x<0||y<0||x+w>MAP_WIDTH||y+h>MAP_HEIGHT)return 'error.terrain';
+ if(x<0||y<0||x+w>mapWidth(s.config.map)||y+h>mapHeight(s.config.map))return 'error.terrain';
  for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)if(!isLand(s.config.map,x+dx,y+dy))return 'error.terrain';
  // The initial harbor is a server-authored exception; player expansion follows claims.
- if(mountainFootprintBlocked(s.config.map,{x,y},w,h))return 'error.mountain';
+ if(mountainBuildBlocked(s.config.map,{x,y},w,h,isRoad(kind)))return 'error.mountain';
  if(lakeFootprintBlocked(campaignLakes(s.config),{x,y},w,h))return 'error.lake';
  const inClaim=constructionAccess(s.config.map,nationId,t,Object.values(s.buildings),{x:x+w/2,y:y+h/2});
  const portDistrict=d.coastal&&Object.values(s.buildings).some(b=>b.settlementId===t.id&&b.kind==='trading_harbor'&&Math.hypot(x-b.x,y-b.y)<=20);

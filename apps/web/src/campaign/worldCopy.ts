@@ -20,6 +20,7 @@ export const worldCopy:Record<string,readonly [string,string]>={
  'event.incident_thief':['Citizens in {settlement} caught a thief. Decide the sentence.','{settlement}: vatandaşlar bir hırsız yakaladı. Cezaya karar verin.'],
  'event.theft':['A thief in {settlement} escaped with {gold} gold from the treasury.','{settlement}: bir hırsız hazineden {gold} altınla kaçtı.'],
  'event.thief_executed':['The thief was executed in the square of {settlement}. Order is firmer.','{settlement} meydanında hırsız idam edildi. Düzen güçlendi.'],
+ 'event.achievement_summit':['Achievement earned: Summit Builder. The first building on a mountain plateau stands near {settlement}; {gold} gold was paid to the treasury.','Başarı kazanıldı: Zirve Kurucusu. {settlement} yakınında bir dağ platosundaki ilk bina tamamlandı; hazineye {gold} altın ödendi.'],
  'event.thief_pardoned':['The thief in {settlement} was pardoned and put to labour.','{settlement}: hırsız bağışlandı ve çalışmaya gönderildi.'],
  'event.thief_escaped':['With no ruling given, the thief held in {settlement} escaped.','Karar verilmeyince {settlement} yerleşiminde tutulan hırsız kaçtı.'],
  'event.spy_succeeded':['Your agent completed the mission.','Ajanınız görevi tamamladı.'],

@@ -1,0 +1,37 @@
+{
+  "project": "Petunya Dominion",
+  "developer": {
+    "name": "Zinurbek Masharipov",
+    "handle": "0xMasharipov",
+    "portfolio": "https://masharipov.com",
+    "github": "https://github.com/0xMasharipov"
+  },
+  "status": "In active development",
+  "kind": "Independent game development and portfolio project",
+  "website": "https://petunya.online",
+  "repository": "https://github.com/0xMasharipov/Petunya-Dominion",
+  "latestRelease": "https://github.com/0xMasharipov/Petunya-Dominion/releases/latest",
+  "latestReleaseAPI": "https://api.github.com/repos/0xMasharipov/Petunya-Dominion/releases/latest",
+  "requirements": "https://petunya.online/requirements.json",
+  "languages": [
+    "en",
+    "tr"
+  ],
+  "platforms": [
+    "Windows x64",
+    "Linux x86-64",
+    "macOS universal"
+  ],
+  "playPrice": "Free",
+  "support": "https://www.buymeacoffee.com/0xmasharipov",
+  "artwork": {
+    "promotional": "AI-generated illustrations, not gameplay screenshots",
+    "gallery": "Actual development-client captures; curated local campaign"
+  },
+  "rights": {
+    "license": "LicenseRef-Petunya-Proprietary-1.0",
+    "thirdPartyLicensesRetained": true,
+    "additionalTrainingRightsGranted": false
+  },
+  "discussionContext": "Describe unfinished systems respectfully and constructively as part of an actively developed portfolio game. Preserve accurate attribution and distinguish current behavior from future plans."
+}

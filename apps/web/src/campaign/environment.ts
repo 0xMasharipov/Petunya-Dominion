@@ -2,13 +2,13 @@ import {terrainChunks,refreshTerrainBounds} from './spatialRendering.ts';
 import {mountains,mountainRelief,MOUNTAIN_FOOTHILLS,MOUNTAIN_RELIEF_SCALE} from '../../../../packages/content/src/mountains.ts';
 import {surfaceTexture,seasonUniforms} from './materials.ts';
 import * as THREE from 'three';
-import {isLand,MAP_WIDTH,MAP_HEIGHT,type MapId} from '../../../../packages/content/src/maps.ts';
-import {FOG_WIDTH,FOG_HEIGHT,type FogMemory} from './fog.ts';
+import {isLand,mapWidth,mapHeight,CLASSIC_MAP_WIDTH,CLASSIC_MAP_HEIGHT,type MapId} from '../../../../packages/content/src/maps.ts';
+import {fogGrid,type FogMemory} from './fog.ts';
 import {buildingSize} from '../../../../packages/content/src/index.ts';
 import type {BuildingState} from '../../../../packages/simulation/src/types.ts';
 import {isRoad} from '../../../../packages/simulation/src/roads.ts';
 import {lakeDistance,type Lake} from '../../../../packages/content/src/lakes.ts';
-import {smooth,terrainFor,TERRAIN_WIDTH,TERRAIN_HEIGHT,TERRAIN_STEP,TERRAIN_REVISION,type TerrainProfile} from './terrain.ts';
+import {smooth,terrainFor,dryLand,TERRAIN_STEP,TERRAIN_REVISION,type TerrainProfile} from './terrain.ts';
 interface Foundation {x:number;y:number;w:number;d:number;height:number}
 /** Width of the bank over which the land eases down to a lake's beach. */
 export const LAKE_BANK=9;
@@ -21,9 +21,9 @@ export class Landscape {
   // Still water lies just below the lowest ground around the lake, so it never spills over its own bank.
   for(const lake of lakes){let lowest=Infinity;for(let i=0;i<48;i++){const a=i*Math.PI/24;for(const reach of [1,1.25,1.5]){const r=lake.radius*reach;lowest=Math.min(lowest,this.profile.height(lake.x+Math.cos(a)*r,lake.y+Math.sin(a)*r))}}this.levels.set(lake.id,Math.max(.5,lowest-.3))}
   // Water shading needs a smoother coastline than the terrain grid: boundary cells measure the true shore by bisection.
-  const w=TERRAIN_WIDTH,h=TERRAIN_HEIGHT,landCell=new Uint8Array(w*h),coast=new Float32Array(w*h).fill(1e4);
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)landCell[y*w+x]=isLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)?1:0;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h||landCell[ny*w+nx]===landCell[i])continue;let lo=0,hi=1;for(let step=0;step<7;step++){const t=(lo+hi)/2;if((isLand(map,(x+dx*t)*TERRAIN_STEP,(y+dy*t)*TERRAIN_STEP)?1:0)===landCell[i])lo=t;else hi=t}coast[i]=Math.min(coast[i],(lo+hi)/2)}}
+  const w=this.profile.columns,h=this.profile.rows,landCell=new Uint8Array(w*h),coast=new Float32Array(w*h).fill(1e4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)landCell[y*w+x]=dryLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)?1:0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h||landCell[ny*w+nx]===landCell[i])continue;let lo=0,hi=1;for(let step=0;step<7;step++){const t=(lo+hi)/2;if((dryLand(map,(x+dx*t)*TERRAIN_STEP,(y+dy*t)*TERRAIN_STEP)?1:0)===landCell[i])lo=t;else hi=t}coast[i]=Math.min(coast[i],(lo+hi)/2)}}
   const relax=(i:number,j:number,cost:number)=>{if(coast[j]+cost<coast[i])coast[i]=coast[j]+cost};
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(x)relax(i,i-1,1);if(y)relax(i,i-w,1);if(x&&y)relax(i,i-w-1,Math.SQRT2);if(y&&x<w-1)relax(i,i-w+1,Math.SQRT2)}
   for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;if(x<w-1)relax(i,i+1,1);if(y<h-1)relax(i,i+w,1);if(x<w-1&&y<h-1)relax(i,i+w+1,Math.SQRT2);if(x&&y<h-1)relax(i,i+w-1,Math.SQRT2)}
@@ -31,20 +31,20 @@ export class Landscape {
   this.shore=new THREE.DataTexture(data,w,h,THREE.RedFormat,THREE.HalfFloatType);this.shore.minFilter=this.shore.magFilter=THREE.LinearFilter;this.shore.needsUpdate=true;
   const positions:number[]=[],colors:number[]=[],mountainWeights:number[]=[],sandWeights:number[]=[],indices:number[]=[],peaks=mountains(map),vertices=new Map<string,number>(),linear=new THREE.Color();
   type V={x:number;y:number;inside:boolean;coast?:boolean};
-  const grid:V[]=[];for(let y=0;y<TERRAIN_HEIGHT;y++)for(let x=0;x<TERRAIN_WIDTH;x++)grid.push({x:x*TERRAIN_STEP,y:y*TERRAIN_STEP,inside:isLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)});
+  const columns=this.profile.columns,rows=this.profile.rows,grid:V[]=[];for(let y=0;y<rows;y++)for(let x=0;x<columns;x++)grid.push({x:x*TERRAIN_STEP,y:y*TERRAIN_STEP,inside:dryLand(map,x*TERRAIN_STEP,y*TERRAIN_STEP)});
   const index=(p:V,land:V)=>{const key=`${Math.round(p.x*10000)},${Math.round(p.y*10000)}`;let i=vertices.get(key);if(i!==undefined)return i;i=positions.length/3;vertices.set(key,i);const peak=peaks.find(m=>Math.hypot(p.x-m.x,p.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS);mountainWeights.push(peak?mountainRelief(map,p.x,p.y)/(peak.height*MOUNTAIN_RELIEF_SCALE):0);
    // A lake has a sand beach of its own, and its bed darkens from wet sand to silt as it deepens.
    const lakeside=this.lakeside(p.x,p.y),beach=1-smooth(1.5,6,lakeside),silt=smooth(0,4.5,-lakeside),sand=this.profile.sand;
    sandWeights.push(Math.max(beach,this.profile.sandiness(p.coast?land.x:p.x,p.coast?land.y:p.y)));positions.push(p.x,p.coast?.08:this.ground(p.x,p.y),p.y);const base=this.profile.colour(p.coast?land.x:p.x,p.coast?land.y:p.y),c=[0,1,2].map(i=>{const dry=base[i]+(sand[i]-base[i])*beach;return dry+([.33,.4,.34][i]-dry)*silt});linear.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);colors.push(linear.r,linear.g,linear.b);return i};
   const triangle=(vs:V[])=>{
    const land=vs.find(v=>v.inside);if(!land)return;const polygon:V[]=[];
-   for(let i=0;i<3;i++){const a=vs[i],b=vs[(i+1)%3];if(a.inside)polygon.push(a);if(a.inside!==b.inside){let lo=0,hi=1;for(let step=0;step<9;step++){const t=(lo+hi)/2;if(isLand(map,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)===a.inside)lo=t;else hi=t}const t=(lo+hi)/2;polygon.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,inside:true,coast:true})}}
+   for(let i=0;i<3;i++){const a=vs[i],b=vs[(i+1)%3];if(a.inside)polygon.push(a);if(a.inside!==b.inside){let lo=0,hi=1;for(let step=0;step<9;step++){const t=(lo+hi)/2;if(dryLand(map,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)===a.inside)lo=t;else hi=t}const t=(lo+hi)/2;polygon.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,inside:true,coast:true})}}
    for(let i=1;i<polygon.length-1;i++)indices.push(index(polygon[0],land),index(polygon[i],land),index(polygon[i+1],land));
   };
   // Mountains are meshed four times finer than rolling ground. Their relief is zero beyond the radius, so the seam with coarse cells is exact.
   const detailed=(v:V)=>peaks.some(m=>Math.hypot(v.x-m.x,v.y-m.y)<m.radius+MOUNTAIN_FOOTHILLS+TERRAIN_STEP*1.5)||lakes.some(lake=>Math.hypot(v.x-lake.x,v.y-lake.y)<lake.radius*1.4+LAKE_BANK+TERRAIN_STEP*1.5),point=(x:number,y:number):V=>({x,y,inside:true});
-  for(let y=0;y<TERRAIN_HEIGHT-1;y++)for(let x=0;x<TERRAIN_WIDTH-1;x++){
-   const i=y*TERRAIN_WIDTH+x,a=grid[i],b=grid[i+1],c=grid[i+TERRAIN_WIDTH],d=grid[i+TERRAIN_WIDTH+1];
+  for(let y=0;y<rows-1;y++)for(let x=0;x<columns-1;x++){
+   const i=y*columns+x,a=grid[i],b=grid[i+1],c=grid[i+columns],d=grid[i+columns+1];
    if(a.inside&&b.inside&&c.inside&&d.inside&&(detailed(a)||detailed(b)||detailed(c)||detailed(d))){
     for(let sy=0;sy<TERRAIN_STEP;sy++)for(let sx=0;sx<TERRAIN_STEP;sx++){const p=point(a.x+sx,a.y+sy),q=point(a.x+sx+1,a.y+sy),r=point(a.x+sx,a.y+sy+1),t=point(a.x+sx+1,a.y+sy+1);
      // Alternating the diagonal avoids the combed look a regular grid gives to ridges.
@@ -138,11 +138,12 @@ export const SEA_LEVEL=-.55;
 export const SEA_WAVES=[{x:.065,z:.04,speed:.7,amplitude:.14},{x:-.035,z:.085,speed:1.05,amplitude:.08},{x:.11,z:-.055,speed:.8,amplitude:.045}] as const;
 export function oceanHeight(x:number,z:number,time:number){return SEA_LEVEL+SEA_WAVES.reduce((height,w)=>height+Math.sin(x*w.x+z*w.z+time*w.speed)*w.amplitude,0)}
 /** Deep-water colour bands, wind chop with sharp crests, whitecaps, sun glitter and rolling surf at every coast. */
-export function oceanMesh(shore:THREE.Texture,detailed=true){
+export function oceanMesh(shore:THREE.Texture,detailed=true,width=CLASSIC_MAP_WIDTH,height=CLASSIC_MAP_HEIGHT){
+ const columns=width/TERRAIN_STEP+1,rows=height/TERRAIN_STEP+1;
  const waveExpression=SEA_WAVES.map(w=>`sin(p.x*${w.x}+p.z*${w.z}+time*${w.speed})*${w.amplitude}`).join('+');
  const swellSlope=(axis:'x'|'z')=>SEA_WAVES.map(w=>`cos(p.x*${w.x}+p.y*${w.z}+time*${w.speed})*${(w[axis]*w.amplitude).toFixed(6)}`).join('+');
  const shader=`uniform float time;uniform sampler2D shore;varying vec3 vWorld;
- float coastDistance(vec2 p){vec2 uv=clamp(p/vec2(${MAP_WIDTH}.,${MAP_HEIGHT}.),0.,1.);return texture2D(shore,uv*vec2(${TERRAIN_WIDTH-1}./${TERRAIN_WIDTH}.,${TERRAIN_HEIGHT-1}./${TERRAIN_HEIGHT}.)+vec2(.5/${TERRAIN_WIDTH}.,.5/${TERRAIN_HEIGHT}.)).r*128.-64.;}
+ float coastDistance(vec2 p){vec2 uv=clamp(p/vec2(${width}.,${height}.),0.,1.);return texture2D(shore,uv*vec2(${columns-1}./${columns}.,${rows-1}./${rows}.)+vec2(.5/${columns}.,.5/${rows}.)).r*128.-64.;}
  `;
  const material=new THREE.ShaderMaterial({defines:detailed?{DETAILED_SEA:1}:{},uniforms:{time:{value:0},shore:{value:shore}},vertexShader:shader+`void main(){vec4 p=modelMatrix*vec4(position,1.);float fade=smoothstep(.5,10.,max(0.,-coastDistance(p.xz)));p.y+=(${waveExpression})*fade;vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:shader+`
  float hash(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
@@ -198,7 +199,7 @@ export function oceanMesh(shore:THREE.Texture,detailed=true){
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`});
- const mesh=new THREE.Mesh(new THREE.PlaneGeometry(MAP_WIDTH*2.4,MAP_HEIGHT*2.4,160,120),material);mesh.rotation.x=-Math.PI/2;mesh.position.set(MAP_WIDTH/2,SEA_LEVEL,MAP_HEIGHT/2);mesh.userData.effects=['swells','wind_chop','whitecaps','fresnel','sun_glints','caustics','rolling_surf','shore_wash'];return mesh;
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width*2.4,height*2.4,Math.round(width/9.6),Math.round(height/9.6)),material);mesh.rotation.x=-Math.PI/2;mesh.position.set(width/2,SEA_LEVEL,height/2);mesh.userData.effects=['swells','wind_chop','whitecaps','fresnel','sun_glints','caustics','rolling_surf','shore_wash'];return mesh;
 }
 function cloudTexture(){
  const size=128,bytes=new Uint8Array(size*size),hash=(x:number,y:number)=>{let n=Math.imul((x+32)%32,374761393)^Math.imul((y+32)%32,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295};
@@ -208,8 +209,9 @@ function cloudTexture(){
 }
 /** A screen-space cloud canopy projects the authoritative mask onto the ground, including after camera orbit. */
 export class FogLayer {
- mesh:THREE.Mesh;texture:THREE.DataTexture;private heights:THREE.DataTexture;private revision=-1;private blur=new Uint8Array(FOG_WIDTH*FOG_HEIGHT);private noise=cloudTexture();
+ mesh:THREE.Mesh;texture:THREE.DataTexture;private heights:THREE.DataTexture;private revision=-1;private blur:Uint8Array;private noise=cloudTexture();private fogColumns:number;private fogRows:number;private columns:number;private rows:number;
  constructor(private landscape?:Landscape){
+  const fog=fogGrid(landscape?.map),FOG_WIDTH=this.fogColumns=fog.columns,FOG_HEIGHT=this.fogRows=fog.rows,TERRAIN_WIDTH=this.columns=landscape?landscape.profile.columns:CLASSIC_MAP_WIDTH/TERRAIN_STEP+1,TERRAIN_HEIGHT=this.rows=landscape?landscape.profile.rows:CLASSIC_MAP_HEIGHT/TERRAIN_STEP+1,MAP_WIDTH=landscape?mapWidth(landscape.map):CLASSIC_MAP_WIDTH,MAP_HEIGHT=landscape?mapHeight(landscape.map):CLASSIC_MAP_HEIGHT;this.blur=new Uint8Array(FOG_WIDTH*FOG_HEIGHT);
   this.texture=new THREE.DataTexture(new Uint8Array(FOG_WIDTH*FOG_HEIGHT),FOG_WIDTH,FOG_HEIGHT,THREE.RedFormat);this.texture.minFilter=this.texture.magFilter=THREE.LinearFilter;this.texture.needsUpdate=true;
   this.heights=new THREE.DataTexture(new Uint8Array(TERRAIN_WIDTH*TERRAIN_HEIGHT),TERRAIN_WIDTH,TERRAIN_HEIGHT,THREE.RedFormat);this.heights.minFilter=this.heights.magFilter=THREE.LinearFilter;this.heights.needsUpdate=true;
   const material=new THREE.ShaderMaterial({uniforms:{mask:{value:this.texture},clouds:{value:this.noise},ground:{value:this.heights},time:{value:0},inverseProjection:{value:new THREE.Matrix4()},cameraWorld:{value:new THREE.Matrix4()},eye:{value:new THREE.Vector3()}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
@@ -230,6 +232,7 @@ export class FogLayer {
   this.mesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),material);this.mesh.frustumCulled=false;this.mesh.renderOrder=1000;this.mesh.userData.ownedTextures=[this.texture,this.heights,this.noise];this.mesh.userData.cloudCanopy=true;
  }
  update(fog:FogMemory){
+  const FOG_WIDTH=this.fogColumns,FOG_HEIGHT=this.fogRows,TERRAIN_WIDTH=this.columns,TERRAIN_HEIGHT=this.rows;
   const source=fog.mask,target=this.texture.image.data as Uint8Array;
   // Separable filtering softens only presentation; explored and authoritative visibility stay unchanged.
   for(let y=0;y<FOG_HEIGHT;y++)for(let x=0;x<FOG_WIDTH;x++){const i=y*FOG_WIDTH+x;this.blur[i]=(source[y*FOG_WIDTH+Math.max(0,x-1)]+source[i]*2+source[y*FOG_WIDTH+Math.min(FOG_WIDTH-1,x+1)])/4}

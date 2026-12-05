@@ -1,0 +1,24 @@
+{
+  "status": "Provisional development targets, not benchmark-certified minimums",
+  "platforms": {
+    "windows": "Windows 10 / 11, x64",
+    "linux": "Maintained x86-64 distribution supported by Chromium and its distributor",
+    "macos": "macOS 13 or later, Intel or Apple Silicon"
+  },
+  "runtimeVersion": "Electron 45.5.0",
+  "runtimeSupportSource": "https://github.com/electron/electron#platform-support",
+  "minimumTarget": {
+    "cpu": "64-bit, 4 cores",
+    "memoryGB": 8,
+    "graphics": "Hardware-accelerated WebGL 2",
+    "availableStorageGB": 5
+  },
+  "suggestedSetup": {
+    "cpu": "Modern 6-core CPU or Apple Silicon",
+    "memoryGB": 16,
+    "graphics": "4 GB GPU or Apple Silicon integrated graphics",
+    "availableSSDStorageGB": 8
+  },
+  "internetRequired": true,
+  "hardwareBenchmarksComplete": false
+}

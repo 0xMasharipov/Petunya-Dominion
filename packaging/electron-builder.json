@@ -122,7 +122,8 @@
     "artifactName": "Petunya-Dominion-${version}-macOS-${arch}.${ext}",
     "identity": "-",
     "hardenedRuntime": false,
-    "notarize": false
+    "notarize": false,
+    "minimumSystemVersion": "13.0"
   },
   "dmg": {
     "title": "Petunya Dominion ${version}",

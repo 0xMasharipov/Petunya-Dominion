@@ -39,11 +39,20 @@ function rug(width:number,depth:number,colors:[string,string,string]){
 }
 /** Five independent stalls face a clear central aisle. Awnings, heaped goods, rugs, lantern lines and a cook fire fill the square around them;
  * the paving has no kerb and breaks up into the worn ground beneath it. */
-export async function bazaarSquare(load:(id:string)=>Promise<THREE.Group|null>,loadPaving=()=>new THREE.TextureLoader().loadAsync('/assets/dominion-extras/v1/bazaar-cobblestone.webp'),loadProp:(id:string)=>Promise<THREE.Group|null>=async()=>null){
+/** Width, depth and height allowed to the supplied market cluster: its pitches then stand about as large as the five stalls. */
+export const MARKET_CLUSTER=[4.6,3.4,1.9] as const;
+/** Paved lanes of the bazaar as [centre x, centre z, width, depth] on its 10 × 8 square. */
+export const BAZAAR_LANES:readonly [number,number,number,number][]=[[0,0,9.6,1.1],[0,2.1,.66,3.4],[1.15,-2.1,.75,3.4]];
+export async function bazaarSquare(load:(id:string)=>Promise<THREE.Group|null>,loadPaving=()=>new THREE.TextureLoader().loadAsync('/assets/dominion-extras/v1/bazaar-cobblestone.webp'),loadProp:(id:string)=>Promise<THREE.Group|null>=async()=>null,loadLane:()=>Promise<THREE.Texture|null>=()=>new THREE.TextureLoader().loadAsync('/assets/city-polish/v1/textures/stone.webp')){
  const group=new THREE.Group();group.name='bazaar-square';
  const pavingJob=loadPaving(),propJobs=Promise.all(['market-bounty','campfire-kitchen','market-square'].map(id=>loadProp(id).catch(()=>null)));
  const pavingMap=await pavingJob;pavingMap.colorSpace=THREE.SRGBColorSpace;pavingMap.wrapS=pavingMap.wrapT=THREE.RepeatWrapping;pavingMap.repeat.set(10,8);pavingMap.anisotropy=8;
  const surface=new THREE.Mesh(new THREE.PlaneGeometry(9.9,7.9),new THREE.MeshStandardMaterial({map:pavingMap,bumpMap:pavingMap,bumpScale:.018,roughness:.96,alphaMap:raggedEdge(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));surface.rotation.x=-Math.PI/2;surface.position.y=.061;surface.renderOrder=2;surface.receiveShadow=true;surface.name='bazaar-paving';group.add(surface);
+ // Worn flagstone lanes: the main aisle from end to end and a cross lane to each long side.
+ // They are laid in the same stone as the town's paved roads; without that texture they stay plain pale stone.
+ const laneMap=await (async()=>loadLane())().catch(()=>null);if(laneMap){laneMap.colorSpace=THREE.SRGBColorSpace;laneMap.wrapS=laneMap.wrapT=THREE.RepeatWrapping;laneMap.repeat.set(9.9,7.9);laneMap.anisotropy=8}
+ const laneMaterial=new THREE.MeshStandardMaterial({color:laneMap?'#ffffff':'#d2bf93',map:laneMap,roughness:.95,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+ for(const [x,z,w,d]of BAZAAR_LANES){const lane=new THREE.Mesh(new THREE.PlaneGeometry(w,d),laneMaterial);const uv=lane.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(uv.getX(i)*w+x)/9.9+.5,(uv.getY(i)*d-z)/7.9+.5);lane.rotation.x=-Math.PI/2;lane.position.set(x,.064,z);lane.renderOrder=3;lane.receiveShadow=true;lane.name='bazaar-lane';group.add(lane)}
  let seed=91;const random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
  const cloth=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}),wood=new THREE.MeshStandardMaterial({color:'#6f5238',roughness:1});
  const places=[[-3.7,-2.6,0],[-1.9,-2.6,0],[-.1,-2.6,0],[-3.1,2.6,Math.PI],[-1.1,2.6,Math.PI]];
@@ -54,11 +63,11 @@ export async function bazaarSquare(load:(id:string)=>Promise<THREE.Group|null>,l
  const sway:THREE.Object3D[]=[];
  // Each stall shades its customers with a canvas stretched over the aisle side.
  places.forEach(([x,z],i)=>{const side=z<0?1:-1,shade=awning(1.5,.78,1.02+(i%2)*.07,AWNINGS[i],cloth,wood);shade.position.set(x,0,z+side*1.02);shade.rotation.y=side>0?0:Math.PI;dressing.add(shade);sway.push(shade.getObjectByName('bazaar-cloth')!)});
- // Two free-standing pitches fill the open end of the square.
- for(const [x,z,yaw,color]of [[1.1,2.6,Math.PI,AWNINGS[5]],[3,2.6,Math.PI,AWNINGS[2]]] as [number,number,number,string][]){const shade=awning(1.25,.8,.96,color,cloth,wood);shade.position.set(x,0,z);shade.rotation.y=yaw;dressing.add(shade);sway.push(shade.getObjectByName('bazaar-cloth')!)}
- dressing.add(goods([[-3.7,-1.6,.62],[-1.9,-1.6,.6],[-.1,-1.6,.62],[-3.1,1.6,.6],[-1.1,1.6,.6],[1.1,2.6,.5],[3,2.6,.5],[-4.45,2.5,.3],[4.3,1.5,.3]],random));
+ // A free-standing food pitch stands beside the cook fire in the north-east corner.
+ for(const [x,z,yaw,color]of [[2.2,-2.75,0,AWNINGS[5]]] as [number,number,number,string][]){const shade=awning(1.25,.8,.96,color,cloth,wood);shade.position.set(x,0,z);shade.rotation.y=yaw;dressing.add(shade);sway.push(shade.getObjectByName('bazaar-cloth')!)}
+ dressing.add(goods([[-3.7,-1.6,.62],[-1.9,-1.6,.6],[-.1,-1.6,.62],[-3.1,1.6,.6],[-1.1,1.6,.6],[2.2,-2.75,.5],[-4.45,2.5,.3]],random));
  const rugMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide});
- for(const [x,z,yaw,colors]of [[-4.25,.9,.2,['#7d2f2a','#d9b25a','#2f4f6a']],[-2,3.4,-.1,['#2f4f6a','#e6d7b0','#a84a32']],[4.25,-.85,1.45,['#5a3a5f','#d6a34c','#8a2e2e']]] as [number,number,number,[string,string,string]][]){const mesh=new THREE.Mesh(rug(.62,.4,colors),rugMaterial);mesh.position.set(x,.008,z);mesh.rotation.y=yaw;mesh.receiveShadow=true;mesh.name='bazaar-rug';dressing.add(mesh)}
+ for(const [x,z,yaw,colors]of [[-4.25,.9,.2,['#7d2f2a','#d9b25a','#2f4f6a']],[-2,3.4,-.1,['#2f4f6a','#e6d7b0','#a84a32']],[4.3,-1.35,1.45,['#5a3a5f','#d6a34c','#8a2e2e']]] as [number,number,number,[string,string,string]][]){const mesh=new THREE.Mesh(rug(.62,.4,colors),rugMaterial);mesh.position.set(x,.008,z);mesh.rotation.y=yaw;mesh.receiveShadow=true;mesh.name='bazaar-rug';dressing.add(mesh)}
  // Lantern lines cross the aisle between tall poles; pennants hang between the lamps.
  const glow=new THREE.MeshStandardMaterial({color:'#ffe2a6',emissive:'#ffb85c',emissiveIntensity:1.5}),lamps=new THREE.InstancedMesh(new THREE.SphereGeometry(.035,6,5),glow,12),pennants:THREE.Mesh[]=[],pose=new THREE.Object3D();let lamp=0;
  const flag=new THREE.BufferGeometry();flag.setAttribute('position',new THREE.Float32BufferAttribute([-.045,0,0,.045,0,0,0,-.11,0],3));flag.computeVertexNormals();
@@ -68,9 +77,10 @@ export async function bazaarSquare(load:(id:string)=>Promise<THREE.Group|null>,l
  lamps.count=lamp;lamps.instanceMatrix.needsUpdate=true;lamps.name='bazaar-lamps';dressing.add(lamps);
  // Supplied models: baskets of produce in the aisle mouth and a cook fire with a rising thread of smoke.
  const [bounty,fire,market]=await propJobs,fit=(model:THREE.Group,width:number)=>{const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());model.position.sub(new THREE.Vector3(center.x,box.min.y,center.z));const holder=new THREE.Group();holder.add(model);holder.scale.setScalar(width/Math.max(size.x,size.z,.01));return holder};
- if(market){const holder=fit(market,3.7);holder.name='bazaar-market-square';holder.position.set(2.8,0,-2.55);const size=new THREE.Box3().setFromObject(holder).getSize(new THREE.Vector3());holder.scale.multiplyScalar(Math.min(1,2.65/size.z,1.4/size.y));dressing.add(holder)}
- if(bounty){const holder=fit(bounty,.95);holder.name='bazaar-bounty';holder.position.set(1.2,0,3.3);dressing.add(holder)}
- const hearth=new THREE.Group();hearth.name='bazaar-cookfire';hearth.position.set(4.3,0,2.7);dressing.add(hearth);
+ // The supplied market is a cluster of small pitches. It fills the south-east quarter, enlarged until its pitches match the stalls beside it.
+ if(market){const holder=fit(market,MARKET_CLUSTER[0]);holder.name='bazaar-market-square';holder.position.set(2.62,0,2.25);const size=new THREE.Box3().setFromObject(holder).getSize(new THREE.Vector3());holder.scale.multiplyScalar(Math.min(1,MARKET_CLUSTER[1]/size.z,MARKET_CLUSTER[2]/size.y));dressing.add(holder)}
+ if(bounty){const holder=fit(bounty,.95);holder.name='bazaar-bounty';holder.position.set(3.25,0,-1.75);dressing.add(holder)}
+ const hearth=new THREE.Group();hearth.name='bazaar-cookfire';hearth.position.set(4.05,0,-2.85);dressing.add(hearth);
  if(fire)hearth.add(fit(fire,.8));else{const ring=new THREE.Mesh(new THREE.TorusGeometry(.13,.04,5,10),new THREE.MeshStandardMaterial({color:'#77736a',roughness:1}));ring.rotation.x=Math.PI/2;ring.position.y=.04;const pot=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6,0,Math.PI*2,Math.PI/3),new THREE.MeshStandardMaterial({color:'#2f2c2a',roughness:.7,metalness:.3}));pot.position.y=.22;hearth.add(ring,pot)}
  const ember=new THREE.Mesh(new THREE.ConeGeometry(.06,.16,6),new THREE.MeshStandardMaterial({color:'#ffb347',emissive:'#ff7a1f',emissiveIntensity:2,transparent:true,opacity:.9}));ember.position.y=.1;ember.name='bazaar-flame';hearth.add(ember);
  const smoke:THREE.Mesh[]=[],smokeGeometry=new THREE.SphereGeometry(.07,6,5);for(let i=0;i<5;i++){const puff=new THREE.Mesh(smokeGeometry,new THREE.MeshBasicMaterial({color:'#cfc9bd',transparent:true,opacity:.3,depthWrite:false}));puff.userData.phase=i/5;puff.name='bazaar-smoke';hearth.add(puff);smoke.push(puff)}

@@ -15,7 +15,7 @@ Petunya Dominion
 ================
 
 
-A historical island strategy game for Windows and Linux. Found a harbor, build a thriving city, connect production chains and command your fleet. Play solo against bots or create public and password-protected multiplayer campaigns with friends across both platforms, in English or Turkish.
+An independent historical island strategy game for Windows, Linux and macOS, in active development by Zinurbek Masharipov (0xMasharipov). Found a harbor, build a thriving city, connect production chains and command your fleet. Play solo against bots or create public and password-protected multiplayer campaigns with friends across all three platforms, in English or Turkish.
 
 `Website and latest downloads <https://petunya.online>`_ | `GitHub Releases <https://github.com/0xMasharipov/Petunya-Dominion/releases/latest>`_ | `Desktop guide <docs/DESKTOP.rst>`_ | `License <LICENSE>`_
 
@@ -44,15 +44,15 @@ remain the place to get newer versions.
      - Precompiled application
      - Install and run
    * - Windows x64
-     - `Download Setup.exe <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.7/Petunya-Dominion-0.4.7-Windows-x64-Setup.exe>`_
+     - `Download Setup.exe <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.10/Petunya-Dominion-0.4.10-Windows-x64-Setup.exe>`_
      - Run the installer on Windows 10 or later. Choose the installation folder
        and open Petunya Dominion. The current installer is unsigned.
    * - Linux x64
-     - `Download AppImage <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.7/Petunya-Dominion-0.4.7-Linux-x86_64.AppImage>`_
+     - `Download AppImage <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.10/Petunya-Dominion-0.4.10-Linux-x86_64.AppImage>`_
      - Give the file execution permission and open it. Keep it in a writable
        folder so the updater can replace it.
    * - macOS (Apple Silicon and Intel)
-     - `Download DMG <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.7/Petunya-Dominion-0.4.7-macOS-universal.dmg>`_
+     - `Download DMG <https://github.com/0xMasharipov/Petunya-Dominion/releases/download/v0.4.10/Petunya-Dominion-0.4.10-macOS-universal.dmg>`_
      - Open the disk image and drag Petunya Dominion to Applications. The build
        is not signed with an Apple Developer ID or notarized, so the first launch
        needs **Control-click → Open**. Updates are manual downloads.
@@ -99,9 +99,9 @@ Build a nation of your own
 --------------------------
 
 
-- **Seven large maps:** three for four nations and four for five nations, each spanning 1536 × 1152 tiles. Unclaimed nations are run by bots; solo campaigns use the same game systems and saves.
-- **A growing economy:** 33 goods, 100 buildings, 32 discoveries, physical freight, production chains, trade, finance and diplomacy. Upgrade panels show the resources and requirements before you commit.
-- **Mountain industry:** each current island has one rocky mountain with marked stone, coal, iron, gold and gemstone seams. Buildings and roads must clear the mountain by eight tiles. Mines work on the foothills; gold mines pay the national treasury and gemstones can be traded.
+- **Eleven wide maps:** five for four nations and six for five nations, each spanning 2304 × 1728 tiles. Existing campaigns retain their classic charts. Unclaimed nations are run by bots; solo campaigns use the same game systems and saves.
+- **A growing economy:** 33 goods, 101 buildings, 32 discoveries, physical freight, production chains, trade, finance and diplomacy. Upgrade panels show the resources and requirements before you commit.
+- **Mountain industry:** each current island has one rocky mountain with marked stone, coal, iron, gold and gemstone seams. Buildings and roads clear the mountain by eight tiles, except on the buildable plateau and its road ramp. Mines work on the foothills; gold mines pay the national treasury and gemstones can be traded.
 - **Warehouse expansion:** a completed, enabled warehouse extends construction by 32 tiles on its island. Enemy territory, deposits, road access and resource costs still apply.
 - **Distinct settlements and armies:** modular homes, civic buildings and industry; eleven military appearances, eight ship classes, generated plaster, masonry, timber, roof and metal textures; richer vegetation and rocks; animated seas and cloud-like fog of war.
 - **A personal national flag:** 22 patterns, 20 emblems, eight shapes, four colours, five border treatments and twelve curated presets. Adjust emblem position, size, angle, backing and finish, or mirror it. Four new illustrated charges—eagle, lion, stag and caravel—join the vector symbols.
@@ -403,3 +403,22 @@ Mobile controls
 ---------------
 
 Drag one finger to pan; use two fingers to pan, pinch to zoom, or twist to rotate the camera. Tap a company, choose its order and tap a destination or target. Clear the selection to inspect buildings. In construction mode, tap to place a building or drag to lay a road; two fingers still control the camera. The touch toolbar provides zoom, home, a circular minimap, pause and save. New touch devices default to low graphics; the setting remains adjustable.
+
+
+Current development update
+----------------------------
+
+New campaigns offer eleven wider charts with buildable homeland mountain
+plateaus and the Summit Builder achievement. Existing campaigns retain their
+classic charts. Six animated pirate characters now live on the refreshed pirate
+island. Festivals, children and the three-level Government Agency remain part of
+the current game. The website includes fresh gameplay captures, a centered
+wordmark hero, custom brass buttons and a DEVELOPMENT chapter.
+
+Petunya Dominion is Zinurbek Masharipov's (0xMasharipov) independent game
+development and portfolio project. More developer work: https://masharipov.com.
+Machine-readable project facts: https://petunya.online/llms.txt and
+https://petunya.online/agents.json. Provisional hardware targets and supported
+platforms: https://petunya.online/requirements.json. These hardware targets have
+not been certified through a full hardware benchmark matrix. The macOS build
+requires macOS 13 or later and remains unnotarized.

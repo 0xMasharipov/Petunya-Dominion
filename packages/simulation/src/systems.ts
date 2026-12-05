@@ -1,6 +1,8 @@
 import {updateWorld,settlementYield,taxYield,researchYield,pirateTarget,isHostile,damagePirate,reservedShip,recordShot} from './living-world.ts';
 import {isFreightHub,storageBonus,providesService,BUILDINGS,CAPACITY,GOODS,SCALE,TECHNOLOGIES,UNITS,type Good,type Goods} from '../../content/src/index.ts';
 import {isLand,seaPoint} from '../../content/src/maps.ts';
+import {plateauFootprint} from '../../content/src/mountains.ts';
+import {isRoad} from './roads.ts';
 import {applyCommand} from './commands.ts';
 import {cancelContract,repay,updateContracts,updateLoans} from './commerce.ts';
 import {add,fixed,holds,space,total,inventory} from './inventory.ts';
@@ -15,6 +17,13 @@ import {dimensions,permission,updateVision,visible} from './visibility.ts';
 import type {BuildingState,CampaignState,CompanyState,SettlementState} from './types.ts';
 export const TICKS_PER_SECOND=20;
 function distance(a:{x:number;y:number},b:{x:number;y:number}) {return Math.hypot(a.x-b.x,a.y-b.y)}
+/** The gold a nation receives with the Summit Builder achievement. */
+export const SUMMIT_BUILDER_GOLD=2000;
+/** The first building a nation completes on a mountain plateau earns the Summit Builder achievement and its gold, once. Roads do not count. */
+function summitAward(s:CampaignState,b:BuildingState){
+ const n=s.nations[b.nationId];if(!n||isRoad(b.kind)||n.achievements?.includes('summit_builder'))return;const [w,h]=dimensions(b);if(!plateauFootprint(s.config.map,b,w,h))return;
+ (n.achievements??=[]).push('summit_builder');n.gold+=SUMMIT_BUILDER_GOLD*SCALE;event(s,'event.achievement_summit',[n.id],{settlement:s.settlements[b.settlementId]?.name??'',gold:SUMMIT_BUILDER_GOLD});
+}
 function working(b:BuildingState) {return !b.construction&&b.enabled&&b.health>0}
 function roadNetwork(s:CampaignState,t:SettlementState) {
  const roads=Object.values(s.buildings).filter(b=>b.settlementId===t.id&&['dirt_road','paved_road','cobblestone_road','concrete_road','railway','bridge'].includes(b.kind)&&working(b));
@@ -167,6 +176,6 @@ function ai(s:CampaignState):CampaignState {
 }
 export function advanceTick(s:CampaignState):CampaignState {
  if(s.status!=='running')return s;s.tick++;s.time=s.tick/20;
- for(const b of Object.values(s.buildings))if(b.construction){b.construction.remaining=Math.max(0,b.construction.remaining-.05);if(b.construction.remaining<=0){add(s.settlements[b.settlementId].inventory.reserved,b.construction.cost,-1);b.construction=null;b.operating='idle';if(b.kind==='world_fair')s.nations[b.nationId].fairStage=b.level}}
+ for(const b of Object.values(s.buildings))if(b.construction){b.construction.remaining=Math.max(0,b.construction.remaining-.05);if(b.construction.remaining<=0){add(s.settlements[b.settlementId].inventory.reserved,b.construction.cost,-1);b.construction=null;b.operating='idle';summitAward(s,b);if(b.kind==='world_fair')s.nations[b.nationId].fairStage=b.level}}
  moveUnits(s);if(s.tick%20===0){economy(s);if(s.status==='running')updateWorld(s);}if(s.tick%5===0)updateVision(s);s=ai(s);return s;
 }

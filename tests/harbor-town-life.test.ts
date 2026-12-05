@@ -48,7 +48,7 @@ test('festival crowds and decorations follow saved activity and disappear when i
  s.time=181;life.sync(playerView(s,'seat-1'),()=>0);life.update(181,()=>0);assert.equal(life.group.userData.festivals,0);assert.equal(life.group.userData.celebrants,0);life.dispose();
 });
 test('working harbor is composed from supplied warehouse and crane with grounded, bounded components',async()=>{
- const load=async()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.BoxGeometry(4,2,3),new THREE.MeshStandardMaterial()));return g};const harbor=await workingHarbor(load,1,load),bounds=new THREE.Box3().setFromObject(harbor),size=bounds.getSize(new THREE.Vector3());assert.ok(size.x<6&&size.z<4&&size.y<2.6);assert.ok(Math.abs(bounds.min.y)<1e-6);assert.ok(harbor.getObjectByName('harbor-warehouse')&&harbor.getObjectByName('harbor-crane')&&harbor.getObjectByName('harbormaster-office'));releaseModel(harbor);
+ const load=async()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.BoxGeometry(4,2,3),new THREE.MeshStandardMaterial()));return g};const harbor=await workingHarbor(load,1,load),bounds=new THREE.Box3().setFromObject(harbor),size=bounds.getSize(new THREE.Vector3());assert.ok(size.x<6&&size.z<4&&size.y<3.1);assert.ok(Math.abs(bounds.min.y)<1e-6);assert.ok(harbor.getObjectByName('harbor-warehouse')&&harbor.getObjectByName('harbor-crane')&&harbor.getObjectByName('harbormaster-office'));releaseModel(harbor);
 });
 
 

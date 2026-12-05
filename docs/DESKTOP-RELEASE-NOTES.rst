@@ -1,66 +1,60 @@
 .. SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
 .. SPDX-FileCopyrightText: 2026 0xMasharipov
 
-Petunya Dominion 0.4.9
-======================
+Petunya Dominion 0.4.10
+=======================
 
-Festivals and a livelier town
------------------------------
+A wider world to build
+-----------------------
 
-* Sponsored festivals bring a walking drummer, fiddler and flutist, celebrants,
-  a garland arch, lanterns, bunting and additional town decorations.
-* Festival music and crowd ambience follow the celebration, with children and
-  occasional parade-footstep sounds. Audio respects mute, volume, pause and
-  background-tab settings.
-* New adult appearances and children join the town crowd. Parade and citizen
-  routes avoid building footprints and lakes.
-* Fountains gain spray and working workshops gain chimney smoke.
+* New campaigns offer eleven wider charts, measuring 2304 by 1728 tiles. The
+  classic charts and their original terrain remain readable for existing saves.
+* Homeland mountains have buildable plateaus reached by ramps. Buildings must
+  fit entirely on the shelf; roads and land companies can use the ramp while
+  the rest of the mountain remains protected.
+* Completing the first plateau building earns the Summit Builder achievement
+  and a one-time 2,000-gold reward.
+* Terrain, fog, oceans, minimaps and navigation use each chart's actual extent.
 
-A three-level Government Agency
--------------------------------
+A living pirate island
+-----------------------
 
-* Build the Veiled Registry and upgrade it into the Inner Council and Grand
-  Veiled Council, with three distinct textured pentagonal models and portraits.
-* The full 10-by-8 tile plot is reserved at level one. The building grows inside
-  that plot, so neighboring buildings cannot block its later upgrades.
-* The agency provides a nearby satisfaction bonus. Its models are prepared
-  for gameplay from the detailed Meshy masters, retaining their source records.
+* Six textured pirate characters patrol the island and pause to drink, with
+  retained walking and drinking animations. They remain scenery; naval combat
+  and island health continue to use the authoritative simulation.
+* The supplied fortress has refreshed geometry and embedded textures, and
+  harbor presentation and building proportions receive the latest adjustments.
+* The existing Government Agency levels, festival musicians, children, audio
+  and consistent graphics content are retained from 0.4.9.
 
-Town decisions and intrigue
----------------------------
+Website and artwork
+---------------------
 
-* Citizens can catch a thief, bringing a sentencing decision to the town
-  dispatch. A thief who escapes can take treasury gold.
-* Captured foreign agents bring execution or ransom decisions and identify
-  the sender. Secret Service research adds another protection against spying.
-* Festival notices show their satisfaction and service-prestige benefits.
+* The website returns to a centered wordmark hero without a navbar, with new
+  generated brass button frames and the existing Support development link.
+* DEVELOPMENT introduces the project, with Zinurbek Masharipov / 0xMasharipov
+  credited in body text and linked to masharipov.com.
+* Fresh actual-gameplay captures show the new wider world, plateaus, pirate
+  island, festivals and heraldry. Promotional illustrations remain identified
+  separately from gameplay captures.
+* Minimum and suggested hardware targets are explicitly provisional. Runtime
+  support is Windows 10+ x64, maintained Linux x86-64 distributions and macOS 13+
+  on Intel or Apple Silicon. Machine-readable agent information is expanded.
 
-Smoother motion and consistent graphics
----------------------------------------
+Platforms and compatibility
+----------------------------
 
-* Ships turn and follow received positions more smoothly, while server
-  navigation, movement speed and combat remain authoritative.
-* Low, medium and high presets retain the same models, citizens, children,
-  festivals, scenery, textures and lighting. Presets change polygon detail;
-  separate manual resolution, shadow and filtering controls remain available.
-* First-generation Meshy models are no longer selected by the campaign.
+Windows x64 Setup, Linux x86-64 AppImage and universal macOS DMG are built from
+the same release commit on native runners. Packaged-game validation includes
+37 textured models at high and low polygon settings, including the refreshed
+fortress and all six pirates. SHA-256 sums, updater metadata and repository
+workflow attestations accompany the installers. Workflow attestations record
+build origin, separately from OS code signing.
 
-Desktop updates and platforms
------------------------------
+macOS remains ad-hoc signed and unnotarized; first launch may require
+Control-click, then Open. Mac updates remain manual. Campaigns use the shared
+online backend, updated together with this release. The content identifier
+remains petunya-0.9.0, rules version 7; classic campaigns keep their original map.
 
-* Builds that need manual updates can detect a newer published version and
-  offer its GitHub download page. Installing an update remains explicit.
-* Windows x64 Setup, Linux x86-64 AppImage and universal macOS DMG are prepared
-  from the same release commit on native runners. The packaged render check
-  includes all three agency models and the new festival models at high and low
-  polygon settings.
-* macOS remains ad-hoc signed, without an Apple Developer ID or notarization;
-  first launch may require Control-click, then Open. macOS updates are manual.
-
-The catalog remains ``petunya-0.9.0``, rules version 7. Existing campaigns retain
-their saved buildings and progress. The corresponding server update must be
-deployed before public release so it accepts the new building and town choices.
-
-This release is prepared as a draft. Platform build/test results, SHA-256 sums
-and repository workflow attestations are recorded by CI when generated. A
-workflow attestation records build origin; it is separate from OS code signing.
+Petunya Dominion is an independent game development and portfolio project in
+active development by Zinurbek Masharipov (0xMasharipov).

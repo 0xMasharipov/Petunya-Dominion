@@ -1,13 +1,22 @@
 import {mountainDeposits,mountainFootprintBlocked} from './mountains.ts';
 import type {Text} from './index.ts';
-export const MAP_WIDTH=1536, MAP_HEIGHT=1152, CHUNK_SIZE=32;
-export const NEW_MAP_IDS=['crown_seas','twin_empires','shattered_coast','lagoon_ring','windward_chain','five_sails','emperors_cross','sunward_keys','stormbound','compass_rose','long_reach'] as const;
+/** The largest world any chart uses. A chart's own extent comes from mapWidth and mapHeight. */
+export const MAP_WIDTH=2304, MAP_HEIGHT=1728, CHUNK_SIZE=32;
+/** The extent of every chart drawn before the wide world. Campaigns founded on them keep it. */
+export const CLASSIC_MAP_WIDTH=1536, CLASSIC_MAP_HEIGHT=1152;
+/** Wide charts are the classic charts drawn this much larger on each side. */
+export const WIDE_SCALE=MAP_WIDTH/CLASSIC_MAP_WIDTH;
+/** The classic charts. Existing campaigns keep playing on them unchanged; they are no longer offered for creation. */
+export const CLASSIC_MAP_IDS=['crown_seas','twin_empires','shattered_coast','lagoon_ring','windward_chain','five_sails','emperors_cross','sunward_keys','stormbound','compass_rose','long_reach'] as const;
+export type WideMapId=`${typeof CLASSIC_MAP_IDS[number]}_wide`;
+/** The charts offered for new campaigns: each classic chart redrawn on the wide world, with a buildable plateau on every homeland mountain. */
+export const NEW_MAP_IDS=CLASSIC_MAP_IDS.map(id=>id+'_wide') as unknown as readonly [WideMapId,...WideMapId[]];
 // Retired maps remain readable for existing campaigns; only NEW_MAP_IDS are offered for creation.
 export const LEGACY_MAP_IDS=['verdant_strait','iron_crescent','emerald_reach'] as const;
-export const MAP_IDS=[...LEGACY_MAP_IDS,...NEW_MAP_IDS] as const;
+export const MAP_IDS=[...LEGACY_MAP_IDS,...CLASSIC_MAP_IDS,...NEW_MAP_IDS] as const;
 export type MapId=typeof MAP_IDS[number];
 export interface Point {x:number;y:number}
-export interface MapDefinition {id:MapId;version:number;name:Text;description:Text;spawns:Point[];players:4|5;retired?:boolean;islands?:IslandShape[]}
+export interface MapDefinition {id:MapId;version:number;name:Text;description:Text;spawns:Point[];players:4|5;retired?:boolean;wide?:boolean;islands?:IslandShape[]}
 export interface IslandShape extends Point {rx:number;ry:number;phase?:number}
 export const MAPS: Record<MapId, MapDefinition> = {
  verdant_strait:{id:'verdant_strait',version:2,players:4,retired:true,name:{en:'Verdant Strait',tr:'Yeşil Boğaz'},description:{en:'Two spacious homelands and two resource islands along a navigable strait.',tr:'Geçilebilir bir boğazda iki geniş ana ada ve iki kaynak adası.'},spawns:[{x:260,y:200},{x:260,y:568},{x:764,y:200},{x:764,y:568}]},
@@ -15,9 +24,13 @@ export const MAPS: Record<MapId, MapDefinition> = {
  iron_crescent:{id:'iron_crescent',version:2,players:4,retired:true,name:{en:'Iron Crescent',tr:'Demir Hilal'},description:{en:'Two industrial crescent islands and two strategic resource outposts.',tr:'İki sanayi hilal adası ve iki stratejik kaynak adası.'},spawns:[{x:220,y:190},{x:804,y:190},{x:220,y:578},{x:804,y:578}]}
 } as Record<MapId,MapDefinition>;
 const shape=(x:number,y:number,rx:number,ry:number,phase=0):IslandShape=>({x,y,rx,ry,phase});
-function chart(id:typeof NEW_MAP_IDS[number],en:string,tr:string,description:Text,players:4|5,islands:IslandShape[],spawns?:Point[]){
+function chart(id:typeof CLASSIC_MAP_IDS[number],en:string,tr:string,description:Text,players:4|5,islands:IslandShape[],spawns?:Point[]){
  MAPS[id]={id,version:3,name:{en,tr},description,players,islands,spawns:spawns??islands.slice(0,players).map(({x,y})=>({x,y}))};
+ const grow=(v:number)=>Math.round(v*WIDE_SCALE),wide=islands.map(p=>({...p,x:grow(p.x),y:grow(p.y),rx:grow(p.rx),ry:grow(p.ry)}));
+ MAPS[`${id}_wide`]={id:`${id}_wide`,version:1,wide:true,name:{en,tr},description,players,islands:wide,spawns:(spawns??islands.slice(0,players)).map(({x,y})=>({x:grow(x),y:grow(y)}))};
 }
+export function mapWidth(map:MapId){return MAPS[map].wide?MAP_WIDTH:CLASSIC_MAP_WIDTH}
+export function mapHeight(map:MapId){return MAPS[map].wide?MAP_HEIGHT:CLASSIC_MAP_HEIGHT}
 chart('crown_seas','Crown Seas','Taç Denizleri',{en:'Four broad homelands surround a copper-and-oil strait. Build inland, then contest the imperial sea.',tr:'Dört geniş anayurt, bakır ve petrol boğazını çevreler. İç kesimlerde büyüyün ve denizi ele geçirin.'},4,[shape(325,280,245,220,.2),shape(1211,280,245,220,1.1),shape(325,872,245,220,2.4),shape(1211,872,245,220,3.2),shape(768,360,65,70),shape(768,792,65,70,1)]);
 chart('twin_empires','Twin Empires','İkiz İmparatorluklar',{en:'Two immense continents, two rivals on each, and a long shipping channel between them.',tr:'İki dev kıta, her kıtada iki rakip ve aralarında uzun bir deniz ticaret yolu.'},4,[shape(360,576,280,490,.7),shape(1176,576,280,490,2.1),shape(768,310,65,70),shape(768,842,65,70,1)],[{x:360,y:290},{x:360,y:862},{x:1176,y:290},{x:1176,y:862}]);
 chart('shattered_coast','Shattered Coast','Parçalı Kıyılar',{en:'Staggered, rugged islands guard diagonal trade routes and remote resource havens.',tr:'Engebeli adalar çapraz ticaret yollarını ve uzak kaynak limanlarını korur.'},4,[shape(300,330,220,270,2.2),shape(1050,240,290,180,4),shape(486,900,290,180,1.3),shape(1236,822,220,265,5),shape(640,530,55,65,2),shape(900,650,55,65,3)]);
@@ -49,7 +62,7 @@ function chartedIsland(x:number,y:number,p:IslandShape){
  return r2<=coast*coast;
 }
 function baseIslandAt(map:MapId,x:number,y:number):number {
- if(x<0||y<0||x>=MAP_WIDTH||y>=MAP_HEIGHT)return -1;
+ if(x<0||y<0||x>=mapWidth(map)||y>=mapHeight(map))return -1;
  const islands=MAPS[map].islands;if(islands)return islands.findIndex(p=>chartedIsland(x,y,p));
  if(map==='emerald_reach')return naturalIsland(x,y,260,384,181,298)?0:naturalIsland(x,y,764,384,182,300,-1,.35)?1:naturalIsland(x,y,512,124,34,40)?2:naturalIsland(x,y,512,644,34,40,-1,.8)?3:-1;
  if(map==='verdant_strait')return ellipse(x,y,260,384,198,326)?0:ellipse(x,y,764,384,198,326)?1:ellipse(x,y,512,130,42,44)?2:ellipse(x,y,512,638,42,44)?3:-1;
@@ -63,12 +76,13 @@ const pirateIslands=new Map<MapId,Point>();
 export function pirateIsland(map:MapId):Point {
  const cached=pirateIslands.get(map);if(cached)return cached;
  const candidates:Point[]=[];
- for(let y=64;y<MAP_HEIGHT-48;y+=64)for(let x=64;x<MAP_WIDTH-48;x+=64){
+ const width=mapWidth(map),height=mapHeight(map);
+ for(let y=64;y<height-48;y+=64)for(let x=64;x<width-48;x+=64){
   if(MAPS[map].spawns.some(p=>Math.hypot(p.x-x,p.y-y)<220))continue;
   if(Array.from({length:16},(_,i)=>i*Math.PI/8).some(a=>baseIslandAt(map,x+Math.cos(a)*55,y+Math.sin(a)*55)>=0)||baseIslandAt(map,x,y)>=0)continue;
   candidates.push({x,y});
  }
- candidates.sort((a,b)=>Math.hypot(a.x-768,a.y-576)-Math.hypot(b.x-768,b.y-576));
+ candidates.sort((a,b)=>Math.hypot(a.x-width/2,a.y-height/2)-Math.hypot(b.x-width/2,b.y-height/2));
  const point=candidates[0];if(!point)throw new Error('No safe pirate island');pirateIslands.set(map,point);return point;
 }
 export function islandAt(map:MapId,x:number,y:number):number {
@@ -103,7 +117,7 @@ export function harborPoint(map:MapId,point:Point):Point {
  const island=islandAt(map,point.x,point.y);let best={x:point.x,y:point.y};
  for(const reach of [1,SHORE_REACH]){
   let distance=Infinity;
-  for(let y=4;y<MAP_HEIGHT-8;y+=2)for(let x=4;x<MAP_WIDTH-8;x+=2){
+  for(let y=4;y<mapHeight(map)-8;y+=2)for(let x=4;x<mapWidth(map)-8;x+=2){
    const d=(point.x-x)**2+(point.y-y)**2;if(d>=distance||!isLand(map,x,y)||island>=0&&islandAt(map,x,y)!==island)continue;
    let fits=true;for(let dy=0;dy<4&&fits;dy++)for(let dx=0;dx<6;dx++)if(!isLand(map,x+dx,y+dy)){fits=false;break}
    if(fits&&isShore(map,x,y,6,4,reach)){distance=d;best={x,y}}
@@ -117,14 +131,14 @@ export function layoutHarborPoint(map:MapId,point:Point):Point {
  const key=`${map}:${point.x}:${point.y}`,cached=legacyHarborCache.get(key);if(cached)return {...cached};
  let best={x:point.x,y:point.y},distance=Infinity;
  const island=islandAt(map,point.x,point.y);
- for(let y=4;y<MAP_HEIGHT-8;y+=4)for(let x=4;x<MAP_WIDTH-8;x+=4)if((island<0||islandAt(map,x,y)===island)&&isCoast(map,x,y,10)&&[[0,0],[5,0],[0,3],[5,3]].every(([dx,dy])=>isLand(map,x+dx,y+dy))){
+ for(let y=4;y<mapHeight(map)-8;y+=4)for(let x=4;x<mapWidth(map)-8;x+=4)if((island<0||islandAt(map,x,y)===island)&&isCoast(map,x,y,10)&&[[0,0],[5,0],[0,3],[5,3]].every(([dx,dy])=>isLand(map,x+dx,y+dy))){
   const d=(point.x-x)**2+(point.y-y)**2;if(d<distance){distance=d;best={x,y}}}
  if(legacyHarborCache.size>=1024)legacyHarborCache.clear();legacyHarborCache.set(key,best);return {...best};
 }
 export function seaPoint(map:MapId,p:Point):Point {
  let best:Point|null=null,bestDistance=Infinity;
  for(let y=Math.floor(p.y/8)-8;y<=Math.floor(p.y/8)+8;y++)for(let x=Math.floor(p.x/8)-8;x<=Math.floor(p.x/8)+8;x++) {
-  const q={x:x*8+4,y:y*8+4};if(q.x<4||q.y<4||q.x>=MAP_WIDTH-4||q.y>=MAP_HEIGHT-4)continue;
+  const q={x:x*8+4,y:y*8+4};if(q.x<4||q.y<4||q.x>=mapWidth(map)-4||q.y>=mapHeight(map)-4)continue;
   if([[0,0],[5,0],[-5,0],[0,5],[0,-5],[-2,-4],[2,-4],[-2,4],[2,4]].some(([dx,dy])=>isLand(map,q.x+dx,q.y+dy)))continue;
   const d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<bestDistance){best=q;bestDistance=d}
  }

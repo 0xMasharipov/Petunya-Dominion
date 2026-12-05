@@ -162,6 +162,19 @@ are identified as promotional artwork, separate from actual development-build
 gameplay captures. These records do not establish independently verified human
 authorship, exclusive copyright or third-party clearance.
 
+The v0.4.10 website update adds an owner-requested brass button frame generated
+with OpenAI's built-in image generation tool. Transparent responsive WebP copies
+and source fingerprints are in ``assets/website/button-v3/manifest.json``. The
+master and generation brief remain in ignored local authoring storage. This
+record does not independently verify human authorship or exclusive rights.
+
+The supplied pirate crew update contains six textured Meshy character rigs with
+walking and drinking clips. Task IDs, source/runtime hashes, processing records
+and provider-reported credits are retained in
+``apps/web/public/assets/pirates/v1/manifest.json``. Detailed masters and signed
+provider responses remain local. Generated output and its source records are not
+independent proof of exclusive copyright or third-party clearance.
+
 Distribution
 -------------
 

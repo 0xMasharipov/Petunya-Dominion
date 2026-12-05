@@ -25,7 +25,7 @@ import {AgeAdvancement,BuildingActions,ResearchChoice} from './UpgradeRequiremen
 import {useCallback,useEffect,useRef,useState,type FormEvent} from 'react';
 import {Anchor,Buildings,ChartLine,Compass,Flag,FloppyDisk,Gear,Handshake,House,Pause,Play,Shield,UsersThree,X,BookOpen,MagnifyingGlass,ArrowClockwise,ArrowCounterClockwise,Plus,Minus,MapTrifold,Check,Crown,FastForward,NavigationArrow,Heart,Medal,Package,LinkSimple} from '@phosphor-icons/react';
 import {BUILDINGS,CONTENT_VERSION,FACTIONS,GOODS,GOOD_NAMES,SCALE,TECHNOLOGIES,UNITS,type Good,type Goods,type Locale} from '../../../../packages/content/src/index.ts';
-import {MAPS,PLAYABLE_MAPS,MAP_WIDTH,MAP_HEIGHT,type MapId,type Point} from '../../../../packages/content/src/maps.ts';
+import {MAPS,PLAYABLE_MAPS,MAP_WIDTH,MAP_HEIGHT,NEW_MAP_IDS,type MapId,type Point} from '../../../../packages/content/src/maps.ts';
 import type {PlayerView,LoanContract} from '../../../../packages/simulation/src/types.ts';
 import type {Command,Payload} from '../../../../packages/protocol/src/index.ts';
 import {treatyKinds} from '../../../../packages/protocol/src/index.ts';
@@ -65,7 +65,7 @@ export default function CampaignApp(){
  const [screen,setScreen]=useState<'menu'|'create'|'join'|'recover'|'resume'|'guide'|'settings'|'credits'|'showcase'|'game'>(()=>import.meta.env.DEV&&new URLSearchParams(location.search).has('ui-showcase')?'showcase':'menu');
  const [campaigns,setCampaigns]=useState<{id:string;name:string;map:MapId;status:string;seatId:string;compatible?:boolean}[]>([]);
  const [session,setSession]=useState<Session|null>(null),[view,setView]=useState<PlayerView|null>(null),[connected,setConnected]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[toast,setToast]=useState('');
- const [map,setMap]=useState<MapId>('crown_seas'),[faction,setFaction]=useState('verdant'),[name,setName]=useState('Petunya'),[seed,setSeed]=useState(42),[startingAge,setStartingAge]=useState(1),[startingResources,setStartingResources]=useState<StartingResources>('standard'),[recovery,setRecovery]=useState('');
+ const [map,setMap]=useState<MapId>(NEW_MAP_IDS[0]),[faction,setFaction]=useState('verdant'),[name,setName]=useState('Petunya'),[seed,setSeed]=useState(42),[startingAge,setStartingAge]=useState(1),[startingResources,setStartingResources]=useState<StartingResources>('standard'),[recovery,setRecovery]=useState('');
  const [playerProfile,setPlayerProfile]=useState(savedProfile),[visibility,setVisibility]=useState<'public'|'private'>('public');
  const [players,setPlayers]=useState<4|5>(4),[mode,setMode]=useState<'solo'|'multiplayer'>('solo'),[difficulty,setDifficulty]=useState<'easy'|'normal'|'hard'>('normal');
  const [mapZoom,setMapZoom]=useState(100),[mobileMapOpen,setMobileMapOpen]=useState(false);

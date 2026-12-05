@@ -1,0 +1,26 @@
+{
+  "provider": "OpenAI built-in image generation",
+  "created": "2026-12-05",
+  "asset": "Owner-requested transparent brass maritime button frame",
+  "sourceSha256": "5efab1f2d16a4af549c15898357c48d4e08ee4492e338226f4c6b0fa3cc5e96f",
+  "generationInputSha256": "9753d0ffe86d005d3ca0ab1bb5be4a7af2e65f482c41c60794276765294451ae",
+  "transparentBackground": true,
+  "processing": "Transparent outer padding trimmed; responsive WebP encoding with alpha preserved. Live HTML supplies the labels.",
+  "rights": "Generated artwork. Provider provenance retained; not independent proof of human authorship or exclusive copyright.",
+  "assets": [
+    {
+      "path": "/assets/website/button-v3/brass-frame-640.webp",
+      "width": 640,
+      "height": 211,
+      "bytes": 32370,
+      "sha256": "4ddf798dcef120c3321196439405ccb6766de6ce7a2e6e6ed06e09c158412d28"
+    },
+    {
+      "path": "/assets/website/button-v3/brass-frame-1280.webp",
+      "width": 1280,
+      "height": 421,
+      "bytes": 148984,
+      "sha256": "fad58549a8665b52e76c81b1c20d5d904d7d687a25d026678e19e52ce6b01e2f"
+    }
+  ]
+}

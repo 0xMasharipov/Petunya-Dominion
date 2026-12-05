@@ -17,7 +17,7 @@ test('existing map coastlines retain their published tile classifications',()=>{
 });
 test('terrain is deterministic, continuous at lattice edges, finite, and distinct across maps',()=>{
  assert.equal(terrainNoise(-1.000001,3.21),terrainNoise(-1.000001,3.21));assert.ok(Math.abs(terrainNoise(1-1e-6,2.37)-terrainNoise(1+1e-6,2.37))<1e-5);
- const hashes=new Set();for(const map of MAP_IDS){const a=new TerrainProfile(map),b=new TerrainProfile(map);assert.deepEqual(a.elevations,b.elevations);assert.ok(a.elevations.every(Number.isFinite));assert.ok(Math.max(...a.elevations)>9);assert.ok(Math.max(...a.elevations)<=(MAPS[map].islands?80:23));hashes.add(createHash('sha256').update(a.elevations).digest('hex'));
+ const hashes=new Set();for(const map of MAP_IDS){const a=new TerrainProfile(map),b=new TerrainProfile(map);assert.deepEqual(a.elevations,b.elevations);assert.ok(a.elevations.every(Number.isFinite));const highest=a.elevations.reduce((top,v)=>Math.max(top,v),0);assert.ok(highest>9);assert.ok(highest<=(MAPS[map].wide?125:MAPS[map].islands?80:23));hashes.add(createHash('sha256').update(a.elevations).digest('hex'));
   for(let y=0;y<768;y+=19)for(let x=0;x<1024;x+=19){assert.ok(a.colour(x,y).every(c=>Number.isFinite(c)&&c>=0&&c<=1));if(!isLand(map,x,y))assert.equal(a.height(x,y),0)}
  }assert.equal(hashes.size,MAP_IDS.length);
 });

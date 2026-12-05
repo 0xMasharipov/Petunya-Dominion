@@ -33,9 +33,10 @@ test('cinematic storefront supports downloads, developer attribution, a single t
  assert.equal(await page.getByRole('button',{name:/colour theme|Renk teması/i}).count(),0);
  for(const colorScheme of ['light','dark']){await page.emulateMedia({colorScheme});assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(10, 25, 23)')}
  assert.equal(await page.locator('.portfolio-link').getAttribute('href'),'https://masharipov.com');
- assert.equal(await page.getByRole('heading',{name:'Zinurbek Masharipov'}).count(),1);
+ assert.equal(await page.getByRole('heading',{name:'DEVELOPMENT',exact:true}).count(),1);assert.equal(await page.locator('.developer-name').innerText(),'Zinurbek Masharipov');assert.ok(await page.locator('.developer-name').evaluate(node=>parseFloat(getComputedStyle(node).fontSize)<=18));assert.equal(await page.locator('nav,.site-header').count(),0);assert.equal(await page.locator('.hero-wordmark').count(),1);assert.equal(await page.locator('.hero-copy').evaluate(node=>getComputedStyle(node).textAlign),'center');
  assert.ok((await page.locator('#developer').innerText()).includes('active development'));
  assert.equal(await page.getByRole('link',{name:'For agents',exact:true}).getAttribute('href'),'/llms.txt');
+ assert.equal(await page.getByRole('heading',{name:'System requirements',exact:true}).count(),1);assert.ok((await page.locator('#requirements').innerText()).includes('macOS 13+'));const requirements=await page.evaluate(async()=>await(await fetch('/requirements.json')).json());assert.equal(requirements.hardwareBenchmarksComplete,false);assert.equal(requirements.minimumTarget.memoryGB,8);const agentData=await page.evaluate(async()=>await(await fetch('/agents.json')).json());assert.equal(agentData.developer.name,'Zinurbek Masharipov');
  const agentText=await page.evaluate(async()=>await(await fetch('/llms.txt')).text());assert.match(agentText,/Zinurbek Masharipov/);assert.match(agentText,/0xMasharipov/);assert.match(agentText,/masharipov.com/);assert.match(agentText,/active development/);
  const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
  assert.equal(schema['@graph'].find(item=>item['@type']==='VideoGame').creativeWorkStatus,'In development');
@@ -51,7 +52,7 @@ test('cinematic storefront supports downloads, developer attribution, a single t
  await page.setViewportSize({width:320,height:740});await page.locator('#support').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.locator('#support').screenshot({path:'artifacts/website/support-mobile-tr.png'});await page.locator('.site-tools').screenshot({path:'artifacts/website/support-header-mobile-tr.png'});
  macAvailable=false;await page.reload();await page.getByText('Yükleyici henüz yayımlanmadı',{exact:true}).waitFor();assert.equal(await page.getByRole('link',{name:'.dmg indir',exact:true}).count(),0);assert.equal(await page.locator('.mac-download a').getAttribute('href'),repo+'/releases/latest');assert.equal(await page.locator('.hero-play').getAttribute('href'),'#download');
  unavailable=true;await page.reload();await page.getByRole('status').filter({hasText:'GitHub'}).waitFor();assert.equal(await page.locator('.download-list article a').first().getAttribute('href'),repo+'/releases/latest');assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);assert.ok(!requested.some(url=>/\.glb($|\?)/.test(url)));
- await writeFile('artifacts/website/verification.json',JSON.stringify({ok:true,errors,missing,modelsRequested:0,screenshots:SCREENSHOTS.length,units:UNIT_PORTRAITS.length,mobileOverflow:false,theme:'fixed maritime',systemColorSchemes:['light','dark'],languages:['en','tr'],macDownload:true,unpublishedMacFallback:true,releaseFallback:true,keyboardSlider:true,supportLinks:true,developerAttribution:true,agentMetadata:true},null,2)+'\n');
+ await writeFile('artifacts/website/verification.json',JSON.stringify({ok:true,errors,missing,modelsRequested:0,screenshots:SCREENSHOTS.length,units:UNIT_PORTRAITS.length,mobileOverflow:false,theme:'fixed maritime',systemColorSchemes:['light','dark'],languages:['en','tr'],macDownload:true,unpublishedMacFallback:true,releaseFallback:true,keyboardSlider:true,supportLinks:true,developerAttribution:true,agentMetadata:true,centeredWordmark:true,noNavbar:true,requirements:true},null,2)+'\n');
  }finally{await browser.close()}
 });
 
@@ -67,4 +68,10 @@ test('cinematic artwork keeps provider records and verified responsive files',as
  assert.equal(manifest.provider,'OpenAI built-in image generation');assert.match(manifest.kind,/not gameplay screenshots/);assert.equal(manifest.assets.length,6);
  for(const record of manifest.assets){const bytes=await readFile('apps/web/public'+record.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),record.sha256);assert.equal(bytes.length,record.bytes);assert.match(record.sourceSha256,/^[a-f0-9]{64}$/)}
  assert.ok(manifest.assets.reduce((sum,a)=>sum+a.bytes,0)<2000000);
+});
+
+
+test('custom button frame keeps transparent responsive artwork and provider records',async()=>{
+ const {createHash}=await import('node:crypto'),manifest=JSON.parse(await readFile('apps/web/public/assets/website/button-v3/manifest.json','utf8'));assert.equal(manifest.transparentBackground,true);assert.equal(manifest.assets.length,2);
+ for(const record of manifest.assets){const bytes=await readFile('apps/web/public'+record.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),record.sha256);assert.equal(bytes.length,record.bytes)}
 });

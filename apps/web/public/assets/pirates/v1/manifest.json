@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-05",
+  "estimatedCredits": 138,
+  "consumedCredits": 138,
+  "models": [
+    {
+      "id": "pirate-captain",
+      "path": "/assets/pirates/v1/pirate-captain.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "78ec385b282c289e28b89dc868a1e792a5328dd22d412472659d508e25230b8c",
+      "sourceBytes": 7484752,
+      "drinkingSourceSha256": "583ce17a57ce2e31bcc225252075872b268a13c17f7f25e0b9485db248133a52",
+      "sha256": "62683522c72d7b65caa5fb738a1520c699c8b2f15769552d36f6eaad71cba948",
+      "bytes": 1282544,
+      "triangles": 6348,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "walking",
+        "drinking"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a24728-4e3e-741c-96e7-0be3b8e50f04",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24729-ae00-7577-b598-7ba96cb6f4e9",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a2472a-897b-76c2-8546-4d2a94bfae33",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "drink",
+          "resource": "animate",
+          "taskId": "01a2472b-77d8-710a-9a8c-b214c1c0fe22",
+          "consumedCredits": 3
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. The library clip \"Stand and Drink\" (action 342) was appended from the provider animation of the same rig. Skin, clips, UVs, hierarchy and geometry retained.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "pirate-bosun",
+      "path": "/assets/pirates/v1/pirate-bosun.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "530817b53c3fec88c322fc8b8a718b6556a767fe51680f2a794caf97b60f7862",
+      "sourceBytes": 9350624,
+      "drinkingSourceSha256": "60225a0b9f48c998bb730197965d102dc201061b646c18a44c01b9dfdf6b2536",
+      "sha256": "71d9d786cdf47d4afe5fcd6664ab9c09e85f7e0299a9dfc7ba8ada8a7a617868",
+      "bytes": 1518784,
+      "triangles": 6232,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "walking",
+        "drinking"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a24728-5e3f-722c-be1e-dc790bb78fa6",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24729-b997-74bf-9624-3b6adfd42703",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a2472a-a58b-7114-b2ae-eb6146d9d6b5",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "drink",
+          "resource": "animate",
+          "taskId": "01a2472b-7f26-74d1-a710-c9091534db74",
+          "consumedCredits": 3
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. The library clip \"Stand and Drink\" (action 342) was appended from the provider animation of the same rig. Skin, clips, UVs, hierarchy and geometry retained.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "pirate-gunner",
+      "path": "/assets/pirates/v1/pirate-gunner.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "77cac726bcea1d19a92fd0d941adabafeff57841b31e613c9bdb949a97f447b9",
+      "sourceBytes": 8111476,
+      "drinkingSourceSha256": "649737cc2d07771779f40b695b1f8e5d45852db858001a3101d1680d2f532c70",
+      "sha256": "283bc2bc7c04a1ffed5bedfd2e50bd3083d15a93731f5a993a05ce27de7de059",
+      "bytes": 1282292,
+      "triangles": 6309,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "walking",
+        "drinking"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a24728-6dc1-72d4-bb30-a031c8f7de30",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24729-c314-732c-846a-7dffe2863ac1",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a2472a-c4ca-76dc-9163-6b5b96912a6b",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "drink",
+          "resource": "animate",
+          "taskId": "01a2472b-8685-7456-a971-d9dad577b063",
+          "consumedCredits": 3
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. The library clip \"Stand and Drink\" (action 342) was appended from the provider animation of the same rig. Skin, clips, UVs, hierarchy and geometry retained.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "pirate-lookout",
+      "path": "/assets/pirates/v1/pirate-lookout.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "3f8b3dd80cf7d5b3edf5335b382c4e8b49ade6743b1e1a9a233713d87a07ae9a",
+      "sourceBytes": 8768252,
+      "drinkingSourceSha256": "de2b1ceec067b07a3f1475953b6cddae74784bbf3f22db0adea6dd4db5a66553",
+      "sha256": "559f18300529ef264285b0182abb1bddf050ed43eb70e6e171ec9a523e96a008",
+      "bytes": 1458588,
+      "triangles": 6347,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "walking",
+        "drinking"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a24728-7f64-725d-a49f-3af78327802f",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24729-cf7e-7466-a41c-5264a50bbf6e",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a2472a-e2e8-724c-8efb-98aa365af140",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "drink",
+          "resource": "animate",
+          "taskId": "01a2472b-8e4a-75f2-9c3f-ce42e814f362",
+          "consumedCredits": 3
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. The library clip \"Stand and Drink\" (action 342) was appended from the provider animation of the same rig. Skin, clips, UVs, hierarchy and geometry retained.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "pirate-cook",
+      "path": "/assets/pirates/v1/pirate-cook.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "8f12088798a79943755874b98a2d787d755b6f3b5001ac489646ff3b79bb12f5",
+      "sourceBytes": 8641732,
+      "drinkingSourceSha256": "1a9c2c2225b5e4038a11a7125b8b3609e5f2be85fe4c5ca0b26cdac6de95a091",
+      "sha256": "7bcd7e272f0435a943163c70e1af374bc64946d02b63d311aa99905bd9ce9bbc",
+      "bytes": 1328692,
+      "triangles": 6277,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "walking",
+        "drinking"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a24728-8e21-7532-a9b3-5ce3d26d78f4",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24729-daac-716c-bc25-03094f564f5e",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a2472b-00d6-7158-aa57-90e2bee20a09",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "drink",
+          "resource": "animate",
+          "taskId": "01a2472b-97fe-7612-9c64-d79e7a4aef44",
+          "consumedCredits": 3
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. The library clip \"Stand and Drink\" (action 342) was appended from the provider animation of the same rig. Skin, clips, UVs, hierarchy and geometry retained.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    },
+    {
+      "id": "pirate-deckhand",
+      "path": "/assets/pirates/v1/pirate-deckhand.glb",
+      "provider": "Meshy",
+      "newGeneration": true,
+      "sourceSha256": "fa4f95e2fed6d37e6049c2def90f8295c79b4ebe7a7b04a0e60a5f02f1f66dba",
+      "sourceBytes": 8941584,
+      "drinkingSourceSha256": "ac08a884e060868caf8fbdd2348fb91c67fa9596701972ecc63bb439f785b0fa",
+      "sha256": "2c866075de42dfc56081a7a82952ecd736d13643c9b2a412d7c1f2cba826e92a",
+      "bytes": 1394840,
+      "triangles": 6287,
+      "textured": true,
+      "skins": 1,
+      "animations": [
+        "walking",
+        "drinking"
+      ],
+      "stages": [
+        {
+          "stage": "preview",
+          "resource": "text-to-3d",
+          "taskId": "01a24728-9c53-70ed-afb3-1b37d56a243e",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "refine",
+          "resource": "text-to-3d",
+          "taskId": "01a24729-e753-734d-970d-d0e8f0a0ef33",
+          "consumedCredits": 10
+        },
+        {
+          "stage": "rig",
+          "resource": "rigging",
+          "taskId": "01a2472b-1ce0-7487-8fb6-72ea42bdca0f",
+          "consumedCredits": 5
+        },
+        {
+          "stage": "drink",
+          "resource": "animate",
+          "taskId": "01a2472b-9f88-75e3-84cb-9b17208b56b5",
+          "consumedCredits": 3
+        }
+      ],
+      "processing": "Offline 1024px JPEG textures. The library clip \"Stand and Drink\" (action 342) was appended from the provider animation of the same rig. Skin, clips, UVs, hierarchy and geometry retained.",
+      "rights": "Generated output; source and provider task records retained locally. No independent determination of human authorship or exclusive copyright."
+    }
+  ]
+}

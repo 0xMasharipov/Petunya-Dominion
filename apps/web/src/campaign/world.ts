@@ -16,6 +16,7 @@ import {Snowfall} from './weather.ts';
 import {Wildlife} from './wildlife.ts';
 import {LakeWaters} from './lakeWater.ts';
 import {ShotEffects,PirateDefences,fitImportedPirateShip} from './navalCombat.ts';
+import {PirateCrew} from './pirateCrew.ts';
 import type {Lake} from '../../../../packages/content/src/lakes.ts';
 import {MilitaryRenderer,artilleryModel} from './military';
 import {touchMetrics,touchCamera,zoomDistance,type TouchPoint,type TouchMetrics} from './touchCamera';
@@ -23,7 +24,7 @@ import {cameraOffset,cameraPan,orbitStep} from './camera';
 import {modularBuilding,modularFence} from './modular';
 import * as THREE from 'three';
 import {buildingSize,BUILDINGS,GOVERNMENT_AGENCY_ENVELOPES,UNITS} from '../../../../packages/content/src/index.ts';
-import {deposits,isLand,islandAt,MAP_WIDTH,MAP_HEIGHT,type MapId,type Point} from '../../../../packages/content/src/maps.ts';
+import {deposits,isLand,islandAt,mapWidth,mapHeight,type MapId,type Point} from '../../../../packages/content/src/maps.ts';
 import {buildingTransform,foundingSiteError,previewPlacementError} from '../../../../packages/simulation/src/planning.ts';
 import {isRoad,roadLine} from '../../../../packages/simulation/src/roads.ts';
 import type {BuildingState,PlayerView,CompanyState} from '../../../../packages/simulation/src/types.ts';
@@ -64,7 +65,7 @@ export class CampaignWorld {
  private drag:{x:number;y:number;button:number;target:THREE.Vector3;angle:number;start:Point|null;moved:boolean}|null=null;
  private listeners:{type:string;fn:EventListener}[]=[];private ghost:THREE.Mesh;private ghostModel:THREE.Group|null=null;private ghostQuay:THREE.Group|null=null;private ghostQuayKey='';private ghostKind:string|null=null;private harborKit:HarborKit|null=null;private wildlife!:Wildlife;private wildlifeRevision=-1;private sourceView:PlayerView|null=null;private ghostMaterial=new THREE.MeshStandardMaterial({color:'#a6d68c',transparent:true,opacity:.6,depthWrite:false,roughness:1});private roadGhost:THREE.InstancedMesh;private stroke:Point[]=[];
  private time=0;private previousFrame=0;private buildKind:string|null=null;private placementSettlementId='';private high:boolean;private orientation=0;
- private pirateBase=new THREE.Group();private pirateBaseKey='';private shotEffects=new ShotEffects();private pirateDefences=new PirateDefences();
+ private pirateBase=new THREE.Group();private pirateBaseKey='';private shotEffects=new ShotEffects();private pirateDefences=new PirateDefences();private pirateCrew=new PirateCrew();
  private claimMeshes=new Map<string,THREE.Group>();private treeTopology='';
  private landscape:Landscape;private lakeWaters!:LakeWaters;private scenery:TerrainScenery;private resourceMarks=new THREE.Group();private warehouseAreas=new THREE.Group();private warehouseTopology='';private ocean:THREE.Mesh;private fog:FogLayer;private models:ModelLibrary;private roadMaps=[roadTexture('dirt',this.loading.manager),roadTexture('stone',this.loading.manager),roadTexture('concrete',this.loading.manager),roadTexture('cobblestone',this.loading.manager)];
  private festivalLife=new FestivalLife();private harborLife=new HarborLife();private citizens=new CitizenCrowd(96);private villagers:PeopleBatch;private soldiers=new MilitaryRenderer(640);private routes:VillagerRoute[]=[];private peopleTopology='';private walkRoads=new Set<string>();private walkSquares:{x:number;y:number;w:number;d:number;height:number}[]=[];private disposed=false;
@@ -77,7 +78,7 @@ export class CampaignWorld {
   // Harbour paving and cargo come from a shared kit; quays placed before it arrives are rebuilt once it has.
   this.trackAsset(loadHarborKit(name=>this.models.load(name)).then(kit=>{if(!kit||this.disposed)return;this.harborKit=kit;for(const b of this.view?.buildings??[])if(BUILDINGS[b.kind]?.coastal)this.keys.delete(b.id);if(this.sourceView)this.update(this.sourceView)}).catch(()=>{/* Plain stone and timber quays remain. */}));
   this.wildlife=new Wildlife(this.landscape,seed,this.high);this.scene.add(this.wildlife.group);// Herds are ambience: they arrive when their models do and never hold up the loading screen.
-  void Promise.allSettled(this.wildlife.populate(kind=>this.models.animal(kind)));this.fog=new FogLayer(this.landscape);this.scenery=new TerrainScenery(this.landscape,this.high);this.trackAsset(reduceModelPolygons(this.scenery.group,quality as Quality,true,()=>!this.disposed).then(()=>this.disposed?undefined:this.scenery.populateSupplied(id=>this.models.extraPart(id),()=>!this.disposed)).catch(()=>{/* Textured procedural rocks remain if a supplied file cannot load. */}));this.scene.add(this.scenery.group,this.resourceMarks,this.warehouseAreas,this.pirateBase,this.pirateDefences.group,this.shotEffects.group);this.pirateDefences.group.userData.entityId='pirate-cove';this.pirateDefences.group.visible=false;this.ocean=oceanMesh(this.landscape.shore,true);this.scene.add(this.festivalLife.group,this.harborLife.group,this.landscape.renderedTerrain,this.ocean,this.fog.mesh,this.villagers.group,this.citizens.group,this.soldiers.group);
+  void Promise.allSettled(this.wildlife.populate(kind=>this.models.animal(kind)));this.fog=new FogLayer(this.landscape);this.scenery=new TerrainScenery(this.landscape,this.high);this.trackAsset(reduceModelPolygons(this.scenery.group,quality as Quality,true,()=>!this.disposed).then(()=>this.disposed?undefined:this.scenery.populateSupplied(id=>this.models.extraPart(id),()=>!this.disposed)).catch(()=>{/* Textured procedural rocks remain if a supplied file cannot load. */}));this.scene.add(this.scenery.group,this.resourceMarks,this.warehouseAreas,this.pirateBase,this.pirateCrew.group,this.pirateDefences.group,this.shotEffects.group);this.pirateDefences.group.userData.entityId='pirate-cove';this.pirateDefences.group.visible=false;this.ocean=oceanMesh(this.landscape.shore,true,mapWidth(this.landscape.map),mapHeight(this.landscape.map));this.scene.add(this.festivalLife.group,this.harborLife.group,this.landscape.renderedTerrain,this.ocean,this.fog.mesh,this.villagers.group,this.citizens.group,this.soldiers.group);
   for(const d of deposits(map,seed)){const color=d.kind==='gold'?'#e9bd5b':d.kind==='gems'?'#ac8ad0':d.kind==='coal'?'#78848b':d.kind==='iron'?'#b28365':d.kind==='oil'?'#9c809d':d.kind==='copper'?'#c48b57':d.kind==='forest'?'#72a272':d.kind==='fertile'?'#d5be72':'#b1b6a3',points:THREE.Vector3[]=[];for(let i=0;i<=64;i++){const angle=i/64*Math.PI*2,x=d.x+Math.cos(angle)*d.radius,y=d.y+Math.sin(angle)*d.radius;points.push(new THREE.Vector3(x,this.landscape.height(x,y)+.18,y))}const marker=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:.7,depthWrite:false}));marker.userData.resource=d.kind;marker.visible=false;this.resourceMarks.add(marker)}
   // The placement marker is a footprint plate with a frame showing the building's bulk; a tinted model of the building stands inside it.
   this.ghost=new THREE.Mesh(new THREE.BoxGeometry(1,.12,1),new THREE.MeshBasicMaterial({color:'#e6cb83',transparent:true,opacity:.42,depthWrite:false}));this.ghost.visible=false;
@@ -116,7 +117,7 @@ export class CampaignWorld {
  }
  private listen(type:string,fn:EventListener){this.renderer.domElement.addEventListener(type,fn,{passive:false});this.listeners.push({type,fn})}
  private resize(){const w=this.host.clientWidth,h=this.host.clientHeight;this.camera.aspect=w/Math.max(1,h);this.camera.updateProjectionMatrix();this.renderer.setSize(w,h)}
- private pick(e:PointerEvent){const rect=this.host.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.ray.setFromCamera(this.pointer,this.camera);const hit=this.ray.intersectObject(this.landscape.terrain,false)[0];if(hit)this.point.copy(hit.point);else{this.plane.constant=.55;if(!this.ray.ray.intersectPlane(this.plane,this.point))return null}return {x:Math.floor(Math.max(0,Math.min(MAP_WIDTH-1,this.point.x))),y:Math.floor(Math.max(0,Math.min(MAP_HEIGHT-1,this.point.z)))}}
+ private pick(e:PointerEvent){const rect=this.host.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.ray.setFromCamera(this.pointer,this.camera);const hit=this.ray.intersectObject(this.landscape.terrain,false)[0];if(hit)this.point.copy(hit.point);else{this.plane.constant=.55;if(!this.ray.ray.intersectPlane(this.plane,this.point))return null}return {x:Math.floor(Math.max(0,Math.min(mapWidth(this.landscape.map)-1,this.point.x))),y:Math.floor(Math.max(0,Math.min(mapHeight(this.landscape.map)-1,this.point.z)))}}
  private issue(pos:Point){if(!this.view||!this.buildKind)return '';const founder=this.view.units.find(u=>u.nationId===this.view!.nation.id&&u.founder),settlement=this.view.settlements.find(t=>t.id===this.placementSettlementId)??this.view.settlements[0];return (founder&&!this.view.settlements.length?foundingSiteError(this.map,founder,pos,this.view.settlements,this.orientation):previewPlacementError(this.view,settlement?.id??'',this.buildKind,pos,this.orientation,this.map,this.seed,this.lakes))??''}
  private roadTool(){return this.buildKind==='dirt_road'||this.buildKind==='paved_road'||this.buildKind==='cobblestone_road'||this.buildKind==='concrete_road'}
  private preview(pos:Point){
@@ -155,7 +156,9 @@ export class CampaignWorld {
  resetCamera(){this.cameraTargetAngle=0;this.cb.camera?.(0)}
  center(p:Point){this.target.set(p.x,0,p.y)}
  /** Authoring and capture tools frame an exact view; play never calls this. */
- inspect(view:{x:number;y:number;zoom?:number;angle?:number}){this.target.set(view.x,0,view.y);if(view.zoom)this.zoom=view.zoom;if(view.angle!==undefined)this.cameraAngle=this.cameraTargetAngle=view.angle}
+ /** Review and capture camera. `tilt` below 1 lowers the camera towards the horizon for cinematic stills; play always uses 1. */
+ private inspectTilt=1;
+ inspect(view:{x:number;y:number;zoom?:number;angle?:number;tilt?:number}){this.target.set(view.x,0,view.y);if(view.zoom)this.zoom=view.zoom;if(view.angle!==undefined)this.cameraAngle=this.cameraTargetAngle=view.angle;this.inspectTilt=THREE.MathUtils.clamp(view.tilt??1,.25,1)}
  focusResource(kind:string){
   const view=this.view,settlement=view?.settlements.find(s=>s.id===this.placementSettlementId)??view?.settlements[0];if(!view||!settlement)return;
   const allocation=BUILDINGS[kind]?.recipe?.allocation,candidates=allocation==='fish'?view.buildings.filter(b=>b.settlementId===settlement.id&&b.kind==='trading_harbor'):allocation?deposits(this.map,this.seed).filter(d=>d.kind===allocation&&islandAt(this.map,d.x,d.y)===islandAt(this.map,settlement.x,settlement.y)):[settlement];
@@ -253,7 +256,7 @@ export class CampaignWorld {
   // Rounds fired at sea start and end on the water; those on land follow the ground.
   this.shotEffects.sync(view.world?.shots??[],p=>isLand(this.map,p.x,p.y)?this.landscape.height(p.x,p.y):null);
   const pirateKey=pirates?.revealed?String(pirates.defeated):'';
-  this.pirateBase.visible=!!pirates?.revealed;
+  this.pirateBase.visible=!!pirates?.revealed;this.pirateCrew.group.visible=!!pirates?.revealed&&!pirates.defeated;
   if(pirates?.revealed&&this.pirateBaseKey!==pirateKey){
    this.pirateBaseKey=pirateKey;releaseModel(this.pirateBase);this.pirateBase.clear();this.pirateBase.userData.entityId='pirate-cove';
    const wood=new THREE.MeshStandardMaterial({color:'#614b36',roughness:1}),roof=new THREE.MeshStandardMaterial({color:'#394c40',roughness:1});
@@ -261,8 +264,9 @@ export class CampaignWorld {
    box(10,5,7,0,0,0,wood);box(11,1,8,0,5,0,roof);box(3,11,3,-9,0,-5,wood);box(5,1,5,-9,11,-5,roof);
    for(let i=0;i<28;i++){const a=i/28*Math.PI*2;box(.7,3,.7,Math.cos(a)*14,0,Math.sin(a)*14,wood)}
    box(4,.6,12,0,0,18,wood);const flag=animatedFlag(heraldryFor({color:'#773d3e'}),5);flag.position.set(-9,12,-5);this.pirateBase.add(flag);
-   this.pirateBase.position.set(pirates.x,this.landscape.height(pirates.x,pirates.y),pirates.y);this.pirateBase.scale.y=pirates.defeated?.18:1;
-   if(this.models.hasMeshyWorld('pirate-cove'))this.trackAsset(this.models.meshyWorld('pirate-cove').then(model=>{if(!model)return;if(this.disposed||this.pirateBaseKey!==pirateKey){releaseModel(model);return}releaseModel(this.pirateBase);this.pirateBase.clear();this.pirateBase.add(this.models.normalize(model,28,28))}).catch(()=>{}));
+   // The island model stands a little into the sea, so the water washes its modelled beach and floats its boats.
+   this.pirateBase.position.set(pirates.x,SEA_LEVEL-.12,pirates.y);this.pirateBase.scale.y=pirates.defeated?.18:1;
+   if(this.models.hasMeshyWorld('pirate-cove'))this.trackAsset(this.models.meshyWorld('pirate-cove').then(model=>{if(!model)return;if(this.disposed||this.pirateBaseKey!==pirateKey){releaseModel(model);return}releaseModel(this.pirateBase);this.pirateBase.clear();this.pirateBase.add(this.models.normalize(model,28,28));if(!pirates.defeated)void this.pirateCrew.station(this.models,this.pirateBase,SEA_LEVEL).catch(()=>{})}).catch(()=>{}));
   }
   const warehouses=view.buildings.filter(b=>b.nationId===view.nation.id&&b.kind==='warehouse'&&!b.construction&&b.enabled&&b.health>0),warehouseKey=warehouses.map(b=>`${b.id}:${b.x}:${b.y}`).join('|');
   if(warehouseKey!==this.warehouseTopology){this.warehouseTopology=warehouseKey;releaseModel(this.warehouseAreas);this.warehouseAreas.clear();for(const b of warehouses){const points:THREE.Vector3[]=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2,x=b.x+Math.cos(a)*32,y=b.y+Math.sin(a)*32;points.push(new THREE.Vector3(x,this.landscape.height(x,y)+.35,y))}this.warehouseAreas.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#edcb85',transparent:true,opacity:.7,depthWrite:false})))}}
@@ -323,7 +327,7 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
  /** Feet follow the same terrain triangles and raised road surface that the player sees. */
  private actorHeight(x:number,z:number){const square=this.walkSquares.find(p=>x>p.x&&x<p.x+p.w&&z>p.y&&z<p.y+p.d);if(square)return square.height;return this.landscape.surfaceHeight(x,z)+(this.walkRoads.has(`${Math.floor(x)},${Math.floor(z)}`)?.115:0)}
  private positionCamera(elapsed:number){
-  this.target.x=THREE.MathUtils.clamp(this.target.x,0,MAP_WIDTH);this.target.z=THREE.MathUtils.clamp(this.target.z,0,MAP_HEIGHT);this.target.y=this.landscape.height(this.target.x,this.target.z);this.cameraAngle=orbitStep(this.cameraAngle,this.cameraTargetAngle,Math.min(.5,elapsed));const offset=cameraOffset(this.zoom,this.cameraAngle);this.camera.position.set(this.target.x+offset.x,this.target.y+offset.y,this.target.z+offset.z);this.camera.lookAt(this.target);this.fog.camera(this.camera);flagWind.value=this.time;this.sun.position.set(this.target.x-80,140,this.target.z+50);this.sun.target.position.set(this.target.x,0,this.target.z);const shadowRange=Math.min(160,Math.max(40,this.zoom*.65));if(this.sun.shadow.camera.right!==shadowRange){Object.assign(this.sun.shadow.camera,{left:-shadowRange,right:shadowRange,top:shadowRange,bottom:-shadowRange});this.sun.shadow.camera.updateProjectionMatrix()}
+  this.target.x=THREE.MathUtils.clamp(this.target.x,0,mapWidth(this.landscape.map));this.target.z=THREE.MathUtils.clamp(this.target.z,0,mapHeight(this.landscape.map));this.target.y=this.landscape.height(this.target.x,this.target.z);this.cameraAngle=orbitStep(this.cameraAngle,this.cameraTargetAngle,Math.min(.5,elapsed));const offset=cameraOffset(this.zoom,this.cameraAngle);this.camera.position.set(this.target.x+offset.x,this.target.y+offset.y*this.inspectTilt,this.target.z+offset.z);this.camera.lookAt(this.target);this.fog.camera(this.camera);flagWind.value=this.time;this.sun.position.set(this.target.x-80,140,this.target.z+50);this.sun.target.position.set(this.target.x,0,this.target.z);const shadowRange=Math.min(160,Math.max(40,this.zoom*.65));if(this.sun.shadow.camera.right!==shadowRange){Object.assign(this.sun.shadow.camera,{left:-shadowRange,right:shadowRange,top:shadowRange,bottom:-shadowRange});this.sun.shadow.camera.updateProjectionMatrix()}
  }
  private frame(timestamp:number){
   if(this.disposed||document.hidden)return;
@@ -344,7 +348,7 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
    const color=this.view?.publicNations.find(n=>n.id===u.nationId)?.color??'#aaa';this.soldiers.company(u.kind,group.position.x,group.position.z,group.rotation.y,this.time,moving,color,(x,z)=>this.actorHeight(x,z));
   }
   this.harborLife.update(this.time);this.festivalLife.update(this.time,(x,z)=>this.actorHeight(x,z),dt*(this.view?.speed??1),!!running);
-  this.soldiers.finish();const generated=this.citizens.update(this.routes,this.time,dt*(this.view?.speed??1),!!running,(x,z)=>this.actorHeight(x,z));this.villagers.begin(Math.max(0,this.routes.length-generated));
+  this.soldiers.finish();const generated=this.citizens.update(this.routes,this.time,dt*(this.view?.speed??1),!!running,(x,z)=>this.actorHeight(x,z));if(this.pirateCrew.group.visible)this.pirateCrew.update(this.time,dt*(this.view?.speed??1),!!running);this.villagers.begin(Math.max(0,this.routes.length-generated));
   this.routes.slice(generated).forEach((route,i)=>{const p=villagerPose(route,this.time);this.villagers.person(i,p.x,this.actorHeight(p.x,p.y),p.y,p.yaw,this.time,p.moving&&!!running,route.variant,'#aaa')});this.villagers.finish();
   updateBuildingEffects(timestamp/1000,this.renderer.domElement.height);
   for(const b of this.view?.buildings??[]){const smoke=this.meshes.get(b.id)?.userData.smoke as THREE.Object3D|undefined;if(smoke)smoke.visible=b.operating==='working';if(b.operating!=='working')continue;const parts=this.meshes.get(b.id)?.userData.animatedParts;const blades=parts?.windmill as THREE.Object3D|undefined;if(blades)blades.rotation.z=this.time*.65;const wheel=parts?.waterwheel as THREE.Object3D|undefined;if(wheel)wheel.rotation.z=this.time*.5;const pump=parts?.pumpjack as THREE.Object3D|undefined;if(pump)pump.rotation.z=Math.sin(this.time*.8)*.2;if(parts?.bazaar)animateBazaar(parts.bazaar as THREE.Object3D,this.time)}
@@ -357,6 +361,6 @@ this.landscape.setBuildings(view.buildings);this.fog.update(fogFor(view));
  }
  dispose(){document.removeEventListener('visibilitychange',this.visibilityListener);this.releaseTextures();
   this.disposed=true;this.renderer.setAnimationLoop(null);this.observer.disconnect();for(const {type,fn}of this.listeners)this.renderer.domElement.removeEventListener(type,fn);
-  for(const id of this.animalMixers.keys())this.stopAnimals(id);for(const group of this.unitMeshes.values())this.stopUnit(group);this.stageGhost(null);this.ghostMaterial.dispose();this.festivalLife.dispose();this.citizens.dispose();this.wildlife.dispose();releaseModel(this.scene);this.models.dispose();this.landscape.terrain.geometry.dispose();this.landscape.shore.dispose();this.roadMaps.forEach(t=>t.dispose());this.renderer.dispose();this.renderer.domElement.remove();
+  for(const id of this.animalMixers.keys())this.stopAnimals(id);for(const group of this.unitMeshes.values())this.stopUnit(group);this.stageGhost(null);this.ghostMaterial.dispose();this.festivalLife.dispose();this.citizens.dispose();this.pirateCrew.dispose();this.wildlife.dispose();releaseModel(this.scene);this.models.dispose();this.landscape.terrain.geometry.dispose();this.landscape.shore.dispose();this.roadMaps.forEach(t=>t.dispose());this.renderer.dispose();this.renderer.domElement.remove();
  }
 }

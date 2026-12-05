@@ -57,3 +57,30 @@ and unit selection by keyboard, English/Turkish text, single-theme behavior with
 old stored preferences and system color changes, support and portfolio links,
 agent metadata, narrow layouts, generated asset hashes and the absence of game
 model requests. Review captures are saved under ignored artifacts/website.
+
+
+Owner-directed v0.4.10 refinement
+----------------------------------
+
+The owner requested the centered wordmark hero without a navbar. It now uses the
+cinematic harbor artwork behind a centered logo, a short headline and the new
+generated brass button frame. The only top controls are language and support.
+The developer chapter is headed DEVELOPMENT; Zinurbek Masharipov is body text.
+The new gameplay images include the wider world, mountain plateau, pirate crew
+and national heraldry. The gallery and source hashes were refreshed from the
+provided captures.
+
+System requirements distinguish runtime support from provisional hardware
+figures. Electron 45.5.0 supports Windows 10+, maintained Chromium-supported
+64-bit Linux distributions and macOS 13+. Official platform information is at
+https://github.com/electron/electron#platform-support and the macOS floor is
+recorded at https://www.electronjs.org/blog/electron-44-0. Four-core/8 GB and
+six-core/16 GB configurations are development targets, not measured acceptance
+or certified minimums. The same distinction is published in requirements.json.
+Public agents.json and llms.txt include factual identity, current release links,
+requirements and the distinction between promotional art and gameplay images.
+
+GitHub's live contributors API returned only 0xMasharipov on this audit. No
+Claude author or co-author entries were found on main. No history rewrite was
+needed. GitHub describes cache refresh behavior at
+https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors.

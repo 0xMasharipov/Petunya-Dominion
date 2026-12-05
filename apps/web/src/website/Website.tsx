@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
 // SPDX-FileCopyrightText: 2026 0xMasharipov
 import {useEffect,useRef,useState,type ReactNode} from 'react';
-import {WindowsLogo,LinuxLogo,AppleLogo,DownloadSimple,GithubLogo,ArrowUpRight,ArrowRight,CaretLeft,CaretRight,Anchor} from '@phosphor-icons/react';
+import {WindowsLogo,LinuxLogo,AppleLogo,DownloadSimple,GithubLogo,ArrowUpRight,ArrowRight,CaretLeft,CaretRight} from '@phosphor-icons/react';
 import {RELEASE_API,RELEASES_URL,GITHUB_REPO,releaseDownloads,platformFromAgent,type Platform,type Release} from './releases';
 import {SCREENSHOTS,screenshot} from './showcase';
 import {MilitaryShowcase} from './MilitaryShowcase';
@@ -30,18 +30,14 @@ export default function Website(){
  const PlatformLogo=platform==='windows'?WindowsLogo:platform==='macos'?AppleLogo:LinuxLogo;
  return <div className="dominion-site">
   <a className="skip-link" href="#main">{t('Skip to content','İçeriğe geç')}</a>
-  <header className="site-header">
-   <a className="brand" href="#main" aria-label="Petunya Dominion"><img src="/assets/website/wordmark.webp" width="900" height="227" alt="Petunya Dominion"/></a>
-   <nav aria-label={t('Main navigation','Ana gezinme')}><a href="#world">{t('The world','Dünya')}</a><a href="#command">{t('Armies & fleets','Ordular ve filolar')}</a><a href="#developer">{t('The developer','Geliştirici')}</a></nav>
-   <div className="site-tools"><SupportLink locale={locale} compact/><button className="language-button" onClick={()=>setLocale(en?'tr':'en')} aria-label={t('Switch to Turkish','İngilizceye geç')}>{en?'TR':'EN'}</button></div>
-  </header>
+  <div className="site-tools"><SupportLink locale={locale} compact/><button className="language-button" onClick={()=>setLocale(en?'tr':'en')} aria-label={t('Switch to Turkish','İngilizceye geç')}>{en?'TR':'EN'}</button></div>
   <main id="main">
    <section className="site-hero" aria-labelledby="hero-heading">
     <picture className="hero-art"><source media="(max-width: 768px)" srcSet="/assets/website/cinematic-v2/hero-1280.webp"/><img src="/assets/website/cinematic-v2/hero-1920.webp" alt="" width="1920" height="800" fetchPriority="high"/></picture>
     <div className="hero-shade"/>
     <div className="site-container hero-copy">
-     <p className="hero-kicker"><Anchor size={19} aria-hidden="true"/>{t('An island strategy adventure','Bir ada stratejisi macerası')}</p>
-     <h1 id="hero-heading">{t('Build your dominion.','Ulusunu kur.')}</h1>
+     <img className="hero-wordmark" src="/assets/website/wordmark.webp" width="900" height="227" alt="Petunya Dominion"/>
+     <h1 id="hero-heading">{t('Your island. Your dominion.','Adan. Ulusun. Hikâyen.')}</h1>
      <p className="hero-intro">{t('Raise a city. Command your fleet. Write your story across a living sea, alone or with friends.','Bir şehir kur. Filona komuta et. Yaşayan bir denizde, tek başına veya arkadaşlarınla kendi hikâyeni yaz.')}</p>
      <div className="hero-actions"><a className="site-button primary hero-play" href={downloads[platform]?link(platform):'#download'}><PlatformLogo size={21} weight="fill" aria-hidden="true"/>{t('Play free','Ücretsiz oyna')}<ArrowRight size={20} aria-hidden="true"/></a><a className="hero-explore" href="#world">{t('Explore the game','Oyunu keşfet')}<ArrowRight size={19} aria-hidden="true"/></a></div>
     </div>
@@ -85,8 +81,18 @@ export default function Website(){
     </Reveal>
    </section>
 
+   <section id="requirements" className="requirements-section site-container" aria-labelledby="requirements-heading">
+    <Reveal className="requirements-heading"><h2 id="requirements-heading">{t('System requirements','Sistem gereksinimleri')}</h2><p>{t('Provisional hardware targets as development continues. Performance varies with your hardware and campaign size.','Geliştirme süreci için geçici donanım hedefleri. Performans, donanımına ve seferin büyüklüğüne göre değişir.')}</p></Reveal>
+    <div className="requirements-grid">
+     <Reveal as="article"><h3>{t('Minimum target','Asgari hedef')}</h3><dl><div><dt>{t('Processor','İşlemci')}</dt><dd>{t('64-bit, 4 cores','64 bit, 4 çekirdek')}</dd></div><div><dt>{t('Memory','Bellek')}</dt><dd>8 GB RAM</dd></div><div><dt>{t('Graphics','Grafikler')}</dt><dd>{t('Hardware-accelerated WebGL 2','Donanım hızlandırmalı WebGL 2')}</dd></div><div><dt>{t('Storage','Depolama')}</dt><dd>{t('5 GB available space','5 GB boş alan')}</dd></div></dl></Reveal>
+     <Reveal as="article"><h3>{t('Suggested setup','Önerilen donanım')}</h3><dl><div><dt>{t('Processor','İşlemci')}</dt><dd>{t('Modern 6-core CPU or Apple Silicon','Güncel 6 çekirdekli işlemci veya Apple Silicon')}</dd></div><div><dt>{t('Memory','Bellek')}</dt><dd>16 GB RAM</dd></div><div><dt>{t('Graphics','Grafikler')}</dt><dd>{t('4 GB GPU, or Apple Silicon integrated graphics','4 GB ekran kartı veya Apple Silicon entegre grafik')}</dd></div><div><dt>{t('Storage','Depolama')}</dt><dd>{t('SSD with 8 GB available space','8 GB boş alanlı SSD')}</dd></div></dl></Reveal>
+    </div>
+    <p className="requirements-platforms">Windows 10 / 11 (x64)<span>Linux (x86-64)</span><span>macOS 13+ (Intel / Apple Silicon)</span></p>
+    <p className="requirements-note">{t('Use a maintained Linux distribution and current graphics drivers. An internet connection is required to play. These targets are not a benchmark certification.','Desteklenen bir Linux dağıtımı ve güncel grafik sürücüleri kullan. Oynamak için internet bağlantısı gerekir. Bu hedefler bir performans sertifikası değildir.')} <a href="https://github.com/electron/electron#platform-support" target="_blank" rel="noopener noreferrer">{t('Platform compatibility','Platform uyumluluğu')}</a></p>
+   </section>
+
    <section id="developer" className="developer-section" aria-labelledby="developer-heading"><div className="site-container">
-    <div className="developer-layout"><Reveal className="developer-copy"><p className="developer-intro">{t('An independent project by','Bağımsız bir proje')}</p><h2 id="developer-heading">Zinurbek<br/>Masharipov</h2><a className="developer-handle" href="https://github.com/0xMasharipov">@0xMasharipov<ArrowUpRight size={16} aria-hidden="true"/></a><p>{t('Petunya Dominion is my game development and portfolio project. I’m building a world of island cities, trade and naval strategy, one update at a time.','Petunya Dominion, oyun geliştirme ve portfolyo projem. Ada şehirleri, ticaret ve deniz stratejisiyle dolu bir dünyayı, her güncellemeyle biraz daha büyütüyorum.')}</p><p>{t('The game is in active development. New systems, artwork and stories are taking shape, and you can be part of the journey.','Oyun aktif olarak geliştiriliyor. Yeni sistemler, görseller ve hikâyeler şekilleniyor; sen de bu yolculuğun bir parçası olabilirsin.')}</p><a className="text-link portfolio-link" href="https://masharipov.com" target="_blank" rel="noopener noreferrer">{t('Visit my portfolio','Portfolyomu ziyaret et')}<ArrowUpRight size={19} aria-hidden="true"/></a></Reveal>
+    <div className="developer-layout"><Reveal className="developer-copy"><h2 id="developer-heading">{t('DEVELOPMENT','GELİŞTİRME')}</h2><p className="developer-name">Zinurbek Masharipov</p><a className="developer-handle" href="https://github.com/0xMasharipov">@0xMasharipov<ArrowUpRight size={16} aria-hidden="true"/></a><p>{t('Petunya Dominion is my game development and portfolio project. I’m building a world of island cities, trade and naval strategy, one update at a time.','Petunya Dominion, oyun geliştirme ve portfolyo projem. Ada şehirleri, ticaret ve deniz stratejisiyle dolu bir dünyayı, her güncellemeyle biraz daha büyütüyorum.')}</p><p>{t('The game is in active development. New systems, artwork and stories are taking shape, and you can be part of the journey.','Oyun aktif olarak geliştiriliyor. Yeni sistemler, görseller ve hikâyeler şekilleniyor; sen de bu yolculuğun bir parçası olabilirsin.')}</p><a className="text-link portfolio-link" href="https://masharipov.com" target="_blank" rel="noopener noreferrer">{t('Visit my portfolio','Portfolyomu ziyaret et')}<ArrowUpRight size={19} aria-hidden="true"/></a></Reveal>
      <Reveal className="developer-art" as="figure"><img src="/assets/website/cinematic-v2/support-1280.webp" srcSet="/assets/website/cinematic-v2/support-768.webp 768w, /assets/website/cinematic-v2/support-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 55vw" width="1280" height="720" alt={t('A model frigate, compass and charts on a warmly lit shipbuilder’s workbench','Sıcak ışıklı bir gemi yapımcısının tezgâhında model fırkateyn, pusula ve haritalar')} loading="lazy"/></Reveal>
     </div>
     <Reveal><SupportDevelopment locale={locale}/></Reveal>

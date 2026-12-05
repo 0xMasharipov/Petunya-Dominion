@@ -1,5 +1,5 @@
 import {campaignLakes,lakeAt,lakeDistance} from '../../content/src/lakes.ts';
-import {mountainAt} from '../../content/src/mountains.ts';
+import {mountainImpassable} from '../../content/src/mountains.ts';
 import {BUILDINGS,UNITS} from '../../content/src/index.ts';
 import {isLand,MAP_WIDTH,type Point} from '../../content/src/maps.ts';
 import type {CampaignState,CompanyState} from './types.ts';
@@ -11,7 +11,7 @@ export function territoryOwner(s:CampaignState,p:Point):string|null {
  return null;
 }
 export function canTravel(s:CampaignState,u:CompanyState,p:Point) {
- if(!UNITS[u.kind]?.ship&&(mountainAt(s.config.map,p,2)||lakeAt(campaignLakes(s.config),p)))return false;
+ if(!UNITS[u.kind]?.ship&&(mountainImpassable(s.config.map,p,2)||lakeAt(campaignLakes(s.config),p)))return false;
  const owner=territoryOwner(s,p);if(!owner||owner===u.nationId)return true;
  const nation=s.nations[u.nationId],commercial=u.kind==='caravan'||!!UNITS[u.kind]?.cargo;
  if(nation.wars.includes(owner))return !commercial&&s.time>=1800;

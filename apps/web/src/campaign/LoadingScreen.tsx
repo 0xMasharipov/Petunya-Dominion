@@ -7,7 +7,7 @@ const backgrounds=['/assets/campaign-polish/v1/loading-harbor.webp','/assets/cam
 const tips=[
  ['Connect production to a warehouse with roads so goods can reach your town.','Ürünlerin kasabaya ulaşması için üretimi depoya yollarla bağlayın.'],
  ['A completed warehouse extends your building area by 32 tiles on its island.','Tamamlanmış bir depo, adasındaki inşa alanını 32 kare genişletir.'],
- ['Keep buildings eight tiles away from mountains. Place mines on the marked foothill seams.','Yapıları dağlardan sekiz kare uzakta tutun. Madenleri işaretli etek damarlarına yerleştirin.'],
+ ['Keep buildings eight tiles away from mountains, or climb the ramp and build on the plateau. Place mines on the marked foothill seams.','Yapıları dağlardan sekiz kare uzakta tutun ya da rampadan çıkıp platoya inşa edin. Madenleri işaretli etek damarlarına yerleştirin.'],
  ['Food, nearby services and class goods keep your citizens satisfied.','Yiyecek, yakındaki hizmetler ve sınıf malları halkınızı memnun eder.'],
  ['Use Q and E to rotate the camera. Scroll to inspect your town more closely.','Kamerayı Q ve E ile döndürün. Kasabayı yakından incelemek için kaydırın.'],
  ['Your recovery code restores your seat. Keep it somewhere private.','Kurtarma kodu koltuğunuzu geri getirir. Kodu gizli bir yerde saklayın.']

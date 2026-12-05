@@ -3,6 +3,7 @@ import {EXTRA_BUILDINGS,EXTRA_UNITS,extraModelPath} from './extraAssets.ts';
 import {workingHarbor} from './harborScene.ts';
 import {BUILDING_HEIGHTS} from './visualScale.ts';
 import {bazaarSquare} from './dominionScenes.ts';
+import {pirateAsset} from './pirateCrew.ts';
 import {reduceModelPolygons,type Quality} from './graphics.ts';
 import {festivalAsset,type CitizenKind} from './festivalAssets.ts';
 import {ANIMAL_BOUNDS,type AnimalKind} from './farmAnimals.ts';
@@ -82,6 +83,8 @@ export class ModelLibrary {
  async meshyPart(_kind:string):Promise<THREE.Group|null>{return null}
  async meshyUnit(kind:string){const url=(EXTRA_UNITS[kind]?extraModelPath(EXTRA_UNITS[kind]):undefined)??(releaseAssets.units as Record<string,string>)[kind],template=await this.meshyTemplate('meshy-unit:'+kind,url);if(!template)return null;return {model:cloneSkinned(template) as THREE.Group,animations:template.animations}}
  async festivalPart(id:string){const template=await this.meshyTemplate('festival-part:'+id,festivalAsset(id));return template?.clone(true)??null}
+ /** One of the generated island pirates, with its walking and drinking clips. */
+ async pirate(id:string){const template=await this.meshyTemplate('pirate:'+id,pirateAsset(id));return template?{model:cloneSkinned(template) as THREE.Group,animations:template.animations,id}:null}
  async citizen(kind:CitizenKind){const url=kind==='citizen_man'||kind==='citizen_woman'?releaseAssets.citizens[kind]:festivalAsset(kind+'-walking'),template=await this.meshyTemplate('citizen:'+kind,url);return template?{model:cloneSkinned(template) as THREE.Group,animations:template.animations,kind}:null}
  async animal(kind:AnimalKind){
   const key='animal_'+kind;let template=this.loaded.get(key);

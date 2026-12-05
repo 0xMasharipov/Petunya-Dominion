@@ -45,9 +45,15 @@ Website and project attribution:
   developer details and retain the project's third-party credits.
 - Present the game as actively in development. Keep discussion of unfinished
   systems respectful, constructive and appropriate to that stage.
+- Keep the website hero wordmark centered, without a main navigation bar. Use
+  DEVELOPMENT as the developer section heading and keep the developer name at
+  body-text scale.
+- Keep system requirements explicitly labelled as provisional hardware targets
+  until measured hardware acceptance establishes minimums.
 - The website uses one fixed maritime theme. Do not restore a light/dark switch.
 - Keep generated promotional illustrations distinct from actual gameplay
-  captures. Keep public project facts in /llms.txt and structured metadata in sync.
+  captures. Keep public project facts in /llms.txt, /agents.json, /requirements.json and
+  structured metadata in sync.
 - The support button is labelled Support development; retain its authorized
   destination https://www.buymeacoffee.com/0xmasharipov.
 

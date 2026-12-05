@@ -19,51 +19,95 @@
       "version": 3
     },
     {
+      "id": "crown_seas_wide",
+      "version": 1
+    },
+    {
       "id": "twin_empires",
       "version": 3
+    },
+    {
+      "id": "twin_empires_wide",
+      "version": 1
     },
     {
       "id": "shattered_coast",
       "version": 3
     },
     {
+      "id": "shattered_coast_wide",
+      "version": 1
+    },
+    {
       "id": "five_sails",
       "version": 3
+    },
+    {
+      "id": "five_sails_wide",
+      "version": 1
     },
     {
       "id": "emperors_cross",
       "version": 3
     },
     {
+      "id": "emperors_cross_wide",
+      "version": 1
+    },
+    {
       "id": "sunward_keys",
       "version": 3
+    },
+    {
+      "id": "sunward_keys_wide",
+      "version": 1
     },
     {
       "id": "stormbound",
       "version": 3
     },
     {
+      "id": "stormbound_wide",
+      "version": 1
+    },
+    {
       "id": "lagoon_ring",
       "version": 3
+    },
+    {
+      "id": "lagoon_ring_wide",
+      "version": 1
     },
     {
       "id": "windward_chain",
       "version": 3
     },
     {
+      "id": "windward_chain_wide",
+      "version": 1
+    },
+    {
       "id": "compass_rose",
       "version": 3
     },
     {
+      "id": "compass_rose_wide",
+      "version": 1
+    },
+    {
       "id": "long_reach",
       "version": 3
+    },
+    {
+      "id": "long_reach_wide",
+      "version": 1
     }
   ],
   "goods": 33,
   "buildings": 101,
   "technologies": 33,
   "units": 20,
-  "hash": "192df519cfe2d68b0cac04129bc2f2716c245f810d29adb09c3be2250fc1ab77",
+  "hash": "4f18d877bcfc285f1e555d5b792ac209987aebd19ef409b872fcda6753ea302c",
   "assets": [
     {
       "path": "/assets/campaign/harbor-style-v1.png",
@@ -1919,7 +1963,7 @@
     },
     {
       "path": "/assets/imported-meshy/v1/skull-island-fortress.glb",
-      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_Skull_Island_Fortress_20261129_texture.glb; measured 58065 triangles"
+      "provenance": "User-supplied Meshy GLB; source retained; offline geometry simplification and texture resizing; no new generation; source Meshy_AI_Skull_Island_Fortress_20261129_texture.glb; measured 149994 triangles"
     },
     {
       "path": "/assets/imported-meshy/v1/pirate-ship.glb",

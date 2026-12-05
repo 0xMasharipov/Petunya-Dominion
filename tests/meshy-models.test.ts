@@ -65,3 +65,12 @@ test('Meshy models share one cached load while returning distinct grounded footp
  const normalized=library.normalize(a,BUILDINGS.bank.size[0],BUILDINGS.bank.size[1]),bounds=new THREE.Box3().setFromObject(normalized),size=bounds.getSize(new THREE.Vector3());assert.ok(size.x<=BUILDINGS.bank.size[0]);assert.ok(size.z<=BUILDINGS.bank.size[1]);assert.ok(Math.abs(bounds.min.y)<1e-8);
  releaseModel(normalized);assert.equal(disposed,0);library.dispose();assert.equal(disposed,1);assert.equal(await library.meshyBuilding('warehouse'),null);
 });
+
+
+test('pirate crew ships self-contained textured rigs with both walking and drinking clips',async()=>{
+ const manifest=JSON.parse(await readFile('apps/web/public/assets/pirates/v1/manifest.json','utf8'));assert.equal(manifest.models.length,6);
+ for(const model of manifest.models){
+  const bytes=await readFile('apps/web/public'+model.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),model.sha256,model.id);assert.equal(bytes.length,model.bytes);
+  const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)).trim());assert.ok(gltf.skins.length>0);assert.deepEqual(gltf.animations.map((a:any)=>a.name).sort(),['drinking','walking']);assert.ok(gltf.buffers.every((b:any)=>!b.uri));assert.ok(gltf.images.every((i:any)=>i.bufferView!==undefined||i.uri?.startsWith('data:')));assert.ok(gltf.materials.some((m:any)=>m.pbrMetallicRoughness?.baseColorTexture));
+ }
+});

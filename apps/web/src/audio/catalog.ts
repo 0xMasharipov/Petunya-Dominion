@@ -109,7 +109,7 @@ const EVENT_SOUNDS:Record<string,AudioId>={
   port_founded:'ship_bell',expedition_returning:'ship_bell',route_started:'cargo',expedition_departed:'cargo',
   ship_sunk:'ship_sunk',expedition_lost:'ship_sunk',expedition_damaged:'thunder',incident_storm:'thunder',
   objective_open:'notify',incident_refugees:'notify',incident_guild:'notify',incident_resolved:'notify',storm_passed:'notify',thief_pardoned:'notify',spy_executed:'notify',
-  objective_completed:'objective',project_completed:'objective',expedition_completed:'objective',pirate_defeated:'objective',pirate_sunk:'objective',
+  objective_completed:'objective',achievement_summit:'objective',project_completed:'objective',expedition_completed:'objective',pirate_defeated:'objective',pirate_sunk:'objective',
   festival_started:'town_bell',thief_executed:'town_bell',project_stage:'build_complete',incident_festival:'town_bell',civic_relief:'town_bell',society_joined:'town_bell',specialization:'town_bell',unrest_calm:'town_bell',
   captain:'recruit',spy_departed:'spy',spy_succeeded:'spy',counterspy:'spy',sabotage:'sabotage',incited:'sabotage',
 };

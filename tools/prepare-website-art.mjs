@@ -12,7 +12,7 @@ const exists=async file=>{try{await access(file);return true}catch{return false}
 await mkdir(out+'/shots',{recursive:true});await mkdir(out+'/units',{recursive:true});await mkdir(out+'/goods',{recursive:true});
 // In-game captures are taken at twice the display size and reduced here, which smooths edges better than the renderer's own antialiasing.
 // Each capture is trimmed to its subject before it is reduced: [width %, height %, gravity].
-const SHOTS={harbor:[100,100,'center'],town:[100,100,'center'],mountain:[100,100,'center'],winter:[100,100,'center'],coast:[100,100,'center'],herd:[100,100,'center'],interface:[100,100,'center'],festival:[100,100,'center'],fortress:[100,100,'center'],military:[100,100,'center']};
+const SHOTS={harbor:[100,100,'center'],town:[100,100,'center'],mountain:[100,100,'center'],winter:[100,100,'center'],coast:[100,100,'center'],herd:[100,100,'center'],interface:[100,100,'center'],festival:[100,100,'center'],fortress:[100,100,'center'],military:[100,100,'center'],pirates:[100,100,'center'],plateau:[100,100,'center'],nations:[100,100,'center']};
 for(const [id,[cw,ch,gravity]] of Object.entries(SHOTS)){const source=path.join(captures,id+'.png');if(!await exists(source)){console.log(`missing capture: ${id}`);continue}
  for(const [width,quality] of [[1920,84],[960,82],[480,78]])magick(source,'-gravity',gravity,'-crop',`${cw}%x${ch}%+0+0`,'+repage','-filter','Lanczos','-resize',`${width}x`,'-unsharp','0x0.6+0.5+0','-quality',String(quality),'-define','webp:method=6',`${out}/shots/${id}-${width}.webp`)}
 // Game artwork reused as it ships.
