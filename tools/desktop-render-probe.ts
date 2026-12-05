@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 0xMasharipov
 import * as THREE from 'three';
 import {ModelLibrary} from '../apps/web/src/campaign/models.ts';
-import modelProbeIds from '../apps/desktop/src/model-probe-catalog.json';
+import modelProbeIds from '../apps/desktop/src/model-probe-catalog.json' with {type:'json'};
 
 /** Exercise the actual model loader, embedded image decoding and GPU upload under desktop CSP. */
 export async function verifyModelTextures(quality:'high'|'low'='high'){
