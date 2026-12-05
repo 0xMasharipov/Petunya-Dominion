@@ -1,0 +1,404 @@
+{
+  "version": 4,
+  "provider": "Petunya Dominion development client / Three.js",
+  "kind": "Actual in-engine screenshots; staged town and cinematic cameras",
+  "aiRetouched": false,
+  "source": "Actual development client; staged, non-overlapping town and cinematic camera/exposure",
+  "map": "crown_seas_wide",
+  "viewport": {
+    "width": 2560,
+    "height": 1440
+  },
+  "homes": 84,
+  "captureTool": "tools/capture-website-scenes.mjs",
+  "sceneTool": "tools/website-scene.ts",
+  "captures": [
+    {
+      "id": "town",
+      "camera": {
+        "x": 546,
+        "y": 1085,
+        "zoom": 33,
+        "angle": 2.57610597594363,
+        "tilt": 0.54,
+        "focusHeight": 2
+      },
+      "drawCalls": 1826,
+      "triangles": 6620612,
+      "geometryBytes": 92993978,
+      "textureRGBABytesEstimate": 1328043349,
+      "jsHeapBytes": 292204852,
+      "renderer": "WebKit WebGL",
+      "pirates": 6,
+      "pirateRoutes": {
+        "sampledCells": 2641,
+        "safeCells": 25,
+        "shoreConnectedCells": 23,
+        "routes": 6
+      },
+      "buildings": 697
+    },
+    {
+      "id": "harbor",
+      "camera": {
+        "x": 561,
+        "y": 1040,
+        "zoom": 27,
+        "angle": 2.607521902479528,
+        "tilt": 0.5,
+        "focusHeight": 2
+      },
+      "drawCalls": 2370,
+      "triangles": 7937955,
+      "geometryBytes": 92993978,
+      "textureRGBABytesEstimate": 1328043349,
+      "jsHeapBytes": 283704690,
+      "renderer": "WebKit WebGL",
+      "pirates": 6,
+      "pirateRoutes": {
+        "sampledCells": 2641,
+        "safeCells": 25,
+        "shoreConnectedCells": 23,
+        "routes": 6
+      },
+      "buildings": 697
+    },
+    {
+      "id": "festival",
+      "camera": {
+        "x": 562,
+        "y": 1085,
+        "zoom": 11,
+        "angle": 2.324778563656447,
+        "tilt": 0.54,
+        "focusHeight": 0.8
+      },
+      "drawCalls": 1192,
+      "triangles": 5357910,
+      "geometryBytes": 92993978,
+      "textureRGBABytesEstimate": 1328043349,
+      "jsHeapBytes": 284205398,
+      "renderer": "WebKit WebGL",
+      "pirates": 6,
+      "pirateRoutes": {
+        "sampledCells": 2641,
+        "safeCells": 25,
+        "shoreConnectedCells": 23,
+        "routes": 6
+      },
+      "buildings": 697
+    },
+    {
+      "id": "fortress",
+      "camera": {
+        "x": 1152,
+        "y": 833,
+        "zoom": 30,
+        "angle": 0.2,
+        "tilt": 0.6,
+        "focusHeight": 6
+      },
+      "drawCalls": 310,
+      "triangles": 1567246,
+      "geometryBytes": 93088442,
+      "textureRGBABytesEstimate": 1328043349,
+      "jsHeapBytes": 288654205,
+      "renderer": "WebKit WebGL",
+      "pirates": 6,
+      "pirateRoutes": {
+        "sampledCells": 2641,
+        "safeCells": 25,
+        "shoreConnectedCells": 23,
+        "routes": 6
+      },
+      "buildings": 697
+    },
+    {
+      "id": "pirates",
+      "camera": {
+        "x": 1149,
+        "y": 841,
+        "zoom": 8,
+        "angle": 0.2,
+        "tilt": 0.55,
+        "focusHeight": 1.5
+      },
+      "drawCalls": 251,
+      "triangles": 1601604,
+      "geometryBytes": 93088442,
+      "textureRGBABytesEstimate": 1328043349,
+      "jsHeapBytes": 303670462,
+      "renderer": "WebKit WebGL",
+      "pirates": 6,
+      "pirateRoutes": {
+        "sampledCells": 2641,
+        "safeCells": 25,
+        "shoreConnectedCells": 23,
+        "routes": 6
+      },
+      "buildings": 697
+    },
+    {
+      "id": "winter",
+      "camera": {
+        "x": 542,
+        "y": 1085,
+        "zoom": 34,
+        "angle": 2.607521902479528,
+        "tilt": 0.6,
+        "focusHeight": 2
+      },
+      "drawCalls": 1683,
+      "triangles": 6453495,
+      "geometryBytes": 92993978,
+      "textureRGBABytesEstimate": 1328043349,
+      "jsHeapBytes": 287978098,
+      "renderer": "WebKit WebGL",
+      "pirates": 6,
+      "pirateRoutes": {
+        "sampledCells": 2641,
+        "safeCells": 25,
+        "shoreConnectedCells": 23,
+        "routes": 6
+      },
+      "buildings": 697
+    },
+    {
+      "id": "coast",
+      "camera": {
+        "x": 556,
+        "y": 1040,
+        "zoom": 66,
+        "angle": 2.796017461694916,
+        "tilt": 0.45,
+        "focusHeight": 4
+      },
+      "drawCalls": 2938,
+      "triangles": 9253491,
+      "geometryBytes": 92993978,
+      "textureRGBABytesEstimate": 1328043349,
+      "jsHeapBytes": 287809356,
+      "renderer": "WebKit WebGL",
+      "pirates": 6,
+      "pirateRoutes": {
+        "sampledCells": 2641,
+        "safeCells": 25,
+        "shoreConnectedCells": 23,
+        "routes": 6
+      },
+      "buildings": 697
+    }
+  ],
+  "assets": [
+    {
+      "id": "town-480",
+      "capture": "town",
+      "path": "/assets/website/captures-v4/town-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 55010,
+      "sha256": "7938d75ba223b18e4b857d65347c005222896d024b391f6379fbd9fe9cc90811",
+      "sourceSha256": "785e9ca932bc16c11de7f55511828b1fc4f049cd39ec9145eb243cf2c490179a"
+    },
+    {
+      "id": "town-960",
+      "capture": "town",
+      "path": "/assets/website/captures-v4/town-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 199694,
+      "sha256": "be7c395c820efaabee8d8f53d3c54f1b1a915f761fc523644111822d4669f5dd",
+      "sourceSha256": "785e9ca932bc16c11de7f55511828b1fc4f049cd39ec9145eb243cf2c490179a"
+    },
+    {
+      "id": "town-1920",
+      "capture": "town",
+      "path": "/assets/website/captures-v4/town-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 678026,
+      "sha256": "bbc445c5db16bba1896fcc41d5c6b12ce4c5cfd3ecaeb98cd37bffb806cf2430",
+      "sourceSha256": "785e9ca932bc16c11de7f55511828b1fc4f049cd39ec9145eb243cf2c490179a"
+    },
+    {
+      "id": "harbor-480",
+      "capture": "harbor",
+      "path": "/assets/website/captures-v4/harbor-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 41640,
+      "sha256": "65f0248447a5a1d64915d5ac54776c08865c0c8763bbbd78103ba9b8eca9c817",
+      "sourceSha256": "239aa632c204e1ef19e59ce5d04361ae099189770afaefd02a763be6151bc707"
+    },
+    {
+      "id": "harbor-960",
+      "capture": "harbor",
+      "path": "/assets/website/captures-v4/harbor-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 143490,
+      "sha256": "81150171a8ff6fb381a95183ee37c282df3d5c861370ef8105095beeca310349",
+      "sourceSha256": "239aa632c204e1ef19e59ce5d04361ae099189770afaefd02a763be6151bc707"
+    },
+    {
+      "id": "harbor-1920",
+      "capture": "harbor",
+      "path": "/assets/website/captures-v4/harbor-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 459126,
+      "sha256": "675ce84c4fd3b2053880c7e91f1196831a357bcead616be077c2afdcedb9197e",
+      "sourceSha256": "239aa632c204e1ef19e59ce5d04361ae099189770afaefd02a763be6151bc707"
+    },
+    {
+      "id": "festival-480",
+      "capture": "festival",
+      "path": "/assets/website/captures-v4/festival-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 52882,
+      "sha256": "b02c49b0f752ae89967bdca66fd6366f95e4c36c7c0bd3bf8e95f490f6f98588",
+      "sourceSha256": "115a95e5b059e3f850a38b82519caa4a6ef8895a9e9fa1f4a429c3ea2a7619a6"
+    },
+    {
+      "id": "festival-960",
+      "capture": "festival",
+      "path": "/assets/website/captures-v4/festival-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 184090,
+      "sha256": "e057498141f0cb35715b28144522cc910e2a3b0c5b79d879c763bbdc50b90914",
+      "sourceSha256": "115a95e5b059e3f850a38b82519caa4a6ef8895a9e9fa1f4a429c3ea2a7619a6"
+    },
+    {
+      "id": "festival-1920",
+      "capture": "festival",
+      "path": "/assets/website/captures-v4/festival-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 608124,
+      "sha256": "6d15a02dae988f6c08dd5ad95b27f2d6ee86e3e0aaab7a4150d8d18f1afc9cd7",
+      "sourceSha256": "115a95e5b059e3f850a38b82519caa4a6ef8895a9e9fa1f4a429c3ea2a7619a6"
+    },
+    {
+      "id": "fortress-480",
+      "capture": "fortress",
+      "path": "/assets/website/captures-v4/fortress-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 31688,
+      "sha256": "0cf097a54451b550ccb7a625f589dd8a9aed07d13e59ade77d106319063784e6",
+      "sourceSha256": "f397bbba3a77cbe8752ff61241704a7c2c5bb2e5d9bdcf7d696856f046cc8d4b"
+    },
+    {
+      "id": "fortress-960",
+      "capture": "fortress",
+      "path": "/assets/website/captures-v4/fortress-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 90616,
+      "sha256": "5bdddf416e2debc07da39a9e83dad7b31643cf23c9482aa3b61728362d19438a",
+      "sourceSha256": "f397bbba3a77cbe8752ff61241704a7c2c5bb2e5d9bdcf7d696856f046cc8d4b"
+    },
+    {
+      "id": "fortress-1920",
+      "capture": "fortress",
+      "path": "/assets/website/captures-v4/fortress-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 248712,
+      "sha256": "da5b11903ec2f3739ac8e2ace26c9255def9eef5b5f37f9eb519ee6c9aaec9e8",
+      "sourceSha256": "f397bbba3a77cbe8752ff61241704a7c2c5bb2e5d9bdcf7d696856f046cc8d4b"
+    },
+    {
+      "id": "pirates-480",
+      "capture": "pirates",
+      "path": "/assets/website/captures-v4/pirates-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 30442,
+      "sha256": "e5dca278b197e4776dea5ca0d33a875b70efef9b1134ebece2ee3acbf236c455",
+      "sourceSha256": "282667797ee4c27bdfc1a5cd224c1ced08425cfb80be5143a4f8ae0dd9a0d236"
+    },
+    {
+      "id": "pirates-960",
+      "capture": "pirates",
+      "path": "/assets/website/captures-v4/pirates-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 82372,
+      "sha256": "0d02a27b6d84c8c2bef75e172c22ea701ee805a2ae2ae8e834bfb35a1b0866ea",
+      "sourceSha256": "282667797ee4c27bdfc1a5cd224c1ced08425cfb80be5143a4f8ae0dd9a0d236"
+    },
+    {
+      "id": "pirates-1920",
+      "capture": "pirates",
+      "path": "/assets/website/captures-v4/pirates-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 206136,
+      "sha256": "248920384a500722c53abbfb236bff9b4336ba77657f6d29dcf26522316606bb",
+      "sourceSha256": "282667797ee4c27bdfc1a5cd224c1ced08425cfb80be5143a4f8ae0dd9a0d236"
+    },
+    {
+      "id": "winter-480",
+      "capture": "winter",
+      "path": "/assets/website/captures-v4/winter-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 46646,
+      "sha256": "c5d2e550c8627180074913af681718c76064557a8996b22efe44b1884a204238",
+      "sourceSha256": "7bd6ae5cc0c6180903d9fac61474c9c992a24e0fe06f6f4fc0abf7e942013c5f"
+    },
+    {
+      "id": "winter-960",
+      "capture": "winter",
+      "path": "/assets/website/captures-v4/winter-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 147232,
+      "sha256": "adde199b5b7054866ef45a1d2065c7b04358c0634b15f45053dc4933b7811cce",
+      "sourceSha256": "7bd6ae5cc0c6180903d9fac61474c9c992a24e0fe06f6f4fc0abf7e942013c5f"
+    },
+    {
+      "id": "winter-1920",
+      "capture": "winter",
+      "path": "/assets/website/captures-v4/winter-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 449798,
+      "sha256": "e0e43fec519f204b0db59f93775064002c5323e4b51049694e0587833582134d",
+      "sourceSha256": "7bd6ae5cc0c6180903d9fac61474c9c992a24e0fe06f6f4fc0abf7e942013c5f"
+    },
+    {
+      "id": "coast-480",
+      "capture": "coast",
+      "path": "/assets/website/captures-v4/coast-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 39118,
+      "sha256": "4397b4739093d676c9789c5d6383539dd05b30ff0f56ca0898fc3d4bb1733ae0",
+      "sourceSha256": "3b4fcac4cf80d7687f2f680573b2b8d08cecb6eff7d1d434848c23782b595be2"
+    },
+    {
+      "id": "coast-960",
+      "capture": "coast",
+      "path": "/assets/website/captures-v4/coast-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 138166,
+      "sha256": "8055377e40cbc0666270189916c7d4b40457e23f34df1df338eb95f41db6e203",
+      "sourceSha256": "3b4fcac4cf80d7687f2f680573b2b8d08cecb6eff7d1d434848c23782b595be2"
+    },
+    {
+      "id": "coast-1920",
+      "capture": "coast",
+      "path": "/assets/website/captures-v4/coast-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 485362,
+      "sha256": "e02a1daba690f25322d5ba4acebb1980e8dbec1e54cf47183eaf302250d6bba9",
+      "sourceSha256": "3b4fcac4cf80d7687f2f680573b2b8d08cecb6eff7d1d434848c23782b595be2"
+    }
+  ]
+}

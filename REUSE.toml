@@ -2,7 +2,7 @@ version = 1
 
 # SPDX records describe the applicable file families, not an ownership adjudication.
 [[annotations]]
-path = ["apps/**/*.ts", "apps/**/*.tsx", "apps/**/*.css", "apps/**/*.mjs", "apps/**/*.cjs", "apps/**/*.html", "apps/*/package.json", "packages/**/*.ts", "packages/*/package.json", "tools/**", "tests/**", ".github/**", "docs/*.rst", "README.rst", "NOTICE", "INTELLECTUAL-PROPERTY.rst", "AGENTS.md", "package.json", "REUSE.toml", "packaging/**/*.json", "packaging/**/*.nsh", "packaging/**/*.rst"]
+path = ["apps/**/*.ts", "apps/**/*.tsx", "apps/**/*.css", "apps/**/*.mjs", "apps/**/*.cjs", "apps/**/*.html", "apps/*/package.json", "packages/**/*.ts", "packages/*/package.json", "tools/**", "tests/**", ".github/**", "docs/*.rst", "docs/architecture.dot", "docs/images/architecture.svg", "README.rst", "NOTICE", "INTELLECTUAL-PROPERTY.rst", "package.json", "REUSE.toml", "packaging/**/*.json", "packaging/**/*.nsh", "packaging/**/*.rst"]
 SPDX-FileCopyrightText = "2026 0xMasharipov and the respective contributors"
 SPDX-License-Identifier = "LicenseRef-Petunya-Proprietary-1.0"
 

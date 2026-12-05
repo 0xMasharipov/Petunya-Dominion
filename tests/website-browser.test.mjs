@@ -44,9 +44,11 @@ test('cinematic storefront supports downloads, developer attribution, a single t
  assert.doesNotMatch(await page.locator('body').innerText(),/Buy me a coffee|—|–/);
  await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:'artifacts/website/desktop.png',fullPage:true});
  await page.locator('#developer').screenshot({path:'artifacts/website/developer.png'});
+ await page.locator('#requirements').screenshot({path:'artifacts/website/requirements.png'});
  await page.locator('#support').screenshot({path:'artifacts/website/support.png'});
  for(const width of [1920,1280,900,768,700,390,320]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No overflow at '+width);assert.ok(await page.locator('h1').evaluate(node=>node.getBoundingClientRect().height<=parseFloat(getComputedStyle(node).lineHeight)*2.1),'Hero title fits two lines at '+width)}
  await page.setViewportSize({width:390,height:844});await picker.scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:'artifacts/website/mobile-military.png'});await page.screenshot({path:'artifacts/website/mobile.png',fullPage:true});
+ await page.locator('#requirements').screenshot({path:'artifacts/website/requirements-mobile.png'});
  await page.getByRole('button',{name:'Switch to Turkish'}).click();await page.getByRole('link',{name:'.dmg indir',exact:true}).waitFor();assert.equal(await page.evaluate(()=>document.documentElement.lang),'tr');await picker.getByRole('button',{name:'Sahra topu bataryası',exact:true}).click();await picker.getByRole('heading',{name:'Sahra topu bataryası',exact:true}).waitFor();
  assert.equal(await page.getByRole('link',{name:'Geliştirmeye destek ol',exact:true}).count(),2);
  await page.setViewportSize({width:320,height:740});await page.locator('#support').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.locator('#support').screenshot({path:'artifacts/website/support-mobile-tr.png'});await page.locator('.site-tools').screenshot({path:'artifacts/website/support-header-mobile-tr.png'});
@@ -57,9 +59,22 @@ test('cinematic storefront supports downloads, developer attribution, a single t
 });
 
 test('website screenshots, military portraits and the existing generated Mac medallion retain source hashes',async()=>{
- const {createHash}=await import('node:crypto'),manifest=JSON.parse(await readFile('apps/web/public/assets/website/manifest.json','utf8'));assert.equal(manifest.newGeneration,false);assert.equal(manifest.assets.length,(SCREENSHOTS.length+1)*3+3+UNIT_PORTRAITS.length);
+ const {createHash}=await import('node:crypto'),manifest=JSON.parse(await readFile('apps/web/public/assets/website/manifest.json','utf8'));assert.equal(manifest.newGeneration,false);assert.ok(manifest.assets.length>=3+UNIT_PORTRAITS.length);
  for(const record of manifest.assets){const bytes=await readFile('apps/web/public'+record.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),record.sha256);assert.equal(bytes.length,record.bytes);assert.match(record.sourceSha256,/^[a-f0-9]{64}$/);assert.ok(record.source)}
  assert.ok(manifest.assets.some(a=>a.id==='platform-macos'));assert.ok(manifest.assets.some(a=>a.id==='festival-1920'));assert.ok(manifest.assets.some(a=>a.id==='unit-siege_battery'));
+});
+
+test('new gameplay gallery contains verified client captures and never generated imagery',async()=>{
+ const {createHash}=await import('node:crypto'),manifest=JSON.parse(await readFile('apps/web/public/assets/website/captures-v4/manifest.json','utf8'));
+ assert.equal(manifest.aiRetouched,false);assert.match(manifest.kind,/Actual in-engine screenshots/);assert.ok(manifest.homes>=60);assert.equal(manifest.assets.length,SCREENSHOTS.length*3);
+ for(const shot of SCREENSHOTS){const capture=manifest.captures.find(c=>c.id===shot.id);assert.ok(capture);assert.equal(capture.pirates,6);assert.equal(capture.pirateRoutes.routes,6);for(const width of [480,960,1920]){const record=manifest.assets.find(a=>a.id===shot.id+'-'+width);assert.ok(record);const bytes=await readFile('apps/web/public'+record.path);assert.equal(bytes.length,record.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),record.sha256);assert.match(record.sourceSha256,/^[a-f0-9]{64}$/)}}
+});
+
+test('requirements artwork keeps provider hashes and published hardware guidance is qualified',async()=>{
+ const {createHash}=await import('node:crypto'),manifest=JSON.parse(await readFile('apps/web/public/assets/website/requirements-v1/manifest.json','utf8')),requirements=JSON.parse(await readFile('apps/web/public/requirements.json','utf8'));
+ assert.equal(manifest.provider,'OpenAI built-in image generation');assert.match(manifest.kind,/not gameplay screenshots/);assert.equal(manifest.assets.length,4);
+ for(const record of manifest.assets){const bytes=await readFile('apps/web/public'+record.path);assert.equal(bytes.length,record.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),record.sha256);assert.match(record.generationInputSha256,/^[a-f0-9]{64}$/)}
+ assert.equal(requirements.hardwareBenchmarksComplete,false);assert.match(requirements.suggestedSetup.cpu,/4-core/);assert.ok(requirements.notes.some(n=>n.includes('not verified minimums')));
 });
 
 

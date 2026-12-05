@@ -10,15 +10,22 @@
   "minimumTarget": {
     "cpu": "64-bit, 4 cores",
     "memoryGB": 8,
-    "graphics": "Hardware-accelerated WebGL 2",
+    "graphics": "Hardware-accelerated WebGL 2; 2 GB available graphics memory (dedicated or shared)",
     "availableStorageGB": 5
   },
   "suggestedSetup": {
-    "cpu": "Modern 6-core CPU or Apple Silicon",
+    "cpu": "Modern 4-core CPU or Apple Silicon",
     "memoryGB": 16,
-    "graphics": "4 GB GPU or Apple Silicon integrated graphics",
+    "graphics": "Hardware-accelerated WebGL 2; 4 GB graphics memory or Apple Silicon unified memory",
     "availableSSDStorageGB": 8
   },
   "internetRequired": true,
-  "hardwareBenchmarksComplete": false
+  "hardwareBenchmarksComplete": false,
+  "notes": [
+    "Provisional targets, not verified minimums or a frame-rate guarantee.",
+    "Large campaigns and cities require more headroom.",
+    "Current capture verification used software WebGL; it cannot establish hardware GPU performance.",
+    "Storage includes room for extraction and updates.",
+    "Apple Silicon shares system memory with graphics."
+  ]
 }

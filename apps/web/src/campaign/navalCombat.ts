@@ -3,6 +3,7 @@ import type {Shot} from '../../../../packages/simulation/src/world-types.ts';
 import type {Point} from '../../../../packages/content/src/maps.ts';
 import {SEA_LEVEL} from './environment.ts';
 import {pirateGunSites,PIRATE_GUNS} from '../../../../packages/simulation/src/world-types.ts';
+import {constructionMaterial,surfaceUVs} from './materials.ts';
 /** The supplied pirate ship lies along its X axis with the bowsprit at -X; units sail towards +Z. */
 export const PIRATE_SHIP_LENGTH=10.5;
 export function fitImportedPirateShip(model:THREE.Group){
@@ -59,10 +60,12 @@ export class ShotEffects {
  get active(){return this.effects.length}
 }
 function emplacement(){
- const group=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:'#8d8676',roughness:1,flatShading:true}),iron=new THREE.MeshStandardMaterial({color:'#2f3234',roughness:.6,metalness:.5}),wood=new THREE.MeshStandardMaterial({color:'#6b5137',roughness:1});
- const part=(geometry:THREE.BufferGeometry,material:THREE.Material,x:number,y:number,z:number)=>{const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);return mesh};
+ const group=new THREE.Group(),stone=constructionMaterial('#8d8676','stone'),iron=new THREE.MeshStandardMaterial({color:'#2f3234',roughness:.6,metalness:.5}),wood=constructionMaterial('#6b5137','timber');
+ const part=(geometry:THREE.BufferGeometry,material:THREE.Material,x:number,y:number,z:number)=>{const surface=geometry.index?geometry.toNonIndexed():geometry;if(surface!==geometry)geometry.dispose();const mesh=new THREE.Mesh(surfaceUVs(surface),material);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);return mesh};
  // A stone bastion with a parapet, and a naval gun on a wooden carriage pointing out to sea along +Z.
- part(new THREE.CylinderGeometry(1.9,2.3,1.5,10),stone,0,.75,0);
+ // Continue the masonry below the waterline: terrain under the supplied island
+ // differs from the visible GLB rim, so a shallow plinth could float above the sea.
+ part(new THREE.CylinderGeometry(1.9,3.2,13.5,10),stone,0,-5.25,0).name='bastion-foundation';
  for(let i=0;i<7;i++){const a=(i-3)*.42;part(new THREE.BoxGeometry(.6,.55,.5),stone,Math.sin(a)*1.7,1.75,Math.cos(a)*1.7).rotation.y=a}
  part(new THREE.BoxGeometry(.9,.4,1.5),wood,0,1.72,.1);for(const x of [-.5,.5])for(const z of [-.35,.55]){const wheel=part(new THREE.CylinderGeometry(.28,.28,.14,10),wood,x,1.72,z);wheel.rotation.z=Math.PI/2}
  const barrel=part(new THREE.CylinderGeometry(.19,.27,2.3,10),iron,0,2.12,.75);barrel.rotation.x=Math.PI/2-.14;barrel.name='barrel';

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "created": "2026-12-05",
+  "provider": "OpenAI built-in image generation",
+  "kind": "Generated requirements illustrations, not gameplay screenshots",
+  "privateSources": true,
+  "rights": "Provider provenance retained; output is not independent proof of human authorship or exclusive rights.",
+  "assets": [
+    {
+      "id": "workstation-1600",
+      "path": "/assets/website/requirements-v1/workstation-1600.webp",
+      "width": 1600,
+      "height": 667,
+      "bytes": 130326,
+      "sha256": "4d88a1c20f458e3ab26c0c5b51550b780f6f3095f81ad6b8cdd92271f53628a7",
+      "sourceSha256": "9a772489aaf2d3ddd4a0ef9968e78823d08ed2aaed41cbac2de72d339af3ae51",
+      "generationInputSha256": "699be7fac509b8ba9c8c7795d0b23812649ce2149b1c92cb1faf5fdc7e2c36b0",
+      "alphaPreserved": false
+    },
+    {
+      "id": "workstation-800",
+      "path": "/assets/website/requirements-v1/workstation-800.webp",
+      "width": 800,
+      "height": 333,
+      "bytes": 36996,
+      "sha256": "ff7b7291480677f46b2f98d128c222fe6a4ebbd96f69186026e0ec48bfec5934",
+      "sourceSha256": "9a772489aaf2d3ddd4a0ef9968e78823d08ed2aaed41cbac2de72d339af3ae51",
+      "generationInputSha256": "699be7fac509b8ba9c8c7795d0b23812649ce2149b1c92cb1faf5fdc7e2c36b0",
+      "alphaPreserved": false
+    },
+    {
+      "id": "hardware-640",
+      "path": "/assets/website/requirements-v1/hardware-640.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 72384,
+      "sha256": "c81c2cf44e3f4d097f3b50e9138d5356ca3ff416088249d10de589a4fbee6077",
+      "sourceSha256": "bac428399a6b8db25b4b2af4ee006729953269bf3f34a1b6a5b3537a2a3e8699",
+      "generationInputSha256": "cd27a6edf54451f91a5f1b69355885134c0705355ceeae646cb719f847311316",
+      "alphaPreserved": true
+    },
+    {
+      "id": "hardware-320",
+      "path": "/assets/website/requirements-v1/hardware-320.webp",
+      "width": 320,
+      "height": 213,
+      "bytes": 24590,
+      "sha256": "d903fae05eb5f3a07427138c9121cabdacb95dec159676c5b93ca36dc26625b8",
+      "sourceSha256": "bac428399a6b8db25b4b2af4ee006729953269bf3f34a1b6a5b3537a2a3e8699",
+      "generationInputSha256": "cd27a6edf54451f91a5f1b69355885134c0705355ceeae646cb719f847311316",
+      "alphaPreserved": true
+    }
+  ]
+}

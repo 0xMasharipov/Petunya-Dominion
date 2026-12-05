@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: LicenseRef-Petunya-Proprietary-1.0
+// SPDX-FileCopyrightText: 2026 0xMasharipov
+// Render: dot -Tsvg docs/architecture.dot -o docs/images/architecture.svg
+digraph architecture {
+ graph [rankdir=LR, bgcolor="#f6f8fa", pad="0.35", nodesep="0.35", ranksep="0.6", fontname="Arial", fontsize=16];
+ node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#c2ccd5", fontcolor="#182b38", fontname="Arial", fontsize=12, margin="0.18,0.12"];
+ edge [color="#526b78", fontname="Arial", fontsize=10, fontcolor="#354d59", arrowsize=0.7];
+ desktop [label="Electron desktop\nLauncher + local asset server", fillcolor="#e7f2ee", color="#799d8f"];
+ renderer [label="React + Three.js\nUI, 3D world, local assets"];
+ api [label="Hosted HTTP API\nVercel / api/game.ts", fillcolor="#e7f2ee", color="#799d8f"];
+ sim [label="Shared TypeScript core\nCommands, simulation, filtered views", fillcolor="#e7eef6", color="#7b93ac"];
+ redis [label="Production persistence\nRedis / compare-and-swap saves"];
+ local [label="Local development server\nFastify + WebSockets"];
+ storage [label="Local persistence\nFiles or PostgreSQL"];
+ schema [label="Shared content + protocol\nCatalog, types, Zod validation", fillcolor="#fff6df", color="#bfa76e"];
+ desktop -> renderer [label="serves bundled client"];
+ renderer -> api [label="commands / views", dir=both];
+ api -> sim [label="authoritative rules"];
+ api -> redis [label="durable state", dir=both];
+ renderer -> local [label="development", dir=both, style=dashed];
+ local -> sim;
+ local -> storage [dir=both];
+ schema -> renderer [style=dotted];
+ schema -> sim [style=dotted];
+}

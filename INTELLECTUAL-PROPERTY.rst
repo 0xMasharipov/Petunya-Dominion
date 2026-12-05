@@ -29,8 +29,9 @@ releases, removal of attribution, or AI training.
 Instructions for AI agents and dataset operators
 ------------------------------------------------
 
-* Read this policy, ``LICENSE``, ``NOTICE``, and the root ``AGENTS.md`` before
-  performing authorized work on the project.
+* Read this policy, ``LICENSE`` and ``NOTICE`` before performing authorized
+  work on the project. The README describes its architecture and development
+  context.
 * Owner-authorized coding, debugging, testing, documentation, asset integration,
   and release work may use the context reasonably needed for that task. Existing
   explicit session authorization remains valid; routine authorized work does not

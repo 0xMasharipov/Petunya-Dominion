@@ -31,10 +31,6 @@ backups/
 /release/
 /apps/web/dist-website/
 
-# Public AI-use instructions requested as part of the project policy.
-!/AGENTS.md
-!/CLAUDE.md
-
 # Website generation briefs remain private; prepared runtime art is tracked.
 /tools/generate-website-art.mjs
 

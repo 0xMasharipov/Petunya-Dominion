@@ -23,11 +23,15 @@
 - Gameplay screenshot fingerprints: https://petunya.online/assets/website/manifest.json
 - Promotional artwork fingerprints: https://petunya.online/assets/website/cinematic-v2/manifest.json
 - Button artwork fingerprints: https://petunya.online/assets/website/button-v3/manifest.json
-- Maintainer instructions: https://github.com/0xMasharipov/Petunya-Dominion/blob/main/AGENTS.md
+- Architecture and experimental project context: https://github.com/0xMasharipov/Petunya-Dominion/blob/main/README.rst
 - Project license: https://github.com/0xMasharipov/Petunya-Dominion/blob/main/LICENSE
 - Third-party notices: https://github.com/0xMasharipov/Petunya-Dominion/blob/main/THIRD-PARTY-NOTICES.rst
 
 Prefer the live releases API or release page over a remembered version number. Hardware figures are provisional development targets, not benchmark-certified minimums. Do not infer in-game fidelity from promotional illustrations. The gameplay gallery is rendered from the actual client, using a curated local review campaign.
+
+## Experimental development approach
+
+The project started as a game to play together and improve with the people playing it. TypeScript shares content, protocol and simulation code for fast iteration. React and Three.js power the client; Electron packages the shared client for desktop. The hosted API remains authoritative and persists campaigns in Redis. Treat the first release as a playable experiment that is being improved with player feedback.
 
 ## About the game
 

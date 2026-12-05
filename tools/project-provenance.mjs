@@ -12,7 +12,7 @@ export function fileLicense(path){
  if(/^apps\/web\/public\/assets\/campaign\/models\/.*\.(gltf|bin|fbx|png)$/.test(path))return 'CC0-1.0';
  if(/^apps\/web\/src\/campaign\/assets\/(modular-pieces|nature-meshes)\.json$/.test(path))return 'CC0-1.0 AND '+licenseId;
  if(path.startsWith('docs/licenses/')||path.startsWith('LICENSES/'))return 'NOASSERTION';
- if(/\.(ts|tsx|js|mjs|cjs|css|py|html|rst|nsh|toml)$/.test(path)||/^\.github\/.*\.ya?ml$/.test(path)||['LICENSE','NOTICE','INTELLECTUAL-PROPERTY.rst','AGENTS.md','package.json'].includes(path)||/^((apps|packages)\/[^/]+\/package\.json)$/.test(path))return licenseId;
+ if(['docs/architecture.dot','docs/images/architecture.svg'].includes(path)||/\.(ts|tsx|js|mjs|cjs|css|py|html|rst|nsh|toml)$/.test(path)||/^\.github\/.*\.ya?ml$/.test(path)||['LICENSE','NOTICE','INTELLECTUAL-PROPERTY.rst','package.json'].includes(path)||/^((apps|packages)\/[^/]+\/package\.json)$/.test(path))return licenseId;
  return 'NOASSERTION';
 }
 async function hashBlob(cwd,entry){return new Promise((done,reject)=>{const sha256=createHash('sha256'),sha1=createHash('sha1');let bytes=0;const child=spawn('git',['cat-file','blob',entry.object],{cwd,stdio:['ignore','pipe','pipe']});let error='';child.stdout.on('data',chunk=>{sha256.update(chunk);sha1.update(chunk);bytes+=chunk.length});child.stderr.on('data',chunk=>error+=chunk);child.on('error',reject);child.on('close',code=>code===0?done({path:entry.path,mode:entry.mode,bytes,sha256:sha256.digest('hex'),sha1:sha1.digest('hex')}):reject(new Error(error||'Cannot hash committed object')))})}
